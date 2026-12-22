@@ -219,23 +219,13 @@ def states(world):
 
 
 def control(world):
-    """The same occupation as an effect. The game returns occupied states to their owners when it starts
-    a campaign without wars, and the wars are declared later, by the setup."""
-    out = '# Repeats the dated blocks of the state files. Runs after the declarations of war.\nnd_1916_control = {\n'
+    """Used only if the game did not keep the dated blocks of the state files. Whole states: hundreds of
+    set_province_controller during a war stand where 0.9.3 froze at the start."""
+    out = '# Spare way, see nd_setup_1916.\nnd_1916_control = {\n'
     for sid, city in world.towns.items():
-        owner = {CITIES[n]: o for n, (o, _) in WHOLE.items() if o}.get(sid, city.tag)
-        if owner != city.tag:
-            out += f'\tif = {{ limit = {{ {owner} = {{ NOT = {{ owns_state = {sid} }} }} }} {owner} = {{ transfer_state = {sid} }} }}\n'
-        ids = [int(p) for p in np.flatnonzero(world.state == sid)]
         master = world.held.get(world.hubs[sid], city.tag)
-        others = defaultdict(list)
-        for p in ids:
-            if (holder := world.held.get(p, city.tag)) != master:
-                others[holder].append(p)
-        if master != owner:
-            out += f'\t{master} = {{ set_state_controller = {sid} }}\n'
-        for tag, provinces in others.items():
-            out += f'\t{tag} = {{\n' + ''.join(f'\t\tset_province_controller = {p}\n' for p in provinces) + '\t}\n'
+        if master != city.tag and master != 'SER':
+            out += f'\tif = {{ limit = {{ {sid} = {{ NOT = {{ is_controlled_by = {master} }} }} }} {master} = {{ set_state_controller = {sid} }} }}\n'
     return out + '}\n\n'
 
 
@@ -474,6 +464,21 @@ def technologies(tag):
     return [k for k in T if k in wanted - known]
 
 
+def diplomacy(indent):
+    """Alliances and wars. The history of Russia declares them: the game keeps the occupation written in the
+    state files only between countries at war (vanilla does the same for China in 1939)."""
+    out = ''
+    for tags, template in ((ENTENTE, 'faction_template_nd_entente'), (CENTRAL, 'faction_template_nd_central_powers')):
+        out += (f'if = {{\n\tlimit = {{ {tags[0]} = {{ is_in_faction = no }} }}\n\t{tags[0]} = {{\n\t\tcreate_faction_from_template = {template}\n'
+                + ''.join(f'\t\tadd_to_faction = {t}\n' for t in tags[1:]) + '\t}\n}\n')
+    out += '# Every pair is named, so no country waits for a call to arms.\n'
+    for a in CENTRAL:
+        for b in ENTENTE:
+            out += (f'if = {{\n\tlimit = {{ {a} = {{ NOT = {{ has_war_with = {b} }} }} }}\n'
+                    f'\t{a} = {{ declare_war_on = {{ target = {b} type = annex_everything }} }}\n}}\n')
+    return ''.join(indent + line + '\n' for line in out.splitlines())
+
+
 def country(tag):
     """Dated block for the history file of a country."""
     out = f'\n# Second scenario, 1 January 1916: tools/scenario_1916.py\n{HISTORY} = {{\n'
@@ -488,6 +493,8 @@ def country(tag):
         for kind, amount, before in ((k, a, b) for k, a, b in (('infantry_equipment_0', rifles, STOCK[tag][0]), ('artillery_equipment_1', guns, STOCK[tag][1]),
                                                                ('train_equipment_1', trains, STOCK[tag][2])) if a != b):
             out += f'\tadd_equipment_to_stockpile = {{ type = {kind} amount = {amount - before} producer = {tag} }}\n'
+    if tag == 'SOV':
+        out += diplomacy('\t')
     if tag == 'SER':
         out += f'\tcapital = {CITIES["Шкодер"]}\n'
     return out + '}\n' if out.count('\n') > 3 else ''
@@ -534,35 +541,38 @@ def setup():
 nd_setup_1916 = {{
 	if = {{
 		limit = {{ NOT = {{ has_global_flag = nd_scenario_1914 }} }}
-		nd_1916_factions = yes
-		nd_1916_wars = yes
-		nd_1916_control = yes # before the flags: the trees must not take it for a fresh loss of cities
+		log = "ND 1916: start"
+		nd_1916_wars = yes # already declared by the history of Russia, this is a spare way
+		log = "ND 1916: wars"
+		if = {{
+			limit = {{ {CITIES['Вильно']} = {{ is_controlled_by = SOV }} }}
+			log = "ND 1916: the game dropped the occupation, setting it again"
+			nd_1916_control = yes
+		}}
+		log = "ND 1916: control"
 		set_global_flag = nd_scenario_1914
 		set_global_flag = {FLAG}
 		SER = {{ nd_minor_army_setup = yes }}
 		MNT = {{ nd_minor_army_setup = yes }}
 		nd_load_focus_trees = yes
+		log = "ND 1916: trees"
 ''' + ''.join(f'\t\t{t} = {{ {FLAG}_{t.lower()} = yes }}\n' for t in FOCUSES) + '''		nd_1916_units = yes
+		log = "ND 1916: units"
 		nd_1916_trenches = yes
+		log = "ND 1916: trenches"
 		nd_1916_occupation = yes
+		log = "ND 1916: occupation"
 		nd_1916_aviation = yes
+		log = "ND 1916: aviation"
 		nd_1916_schedule = yes
+		log = "ND 1916: schedule"
 		nd_off_map_setup = yes
+		log = "ND 1916: done"
 	}
 }
 
-nd_1916_factions = {
-	SOV = {
-		create_faction_from_template = faction_template_nd_entente
-''' + ''.join(f'\t\tadd_to_faction = {t}\n' for t in ENTENTE[1:]) + '''	}
-	GER = {
-		create_faction_from_template = faction_template_nd_central_powers
-''' + ''.join(f'\t\tadd_to_faction = {t}\n' for t in CENTRAL[1:]) + '\t}\n}\n\n'
-    out += '# Every pair is named, so no country waits for a call to arms.\nnd_1916_wars = {\n'
-    for a in CENTRAL:
-        for b in ENTENTE:
-            out += (f'\tif = {{\n\t\tlimit = {{ {a} = {{ NOT = {{ has_war_with = {b} }} }} }}\n'
-                    f'\t\t{a} = {{ declare_war_on = {{ target = {b} type = annex_everything }} }}\n\t}}\n')
+nd_1916_wars = {
+''' + diplomacy('\t')
     out += '}\n\nnd_1916_aviation = {\n'
     capitals = {'SOV': 18, 'GER': 1, 'AUS': 2, 'ITA': 13, 'ROM': 3, 'BUL': 7, 'TUR': 16}
     for tag, (scouts, fighters) in AEROPLANES.items():
@@ -579,10 +589,14 @@ def write(w, loc, world, arrivals):
     """arrivals: event id -> date of the events of the first scenario that are still ahead."""
     d, units = deploy(world)
     out = '# Written by tools/scenario_1916.py from data/nd_1916_corps.csv. The game accepts create_unit only inside a state.\nnd_1916_units = {\n'
+    before = None
     for tag, p, name, template, experience in units:
+        if tag != before:
+            out += f'\tlog = "ND 1916: regiments of {tag}"\n'
+            before = tag
         title = f'name = \\"{name}\\" ' if name else ''
         out += (f'\t{world.state[p]} = {{ create_unit = {{ division = "{title}division_template = \\"{template}\\" start_experience_factor = {experience} '
-                f'start_equipment_factor = {EQUIPMENT.get(tag, 1)}" owner = {tag} prioritize_location = {p} allow_spawning_on_enemy_provs = yes count = 1 }} }}\n')
+                f'start_equipment_factor = {EQUIPMENT.get(tag, 1)}" owner = {tag} prioritize_location = {p} count = 1 }} }}\n')
     out += '}\n'
     w('common/scripted_effects/nd_1916_units.txt', out)
 

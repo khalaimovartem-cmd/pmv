@@ -75,7 +75,7 @@ def strength(unit, experience, equipment, bonus):
     return (attack * staying) ** .5 / 100
 
 
-UNIT = re.compile(r'division_template = \\"([^"\\]+)\\" start_experience_factor = ([\d.]+) start_equipment_factor = ([\d.]+)" owner = (\w+)(?: prioritize_location = \d+ allow_spawning_on_enemy_provs = yes)? count = (\d+)')
+UNIT = re.compile(r'division_template = \\"([^"\\]+)\\" start_experience_factor = ([\d.]+) start_equipment_factor = ([\d.]+)" owner = (\w+)(?: prioritize_location = \d+)? count = (\d+)')
 LOW = {'GER': 'ger', 'AUS': 'aus', 'SOV': 'rus'}
 
 

@@ -67,18 +67,36 @@ for (tag, name), n in Counter((u[3], u[1]) for u in units if u[1]).items():
         errors.append(f'{tag}: {name} stands on the map {n} times')
 crowd = Counter((u[3], u[4]) for u in units).most_common(1)[0]
 
-# ---- the effect that runs after the declarations of war gives the same map
+# ---- wars stand in the history of Russia, otherwise the game gives the occupied states back
 effects = {k: v for path in glob.glob(MOD + 'common/scripted_effects/*.txt') for k, _, v in s.parse(read(os.path.relpath(path, MOD)))}
-result = {p: owner[sid] for p, sid in place.items()}
-for tag, _, body in effects['nd_1916_control']:
-    for key, _, value in body if tag in s.ENEMY else []:
-        for p in [p for p in place if place[p] == value] if key == 'set_state_controller' else [value]:
-            result[p] = tag
-if result != holder:
-    errors.append(f'nd_1916_control differs in {sum(result[p] != holder[p] for p in holder)} provinces')
+
+
+def wars(block):
+    found = set()
+    for item in every(block, 'if'):
+        found |= {(tag, get(war, 'target')) for tag, _, body in item if tag in s.ENEMY for war in every(body, 'declare_war_on')}
+    return found
+
+
+dated = get(s.parse(read('history/countries/' + next(n for n in os.listdir(MOD + 'history/countries') if n.startswith('SOV')))), s.HISTORY)
+for name, block in (('history of Russia', dated), ('nd_1916_wars', effects['nd_1916_wars'])):
+    if wars(block) != {(a, b) for a in s.CENTRAL for b in s.ENTENTE}:
+        errors.append(f'{name}: wars {wars(block)}')
+# The spare effect works with whole states. 0.9.3 froze at the start with hundreds of provinces here.
+result = {sid: tag for sid, tag in owner.items()}
+for item in every(effects['nd_1916_control'], 'if'):
+    for tag, _, body in item:
+        if tag in s.ENEMY:
+            result[get(body, 'set_state_controller')] = tag
+for sid, tag in result.items():
+    dated_holder = Counter(holder[p] for p in holder if place[p] == sid)
+    if tag not in dated_holder:
+        errors.append(f'nd_1916_control: state {sid} goes to {tag}')
+if 'set_province_controller' in read('common/scripted_effects/nd_1916_effects.txt'):
+    errors.append('set_province_controller in the effects of 1916')
 steps = [k for k, _, _ in get(effects['nd_setup_1916'], 'if')]
-if not steps.index('nd_1916_wars') < steps.index('nd_1916_control') < steps.index('nd_1916_units'):
-    errors.append('wars, control, units: wrong order')
+if not steps.index('nd_1916_wars') < steps.index('nd_1916_units'):
+    errors.append('wars, units: wrong order')
 
 
 # create_unit works only in a state: a number, capital_scope or a loop over states

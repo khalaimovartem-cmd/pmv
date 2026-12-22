@@ -128,4 +128,87 @@ set_cosmetic_tag = ND_RUS_EMPIRE
 	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = -19000 producer = SOV }
 	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = -300 producer = SOV }
 	add_equipment_to_stockpile = { type = train_equipment_1 amount = -150 producer = SOV }
+	if = {
+		limit = { SOV = { is_in_faction = no } }
+		SOV = {
+			create_faction_from_template = faction_template_nd_entente
+			add_to_faction = SER
+			add_to_faction = MNT
+			add_to_faction = ITA
+		}
+	}
+	if = {
+		limit = { GER = { is_in_faction = no } }
+		GER = {
+			create_faction_from_template = faction_template_nd_central_powers
+			add_to_faction = AUS
+			add_to_faction = TUR
+			add_to_faction = BUL
+		}
+	}
+	# Every pair is named, so no country waits for a call to arms.
+	if = {
+		limit = { GER = { NOT = { has_war_with = SOV } } }
+		GER = { declare_war_on = { target = SOV type = annex_everything } }
+	}
+	if = {
+		limit = { GER = { NOT = { has_war_with = SER } } }
+		GER = { declare_war_on = { target = SER type = annex_everything } }
+	}
+	if = {
+		limit = { GER = { NOT = { has_war_with = MNT } } }
+		GER = { declare_war_on = { target = MNT type = annex_everything } }
+	}
+	if = {
+		limit = { GER = { NOT = { has_war_with = ITA } } }
+		GER = { declare_war_on = { target = ITA type = annex_everything } }
+	}
+	if = {
+		limit = { AUS = { NOT = { has_war_with = SOV } } }
+		AUS = { declare_war_on = { target = SOV type = annex_everything } }
+	}
+	if = {
+		limit = { AUS = { NOT = { has_war_with = SER } } }
+		AUS = { declare_war_on = { target = SER type = annex_everything } }
+	}
+	if = {
+		limit = { AUS = { NOT = { has_war_with = MNT } } }
+		AUS = { declare_war_on = { target = MNT type = annex_everything } }
+	}
+	if = {
+		limit = { AUS = { NOT = { has_war_with = ITA } } }
+		AUS = { declare_war_on = { target = ITA type = annex_everything } }
+	}
+	if = {
+		limit = { TUR = { NOT = { has_war_with = SOV } } }
+		TUR = { declare_war_on = { target = SOV type = annex_everything } }
+	}
+	if = {
+		limit = { TUR = { NOT = { has_war_with = SER } } }
+		TUR = { declare_war_on = { target = SER type = annex_everything } }
+	}
+	if = {
+		limit = { TUR = { NOT = { has_war_with = MNT } } }
+		TUR = { declare_war_on = { target = MNT type = annex_everything } }
+	}
+	if = {
+		limit = { TUR = { NOT = { has_war_with = ITA } } }
+		TUR = { declare_war_on = { target = ITA type = annex_everything } }
+	}
+	if = {
+		limit = { BUL = { NOT = { has_war_with = SOV } } }
+		BUL = { declare_war_on = { target = SOV type = annex_everything } }
+	}
+	if = {
+		limit = { BUL = { NOT = { has_war_with = SER } } }
+		BUL = { declare_war_on = { target = SER type = annex_everything } }
+	}
+	if = {
+		limit = { BUL = { NOT = { has_war_with = MNT } } }
+		BUL = { declare_war_on = { target = MNT type = annex_everything } }
+	}
+	if = {
+		limit = { BUL = { NOT = { has_war_with = ITA } } }
+		BUL = { declare_war_on = { target = ITA type = annex_everything } }
+	}
 }

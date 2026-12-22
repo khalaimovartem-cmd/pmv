@@ -3,44 +3,60 @@
 nd_setup_1916 = {
 	if = {
 		limit = { NOT = { has_global_flag = nd_scenario_1914 } }
-		nd_1916_factions = yes
-		nd_1916_wars = yes
-		nd_1916_control = yes # before the flags: the trees must not take it for a fresh loss of cities
+		log = "ND 1916: start"
+		nd_1916_wars = yes # already declared by the history of Russia, this is a spare way
+		log = "ND 1916: wars"
+		if = {
+			limit = { 53 = { is_controlled_by = SOV } }
+			log = "ND 1916: the game dropped the occupation, setting it again"
+			nd_1916_control = yes
+		}
+		log = "ND 1916: control"
 		set_global_flag = nd_scenario_1914
 		set_global_flag = nd_scenario_1916
 		SER = { nd_minor_army_setup = yes }
 		MNT = { nd_minor_army_setup = yes }
 		nd_load_focus_trees = yes
+		log = "ND 1916: trees"
 		SOV = { nd_scenario_1916_sov = yes }
 		GER = { nd_scenario_1916_ger = yes }
 		AUS = { nd_scenario_1916_aus = yes }
 		SER = { nd_scenario_1916_ser = yes }
 		nd_1916_units = yes
+		log = "ND 1916: units"
 		nd_1916_trenches = yes
+		log = "ND 1916: trenches"
 		nd_1916_occupation = yes
+		log = "ND 1916: occupation"
 		nd_1916_aviation = yes
+		log = "ND 1916: aviation"
 		nd_1916_schedule = yes
+		log = "ND 1916: schedule"
 		nd_off_map_setup = yes
+		log = "ND 1916: done"
 	}
 }
 
-nd_1916_factions = {
-	SOV = {
-		create_faction_from_template = faction_template_nd_entente
-		add_to_faction = SER
-		add_to_faction = MNT
-		add_to_faction = ITA
-	}
-	GER = {
-		create_faction_from_template = faction_template_nd_central_powers
-		add_to_faction = AUS
-		add_to_faction = TUR
-		add_to_faction = BUL
-	}
-}
-
-# Every pair is named, so no country waits for a call to arms.
 nd_1916_wars = {
+	if = {
+		limit = { SOV = { is_in_faction = no } }
+		SOV = {
+			create_faction_from_template = faction_template_nd_entente
+			add_to_faction = SER
+			add_to_faction = MNT
+			add_to_faction = ITA
+		}
+	}
+	if = {
+		limit = { GER = { is_in_faction = no } }
+		GER = {
+			create_faction_from_template = faction_template_nd_central_powers
+			add_to_faction = AUS
+			add_to_faction = TUR
+			add_to_faction = BUL
+		}
+	}
+	# Every pair is named, so no country waits for a call to arms.
 	if = {
 		limit = { GER = { NOT = { has_war_with = SOV } } }
 		GER = { declare_war_on = { target = SOV type = annex_everything } }
@@ -452,707 +468,52 @@ nd_scenario_1916_ser = {
 	nd_ser_change_crisis = yes
 }
 
-# Repeats the dated blocks of the state files. Runs after the declarations of war.
+# Spare way, see nd_setup_1916.
 nd_1916_control = {
-	AUS = { set_state_controller = 4 }
-	GER = { set_state_controller = 10 }
-	GER = { set_state_controller = 11 }
-	GER = {
-		set_province_controller = 962
-		set_province_controller = 996
-		set_province_controller = 997
-		set_province_controller = 1025
-		set_province_controller = 1069
-		set_province_controller = 1070
-		set_province_controller = 1071
-		set_province_controller = 1088
-		set_province_controller = 1118
-		set_province_controller = 1134
-		set_province_controller = 1168
-		set_province_controller = 1177
-		set_province_controller = 1200
-		set_province_controller = 1216
-		set_province_controller = 1247
-		set_province_controller = 1349
-		set_province_controller = 1424
-		set_province_controller = 1439
-		set_province_controller = 1450
-		set_province_controller = 1473
-		set_province_controller = 1474
-		set_province_controller = 1481
-		set_province_controller = 1499
-		set_province_controller = 1515
-		set_province_controller = 1516
-		set_province_controller = 1517
-		set_province_controller = 1544
-		set_province_controller = 1545
-		set_province_controller = 1563
-		set_province_controller = 1564
-		set_province_controller = 1580
-		set_province_controller = 1581
-		set_province_controller = 1590
-		set_province_controller = 1609
-		set_province_controller = 1622
-		set_province_controller = 1623
-		set_province_controller = 1630
-		set_province_controller = 1631
-		set_province_controller = 1632
-		set_province_controller = 1633
-		set_province_controller = 1681
-		set_province_controller = 1682
-		set_province_controller = 1692
-		set_province_controller = 1705
-		set_province_controller = 1706
-		set_province_controller = 1722
-		set_province_controller = 1756
-		set_province_controller = 1766
-		set_province_controller = 1767
-		set_province_controller = 1768
-		set_province_controller = 1814
-		set_province_controller = 1835
-		set_province_controller = 1836
-		set_province_controller = 1847
-		set_province_controller = 1899
-	}
-	if = { limit = { SER = { NOT = { owns_state = 14 } } } SER = { transfer_state = 14 } }
-	GER = {
-		set_province_controller = 2025
-		set_province_controller = 2088
-		set_province_controller = 2089
-		set_province_controller = 2097
-		set_province_controller = 2101
-		set_province_controller = 2128
-		set_province_controller = 2142
-		set_province_controller = 2152
-		set_province_controller = 2171
-		set_province_controller = 2181
-		set_province_controller = 2188
-		set_province_controller = 2189
-		set_province_controller = 2198
-		set_province_controller = 2206
-		set_province_controller = 2237
-		set_province_controller = 2238
-		set_province_controller = 2253
-		set_province_controller = 2266
-		set_province_controller = 2281
-		set_province_controller = 2282
-		set_province_controller = 2283
-		set_province_controller = 2291
-		set_province_controller = 2292
-		set_province_controller = 2293
-		set_province_controller = 2307
-		set_province_controller = 2325
-		set_province_controller = 2339
-		set_province_controller = 2340
-		set_province_controller = 2353
-		set_province_controller = 2365
-		set_province_controller = 2366
-		set_province_controller = 2372
-		set_province_controller = 2373
-		set_province_controller = 2410
-		set_province_controller = 2411
-		set_province_controller = 2424
-		set_province_controller = 2425
-		set_province_controller = 2426
-		set_province_controller = 2434
-		set_province_controller = 2435
-		set_province_controller = 2444
-		set_province_controller = 2457
-		set_province_controller = 2470
-		set_province_controller = 2485
-		set_province_controller = 2494
-		set_province_controller = 2495
-		set_province_controller = 2496
-		set_province_controller = 2504
-		set_province_controller = 2505
-		set_province_controller = 2506
-		set_province_controller = 2527
-		set_province_controller = 2542
-		set_province_controller = 2548
-		set_province_controller = 2549
-		set_province_controller = 2550
-		set_province_controller = 2551
-		set_province_controller = 2564
-		set_province_controller = 2565
-		set_province_controller = 2604
-		set_province_controller = 2615
-		set_province_controller = 2616
-		set_province_controller = 2617
-		set_province_controller = 2626
-		set_province_controller = 2627
-		set_province_controller = 2628
-		set_province_controller = 2635
-		set_province_controller = 2636
-		set_province_controller = 2637
-		set_province_controller = 2649
-		set_province_controller = 2658
-		set_province_controller = 2659
-		set_province_controller = 2673
-		set_province_controller = 2685
-		set_province_controller = 2686
-		set_province_controller = 2687
-		set_province_controller = 2694
-		set_province_controller = 2702
-		set_province_controller = 2703
-		set_province_controller = 2718
-		set_province_controller = 2719
-		set_province_controller = 2720
-		set_province_controller = 2728
-		set_province_controller = 2729
-		set_province_controller = 2736
-		set_province_controller = 2737
-		set_province_controller = 2747
-		set_province_controller = 2748
-		set_province_controller = 2787
-		set_province_controller = 2796
-		set_province_controller = 2797
-		set_province_controller = 2798
-		set_province_controller = 2817
-		set_province_controller = 2818
-		set_province_controller = 2819
-		set_province_controller = 2820
-		set_province_controller = 2848
-		set_province_controller = 2859
-		set_province_controller = 2870
-		set_province_controller = 2871
-		set_province_controller = 2878
-		set_province_controller = 2879
-		set_province_controller = 2880
-		set_province_controller = 2893
-		set_province_controller = 2902
-		set_province_controller = 2925
-		set_province_controller = 2935
-		set_province_controller = 2946
-		set_province_controller = 2947
-		set_province_controller = 2962
-		set_province_controller = 2966
-		set_province_controller = 2979
-		set_province_controller = 3017
-		set_province_controller = 3018
-		set_province_controller = 3030
-		set_province_controller = 3031
-		set_province_controller = 3051
-		set_province_controller = 3063
-		set_province_controller = 3081
-		set_province_controller = 3082
-	}
-	GER = { set_state_controller = 46 }
-	GER = { set_state_controller = 47 }
-	GER = { set_state_controller = 48 }
-	GER = {
-		set_province_controller = 1587
-		set_province_controller = 1634
-		set_province_controller = 1652
-		set_province_controller = 1693
-		set_province_controller = 1694
-		set_province_controller = 1695
-		set_province_controller = 1707
-		set_province_controller = 1732
-		set_province_controller = 1739
-		set_province_controller = 1748
-		set_province_controller = 1757
-		set_province_controller = 1769
-		set_province_controller = 1770
-		set_province_controller = 1777
-		set_province_controller = 1794
-		set_province_controller = 1815
-		set_province_controller = 1816
-		set_province_controller = 1817
-		set_province_controller = 1818
-		set_province_controller = 1819
-		set_province_controller = 1837
-		set_province_controller = 1838
-		set_province_controller = 1839
-		set_province_controller = 1865
-		set_province_controller = 1877
-		set_province_controller = 1878
-		set_province_controller = 1888
-		set_province_controller = 1900
-		set_province_controller = 1901
-		set_province_controller = 1902
-		set_province_controller = 1908
-		set_province_controller = 1911
-		set_province_controller = 1916
-		set_province_controller = 1926
-		set_province_controller = 1932
-		set_province_controller = 1943
-		set_province_controller = 1951
-		set_province_controller = 1952
-		set_province_controller = 1953
-		set_province_controller = 1954
-		set_province_controller = 1966
-		set_province_controller = 1967
-		set_province_controller = 1973
-		set_province_controller = 1976
-		set_province_controller = 2000
-		set_province_controller = 2001
-		set_province_controller = 2002
-		set_province_controller = 2013
-		set_province_controller = 2014
-		set_province_controller = 2015
-		set_province_controller = 2024
-		set_province_controller = 2031
-		set_province_controller = 2049
-		set_province_controller = 2067
-		set_province_controller = 2068
-		set_province_controller = 2087
-		set_province_controller = 2095
-		set_province_controller = 2096
-		set_province_controller = 2127
-		set_province_controller = 2140
-		set_province_controller = 2141
-		set_province_controller = 2158
-		set_province_controller = 2187
-		set_province_controller = 2197
-	}
-	GER = { set_state_controller = 50 }
-	GER = { set_state_controller = 51 }
-	GER = { set_state_controller = 52 }
-	GER = { set_state_controller = 53 }
-	GER = { set_state_controller = 54 }
-	GER = { set_state_controller = 55 }
-	GER = { set_state_controller = 56 }
-	GER = { set_state_controller = 57 }
-	SOV = {
-		set_province_controller = 4558
-		set_province_controller = 4650
-		set_province_controller = 4809
-		set_province_controller = 4823
-	}
-	GER = {
-		set_province_controller = 3119
-		set_province_controller = 3120
-		set_province_controller = 3170
-		set_province_controller = 3174
-		set_province_controller = 3183
-		set_province_controller = 3184
-		set_province_controller = 3263
-		set_province_controller = 3264
-		set_province_controller = 3279
-		set_province_controller = 3335
-		set_province_controller = 3352
-		set_province_controller = 3362
-		set_province_controller = 3405
-		set_province_controller = 3433
-		set_province_controller = 3451
-		set_province_controller = 3465
-		set_province_controller = 3473
-		set_province_controller = 3507
-		set_province_controller = 3531
-		set_province_controller = 3584
-		set_province_controller = 3635
-		set_province_controller = 3642
-		set_province_controller = 3781
-		set_province_controller = 3782
-		set_province_controller = 3871
-		set_province_controller = 3891
-		set_province_controller = 3896
-		set_province_controller = 3935
-		set_province_controller = 3976
-		set_province_controller = 4023
-		set_province_controller = 4049
-		set_province_controller = 4069
-		set_province_controller = 4121
-		set_province_controller = 4151
-		set_province_controller = 4162
-		set_province_controller = 4259
-		set_province_controller = 4288
-		set_province_controller = 4367
-	}
-	GER = { set_state_controller = 66 }
-	SOV = {
-		set_province_controller = 4840
-		set_province_controller = 4876
-		set_province_controller = 4905
-		set_province_controller = 4950
-		set_province_controller = 4971
-		set_province_controller = 4984
-		set_province_controller = 4985
-		set_province_controller = 5029
-		set_province_controller = 5063
-		set_province_controller = 5086
-		set_province_controller = 5108
-		set_province_controller = 5109
-		set_province_controller = 5156
-		set_province_controller = 5192
-		set_province_controller = 5193
-		set_province_controller = 5194
-		set_province_controller = 5204
-		set_province_controller = 5217
-		set_province_controller = 5231
-		set_province_controller = 5257
-		set_province_controller = 5275
-		set_province_controller = 5276
-		set_province_controller = 5329
-		set_province_controller = 5373
-		set_province_controller = 5374
-		set_province_controller = 5390
-		set_province_controller = 5391
-		set_province_controller = 5414
-		set_province_controller = 5420
-		set_province_controller = 5440
-		set_province_controller = 5489
-		set_province_controller = 5490
-		set_province_controller = 5491
-		set_province_controller = 5527
-		set_province_controller = 5528
-		set_province_controller = 5543
-		set_province_controller = 5544
-		set_province_controller = 5597
-		set_province_controller = 5625
-		set_province_controller = 5639
-		set_province_controller = 5672
-		set_province_controller = 5684
-		set_province_controller = 5750
-		set_province_controller = 5763
-		set_province_controller = 5764
-		set_province_controller = 5765
-		set_province_controller = 5781
-		set_province_controller = 5810
-		set_province_controller = 5811
-		set_province_controller = 5822
-		set_province_controller = 5823
-		set_province_controller = 5846
-		set_province_controller = 5873
-		set_province_controller = 5892
-		set_province_controller = 5906
-		set_province_controller = 5907
-		set_province_controller = 5928
-		set_province_controller = 5947
-		set_province_controller = 5984
-		set_province_controller = 5985
-		set_province_controller = 6018
-		set_province_controller = 6035
-		set_province_controller = 6041
-		set_province_controller = 6042
-		set_province_controller = 6043
-		set_province_controller = 6105
-		set_province_controller = 6106
-		set_province_controller = 6139
-		set_province_controller = 6140
-		set_province_controller = 6158
-		set_province_controller = 6159
-		set_province_controller = 6168
-		set_province_controller = 6193
-		set_province_controller = 6219
-		set_province_controller = 6243
-		set_province_controller = 6259
-		set_province_controller = 6276
-		set_province_controller = 6277
-		set_province_controller = 6278
-		set_province_controller = 6303
-	}
-	GER = { set_state_controller = 67 }
-	SOV = {
-		set_province_controller = 6333
-		set_province_controller = 6343
-		set_province_controller = 6353
-		set_province_controller = 6366
-		set_province_controller = 6387
-		set_province_controller = 6388
-		set_province_controller = 6406
-		set_province_controller = 6434
-		set_province_controller = 6450
-		set_province_controller = 6451
-		set_province_controller = 6452
-		set_province_controller = 6484
-		set_province_controller = 6485
-		set_province_controller = 6486
-		set_province_controller = 6487
-		set_province_controller = 6531
-		set_province_controller = 6550
-		set_province_controller = 6566
-		set_province_controller = 6567
-		set_province_controller = 6568
-		set_province_controller = 6591
-		set_province_controller = 6592
-		set_province_controller = 6603
-		set_province_controller = 6604
-		set_province_controller = 6628
-		set_province_controller = 6629
-		set_province_controller = 6647
-		set_province_controller = 6648
-		set_province_controller = 6659
-		set_province_controller = 6685
-		set_province_controller = 6686
-		set_province_controller = 6702
-		set_province_controller = 6703
-		set_province_controller = 6729
-		set_province_controller = 6759
-		set_province_controller = 6760
-		set_province_controller = 6761
-		set_province_controller = 6762
-		set_province_controller = 6763
-		set_province_controller = 6784
-		set_province_controller = 6794
-		set_province_controller = 6795
-		set_province_controller = 6818
-		set_province_controller = 6819
-		set_province_controller = 6835
-		set_province_controller = 6850
-		set_province_controller = 6865
-		set_province_controller = 6866
-		set_province_controller = 6867
-		set_province_controller = 6868
-		set_province_controller = 6883
-		set_province_controller = 6884
-		set_province_controller = 6896
-		set_province_controller = 6910
-		set_province_controller = 6927
-		set_province_controller = 6928
-		set_province_controller = 6950
-		set_province_controller = 6963
-		set_province_controller = 6977
-		set_province_controller = 6982
-		set_province_controller = 6983
-		set_province_controller = 7015
-		set_province_controller = 7045
-		set_province_controller = 7046
-		set_province_controller = 7063
-		set_province_controller = 7064
-		set_province_controller = 7065
-		set_province_controller = 7066
-		set_province_controller = 7080
-		set_province_controller = 7087
-		set_province_controller = 7096
-		set_province_controller = 7103
-		set_province_controller = 7104
-		set_province_controller = 7115
-		set_province_controller = 7116
-		set_province_controller = 7117
-		set_province_controller = 7142
-		set_province_controller = 7143
-		set_province_controller = 7164
-		set_province_controller = 7176
-		set_province_controller = 7196
-		set_province_controller = 7214
-		set_province_controller = 7236
-		set_province_controller = 7237
-		set_province_controller = 7252
-		set_province_controller = 7253
-		set_province_controller = 7261
-		set_province_controller = 7264
-		set_province_controller = 7300
-		set_province_controller = 7301
-		set_province_controller = 7316
-		set_province_controller = 7335
-		set_province_controller = 7336
-		set_province_controller = 7337
-		set_province_controller = 7361
-		set_province_controller = 7370
-		set_province_controller = 7375
-		set_province_controller = 7376
-		set_province_controller = 7399
-		set_province_controller = 7420
-		set_province_controller = 7432
-		set_province_controller = 7465
-		set_province_controller = 7466
-		set_province_controller = 7533
-		set_province_controller = 7536
-		set_province_controller = 7557
-		set_province_controller = 7568
-		set_province_controller = 7569
-	}
-	GER = { set_state_controller = 68 }
-	GER = { set_state_controller = 69 }
-	GER = { set_state_controller = 70 }
-	GER = { set_state_controller = 71 }
-	GER = { set_state_controller = 72 }
-	GER = { set_state_controller = 73 }
-	GER = { set_state_controller = 74 }
-	GER = { set_state_controller = 75 }
-	GER = { set_state_controller = 76 }
-	GER = { set_state_controller = 77 }
-	GER = { set_state_controller = 78 }
-	AUS = { set_state_controller = 79 }
-	AUS = { set_state_controller = 80 }
-	AUS = { set_state_controller = 81 }
-	AUS = { set_state_controller = 82 }
-	AUS = { set_state_controller = 83 }
-	AUS = { set_state_controller = 84 }
-	AUS = { set_state_controller = 85 }
-	AUS = { set_state_controller = 86 }
-	SOV = {
-		set_province_controller = 8400
-		set_province_controller = 8475
-		set_province_controller = 8586
-		set_province_controller = 8628
-		set_province_controller = 8678
-		set_province_controller = 8757
-		set_province_controller = 8912
-	}
-	AUS = { set_state_controller = 88 }
-	SOV = {
-		set_province_controller = 9150
-		set_province_controller = 9179
-		set_province_controller = 9278
-		set_province_controller = 9309
-		set_province_controller = 9381
-		set_province_controller = 9460
-		set_province_controller = 9461
-		set_province_controller = 9510
-		set_province_controller = 9531
-		set_province_controller = 9560
-		set_province_controller = 9601
-		set_province_controller = 9621
-		set_province_controller = 9638
-		set_province_controller = 9655
-		set_province_controller = 9679
-		set_province_controller = 9701
-		set_province_controller = 9734
-		set_province_controller = 9751
-		set_province_controller = 9752
-		set_province_controller = 9753
-		set_province_controller = 9805
-		set_province_controller = 9821
-		set_province_controller = 9832
-		set_province_controller = 9856
-		set_province_controller = 9857
-		set_province_controller = 9870
-		set_province_controller = 9871
-		set_province_controller = 9872
-		set_province_controller = 9917
-		set_province_controller = 9918
-		set_province_controller = 9955
-		set_province_controller = 9971
-		set_province_controller = 9972
-		set_province_controller = 9983
-		set_province_controller = 9984
-		set_province_controller = 10010
-		set_province_controller = 10026
-		set_province_controller = 10068
-		set_province_controller = 10069
-		set_province_controller = 10085
-		set_province_controller = 10090
-		set_province_controller = 10091
-		set_province_controller = 10116
-		set_province_controller = 10130
-		set_province_controller = 10142
-		set_province_controller = 10143
-		set_province_controller = 10185
-		set_province_controller = 10186
-		set_province_controller = 10187
-		set_province_controller = 10211
-		set_province_controller = 10239
-		set_province_controller = 10240
-		set_province_controller = 10260
-		set_province_controller = 10261
-		set_province_controller = 10274
-		set_province_controller = 10301
-		set_province_controller = 10333
-		set_province_controller = 10365
-		set_province_controller = 10366
-		set_province_controller = 10382
-		set_province_controller = 10422
-		set_province_controller = 10445
-		set_province_controller = 10462
-		set_province_controller = 10463
-		set_province_controller = 10515
-		set_province_controller = 10516
-		set_province_controller = 10540
-		set_province_controller = 10587
-		set_province_controller = 10649
-	}
-	AUS = {
-		set_province_controller = 7778
-		set_province_controller = 7863
-		set_province_controller = 7864
-		set_province_controller = 7904
-		set_province_controller = 7918
-		set_province_controller = 8000
-		set_province_controller = 8001
-		set_province_controller = 8079
-		set_province_controller = 8096
-		set_province_controller = 8176
-		set_province_controller = 8186
-		set_province_controller = 8265
-	}
-	GER = {
-		set_province_controller = 12338
-	}
-	SOV = {
-		set_province_controller = 10196
-	}
-	SOV = { set_state_controller = 160 }
-	AUS = {
-		set_province_controller = 10350
-		set_province_controller = 10381
-		set_province_controller = 10443
-		set_province_controller = 10444
-		set_province_controller = 10487
-		set_province_controller = 10499
-		set_province_controller = 10500
-		set_province_controller = 10513
-		set_province_controller = 10539
-		set_province_controller = 10595
-		set_province_controller = 10596
-		set_province_controller = 10610
-		set_province_controller = 10611
-		set_province_controller = 10625
-		set_province_controller = 10678
-		set_province_controller = 10720
-		set_province_controller = 10739
-		set_province_controller = 10740
-		set_province_controller = 10764
-		set_province_controller = 10806
-		set_province_controller = 10807
-		set_province_controller = 10829
-		set_province_controller = 10830
-	}
-	SOV = {
-		set_province_controller = 11640
-		set_province_controller = 11684
-		set_province_controller = 11734
-	}
-	SOV = {
-		set_province_controller = 11668
-		set_province_controller = 11711
-		set_province_controller = 11735
-		set_province_controller = 11736
-		set_province_controller = 11737
-		set_province_controller = 11738
-		set_province_controller = 11794
-		set_province_controller = 11804
-		set_province_controller = 11842
-		set_province_controller = 11843
-		set_province_controller = 11866
-		set_province_controller = 11885
-		set_province_controller = 11886
-		set_province_controller = 11917
-		set_province_controller = 11926
-		set_province_controller = 11927
-		set_province_controller = 11980
-		set_province_controller = 12052
-		set_province_controller = 12073
-		set_province_controller = 12074
-	}
-	ITA = {
-		set_province_controller = 13453
-	}
-	BUL = { set_state_controller = 197 }
-	AUS = { set_state_controller = 198 }
-	AUS = { set_state_controller = 199 }
-	BUL = { set_state_controller = 200 }
-	SOV = { set_state_controller = 237 }
-	AUS = {
-		set_province_controller = 10874
-		set_province_controller = 10909
-		set_province_controller = 10910
-		set_province_controller = 10986
-		set_province_controller = 11006
-		set_province_controller = 11021
-		set_province_controller = 11100
-		set_province_controller = 11128
-		set_province_controller = 11148
-		set_province_controller = 11205
-		set_province_controller = 11266
-		set_province_controller = 11317
-		set_province_controller = 11329
-		set_province_controller = 11409
-		set_province_controller = 11462
-	}
-	AUS = { set_state_controller = 239 }
-	GER = { set_state_controller = 240 }
+	if = { limit = { 4 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 4 } }
+	if = { limit = { 10 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 10 } }
+	if = { limit = { 11 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 11 } }
+	if = { limit = { 46 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 46 } }
+	if = { limit = { 47 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 47 } }
+	if = { limit = { 48 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 48 } }
+	if = { limit = { 50 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 50 } }
+	if = { limit = { 51 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 51 } }
+	if = { limit = { 52 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 52 } }
+	if = { limit = { 53 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 53 } }
+	if = { limit = { 54 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 54 } }
+	if = { limit = { 55 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 55 } }
+	if = { limit = { 56 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 56 } }
+	if = { limit = { 57 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 57 } }
+	if = { limit = { 66 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 66 } }
+	if = { limit = { 67 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 67 } }
+	if = { limit = { 68 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 68 } }
+	if = { limit = { 69 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 69 } }
+	if = { limit = { 70 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 70 } }
+	if = { limit = { 71 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 71 } }
+	if = { limit = { 72 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 72 } }
+	if = { limit = { 73 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 73 } }
+	if = { limit = { 74 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 74 } }
+	if = { limit = { 75 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 75 } }
+	if = { limit = { 76 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 76 } }
+	if = { limit = { 77 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 77 } }
+	if = { limit = { 78 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 78 } }
+	if = { limit = { 79 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 79 } }
+	if = { limit = { 80 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 80 } }
+	if = { limit = { 81 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 81 } }
+	if = { limit = { 82 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 82 } }
+	if = { limit = { 83 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 83 } }
+	if = { limit = { 84 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 84 } }
+	if = { limit = { 85 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 85 } }
+	if = { limit = { 86 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 86 } }
+	if = { limit = { 88 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 88 } }
+	if = { limit = { 160 = { NOT = { is_controlled_by = SOV } } } SOV = { set_state_controller = 160 } }
+	if = { limit = { 197 = { NOT = { is_controlled_by = BUL } } } BUL = { set_state_controller = 197 } }
+	if = { limit = { 198 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 198 } }
+	if = { limit = { 199 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 199 } }
+	if = { limit = { 200 = { NOT = { is_controlled_by = BUL } } } BUL = { set_state_controller = 200 } }
+	if = { limit = { 237 = { NOT = { is_controlled_by = SOV } } } SOV = { set_state_controller = 237 } }
+	if = { limit = { 239 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 239 } }
+	if = { limit = { 240 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 240 } }
 }
 
 # The front has stood still since autumn, both sides have dug in.
