@@ -491,197 +491,226 @@ GER,8-я армия,Ландвер,1. Landwehr-Division,"1. Landwehr-Division, 1
 GER,8-я армия,Ландвер,1. Landwehr-Division,"1. Landwehr-Division, 2-й полк",Landwehr-Regiment,5,Алленштейн,1,1914-08-06,0.1,3,0
 GER,8-я армия,Ландвер,1. Landwehr-Division,"1. Landwehr-Division, 3-й полк",Landwehr-Regiment,5,Алленштейн,1,1914-08-06,0.1,3,0
 GER,8-я армия,Ландвер,1. Landwehr-Division,"1. Landwehr-Division, 4-й полк",Landwehr-Regiment,5,Алленштейн,1,1914-08-06,0.1,3,0
-AUS,Группа Куммера,Группа,7. Kavallerietruppendivision,"7. Kavallerietruppendivision, 1-я бригада",Kavalleriebrigade,151,Краков,1,1914-08-06,0.15,0,2
-AUS,Группа Куммера,Группа,7. Kavallerietruppendivision,"7. Kavallerietruppendivision, 2-я бригада",Kavalleriebrigade,151,Краков,1,1914-08-06,0.15,0,2
-AUS,Группа Куммера,Группа,"95. Landsturm-Division, 1-я бригада","95. Landsturm-Division, 1-я бригада, 1-й полк",Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
-AUS,Группа Куммера,Группа,"95. Landsturm-Division, 1-я бригада","95. Landsturm-Division, 1-я бригада, 2-й полк",Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
-AUS,Группа Куммера,Группа,"95. Landsturm-Division, 2-я бригада","95. Landsturm-Division, 2-я бригада, 1-й полк",Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
-AUS,Группа Куммера,Группа,"95. Landsturm-Division, 2-я бригада","95. Landsturm-Division, 2-я бригада, 2-й полк",Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
-AUS,Группа Куммера,Группа,"106. Landsturm-Division, 1-я бригада","106. Landsturm-Division, 1-я бригада, 1-й полк",Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
-AUS,Группа Куммера,Группа,"106. Landsturm-Division, 1-я бригада","106. Landsturm-Division, 1-я бригада, 2-й полк",Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
-AUS,Группа Куммера,Группа,"106. Landsturm-Division, 2-я бригада","106. Landsturm-Division, 2-я бригада, 1-й полк",Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
-AUS,Группа Куммера,Группа,"106. Landsturm-Division, 2-я бригада","106. Landsturm-Division, 2-я бригада, 2-й полк",Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
-AUS,1-я армия,I,5. Infanterietruppendivision,"5. Infanterietruppendivision, 1-й полк",Infanterieregiment,152,Тарнов,1,1914-08-06,0.15,4,0
-AUS,1-я армия,I,5. Infanterietruppendivision,"5. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,152,Тарнов,1,1914-08-06,0.15,3,0
-AUS,1-я армия,I,5. Infanterietruppendivision,"5. Infanterietruppendivision, 3-й полк",Infanterieregiment,152,Тарнов,1,1914-08-06,0.15,4,0
-AUS,1-я армия,I,5. Infanterietruppendivision,"5. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,152,Тарнов,1,1914-08-06,0.15,3,0
-AUS,1-я армия,I,46. Landwehr-Infanterietruppendivision,"46. Landwehr-Infanterietruppendivision, 1-й полк",Landwehr-Honved-Regiment,152,Тарнов,1,1914-08-06,0.15,3,0
-AUS,1-я армия,I,46. Landwehr-Infanterietruppendivision,"46. Landwehr-Infanterietruppendivision, 2-й полк",Landwehr-Honved-Regiment,152,Тарнов,1,1914-08-06,0.15,3,0
-AUS,1-я армия,I,46. Landwehr-Infanterietruppendivision,"46. Landwehr-Infanterietruppendivision, 3-й полк",Landwehr-Honved-Regiment,152,Тарнов,1,1914-08-06,0.15,3,0
-AUS,1-я армия,I,46. Landwehr-Infanterietruppendivision,"46. Landwehr-Infanterietruppendivision, 4-й полк",Landwehr-Honved-Regiment,152,Тарнов,1,1914-08-06,0.15,3,0
-AUS,1-я армия,V,14. Infanterietruppendivision,"14. Infanterietruppendivision, 1-й полк",Infanterieregiment,154,Жешув,1,1914-08-06,0.15,4,0
-AUS,1-я армия,V,14. Infanterietruppendivision,"14. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,154,Жешув,1,1914-08-06,0.15,3,0
-AUS,1-я армия,V,14. Infanterietruppendivision,"14. Infanterietruppendivision, 3-й полк",Infanterieregiment,154,Жешув,1,1914-08-06,0.15,4,0
-AUS,1-я армия,V,14. Infanterietruppendivision,"14. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,154,Жешув,1,1914-08-06,0.15,3,0
-AUS,1-я армия,V,33. Infanterietruppendivision,"33. Infanterietruppendivision, 1-й полк",Infanterieregiment,154,Жешув,1,1914-08-06,0.15,4,0
-AUS,1-я армия,V,33. Infanterietruppendivision,"33. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,154,Жешув,1,1914-08-06,0.15,3,0
-AUS,1-я армия,V,33. Infanterietruppendivision,"33. Infanterietruppendivision, 3-й полк",Infanterieregiment,154,Жешув,1,1914-08-06,0.15,4,0
-AUS,1-я армия,V,33. Infanterietruppendivision,"33. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,154,Жешув,1,1914-08-06,0.15,3,0
-AUS,1-я армия,V,37. Honvéd-Infanteriedivision,"37. Honvéd-Infanteriedivision, 1-й полк",Landwehr-Honved-Regiment,154,Жешув,1,1914-08-06,0.15,3,0
-AUS,1-я армия,V,37. Honvéd-Infanteriedivision,"37. Honvéd-Infanteriedivision, 2-й полк",Landwehr-Honved-Regiment,154,Жешув,1,1914-08-06,0.15,3,0
-AUS,1-я армия,V,37. Honvéd-Infanteriedivision,"37. Honvéd-Infanteriedivision, 3-й полк",Landwehr-Honved-Regiment,154,Жешув,1,1914-08-06,0.15,3,0
-AUS,1-я армия,V,37. Honvéd-Infanteriedivision,"37. Honvéd-Infanteriedivision, 4-й полк",Landwehr-Honved-Regiment,154,Жешув,1,1914-08-06,0.15,3,0
-AUS,1-я армия,X,2. Infanterietruppendivision,"2. Infanterietruppendivision, 1-й полк",Infanterieregiment,155,Перемышль,1,1914-08-06,0.15,4,0
-AUS,1-я армия,X,2. Infanterietruppendivision,"2. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,155,Перемышль,1,1914-08-06,0.15,3,0
-AUS,1-я армия,X,2. Infanterietruppendivision,"2. Infanterietruppendivision, 3-й полк",Infanterieregiment,155,Перемышль,1,1914-08-06,0.15,4,0
-AUS,1-я армия,X,2. Infanterietruppendivision,"2. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,155,Перемышль,1,1914-08-06,0.15,3,0
-AUS,1-я армия,X,24. Infanterietruppendivision,"24. Infanterietruppendivision, 1-й полк",Infanterieregiment,155,Перемышль,1,1914-08-06,0.15,4,0
-AUS,1-я армия,X,24. Infanterietruppendivision,"24. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,155,Перемышль,1,1914-08-06,0.15,3,0
-AUS,1-я армия,X,24. Infanterietruppendivision,"24. Infanterietruppendivision, 3-й полк",Infanterieregiment,155,Перемышль,1,1914-08-06,0.15,4,0
-AUS,1-я армия,X,24. Infanterietruppendivision,"24. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,155,Перемышль,1,1914-08-06,0.15,3,0
-AUS,1-я армия,X,45. Landwehr-Infanterietruppendivision,"45. Landwehr-Infanterietruppendivision, 1-й полк",Landwehr-Honved-Regiment,155,Перемышль,1,1914-08-06,0.15,3,0
-AUS,1-я армия,X,45. Landwehr-Infanterietruppendivision,"45. Landwehr-Infanterietruppendivision, 2-й полк",Landwehr-Honved-Regiment,155,Перемышль,1,1914-08-06,0.15,3,0
-AUS,1-я армия,X,45. Landwehr-Infanterietruppendivision,"45. Landwehr-Infanterietruppendivision, 3-й полк",Landwehr-Honved-Regiment,155,Перемышль,1,1914-08-06,0.15,3,0
-AUS,1-я армия,X,45. Landwehr-Infanterietruppendivision,"45. Landwehr-Infanterietruppendivision, 4-й полк",Landwehr-Honved-Regiment,155,Перемышль,1,1914-08-06,0.15,3,0
-AUS,1-я армия,Армейские части,12. Infanterietruppendivision,"12. Infanterietruppendivision, 1-й полк",Infanterieregiment,151,Краков,1,1914-08-06,0.15,4,0
-AUS,1-я армия,Армейские части,12. Infanterietruppendivision,"12. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,151,Краков,1,1914-08-06,0.15,3,0
-AUS,1-я армия,Армейские части,12. Infanterietruppendivision,"12. Infanterietruppendivision, 3-й полк",Infanterieregiment,151,Краков,1,1914-08-06,0.15,4,0
-AUS,1-я армия,Армейские части,12. Infanterietruppendivision,"12. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,151,Краков,1,1914-08-06,0.15,3,0
-AUS,1-я армия,Конница,3. Kavallerietruppendivision,"3. Kavallerietruppendivision, 1-я бригада",Kavalleriebrigade,154,Жешув,1,1914-08-06,0.15,0,2
-AUS,1-я армия,Конница,3. Kavallerietruppendivision,"3. Kavallerietruppendivision, 2-я бригада",Kavalleriebrigade,154,Жешув,1,1914-08-06,0.15,0,2
-AUS,1-я армия,Конница,9. Kavallerietruppendivision,"9. Kavallerietruppendivision, 1-я бригада",Kavalleriebrigade,154,Жешув,1,1914-08-06,0.15,0,2
-AUS,1-я армия,Конница,9. Kavallerietruppendivision,"9. Kavallerietruppendivision, 2-я бригада",Kavalleriebrigade,154,Жешув,1,1914-08-06,0.15,0,2
-AUS,1-я армия,Ландштурм,1. Landsturm-Brigade,"1. Landsturm-Brigade, 1-й полк",Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
-AUS,1-я армия,Ландштурм,1. Landsturm-Brigade,"1. Landsturm-Brigade, 2-й полк",Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
-AUS,1-я армия,Ландштурм,36. Landsturm-Brigade,"36. Landsturm-Brigade, 1-й полк",Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
-AUS,1-я армия,Ландштурм,36. Landsturm-Brigade,"36. Landsturm-Brigade, 2-й полк",Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
-AUS,1-я армия,Ландштурм,101. Landsturm-Brigade,"101. Landsturm-Brigade, 1-й полк",Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
-AUS,1-я армия,Ландштурм,101. Landsturm-Brigade,"101. Landsturm-Brigade, 2-й полк",Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
-AUS,1-я армия,Ландштурм,110. Landsturm-Brigade,"110. Landsturm-Brigade, 1-й полк",Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
-AUS,1-я армия,Ландштурм,110. Landsturm-Brigade,"110. Landsturm-Brigade, 2-й полк",Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
-AUS,4-я армия,II,4. Infanterietruppendivision,"4. Infanterietruppendivision, 1-й полк",Infanterieregiment,156,Ярослав,1,1914-08-06,0.15,4,0
-AUS,4-я армия,II,4. Infanterietruppendivision,"4. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,156,Ярослав,1,1914-08-06,0.15,3,0
-AUS,4-я армия,II,4. Infanterietruppendivision,"4. Infanterietruppendivision, 3-й полк",Infanterieregiment,156,Ярослав,1,1914-08-06,0.15,4,0
-AUS,4-я армия,II,4. Infanterietruppendivision,"4. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,156,Ярослав,1,1914-08-06,0.15,3,0
-AUS,4-я армия,II,25. Infanterietruppendivision,"25. Infanterietruppendivision, 1-й полк",Infanterieregiment,156,Ярослав,1,1914-08-06,0.15,4,0
-AUS,4-я армия,II,25. Infanterietruppendivision,"25. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,156,Ярослав,1,1914-08-06,0.15,3,0
-AUS,4-я армия,II,25. Infanterietruppendivision,"25. Infanterietruppendivision, 3-й полк",Infanterieregiment,156,Ярослав,1,1914-08-06,0.15,4,0
-AUS,4-я армия,II,25. Infanterietruppendivision,"25. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,156,Ярослав,1,1914-08-06,0.15,3,0
-AUS,4-я армия,II,13. Landwehr-Infanterietruppendivision,"13. Landwehr-Infanterietruppendivision, 1-й полк",Landwehr-Honved-Regiment,156,Ярослав,1,1914-08-06,0.15,3,0
-AUS,4-я армия,II,13. Landwehr-Infanterietruppendivision,"13. Landwehr-Infanterietruppendivision, 2-й полк",Landwehr-Honved-Regiment,156,Ярослав,1,1914-08-06,0.15,3,0
-AUS,4-я армия,II,13. Landwehr-Infanterietruppendivision,"13. Landwehr-Infanterietruppendivision, 3-й полк",Landwehr-Honved-Regiment,156,Ярослав,1,1914-08-06,0.15,3,0
-AUS,4-я армия,II,13. Landwehr-Infanterietruppendivision,"13. Landwehr-Infanterietruppendivision, 4-й полк",Landwehr-Honved-Regiment,156,Ярослав,1,1914-08-06,0.15,3,0
-AUS,4-я армия,VI,15. Infanterietruppendivision,"15. Infanterietruppendivision, 1-й полк",Infanterieregiment,157,Рава-Русская,1,1914-08-06,0.15,4,0
-AUS,4-я армия,VI,15. Infanterietruppendivision,"15. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,157,Рава-Русская,1,1914-08-06,0.15,3,0
-AUS,4-я армия,VI,15. Infanterietruppendivision,"15. Infanterietruppendivision, 3-й полк",Infanterieregiment,157,Рава-Русская,1,1914-08-06,0.15,4,0
-AUS,4-я армия,VI,15. Infanterietruppendivision,"15. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,157,Рава-Русская,1,1914-08-06,0.15,3,0
-AUS,4-я армия,VI,27. Infanterietruppendivision,"27. Infanterietruppendivision, 1-й полк",Infanterieregiment,157,Рава-Русская,1,1914-08-06,0.15,4,0
-AUS,4-я армия,VI,27. Infanterietruppendivision,"27. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,157,Рава-Русская,1,1914-08-06,0.15,3,0
-AUS,4-я армия,VI,27. Infanterietruppendivision,"27. Infanterietruppendivision, 3-й полк",Infanterieregiment,157,Рава-Русская,1,1914-08-06,0.15,4,0
-AUS,4-я армия,VI,27. Infanterietruppendivision,"27. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,157,Рава-Русская,1,1914-08-06,0.15,3,0
-AUS,4-я армия,VI,39. Honvéd-Infanteriedivision,"39. Honvéd-Infanteriedivision, 1-й полк",Landwehr-Honved-Regiment,157,Рава-Русская,1,1914-08-06,0.15,3,0
-AUS,4-я армия,VI,39. Honvéd-Infanteriedivision,"39. Honvéd-Infanteriedivision, 2-й полк",Landwehr-Honved-Regiment,157,Рава-Русская,1,1914-08-06,0.15,3,0
-AUS,4-я армия,VI,39. Honvéd-Infanteriedivision,"39. Honvéd-Infanteriedivision, 3-й полк",Landwehr-Honved-Regiment,157,Рава-Русская,1,1914-08-06,0.15,3,0
-AUS,4-я армия,VI,39. Honvéd-Infanteriedivision,"39. Honvéd-Infanteriedivision, 4-й полк",Landwehr-Honved-Regiment,157,Рава-Русская,1,1914-08-06,0.15,3,0
-AUS,4-я армия,IX,10. Infanterietruppendivision,"10. Infanterietruppendivision, 1-й полк",Infanterieregiment,156,Ярослав,1,1914-08-06,0.15,4,0
-AUS,4-я армия,IX,10. Infanterietruppendivision,"10. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,156,Ярослав,1,1914-08-06,0.15,3,0
-AUS,4-я армия,IX,10. Infanterietruppendivision,"10. Infanterietruppendivision, 3-й полк",Infanterieregiment,156,Ярослав,1,1914-08-06,0.15,4,0
-AUS,4-я армия,IX,10. Infanterietruppendivision,"10. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,156,Ярослав,1,1914-08-06,0.15,3,0
-AUS,4-я армия,IX,26. Landwehr-Infanterietruppendivision,"26. Landwehr-Infanterietruppendivision, 1-й полк",Landwehr-Honved-Regiment,156,Ярослав,1,1914-08-06,0.15,3,0
-AUS,4-я армия,IX,26. Landwehr-Infanterietruppendivision,"26. Landwehr-Infanterietruppendivision, 2-й полк",Landwehr-Honved-Regiment,156,Ярослав,1,1914-08-06,0.15,3,0
-AUS,4-я армия,IX,26. Landwehr-Infanterietruppendivision,"26. Landwehr-Infanterietruppendivision, 3-й полк",Landwehr-Honved-Regiment,156,Ярослав,1,1914-08-06,0.15,3,0
-AUS,4-я армия,IX,26. Landwehr-Infanterietruppendivision,"26. Landwehr-Infanterietruppendivision, 4-й полк",Landwehr-Honved-Regiment,156,Ярослав,1,1914-08-06,0.15,3,0
-AUS,4-я армия,XVII,19. Infanterietruppendivision,"19. Infanterietruppendivision, 1-й полк",Infanterieregiment,155,Перемышль,1,1914-08-06,0.15,4,0
-AUS,4-я армия,XVII,19. Infanterietruppendivision,"19. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,155,Перемышль,1,1914-08-06,0.15,3,0
-AUS,4-я армия,XVII,19. Infanterietruppendivision,"19. Infanterietruppendivision, 3-й полк",Infanterieregiment,155,Перемышль,1,1914-08-06,0.15,4,0
-AUS,4-я армия,XVII,19. Infanterietruppendivision,"19. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,155,Перемышль,1,1914-08-06,0.15,3,0
-AUS,4-я армия,Конница,6. Kavallerietruppendivision,"6. Kavallerietruppendivision, 1-я бригада",Kavalleriebrigade,157,Рава-Русская,1,1914-08-06,0.15,0,2
-AUS,4-я армия,Конница,6. Kavallerietruppendivision,"6. Kavallerietruppendivision, 2-я бригада",Kavalleriebrigade,157,Рава-Русская,1,1914-08-06,0.15,0,2
-AUS,4-я армия,Конница,10. Kavallerietruppendivision,"10. Kavallerietruppendivision, 1-я бригада",Kavalleriebrigade,175,Нови-Сад,1,1914-08-06,0.15,0,2
-AUS,4-я армия,Конница,10. Kavallerietruppendivision,"10. Kavallerietruppendivision, 2-я бригада",Kavalleriebrigade,175,Нови-Сад,1,1914-08-06,0.15,0,2
-AUS,3-я армия,XI,30. Infanterietruppendivision,"30. Infanterietruppendivision, 1-й полк",Infanterieregiment,158,Львов,1,1914-08-06,0.15,4,0
-AUS,3-я армия,XI,30. Infanterietruppendivision,"30. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,158,Львов,1,1914-08-06,0.15,3,0
-AUS,3-я армия,XI,30. Infanterietruppendivision,"30. Infanterietruppendivision, 3-й полк",Infanterieregiment,158,Львов,1,1914-08-06,0.15,4,0
-AUS,3-я армия,XI,30. Infanterietruppendivision,"30. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,158,Львов,1,1914-08-06,0.15,3,0
-AUS,3-я армия,XI,23. Honvéd-Infanteriedivision,"23. Honvéd-Infanteriedivision, 1-й полк",Landwehr-Honved-Regiment,175,Нови-Сад,1,1914-08-06,0.15,3,0
-AUS,3-я армия,XI,23. Honvéd-Infanteriedivision,"23. Honvéd-Infanteriedivision, 2-й полк",Landwehr-Honved-Regiment,175,Нови-Сад,1,1914-08-06,0.15,3,0
-AUS,3-я армия,XI,23. Honvéd-Infanteriedivision,"23. Honvéd-Infanteriedivision, 3-й полк",Landwehr-Honved-Regiment,175,Нови-Сад,1,1914-08-06,0.15,3,0
-AUS,3-я армия,XI,23. Honvéd-Infanteriedivision,"23. Honvéd-Infanteriedivision, 4-й полк",Landwehr-Honved-Regiment,175,Нови-Сад,1,1914-08-06,0.15,3,0
-AUS,3-я армия,XIV,3. Infanterietruppendivision,"3. Infanterietruppendivision, 1-й полк",Infanterieregiment,161,Стрый,1,1914-08-06,0.15,4,0
-AUS,3-я армия,XIV,3. Infanterietruppendivision,"3. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,161,Стрый,1,1914-08-06,0.15,3,0
-AUS,3-я армия,XIV,3. Infanterietruppendivision,"3. Infanterietruppendivision, 3-й полк",Infanterieregiment,161,Стрый,1,1914-08-06,0.15,4,0
-AUS,3-я армия,XIV,3. Infanterietruppendivision,"3. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,161,Стрый,1,1914-08-06,0.15,3,0
-AUS,3-я армия,XIV,8. Infanterietruppendivision,"8. Infanterietruppendivision, 1-й полк",Infanterieregiment,161,Стрый,1,1914-08-06,0.15,4,0
-AUS,3-я армия,XIV,8. Infanterietruppendivision,"8. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,161,Стрый,1,1914-08-06,0.15,3,0
-AUS,3-я армия,XIV,8. Infanterietruppendivision,"8. Infanterietruppendivision, 3-й полк",Infanterieregiment,161,Стрый,1,1914-08-06,0.15,4,0
-AUS,3-я армия,XIV,8. Infanterietruppendivision,"8. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,161,Стрый,1,1914-08-06,0.15,3,0
-AUS,3-я армия,XIV,44. Landwehr-Infanterietruppendivision,"44. Landwehr-Infanterietruppendivision, 1-й полк",Landwehr-Honved-Regiment,161,Стрый,1,1914-08-06,0.15,3,0
-AUS,3-я армия,XIV,44. Landwehr-Infanterietruppendivision,"44. Landwehr-Infanterietruppendivision, 2-й полк",Landwehr-Honved-Regiment,161,Стрый,1,1914-08-06,0.15,3,0
-AUS,3-я армия,XIV,44. Landwehr-Infanterietruppendivision,"44. Landwehr-Infanterietruppendivision, 3-й полк",Landwehr-Honved-Regiment,161,Стрый,1,1914-08-06,0.15,3,0
-AUS,3-я армия,XIV,44. Landwehr-Infanterietruppendivision,"44. Landwehr-Infanterietruppendivision, 4-й полк",Landwehr-Honved-Regiment,161,Стрый,1,1914-08-06,0.15,3,0
-AUS,3-я армия,Армейские части,41. Honvéd-Infanteriedivision,"41. Honvéd-Infanteriedivision, 1-й полк",Landwehr-Honved-Regiment,158,Львов,1,1914-08-06,0.15,3,0
-AUS,3-я армия,Армейские части,41. Honvéd-Infanteriedivision,"41. Honvéd-Infanteriedivision, 2-й полк",Landwehr-Honved-Regiment,158,Львов,1,1914-08-06,0.15,3,0
-AUS,3-я армия,Армейские части,41. Honvéd-Infanteriedivision,"41. Honvéd-Infanteriedivision, 3-й полк",Landwehr-Honved-Regiment,158,Львов,1,1914-08-06,0.15,3,0
-AUS,3-я армия,Армейские части,41. Honvéd-Infanteriedivision,"41. Honvéd-Infanteriedivision, 4-й полк",Landwehr-Honved-Regiment,158,Львов,1,1914-08-06,0.15,3,0
-AUS,3-я армия,Конница,2. Kavallerietruppendivision,"2. Kavallerietruppendivision, 1-я бригада",Kavalleriebrigade,158,Львов,1,1914-08-06,0.15,0,2
-AUS,3-я армия,Конница,2. Kavallerietruppendivision,"2. Kavallerietruppendivision, 2-я бригада",Kavalleriebrigade,158,Львов,1,1914-08-06,0.15,0,2
-AUS,3-я армия,Конница,4. Kavallerietruppendivision,"4. Kavallerietruppendivision, 1-я бригада",Kavalleriebrigade,158,Львов,1,1914-08-06,0.15,0,2
-AUS,3-я армия,Конница,4. Kavallerietruppendivision,"4. Kavallerietruppendivision, 2-я бригада",Kavalleriebrigade,158,Львов,1,1914-08-06,0.15,0,2
-AUS,3-я армия,Конница,11. Honvéd-Kavalleriedivision,"11. Honvéd-Kavalleriedivision, 1-я бригада",Kavalleriebrigade,157,Рава-Русская,1,1914-08-06,0.15,0,2
-AUS,3-я армия,Конница,11. Honvéd-Kavalleriedivision,"11. Honvéd-Kavalleriedivision, 2-я бригада",Kavalleriebrigade,157,Рава-Русская,1,1914-08-06,0.15,0,2
-AUS,3-я армия,Ландштурм,Ландштурменная бригада А 3-й армии,"Ландштурменная бригада А 3-й армии, 1-й полк",Landsturm-Regiment,158,Львов,1,1914-08-06,0,3,0
-AUS,3-я армия,Ландштурм,Ландштурменная бригада А 3-й армии,"Ландштурменная бригада А 3-й армии, 2-й полк",Landsturm-Regiment,158,Львов,1,1914-08-06,0,3,0
-AUS,3-я армия,Ландштурм,Ландштурменная бригада Б 3-й армии,"Ландштурменная бригада Б 3-й армии, 1-й полк",Landsturm-Regiment,158,Львов,1,1914-08-06,0,3,0
-AUS,3-я армия,Ландштурм,Ландштурменная бригада Б 3-й армии,"Ландштурменная бригада Б 3-й армии, 2-й полк",Landsturm-Regiment,158,Львов,1,1914-08-06,0,3,0
-AUS,3-я армия,Ландштурм,Ландштурменная бригада В 3-й армии,"Ландштурменная бригада В 3-й армии, 1-й полк",Landsturm-Regiment,158,Львов,1,1914-08-06,0,3,0
-AUS,3-я армия,Ландштурм,Ландштурменная бригада В 3-й армии,"Ландштурменная бригада В 3-й армии, 2-й полк",Landsturm-Regiment,158,Львов,1,1914-08-06,0,3,0
-AUS,3-я армия,Ландштурм,Ландштурменная бригада Г 3-й армии,"Ландштурменная бригада Г 3-й армии, 1-й полк",Landsturm-Regiment,158,Львов,1,1914-08-06,0,3,0
-AUS,3-я армия,Ландштурм,Ландштурменная бригада Г 3-й армии,"Ландштурменная бригада Г 3-й армии, 2-й полк",Landsturm-Regiment,158,Львов,1,1914-08-06,0,3,0
-AUS,Группа Кёвесса,III,6. Infanterietruppendivision,"6. Infanterietruppendivision, 1-й полк",Infanterieregiment,162,Станиславов,1,1914-08-06,0.15,4,0
-AUS,Группа Кёвесса,III,6. Infanterietruppendivision,"6. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,162,Станиславов,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,III,6. Infanterietruppendivision,"6. Infanterietruppendivision, 3-й полк",Infanterieregiment,162,Станиславов,1,1914-08-06,0.15,4,0
-AUS,Группа Кёвесса,III,6. Infanterietruppendivision,"6. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,162,Станиславов,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,III,28. Infanterietruppendivision,"28. Infanterietruppendivision, 1-й полк",Infanterieregiment,162,Станиславов,1,1914-08-06,0.15,4,0
-AUS,Группа Кёвесса,III,28. Infanterietruppendivision,"28. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,162,Станиславов,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,III,28. Infanterietruppendivision,"28. Infanterietruppendivision, 3-й полк",Infanterieregiment,162,Станиславов,1,1914-08-06,0.15,4,0
-AUS,Группа Кёвесса,III,28. Infanterietruppendivision,"28. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,162,Станиславов,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,III,22. Landwehr-Infanterietruppendivision,"22. Landwehr-Infanterietruppendivision, 1-й полк",Landwehr-Honved-Regiment,162,Станиславов,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,III,22. Landwehr-Infanterietruppendivision,"22. Landwehr-Infanterietruppendivision, 2-й полк",Landwehr-Honved-Regiment,162,Станиславов,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,III,22. Landwehr-Infanterietruppendivision,"22. Landwehr-Infanterietruppendivision, 3-й полк",Landwehr-Honved-Regiment,162,Станиславов,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,III,22. Landwehr-Infanterietruppendivision,"22. Landwehr-Infanterietruppendivision, 4-й полк",Landwehr-Honved-Regiment,162,Станиславов,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,XII,16. Infanterietruppendivision,"16. Infanterietruppendivision, 1-й полк",Infanterieregiment,162,Станиславов,1,1914-08-06,0.15,4,0
-AUS,Группа Кёвесса,XII,16. Infanterietruppendivision,"16. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,162,Станиславов,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,XII,16. Infanterietruppendivision,"16. Infanterietruppendivision, 3-й полк",Infanterieregiment,162,Станиславов,1,1914-08-06,0.15,4,0
-AUS,Группа Кёвесса,XII,16. Infanterietruppendivision,"16. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,162,Станиславов,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,XII,35. Infanterietruppendivision,"35. Infanterietruppendivision, 1-й полк",Infanterieregiment,162,Станиславов,1,1914-08-06,0.15,4,0
-AUS,Группа Кёвесса,XII,35. Infanterietruppendivision,"35. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,162,Станиславов,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,XII,35. Infanterietruppendivision,"35. Infanterietruppendivision, 3-й полк",Infanterieregiment,162,Станиславов,1,1914-08-06,0.15,4,0
-AUS,Группа Кёвесса,XII,35. Infanterietruppendivision,"35. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,162,Станиславов,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,XII,38. Honvéd-Infanteriedivision,"38. Honvéd-Infanteriedivision, 1-й полк",Landwehr-Honved-Regiment,162,Станиславов,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,XII,38. Honvéd-Infanteriedivision,"38. Honvéd-Infanteriedivision, 2-й полк",Landwehr-Honved-Regiment,162,Станиславов,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,XII,38. Honvéd-Infanteriedivision,"38. Honvéd-Infanteriedivision, 3-й полк",Landwehr-Honved-Regiment,162,Станиславов,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,XII,38. Honvéd-Infanteriedivision,"38. Honvéd-Infanteriedivision, 4-й полк",Landwehr-Honved-Regiment,162,Станиславов,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,Отдельные,11. Infanterietruppendivision,"11. Infanterietruppendivision, 1-й полк",Infanterieregiment,237,Теребовля,1,1914-08-06,0.15,4,0
-AUS,Группа Кёвесса,Отдельные,11. Infanterietruppendivision,"11. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,237,Теребовля,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,Отдельные,11. Infanterietruppendivision,"11. Infanterietruppendivision, 3-й полк",Infanterieregiment,237,Теребовля,1,1914-08-06,0.15,4,0
-AUS,Группа Кёвесса,Отдельные,11. Infanterietruppendivision,"11. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,237,Теребовля,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,Отдельные,43. Landwehr-Infanterietruppendivision,"43. Landwehr-Infanterietruppendivision, 1-й полк",Landwehr-Honved-Regiment,160,Тарнополь,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,Отдельные,43. Landwehr-Infanterietruppendivision,"43. Landwehr-Infanterietruppendivision, 2-й полк",Landwehr-Honved-Regiment,160,Тарнополь,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,Отдельные,43. Landwehr-Infanterietruppendivision,"43. Landwehr-Infanterietruppendivision, 3-й полк",Landwehr-Honved-Regiment,160,Тарнополь,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,Отдельные,43. Landwehr-Infanterietruppendivision,"43. Landwehr-Infanterietruppendivision, 4-й полк",Landwehr-Honved-Regiment,160,Тарнополь,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,Отдельные,20. Honvéd-Infanteriedivision,"20. Honvéd-Infanteriedivision, 1-й полк",Landwehr-Honved-Regiment,163,Коломыя,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,Отдельные,20. Honvéd-Infanteriedivision,"20. Honvéd-Infanteriedivision, 2-й полк",Landwehr-Honved-Regiment,163,Коломыя,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,Отдельные,20. Honvéd-Infanteriedivision,"20. Honvéd-Infanteriedivision, 3-й полк",Landwehr-Honved-Regiment,163,Коломыя,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,Отдельные,20. Honvéd-Infanteriedivision,"20. Honvéd-Infanteriedivision, 4-й полк",Landwehr-Honved-Regiment,163,Коломыя,1,1914-08-06,0.15,3,0
-AUS,Группа Кёвесса,Конница,1. Kavallerietruppendivision,"1. Kavallerietruppendivision, 1-я бригада",Kavalleriebrigade,160,Тарнополь,1,1914-08-06,0.15,0,2
-AUS,Группа Кёвесса,Конница,1. Kavallerietruppendivision,"1. Kavallerietruppendivision, 2-я бригада",Kavalleriebrigade,160,Тарнополь,1,1914-08-06,0.15,0,2
-AUS,Группа Кёвесса,Конница,8. Kavallerietruppendivision,"8. Kavallerietruppendivision, 1-я бригада",Kavalleriebrigade,160,Тарнополь,1,1914-08-06,0.15,0,2
-AUS,Группа Кёвесса,Конница,8. Kavallerietruppendivision,"8. Kavallerietruppendivision, 2-я бригада",Kavalleriebrigade,160,Тарнополь,1,1914-08-06,0.15,0,2
-AUS,Группа Кёвесса,Конница,5. Honvéd-Kavalleriedivision,"5. Honvéd-Kavalleriedivision, 1-я бригада",Kavalleriebrigade,160,Тарнополь,1,1914-08-06,0.15,0,2
-AUS,Группа Кёвесса,Конница,5. Honvéd-Kavalleriedivision,"5. Honvéd-Kavalleriedivision, 2-я бригада",Kavalleriebrigade,160,Тарнополь,1,1914-08-06,0.15,0,2
-AUS,2-я армия,IV,31. Infanterietruppendivision,"31. Infanterietruppendivision, 1-й полк",Infanterieregiment,175,Нови-Сад,1,1914-08-06,0.15,4,0
-AUS,2-я армия,IV,31. Infanterietruppendivision,"31. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,175,Нови-Сад,1,1914-08-06,0.15,3,0
-AUS,2-я армия,IV,31. Infanterietruppendivision,"31. Infanterietruppendivision, 3-й полк",Infanterieregiment,175,Нови-Сад,1,1914-08-06,0.15,4,0
-AUS,2-я армия,IV,31. Infanterietruppendivision,"31. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,175,Нови-Сад,1,1914-08-06,0.15,3,0
-AUS,2-я армия,IV,32. Infanterietruppendivision,"32. Infanterietruppendivision, 1-й полк",Infanterieregiment,175,Нови-Сад,1,1914-08-06,0.15,4,0
-AUS,2-я армия,IV,32. Infanterietruppendivision,"32. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,175,Нови-Сад,1,1914-08-06,0.15,3,0
-AUS,2-я армия,IV,32. Infanterietruppendivision,"32. Infanterietruppendivision, 3-й полк",Infanterieregiment,175,Нови-Сад,1,1914-08-06,0.15,4,0
-AUS,2-я армия,IV,32. Infanterietruppendivision,"32. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,175,Нови-Сад,1,1914-08-06,0.15,3,0
-AUS,2-я армия,VII,17. Infanterietruppendivision,"17. Infanterietruppendivision, 1-й полк",Infanterieregiment,176,Панчево,1,1914-08-06,0.15,4,0
-AUS,2-я армия,VII,17. Infanterietruppendivision,"17. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,176,Панчево,1,1914-08-06,0.15,3,0
-AUS,2-я армия,VII,17. Infanterietruppendivision,"17. Infanterietruppendivision, 3-й полк",Infanterieregiment,176,Панчево,1,1914-08-06,0.15,4,0
-AUS,2-я армия,VII,17. Infanterietruppendivision,"17. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,176,Панчево,1,1914-08-06,0.15,3,0
-AUS,2-я армия,VII,34. Infanterietruppendivision,"34. Infanterietruppendivision, 1-й полк",Infanterieregiment,176,Панчево,1,1914-08-06,0.15,4,0
-AUS,2-я армия,VII,34. Infanterietruppendivision,"34. Infanterietruppendivision, 2-й полк",Infanterieregiment zu 3 Bataillonen,176,Панчево,1,1914-08-06,0.15,3,0
-AUS,2-я армия,VII,34. Infanterietruppendivision,"34. Infanterietruppendivision, 3-й полк",Infanterieregiment,176,Панчево,1,1914-08-06,0.15,4,0
-AUS,2-я армия,VII,34. Infanterietruppendivision,"34. Infanterietruppendivision, 4-й полк",Infanterieregiment zu 3 Bataillonen,176,Панчево,1,1914-08-06,0.15,3,0
+AUS,Группа Куммера,Группа,7. Kavallerietruppendivision,11. Kavalleriebrigade,Kavalleriebrigade,151,Краков,1,1914-08-06,0.15,0,2
+AUS,Группа Куммера,Группа,7. Kavallerietruppendivision,20. Kavalleriebrigade,Kavalleriebrigade,151,Краков,1,1914-08-06,0.15,0,2
+AUS,Группа Куммера,Группа,"95. Landsturm-Division, 1-я бригада",k.k. Landsturm-Infanterieregiment Nr. 6,Landsturm-Regiment zu 4 Bataillonen,151,Краков,1,1914-08-06,0,4,0
+AUS,Группа Куммера,Группа,"95. Landsturm-Division, 1-я бригада",k.k. Landsturm-Infanterieregiment Nr. 7,Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
+AUS,Группа Куммера,Группа,"95. Landsturm-Division, 1-я бригада",k.k. Landsturm-Infanterieregiment Nr. 8,Landsturm-Regiment zu 4 Bataillonen,151,Краков,1,1914-08-06,0,4,0
+AUS,Группа Куммера,Группа,"95. Landsturm-Division, 2-я бригада",k.k. Landsturm-Infanterieregiment Nr. 28,Landsturm-Regiment zu 4 Bataillonen,151,Краков,1,1914-08-06,0,4,0
+AUS,Группа Куммера,Группа,"95. Landsturm-Division, 2-я бригада",k.k. Landsturm-Infanterieregiment Nr. 29,Landsturm-Regiment zu 4 Bataillonen,151,Краков,1,1914-08-06,0,4,0
+AUS,Группа Куммера,Группа,"106. Landsturm-Division, 1-я бригада",k.k. Landsturm-Infanterieregiment Nr. 13,Landsturm-Regiment zu 4 Bataillonen,151,Краков,1,1914-08-06,0,4,0
+AUS,Группа Куммера,Группа,"106. Landsturm-Division, 1-я бригада",k.k. Landsturm-Infanterieregiment Nr. 15,Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
+AUS,Группа Куммера,Группа,"106. Landsturm-Division, 1-я бригада",k.k. Landsturm-Infanterieregiment Nr. 31,Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
+AUS,Группа Куммера,Группа,"106. Landsturm-Division, 2-я бригада",k.k. Landsturm-Infanterieregiment Nr. 25,Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
+AUS,Группа Куммера,Группа,"106. Landsturm-Division, 2-я бригада",k.k. Landsturm-Infanterieregiment Nr. 38,Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
+AUS,1-я армия,I,5. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 54,Infanterieregiment,152,Тарнов,1,1914-08-06,0.15,4,0
+AUS,1-я армия,I,5. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 93,Infanterieregiment zu 3 Bataillonen,152,Тарнов,1,1914-08-06,0.15,3,0
+AUS,1-я армия,I,5. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 1,Infanterieregiment zu 3 Bataillonen,152,Тарнов,1,1914-08-06,0.15,3,0
+AUS,1-я армия,I,5. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 13,Infanterieregiment,152,Тарнов,1,1914-08-06,0.15,4,0
+AUS,1-я армия,I,46. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 16,Landwehr-Honved-Regiment,152,Тарнов,1,1914-08-06,0.15,3,0
+AUS,1-я армия,I,46. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 31,Landwehr-Honved-Regiment,152,Тарнов,1,1914-08-06,0.15,3,0
+AUS,1-я армия,I,46. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 32,Landwehr-Honved-Regiment,152,Тарнов,1,1914-08-06,0.15,3,0
+AUS,1-я армия,I,46. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 13,Landwehr-Honved-Regiment,152,Тарнов,1,1914-08-06,0.15,3,0
+AUS,1-я армия,I,46. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 15,Landwehr-Honved-Regiment,152,Тарнов,1,1914-08-06,0.15,3,0
+AUS,1-я армия,V,14. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 71,Infanterieregiment,154,Жешув,1,1914-08-06,0.15,4,0
+AUS,1-я армия,V,14. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 72,Infanterieregiment,154,Жешув,1,1914-08-06,0.15,4,0
+AUS,1-я армия,V,14. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 48,Infanterieregiment,154,Жешув,1,1914-08-06,0.15,4,0
+AUS,1-я армия,V,14. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 76,Infanterieregiment zu 3 Bataillonen,154,Жешув,1,1914-08-06,0.15,3,0
+AUS,1-я армия,V,33. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 19,Infanterieregiment,154,Жешув,1,1914-08-06,0.15,4,0
+AUS,1-я армия,V,33. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 26,Infanterieregiment,154,Жешув,1,1914-08-06,0.15,4,0
+AUS,1-я армия,V,33. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 12,Infanterieregiment zu 3 Bataillonen,154,Жешув,1,1914-08-06,0.15,3,0
+AUS,1-я армия,V,33. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 83,Infanterieregiment,154,Жешув,1,1914-08-06,0.15,4,0
+AUS,1-я армия,V,37. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 13,Landwehr-Honved-Regiment,154,Жешув,1,1914-08-06,0.15,3,0
+AUS,1-я армия,V,37. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 18,Landwehr-Honved-Regiment,154,Жешув,1,1914-08-06,0.15,3,0
+AUS,1-я армия,V,37. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 14,Landwehr-Honved-Regiment,154,Жешув,1,1914-08-06,0.15,3,0
+AUS,1-я армия,V,37. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 15,Landwehr-Honved-Regiment,154,Жешув,1,1914-08-06,0.15,3,0
+AUS,1-я армия,X,2. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 40,Infanterieregiment,155,Перемышль,1,1914-08-06,0.15,4,0
+AUS,1-я армия,X,2. Infanterietruppendivision,Bosnisch-Hercegovinisches Infanterieregiment Nr. 4,Infanterieregiment zu 3 Bataillonen,155,Перемышль,1,1914-08-06,0.15,3,0
+AUS,1-я армия,X,2. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 89,Infanterieregiment,155,Перемышль,1,1914-08-06,0.15,4,0
+AUS,1-я армия,X,2. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 90,Infanterieregiment zu 3 Bataillonen,155,Перемышль,1,1914-08-06,0.15,3,0
+AUS,1-я армия,X,24. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 9,Infanterieregiment,155,Перемышль,1,1914-08-06,0.15,4,0
+AUS,1-я армия,X,24. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 45,Infanterieregiment zu 3 Bataillonen,155,Перемышль,1,1914-08-06,0.15,3,0
+AUS,1-я армия,X,24. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 10,Infanterieregiment zu 3 Bataillonen,155,Перемышль,1,1914-08-06,0.15,3,0
+AUS,1-я армия,X,24. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 77,Infanterieregiment zu 3 Bataillonen,155,Перемышль,1,1914-08-06,0.15,3,0
+AUS,1-я армия,X,45. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 18,Landwehr-Honved-Regiment,155,Перемышль,1,1914-08-06,0.15,3,0
+AUS,1-я армия,X,45. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 33,Landwehr-Honved-Regiment,155,Перемышль,1,1914-08-06,0.15,3,0
+AUS,1-я армия,X,45. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 17,Landwehr-Honved-Regiment,155,Перемышль,1,1914-08-06,0.15,3,0
+AUS,1-я армия,X,45. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 34,Landwehr-Honved-Regiment,155,Перемышль,1,1914-08-06,0.15,3,0
+AUS,1-я армия,Армейские части,12. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 3,Infanterieregiment zu 3 Bataillonen,151,Краков,1,1914-08-06,0.15,3,0
+AUS,1-я армия,Армейские части,12. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 56,Infanterieregiment,151,Краков,1,1914-08-06,0.15,4,0
+AUS,1-я армия,Армейские части,12. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 100,Infanterieregiment zu 3 Bataillonen,151,Краков,1,1914-08-06,0.15,3,0
+AUS,1-я армия,Армейские части,12. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 20,Infanterieregiment,151,Краков,1,1914-08-06,0.15,4,0
+AUS,1-я армия,Армейские части,12. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 57,Infanterieregiment zu 3 Bataillonen,151,Краков,1,1914-08-06,0.15,3,0
+AUS,1-я армия,Конница,3. Kavallerietruppendivision,10. Kavalleriebrigade,Kavalleriebrigade,154,Жешув,1,1914-08-06,0.15,0,2
+AUS,1-я армия,Конница,3. Kavallerietruppendivision,17. Kavalleriebrigade,Kavalleriebrigade,154,Жешув,1,1914-08-06,0.15,0,2
+AUS,1-я армия,Конница,9. Kavallerietruppendivision,1. Kavalleriebrigade,Kavalleriebrigade,154,Жешув,1,1914-08-06,0.15,0,2
+AUS,1-я армия,Конница,9. Kavallerietruppendivision,9. Kavalleriebrigade,Kavalleriebrigade,154,Жешув,1,1914-08-06,0.15,0,2
+AUS,1-я армия,Ландштурм,1. Landsturm-Brigade,k.k. Landsturm-Infanterieregiment Nr. 1,Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
+AUS,1-я армия,Ландштурм,1. Landsturm-Brigade,k.k. Landsturm-Infanterieregiment Nr. 2,Landsturm-Regiment zu 4 Bataillonen,151,Краков,1,1914-08-06,0,4,0
+AUS,1-я армия,Ландштурм,36. Landsturm-Brigade,k.k. Landsturm-Infanterieregiment Nr. 11,Landsturm-Regiment zu 4 Bataillonen,151,Краков,1,1914-08-06,0,4,0
+AUS,1-я армия,Ландштурм,36. Landsturm-Brigade,k.k. Landsturm-Infanterieregiment Nr. 12,Landsturm-Regiment zu 4 Bataillonen,151,Краков,1,1914-08-06,0,4,0
+AUS,1-я армия,Ландштурм,36. Landsturm-Brigade,k.k. Landsturm-Infanterieregiment Nr. 30,Landsturm-Regiment zu 4 Bataillonen,151,Краков,1,1914-08-06,0,4,0
+AUS,1-я армия,Ландштурм,101. Landsturm-Brigade,k.u. Landsturm-Infanterieregiment Nr. 18,Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
+AUS,1-я армия,Ландштурм,101. Landsturm-Brigade,k.u. Landsturm-Infanterieregiment Nr. 20,Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
+AUS,1-я армия,Ландштурм,101. Landsturm-Brigade,k.u. Landsturm-Infanterieregiment Nr. 31,Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
+AUS,1-я армия,Ландштурм,110. Landsturm-Brigade,k.k. Landsturm-Infanterieregiment Nr. 16,Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
+AUS,1-я армия,Ландштурм,110. Landsturm-Brigade,k.k. Landsturm-Infanterieregiment Nr. 32,Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
+AUS,1-я армия,Ландштурм,100. Landsturm-Brigade,k.u. Landsturm-Infanterieregiment Nr. 13,Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
+AUS,1-я армия,Ландштурм,100. Landsturm-Brigade,k.u. Landsturm-Infanterieregiment Nr. 14,Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
+AUS,1-я армия,Ландштурм,100. Landsturm-Brigade,k.u. Landsturm-Infanterieregiment Nr. 15,Landsturm-Regiment,151,Краков,1,1914-08-06,0,3,0
+AUS,4-я армия,II,4. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 81,Infanterieregiment zu 3 Bataillonen,156,Ярослав,1,1914-08-06,0.15,3,0
+AUS,4-я армия,II,4. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 99,Infanterieregiment zu 3 Bataillonen,156,Ярослав,1,1914-08-06,0.15,3,0
+AUS,4-я армия,II,4. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 8,Infanterieregiment,156,Ярослав,1,1914-08-06,0.15,4,0
+AUS,4-я армия,II,4. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 49,Infanterieregiment zu 3 Bataillonen,156,Ярослав,1,1914-08-06,0.15,3,0
+AUS,4-я армия,II,25. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 84,Infanterieregiment,156,Ярослав,1,1914-08-06,0.15,4,0
+AUS,4-я армия,II,25. Infanterietruppendivision,Bosnisch-Hercegovinisches Infanterieregiment Nr. 1,Infanterieregiment zu 3 Bataillonen,156,Ярослав,1,1914-08-06,0.15,3,0
+AUS,4-я армия,II,25. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 4,Infanterieregiment zu 3 Bataillonen,156,Ярослав,1,1914-08-06,0.15,3,0
+AUS,4-я армия,II,25. Infanterietruppendivision,"k.u.k. Feldjägerbataillone Nr. 10, 17, 31",Infanterieregiment zu 3 Bataillonen,156,Ярослав,1,1914-08-06,0.15,3,0
+AUS,4-я армия,II,13. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 1,Landwehr-Honved-Regiment,156,Ярослав,1,1914-08-06,0.15,3,0
+AUS,4-я армия,II,13. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 24,Landwehr-Honved-Regiment,156,Ярослав,1,1914-08-06,0.15,3,0
+AUS,4-я армия,II,13. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 14,Landwehr-Honved-Regiment,156,Ярослав,1,1914-08-06,0.15,3,0
+AUS,4-я армия,II,13. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 25,Landwehr-Honved-Regiment,156,Ярослав,1,1914-08-06,0.15,3,0
+AUS,4-я армия,VI,15. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 5,Infanterieregiment zu 3 Bataillonen,157,Рава-Русская,1,1914-08-06,0.15,3,0
+AUS,4-я армия,VI,15. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 66,Infanterieregiment zu 3 Bataillonen,157,Рава-Русская,1,1914-08-06,0.15,3,0
+AUS,4-я армия,VI,15. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 60,Infanterieregiment zu 3 Bataillonen,157,Рава-Русская,1,1914-08-06,0.15,3,0
+AUS,4-я армия,VI,15. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 65,Infanterieregiment,157,Рава-Русская,1,1914-08-06,0.15,4,0
+AUS,4-я армия,VI,27. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 25,Infanterieregiment,157,Рава-Русская,1,1914-08-06,0.15,4,0
+AUS,4-я армия,VI,27. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 34,Infanterieregiment zu 3 Bataillonen,157,Рава-Русская,1,1914-08-06,0.15,3,0
+AUS,4-я армия,VI,27. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 67,Infanterieregiment,157,Рава-Русская,1,1914-08-06,0.15,4,0
+AUS,4-я армия,VI,27. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 85,Infanterieregiment zu 3 Bataillonen,157,Рава-Русская,1,1914-08-06,0.15,3,0
+AUS,4-я армия,VI,39. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 9,Landwehr-Honved-Regiment,157,Рава-Русская,1,1914-08-06,0.15,3,0
+AUS,4-я армия,VI,39. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 11,Landwehr-Honved-Regiment,157,Рава-Русская,1,1914-08-06,0.15,3,0
+AUS,4-я армия,VI,39. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 10,Landwehr-Honved-Regiment,157,Рава-Русская,1,1914-08-06,0.15,3,0
+AUS,4-я армия,VI,39. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 16,Landwehr-Honved-Regiment,157,Рава-Русская,1,1914-08-06,0.15,3,0
+AUS,4-я армия,IX,10. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 36,Infanterieregiment,156,Ярослав,1,1914-08-06,0.15,4,0
+AUS,4-я армия,IX,10. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 98,Infanterieregiment,156,Ярослав,1,1914-08-06,0.15,4,0
+AUS,4-я армия,IX,10. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 18,Infanterieregiment,156,Ярослав,1,1914-08-06,0.15,4,0
+AUS,4-я армия,IX,10. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 21,Infanterieregiment zu 3 Bataillonen,156,Ярослав,1,1914-08-06,0.15,3,0
+AUS,4-я армия,IX,26. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 11,Landwehr-Honved-Regiment,156,Ярослав,1,1914-08-06,0.15,3,0
+AUS,4-я армия,IX,26. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 12,Landwehr-Honved-Regiment,156,Ярослав,1,1914-08-06,0.15,3,0
+AUS,4-я армия,IX,26. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 30,Landwehr-Honved-Regiment,156,Ярослав,1,1914-08-06,0.15,3,0
+AUS,4-я армия,IX,26. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 9,Landwehr-Honved-Regiment,156,Ярослав,1,1914-08-06,0.15,3,0
+AUS,4-я армия,IX,26. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 10,Landwehr-Honved-Regiment,156,Ярослав,1,1914-08-06,0.15,3,0
+AUS,4-я армия,XVII,19. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 35,Infanterieregiment zu 3 Bataillonen,155,Перемышль,1,1914-08-06,0.15,3,0
+AUS,4-я армия,XVII,19. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 75,Infanterieregiment,155,Перемышль,1,1914-08-06,0.15,4,0
+AUS,4-я армия,XVII,19. Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 29,Landwehr-Honved-Regiment,155,Перемышль,1,1914-08-06,0.15,3,0
+AUS,4-я армия,XVII,19. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 88,Infanterieregiment,155,Перемышль,1,1914-08-06,0.15,4,0
+AUS,4-я армия,Конница,6. Kavallerietruppendivision,5. Kavalleriebrigade,Kavalleriebrigade,157,Рава-Русская,1,1914-08-06,0.15,0,2
+AUS,4-я армия,Конница,6. Kavallerietruppendivision,14. Kavalleriebrigade,Kavalleriebrigade,157,Рава-Русская,1,1914-08-06,0.15,0,2
+AUS,4-я армия,Конница,10. Kavallerietruppendivision,4. Kavalleriebrigade,Kavalleriebrigade,175,Нови-Сад,1,1914-08-06,0.15,0,2
+AUS,4-я армия,Конница,10. Kavallerietruppendivision,8. Kavalleriebrigade,Kavalleriebrigade,175,Нови-Сад,1,1914-08-06,0.15,0,2
+AUS,3-я армия,XI,30. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 30,Infanterieregiment,158,Львов,1,1914-08-06,0.15,4,0
+AUS,3-я армия,XI,30. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 80,Infanterieregiment,158,Львов,1,1914-08-06,0.15,4,0
+AUS,3-я армия,XI,30. Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 19,Landwehr-Honved-Regiment,158,Львов,1,1914-08-06,0.15,3,0
+AUS,3-я армия,XI,30. Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 35,Landwehr-Honved-Regiment,158,Львов,1,1914-08-06,0.15,3,0
+AUS,3-я армия,XI,23. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 2,Landwehr-Honved-Regiment,175,Нови-Сад,1,1914-08-06,0.15,3,0
+AUS,3-я армия,XI,23. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 5,Landwehr-Honved-Regiment,175,Нови-Сад,1,1914-08-06,0.15,3,0
+AUS,3-я армия,XI,23. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 7,Landwehr-Honved-Regiment,175,Нови-Сад,1,1914-08-06,0.15,3,0
+AUS,3-я армия,XI,23. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 8,Landwehr-Honved-Regiment,175,Нови-Сад,1,1914-08-06,0.15,3,0
+AUS,3-я армия,XIV,3. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 28,Infanterieregiment zu 3 Bataillonen,161,Стрый,1,1914-08-06,0.15,3,0
+AUS,3-я армия,XIV,3. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 59,Infanterieregiment,161,Стрый,1,1914-08-06,0.15,4,0
+AUS,3-я армия,XIV,3. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 14,Infanterieregiment,161,Стрый,1,1914-08-06,0.15,4,0
+AUS,3-я армия,XIV,3. Infanterietruppendivision,Tiroler Kaiserjäger-Regiment Nr. 2,Infanterieregiment,161,Стрый,1,1914-08-06,0.15,4,0
+AUS,3-я армия,XIV,8. Infanterietruppendivision,"k.u.k. Feldjägerbataillone Nr. 1, 13, 14",Infanterieregiment zu 3 Bataillonen,161,Стрый,1,1914-08-06,0.15,3,0
+AUS,3-я армия,XIV,8. Infanterietruppendivision,"k.u.k. Feldjägerbataillone Nr. 16, 18",Infanterieregiment zu 3 Bataillonen,161,Стрый,1,1914-08-06,0.15,3,0
+AUS,3-я армия,XIV,8. Infanterietruppendivision,Tiroler Kaiserjäger-Regiment Nr. 3,Infanterieregiment zu 3 Bataillonen,161,Стрый,1,1914-08-06,0.15,3,0
+AUS,3-я армия,XIV,8. Infanterietruppendivision,Tiroler Kaiserjäger-Regiment Nr. 4,Infanterieregiment zu 3 Bataillonen,161,Стрый,1,1914-08-06,0.15,3,0
+AUS,3-я армия,XIV,8. Infanterietruppendivision,Tiroler Kaiserjäger-Regiment Nr. 1,Infanterieregiment,161,Стрый,1,1914-08-06,0.15,4,0
+AUS,3-я армия,XIV,44. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 2,Landwehr-Honved-Regiment,161,Стрый,1,1914-08-06,0.15,3,0
+AUS,3-я армия,XIV,44. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 21,Landwehr-Honved-Regiment,161,Стрый,1,1914-08-06,0.15,3,0
+AUS,3-я армия,XIV,44. Landwehr-Infanterietruppendivision,"k.k. Landesschützen-Regiment Nr. I, I–III батальоны",Infanterieregiment zu 3 Bataillonen,161,Стрый,1,1914-08-06,0.15,3,0
+AUS,3-я армия,XIV,44. Landwehr-Infanterietruppendivision,"k.k. Landesschützen-Regiment Nr. I, с IV батальона",Infanterieregiment zu 3 Bataillonen,161,Стрый,1,1914-08-06,0.15,3,0
+AUS,3-я армия,XIV,44. Landwehr-Infanterietruppendivision,"k.k. Landesschützen-Regiment Nr. II, I–III батальоны",Infanterieregiment zu 3 Bataillonen,161,Стрый,1,1914-08-06,0.15,3,0
+AUS,3-я армия,XIV,44. Landwehr-Infanterietruppendivision,"k.k. Landesschützen-Regiment Nr. II, с IV батальона",Infanterieregiment zu 3 Bataillonen,161,Стрый,1,1914-08-06,0.15,3,0
+AUS,3-я армия,XIV,44. Landwehr-Infanterietruppendivision,"k.k. Landesschützen-Regiment Nr. III, I–III батальоны",Infanterieregiment zu 3 Bataillonen,161,Стрый,1,1914-08-06,0.15,3,0
+AUS,3-я армия,XIV,44. Landwehr-Infanterietruppendivision,"k.k. Landesschützen-Regiment Nr. III, с IV батальона",Infanterieregiment zu 3 Bataillonen,161,Стрый,1,1914-08-06,0.15,3,0
+AUS,3-я армия,Армейские части,41. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 12,Landwehr-Honved-Regiment,158,Львов,1,1914-08-06,0.15,3,0
+AUS,3-я армия,Армейские части,41. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 32,Landwehr-Honved-Regiment,158,Львов,1,1914-08-06,0.15,3,0
+AUS,3-я армия,Армейские части,41. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 20,Landwehr-Honved-Regiment,158,Львов,1,1914-08-06,0.15,3,0
+AUS,3-я армия,Армейские части,41. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 31,Landwehr-Honved-Regiment,158,Львов,1,1914-08-06,0.15,3,0
+AUS,3-я армия,Конница,2. Kavallerietruppendivision,3. Kavalleriebrigade,Kavalleriebrigade,158,Львов,1,1914-08-06,0.15,0,2
+AUS,3-я армия,Конница,2. Kavallerietruppendivision,16. Kavalleriebrigade,Kavalleriebrigade,158,Львов,1,1914-08-06,0.15,0,2
+AUS,3-я армия,Конница,4. Kavallerietruppendivision,18. Kavalleriebrigade,Kavalleriebrigade,158,Львов,1,1914-08-06,0.15,0,2
+AUS,3-я армия,Конница,4. Kavallerietruppendivision,21. Kavalleriebrigade,Kavalleriebrigade,158,Львов,1,1914-08-06,0.15,0,2
+AUS,3-я армия,Конница,11. Honvéd-Kavalleriedivision,22. Kavalleriebrigade,Kavalleriebrigade,157,Рава-Русская,1,1914-08-06,0.15,0,2
+AUS,3-я армия,Конница,11. Honvéd-Kavalleriedivision,24. Kavalleriebrigade,Kavalleriebrigade,157,Рава-Русская,1,1914-08-06,0.15,0,2
+AUS,3-я армия,Ландштурм,93. Landsturm-Brigade,k.k. Landsturm-Infanterieregiment Nr. 19,Landsturm-Regiment zu 4 Bataillonen,158,Львов,1,1914-08-06,0,4,0
+AUS,3-я армия,Ландштурм,93. Landsturm-Brigade,k.k. Landsturm-Infanterieregiment Nr. 35,Landsturm-Regiment zu 4 Bataillonen,158,Львов,1,1914-08-06,0,4,0
+AUS,3-я армия,Ландштурм,97. Landsturm-Brigade,k.u. Landsturm-Infanterieregiment Nr. 9,Landsturm-Regiment,158,Львов,1,1914-08-06,0,3,0
+AUS,3-я армия,Ландштурм,97. Landsturm-Brigade,k.u. Landsturm-Infanterieregiment Nr. 10,Landsturm-Regiment,158,Львов,1,1914-08-06,0,3,0
+AUS,3-я армия,Ландштурм,97. Landsturm-Brigade,k.u. Landsturm-Infanterieregiment Nr. 11,Landsturm-Regiment,158,Львов,1,1914-08-06,0,3,0
+AUS,3-я армия,Ландштурм,97. Landsturm-Brigade,k.u. Landsturm-Infanterieregiment Nr. 16,Landsturm-Regiment,158,Львов,1,1914-08-06,0,3,0
+AUS,3-я армия,Ландштурм,108. Landsturm-Brigade,k.k. Landsturm-Infanterieregiment Nr. II,Landsturm-Regiment,158,Львов,1,1914-08-06,0,3,0
+AUS,3-я армия,Ландштурм,108. Landsturm-Brigade,k.k. Landsturm-Infanterieregiment Nr. 21,Landsturm-Regiment,158,Львов,1,1914-08-06,0,3,0
+AUS,Группа Кёвесса,III,6. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 7,Infanterieregiment,162,Станиславов,1,1914-08-06,0.15,4,0
+AUS,Группа Кёвесса,III,6. Infanterietruppendivision,Bosnisch-Hercegovinisches Infanterieregiment Nr. 2,Infanterieregiment zu 3 Bataillonen,162,Станиславов,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,III,6. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 17,Infanterieregiment,162,Станиславов,1,1914-08-06,0.15,4,0
+AUS,Группа Кёвесса,III,28. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 87,Infanterieregiment,162,Станиславов,1,1914-08-06,0.15,4,0
+AUS,Группа Кёвесса,III,28. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 97,Infanterieregiment,162,Станиславов,1,1914-08-06,0.15,4,0
+AUS,Группа Кёвесса,III,28. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 27,Infanterieregiment,162,Станиславов,1,1914-08-06,0.15,4,0
+AUS,Группа Кёвесса,III,28. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 47,Infanterieregiment,162,Станиславов,1,1914-08-06,0.15,4,0
+AUS,Группа Кёвесса,III,22. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 3,Landwehr-Honved-Regiment,162,Станиславов,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,III,22. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 26,Landwehr-Honved-Regiment,162,Станиславов,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,III,22. Landwehr-Infanterietruppendivision,"k.k. Landwehr-Infanterieregiment Nr. 4, I–III батальоны",Landwehr-Honved-Regiment,162,Станиславов,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,III,22. Landwehr-Infanterietruppendivision,"k.k. Landwehr-Infanterieregiment Nr. 4, с IV батальона",Landwehr-Honved-Regiment,162,Станиславов,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,III,22. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 27,Infanterieregiment,162,Станиславов,1,1914-08-06,0.15,4,0
+AUS,Группа Кёвесса,XII,16. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 2,Infanterieregiment,162,Станиславов,1,1914-08-06,0.15,4,0
+AUS,Группа Кёвесса,XII,16. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 82,Infanterieregiment,162,Станиславов,1,1914-08-06,0.15,4,0
+AUS,Группа Кёвесса,XII,16. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 31,Infanterieregiment zu 3 Bataillonen,162,Станиславов,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,XII,16. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 64,Infanterieregiment zu 3 Bataillonen,162,Станиславов,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,XII,35. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 50,Infanterieregiment zu 3 Bataillonen,162,Станиславов,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,XII,35. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 51,Infanterieregiment zu 3 Bataillonen,162,Станиславов,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,XII,35. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 62,Infanterieregiment zu 3 Bataillonen,162,Станиславов,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,XII,35. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 63,Infanterieregiment zu 3 Bataillonen,162,Станиславов,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,XII,38. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 21,Landwehr-Honved-Regiment,162,Станиславов,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,XII,38. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 22,Landwehr-Honved-Regiment,162,Станиславов,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,XII,38. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 23,Landwehr-Honved-Regiment,162,Станиславов,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,XII,38. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 24,Landwehr-Honved-Regiment,162,Станиславов,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,Отдельные,11. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 15,Infanterieregiment,237,Теребовля,1,1914-08-06,0.15,4,0
+AUS,Группа Кёвесса,Отдельные,11. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 55,Infanterieregiment,237,Теребовля,1,1914-08-06,0.15,4,0
+AUS,Группа Кёвесса,Отдельные,11. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 58,Infanterieregiment,237,Теребовля,1,1914-08-06,0.15,4,0
+AUS,Группа Кёвесса,Отдельные,11. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 95,Infanterieregiment,237,Теребовля,1,1914-08-06,0.15,4,0
+AUS,Группа Кёвесса,Отдельные,43. Landwehr-Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 24,Infanterieregiment zu 3 Bataillonen,160,Тарнополь,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,Отдельные,43. Landwehr-Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 41,Infanterieregiment,160,Тарнополь,1,1914-08-06,0.15,4,0
+AUS,Группа Кёвесса,Отдельные,43. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 20,Landwehr-Honved-Regiment,160,Тарнополь,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,Отдельные,43. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 22,Landwehr-Honved-Regiment,160,Тарнополь,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,Отдельные,43. Landwehr-Infanterietruppendivision,k.k. Landwehr-Infanterieregiment Nr. 36,Landwehr-Honved-Regiment,160,Тарнополь,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,Отдельные,20. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 3,Landwehr-Honved-Regiment,163,Коломыя,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,Отдельные,20. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 4,Landwehr-Honved-Regiment,163,Коломыя,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,Отдельные,20. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 1,Landwehr-Honved-Regiment,163,Коломыя,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,Отдельные,20. Honvéd-Infanteriedivision,k.u. Honvéd-Infanterieregiment Nr. 17,Landwehr-Honved-Regiment,163,Коломыя,1,1914-08-06,0.15,3,0
+AUS,Группа Кёвесса,Конница,1. Kavallerietruppendivision,6. Kavalleriebrigade,Kavalleriebrigade,160,Тарнополь,1,1914-08-06,0.15,0,2
+AUS,Группа Кёвесса,Конница,1. Kavallerietruppendivision,7. Kavalleriebrigade,Kavalleriebrigade,160,Тарнополь,1,1914-08-06,0.15,0,2
+AUS,Группа Кёвесса,Конница,8. Kavallerietruppendivision,13. Kavalleriebrigade,Kavalleriebrigade,160,Тарнополь,1,1914-08-06,0.15,0,2
+AUS,Группа Кёвесса,Конница,8. Kavallerietruppendivision,15. Kavalleriebrigade,Kavalleriebrigade,160,Тарнополь,1,1914-08-06,0.15,0,2
+AUS,Группа Кёвесса,Конница,5. Honvéd-Kavalleriedivision,19. Kavalleriebrigade,Kavalleriebrigade,160,Тарнополь,1,1914-08-06,0.15,0,2
+AUS,Группа Кёвесса,Конница,5. Honvéd-Kavalleriedivision,23. Kavalleriebrigade,Kavalleriebrigade,160,Тарнополь,1,1914-08-06,0.15,0,2
+AUS,Группа Кёвесса,Ландштурм,105. Landsturm-Brigade,k.k. Landsturm-Infanterieregiment Nr. 3,Landsturm-Regiment zu 4 Bataillonen,164,Черновицы,1,1914-08-06,0,4,0
+AUS,Группа Кёвесса,Ландштурм,105. Landsturm-Brigade,k.k. Landsturm-Infanterieregiment Nr. 4,Landsturm-Regiment,164,Черновицы,1,1914-08-06,0,3,0
+AUS,Группа Кёвесса,Ландштурм,103. Landsturm-Brigade,k.u. Landsturm-Infanterieregiment Nr. 21,Landsturm-Regiment,164,Черновицы,1,1914-08-06,0,3,0
+AUS,Группа Кёвесса,Ландштурм,103. Landsturm-Brigade,k.u. Landsturm-Infanterieregiment Nr. 22,Landsturm-Regiment,164,Черновицы,1,1914-08-06,0,3,0
+AUS,Группа Кёвесса,Ландштурм,103. Landsturm-Brigade,k.u. Landsturm-Infanterieregiment Nr. 23,Landsturm-Regiment,164,Черновицы,1,1914-08-06,0,3,0
+AUS,Группа Кёвесса,Ландштурм,103. Landsturm-Brigade,k.u. Landsturm-Infanterieregiment Nr. 24,Landsturm-Regiment,164,Черновицы,1,1914-08-06,0,3,0
+AUS,Группа Кёвесса,Ландштурм,102. Landsturm-Brigade,k.u. Landsturm-Infanterieregiment Nr. 5,Landsturm-Regiment,164,Черновицы,1,1914-08-06,0,3,0
+AUS,Группа Кёвесса,Ландштурм,102. Landsturm-Brigade,k.u. Landsturm-Infanterieregiment Nr. 7,Landsturm-Regiment,164,Черновицы,1,1914-08-06,0,3,0
+AUS,Группа Кёвесса,Ландштурм,102. Landsturm-Brigade,k.u. Landsturm-Infanterieregiment Nr. 8,Landsturm-Regiment,164,Черновицы,1,1914-08-06,0,3,0
+AUS,Группа Кёвесса,Ландштурм,40. Landsturm-Brigade,k.k. Landsturm-Infanterieregiment Nr. 14,Landsturm-Regiment,164,Черновицы,1,1914-08-06,0,3,0
+AUS,Группа Кёвесса,Ландштурм,40. Landsturm-Brigade,k.k. Landsturm-Infanterieregiment Nr. 24,Landsturm-Regiment zu 4 Bataillonen,164,Черновицы,1,1914-08-06,0,4,0
+AUS,Группа Кёвесса,Ландштурм,35. Landsturm-Brigade,k.k. Landsturm-Infanterieregiment Nr. 22,Landsturm-Regiment,164,Черновицы,1,1914-08-06,0,3,0
+AUS,Группа Кёвесса,Ландштурм,35. Landsturm-Brigade,k.k. Landsturm-Infanterieregiment Nr. 36,Landsturm-Regiment,164,Черновицы,1,1914-08-06,0,3,0
+AUS,2-я армия,IV,31. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 32,Infanterieregiment,175,Нови-Сад,1,1914-08-06,0.15,4,0
+AUS,2-я армия,IV,31. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 69,Infanterieregiment zu 3 Bataillonen,175,Нови-Сад,1,1914-08-06,0.15,3,0
+AUS,2-я армия,IV,31. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 44,Infanterieregiment,175,Нови-Сад,1,1914-08-06,0.15,4,0
+AUS,2-я армия,IV,31. Infanterietruppendivision,Bosnisch-Hercegovinisches Infanterieregiment Nr. 3,Infanterieregiment zu 3 Bataillonen,175,Нови-Сад,1,1914-08-06,0.15,3,0
+AUS,2-я армия,IV,32. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 23,Infanterieregiment,175,Нови-Сад,1,1914-08-06,0.15,4,0
+AUS,2-я армия,IV,32. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 70,Infanterieregiment zu 3 Bataillonen,175,Нови-Сад,1,1914-08-06,0.15,3,0
+AUS,2-я армия,IV,32. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 6,Infanterieregiment zu 3 Bataillonen,175,Нови-Сад,1,1914-08-06,0.15,3,0
+AUS,2-я армия,IV,32. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 86,Infanterieregiment zu 3 Bataillonen,175,Нови-Сад,1,1914-08-06,0.15,3,0
+AUS,2-я армия,VII,17. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 39,Infanterieregiment,176,Панчево,1,1914-08-06,0.15,4,0
+AUS,2-я армия,VII,17. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 101,Infanterieregiment,176,Панчево,1,1914-08-06,0.15,4,0
+AUS,2-я армия,VII,17. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 33,Infanterieregiment zu 3 Bataillonen,176,Панчево,1,1914-08-06,0.15,3,0
+AUS,2-я армия,VII,17. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 46,Infanterieregiment zu 3 Bataillonen,176,Панчево,1,1914-08-06,0.15,3,0
+AUS,2-я армия,VII,34. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 61,Infanterieregiment zu 3 Bataillonen,176,Панчево,1,1914-08-06,0.15,3,0
+AUS,2-я армия,VII,34. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 96,Infanterieregiment zu 3 Bataillonen,176,Панчево,1,1914-08-06,0.15,3,0
+AUS,2-я армия,VII,34. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 29,Infanterieregiment,176,Панчево,1,1914-08-06,0.15,4,0
+AUS,2-я армия,VII,34. Infanterietruppendivision,k.u.k. Infanterieregiment Nr. 43,Infanterieregiment,176,Панчево,1,1914-08-06,0.15,4,0
