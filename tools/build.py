@@ -2,7 +2,7 @@ import os, re, math, shutil, textwrap
 from PIL import Image, ImageDraw
 from build_map import build, CAPITALS
 from oob import SPLIT, TEMPLATES, units
-import neutrals, generals, tech, chronicle, portraits, buildings, advisors, staff, off_map
+import neutrals, generals, tech, chronicle, portraits, buildings, advisors, staff, off_map, ai
 # own focus trees; when a tree is ready, add its country here. SOV: gen.py, the others: gen_trees.py
 TREES={'SOV':'nd_rus_focus_tree','GER':'nd_ger_focus_tree','AUS':'nd_aus_focus_tree','SER':'nd_ser_focus_tree'}
 TEMPLATES.update(neutrals.TEMPLATES)
@@ -39,6 +39,7 @@ replace_path="map/strategicregions"
 replace_path="map/supplyareas"
 replace_path="common/ai_strategy"
 replace_path="common/ai_strategy_plans"
+replace_path="common/ai_templates"
 '''
 w('descriptor.mod',desc)
 w('november_dawn.mod',desc+'path="mod/november_dawn"\n',base=OUT)
@@ -479,6 +480,9 @@ advisors.write(w, loc, M)
 
 # ---- General Staff window of the Russian Empire
 staff.write(w, loc, M)
+
+# ---- computer players: fronts, production, templates
+ai.write(w)
 
 # ---- flags
 S=8; W,H=82*S,52*S
