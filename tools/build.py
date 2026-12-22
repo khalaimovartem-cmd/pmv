@@ -20,7 +20,7 @@ def tpl(name,spec):
     r=''.join(f'\t\t{u} = {{ x = {x} y = {y} }}\n' for u,x,y in cells); q=''.join(f'\t\t{u} = {{ x = 0 y = {y} }}\n' for y,u in enumerate(sup))
     return f'division_template = {{\n\tname = "{name}"\n\tregiments = {{\n{r}\t}}\n'+(f'\tsupport = {{\n{q}\t}}\n' if sup else '')+'}\n'
 
-desc='''version="0.9.1"
+desc='''version="0.9.2"
 tags={
 	"Historical"
 	"Map"
@@ -55,10 +55,12 @@ NDefines.NDiplomacy.TENSION_TIME_SCALE_START_DATE = "1914.8.1.12"
 
 # Units are regiments, four to a division. Stacking and command limits are
 # counted in units, so they grow with the scale.
+# A commander leads 36 regiments, an army of four or five corps. Every country keeps
+# room for growth with its own generals: tools/check_generals.py.
 w('common/defines/nd_army_scale.lua','''
 -- November Dawn: one unit = one infantry regiment or cavalry brigade.
-NDefines.NMilitary.CORPS_COMMANDER_DIVISIONS_CAP = 96
-NDefines.NMilitary.FIELD_MARSHAL_DIVISIONS_CAP = 96
+NDefines.NMilitary.CORPS_COMMANDER_DIVISIONS_CAP = 36
+NDefines.NMilitary.FIELD_MARSHAL_DIVISIONS_CAP = 36
 NDefines.NMilitary.COMBAT_STACKING_START = 24
 NDefines.NMilitary.COMBAT_STACKING_EXTRA = 12
 ''')
