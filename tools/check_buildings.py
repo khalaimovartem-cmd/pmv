@@ -6,6 +6,8 @@ from pathlib import Path
 
 from PIL import Image
 
+from off_map import FACTORIES, RECRUITS, RESOURCES, spirit
+
 ROOT = Path(__file__).resolve().parents[1]
 MOD = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'november_dawn'
 
@@ -61,6 +63,21 @@ for path in (MOD / 'history/states').glob('*.txt'):
             assert kind in ('steel', 'coal', 'oil'), kind
             supply[owner][kind] += int(amount)
     factories[owner] += sum(map(int, re.findall(r'(?:arms_factory|industrial_complex) = (\d+)', text)))
+
+# Lands beyond the map: the spirit gives resources, the setup adds factories without a state.
+ideas, setup = read('common/ideas/nd_off_map_ideas.txt'), read('common/scripted_effects/nd_off_map_effects.txt')
+assert 'nd_off_map_setup = yes' in read('common/scripted_effects/nd_1914_effects.txt')
+names = read('localisation/russian/nd_off_map_l_russian.yml')
+for tag, extra in RESOURCES.items():
+    body, start = block(ideas, spirit(tag)), block(setup, tag)
+    assert {k: int(n) for k, n in re.findall(r'country_resource_(\w+) = (\d+)', body)} == extra
+    assert ('weekly_manpower' in body) == (tag in RECRUITS)
+    assert f'add_ideas = {spirit(tag)}' in start and f' {spirit(tag)}_desc: ' in names
+    built = re.findall(r'add_offsite_building = \{ type = (\w+) level = (\d+) \}', start)
+    assert sorted(built) == sorted((k, str(FACTORIES[tag])) for k in ('arms_factory', 'industrial_complex') if tag in FACTORIES)
+    supply[tag].update(extra)
+    factories[tag] += sum(int(n) for _, n in built)
+assert factories['GER'] > factories['AUS']
 
 trains = {}
 for path in (MOD / 'history/countries').glob('*.txt'):

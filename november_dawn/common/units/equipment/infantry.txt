@@ -1,4 +1,4 @@
-# Base game file. Changed: rare resources are not on this map, years of the Great War.
+# Base game file. Changed: no tungsten, aluminium or chromium, years of the Great War.
 # All infantry equipment
 
 equipments = {

@@ -10,6 +10,18 @@ ideas = {
 				max_planning = 0.05
 			}
 		}
+		ND_GER_army_school = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.10
+				army_attack_factor = 0.10
+				army_defence_factor = 0.10
+				army_artillery_attack_factor = 0.10
+			}
+		}
 		ND_GER_blockade = {
 			picture = generic_production_bonus
 			allowed = { always = no }

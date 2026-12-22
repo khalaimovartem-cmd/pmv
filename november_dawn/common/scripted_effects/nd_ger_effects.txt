@@ -3,7 +3,7 @@
 nd_ger_setup = {
 	set_variable = { nd_ger_exhaustion = 5 }
 	set_variable = { nd_ger_war_months = 0 }
-	add_ideas = { ND_GER_general_staff ND_GER_blockade }
+	add_ideas = { ND_GER_general_staff ND_GER_army_school ND_GER_blockade }
 }
 
 # Input: temp variable nd_ger_change
@@ -135,6 +135,7 @@ nd_ger_check_events = {
 
 nd_ger_start_republic = {
 	if = { limit = { has_idea = ND_GER_general_staff } remove_ideas = ND_GER_general_staff }
+	if = { limit = { has_idea = ND_GER_army_school } remove_ideas = ND_GER_army_school }
 	if = { limit = { has_idea = ND_GER_parliamentary } remove_ideas = ND_GER_parliamentary }
 	if = { limit = { has_idea = ND_GER_military_dictatorship_idea } remove_ideas = ND_GER_military_dictatorship_idea }
 	if = { limit = { has_idea = ND_GER_spring_offensive_idea } remove_ideas = ND_GER_spring_offensive_idea }
