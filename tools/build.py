@@ -2,7 +2,7 @@ import os, math, shutil, textwrap
 from PIL import Image, ImageDraw
 from build_map import build, CAPITALS
 from oob import SPLIT, TEMPLATES, units
-import neutrals
+import neutrals, tech
 TEMPLATES.update(neutrals.TEMPLATES)
 # output goes to build/, the working copy in november_dawn/ is not touched; run gen.py first
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -18,7 +18,7 @@ def tpl(name,spec):
     r=''.join(f'\t\t{u} = {{ x = {x} y = {y} }}\n' for u,x,y in cells); q=''.join(f'\t\t{u} = {{ x = 0 y = {y} }}\n' for y,u in enumerate(sup))
     return f'division_template = {{\n\tname = "{name}"\n\tregiments = {{\n{r}\t}}\n'+(f'\tsupport = {{\n{q}\t}}\n' if sup else '')+'}\n'
 
-desc='''version="0.5.1"
+desc='''version="0.6.0"
 tags={
 	"Historical"
 	"Map"
@@ -27,6 +27,7 @@ name="November Dawn"
 supported_version="1.20.*"
 replace_path="common/bookmarks"
 replace_path="common/on_actions"
+replace_path="common/technologies"
 replace_path="common/decisions"
 replace_path="history/states"
 replace_path="history/countries"
@@ -108,6 +109,7 @@ nd_setup_1914 = {
 		nd_1914_factions = yes
 		nd_1914_wars = yes
 		nd_1914_units = yes
+		nd_1914_aviation = yes
 		SOV = { nd_rus_setup = yes }
 	}
 }
@@ -117,13 +119,6 @@ nd_minor_army_setup = {
 	set_popularities = { democratic = 30 fascism = 0 communism = 0 neutrality = 70 }
 	set_stability = 0.6
 	set_war_support = 0.9
-	set_technology = {
-		infantry_weapons = 1
-		tech_support = 1
-		tech_engineers = 1
-		gw_artillery = 1
-		basic_train = 1
-	}
 	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 3000 }
 '''+textwrap.indent(tpl(*next(iter(TEMPLATES['SER'].items()))),'\t')+'''}
 
@@ -152,6 +147,7 @@ for a,b in [('AUS','SER'),('GER','SOV'),('AUS','SOV'),('AUS','MNT')]:
 	}}
 '''
 t+='}\n'
+t+=tech.aviation(CAPITALS)
 w('common/scripted_effects/nd_1914_effects.txt',t)
 
 # ---- units: eastern front from the order-of-battle table, other fronts estimated, all by regiments
@@ -330,14 +326,7 @@ set_research_slots = {sl}
 set_stability = {st}
 set_war_support = {ws}
 
-set_technology = {{
-	infantry_weapons = 1
-	tech_support = 1
-	tech_engineers = 1
-	gw_artillery = 1
-	basic_train = 1
-}}
-
+{tech.start(tag)}
 add_ideas = {{ {ideas} }}
 
 add_equipment_to_stockpile = {{ type = infantry_equipment_0 amount = {ri} producer = {tag} }}
@@ -368,7 +357,8 @@ set_politics = {{ ruling_party = neutrality elections_allowed = no }}
 set_popularities = {{ neutrality = 100 }}
 set_stability = 0.6
 set_war_support = 0.4
-""")
+
+{tech.start(tag)}""")
 
 # ---- factions
 w('common/factions/templates/nd_faction_templates.txt',''.join(f'''faction_template_nd_{k} = {{
@@ -429,6 +419,9 @@ for cs in L.values():
     for c in cs: D[c[0]]=c[1]
 loc('localisation/russian/nd_1914_l_russian.yml',D)
 loc('localisation/russian/replace/nd_replace_l_russian.yml',R)
+
+# ---- technologies, equipment and their window
+tech.write(w, loc, M)
 
 # ---- flags
 S=8; W,H=82*S,52*S

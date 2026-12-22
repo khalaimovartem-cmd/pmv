@@ -10,11 +10,20 @@ set_stability = 0.5
 set_war_support = 0.7
 
 set_technology = {
-	infantry_weapons = 1
-	tech_support = 1
-	tech_engineers = 1
-	gw_artillery = 1
-	basic_train = 1
+	nd_rifles_1914 = 1
+	nd_support_1914 = 1
+	nd_field_guns_1914 = 1
+	nd_cavalry_1914 = 1
+	nd_trains_1914 = 1
+	nd_telegraph_1914 = 1
+	nd_machine_guns_1914 = 1
+	nd_engineers_1914 = 1
+	nd_recon_1914 = 1
+	nd_fortresses_1914 = 1
+	nd_recon_plane_1914 = 1
+	nd_bomber_1914 = 1
+	nd_war_science_1914 = 1
+	nd_trucks_1914 = 1
 }
 
 add_ideas = { extensive_conscription war_economy }

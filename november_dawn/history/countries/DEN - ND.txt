@@ -3,3 +3,15 @@ set_politics = { ruling_party = neutrality elections_allowed = no }
 set_popularities = { neutrality = 100 }
 set_stability = 0.6
 set_war_support = 0.4
+
+set_technology = {
+	nd_rifles_1914 = 1
+	nd_support_1914 = 1
+	nd_field_guns_1914 = 1
+	nd_cavalry_1914 = 1
+	nd_trains_1914 = 1
+	nd_telegraph_1914 = 1
+	nd_machine_guns_1914 = 1
+	nd_fortresses_1914 = 1
+	nd_construction_1914 = 1
+}

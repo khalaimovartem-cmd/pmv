@@ -1,4 +1,4 @@
-version="0.5.1"
+version="0.6.0"
 tags={
 	"Historical"
 	"Map"
@@ -7,6 +7,7 @@ name="November Dawn"
 supported_version="1.20.*"
 replace_path="common/bookmarks"
 replace_path="common/on_actions"
+replace_path="common/technologies"
 replace_path="common/decisions"
 replace_path="history/states"
 replace_path="history/countries"

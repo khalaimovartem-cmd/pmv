@@ -9,6 +9,7 @@ nd_setup_1914 = {
 		nd_1914_factions = yes
 		nd_1914_wars = yes
 		nd_1914_units = yes
+		nd_1914_aviation = yes
 		SOV = { nd_rus_setup = yes }
 	}
 }
@@ -18,13 +19,6 @@ nd_minor_army_setup = {
 	set_popularities = { democratic = 30 fascism = 0 communism = 0 neutrality = 70 }
 	set_stability = 0.6
 	set_war_support = 0.9
-	set_technology = {
-		infantry_weapons = 1
-		tech_support = 1
-		tech_engineers = 1
-		gw_artillery = 1
-		basic_train = 1
-	}
 	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 3000 }
 	division_template = {
 		name = "Pesadijski Puk"
@@ -87,4 +81,28 @@ nd_1914_wars = {
 		limit = { AUS = { NOT = { has_war_with = MNT } } }
 		AUS = { declare_war_on = { target = MNT type = annex_everything } }
 	}
+}
+
+# Airfields and the first aeroplanes
+nd_1914_aviation = {
+	18 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	10 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	53 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	91 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	SOV = { add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 150 producer = SOV } }
+	1 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	118 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	138 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	GER = { add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 60 producer = GER } }
+	2 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	151 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	158 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	AUS = { add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 40 producer = AUS } }
+	13 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	ITA = { add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 50 producer = ITA } }
+	3 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	ROM = { add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 20 producer = ROM } }
+	7 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	BUL = { add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 5 producer = BUL } }
+	SOV = { add_equipment_to_stockpile = { type = nd_bomber_1914_equipment amount = 3 producer = SOV } }
 }
