@@ -8,6 +8,8 @@ import numpy as np
 from PIL import Image
 from skimage.measure import label
 
+from scipy import ndimage as ndi
+
 from map_grid import DATA, WIDTH, HEIGHT, borders, cities, crosses
 
 
@@ -43,6 +45,7 @@ def partition(folder, expected):
 
 def check(mod):
     directory = mod / 'map'
+    assert WIDTH % 256 == HEIGHT % 256 == 0 and WIDTH*HEIGHT <= 13_238_272
     for name, mode, ratio in [('provinces','RGB',1), ('heightmap','L',1), ('world_normal','RGB',2),
                               ('rivers','P',1), ('terrain','P',1), ('trees','P',3), ('cities','P',1)]:
         with Image.open(directory / (name+'.bmp')) as image:
@@ -71,19 +74,32 @@ def check(mod):
     for path in (mod / 'history/countries').glob('*.txt'):
         capital = int(re.search(r'capital\s*=\s*(\d+)', path.read_text(encoding='utf8'))[1])
         assert towns[capital].tag == path.name[:3], path
+    # A wider country is measured around the back of the map: its name lands
+    # on the seam instead of its territory.
+    columns = [cols for _, cols in ndi.find_objects(grid)]
+    extent = {}
+    for p, sid in state.items():
+        low, high = extent.get(towns[sid].tag, (WIDTH, 0))
+        extent[towns[sid].tag] = min(low, columns[p-1].start), max(high, columns[p-1].stop)
+    for tag, (low, high) in extent.items():
+        assert high-low < WIDTH/2, (tag, high-low)
+    for p, (rows, cols) in enumerate(ndi.find_objects(grid), 1):
+        assert rows.stop-rows.start < HEIGHT/8 and cols.stop-cols.start < WIDTH/8, p
     graph = nx.Graph()
     graph.add_nodes_from(all_ids)
     for left, right in borders(grid):
         for pair in np.unique(left.astype('int32')*len(definitions) + right):
             graph.add_edge(*divmod(int(pair), len(definitions)))
+    assert graph.number_of_edges() < 65536
     for rid in sectors:
         water = {p for p in sea if region[p] == rid}
         assert not water or nx.is_connected(graph.subgraph(water)), rid
-    seam = {tuple(sorted((int(a), int(b)))) for a, b in zip(grid[:, 0], grid[:, -1])}
-    blocked = {tuple(sorted(map(int, line.split(';')[:2]))) for line in
-               (directory / 'adjacencies.csv').read_text().splitlines() if ';impassable;' in line}
-    assert seam == blocked
-    assert not any((a in sea and b in land) or (b in sea and a in land) for a,b in seam)
+    # Only empty water may touch the seam, and no adjacency may span the map.
+    assert not (land | sea) & set(np.unique(grid[:, [0, -1]]).tolist())
+    centre = [(cols.start+cols.stop)/2 for cols in columns]
+    for line in (directory / 'adjacencies.csv').read_text().splitlines()[1:-1]:
+        a, b = map(int, line.split(';')[:2])
+        assert abs(centre[a-1]-centre[b-1]) < WIDTH/8, line
     rails = nx.Graph()
     for line in (directory / 'railways.txt').read_text().splitlines():
         level, length, *route = map(int, line.split())

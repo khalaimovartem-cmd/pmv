@@ -3,7 +3,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
-from map_grid import DATA, WIDTH, HEIGHT, SIZE, LAKE, noise
+from geography import degrees, layer
+from map_grid import WIDTH, HEIGHT, SIZE, LAKE, noise
 
 TERRAIN = {0: 'plains', 1: 'forest', 6: 'mountain', 9: 'marsh', 13: 'urban',
            14: 'lakes', 15: 'ocean', 17: 'hills'}
@@ -28,11 +29,11 @@ def indexed(path, data, palette):
 
 def textures(path, grid, country, towns, rivers):
     rng = np.random.default_rng(1914)
-    altitude = np.asarray(Image.open(DATA / 'elevation.png'), dtype='f')
+    altitude = layer('elevation.png', 0, Image.Resampling.BILINEAR).astype('f')
     owner = country[grid]
     water = (owner == 0) | (owner == LAKE)
     altitude[water] = 0
-    y, x = np.ogrid[61:42:complex(HEIGHT), 12:36:complex(WIDTH)]
+    y, x = degrees()
     h = np.clip(98 + altitude**.79 * .224, 98, 244)
     distance = ndi.distance_transform_cdt(water)
     h[water] = np.maximum(52, 94-distance[water]*1.6)
@@ -65,8 +66,8 @@ def textures(path, grid, country, towns, rivers):
     terrain[owner == LAKE] = 14
     indexed(path / 'terrain.bmp', terrain, PALETTE)
     indexed(path / 'cities.bmp', np.full(SIZE, 15, 'uint8'), PALETTE)
-    trees = np.where((terrain[::3, ::3] == 1) & (rng.random((HEIGHT//3, WIDTH//3)) < .55),
-                     np.where(y[::3] > 54, 6, 5), 0).astype('uint8')
+    trees = np.where((terrain[::3, ::3][:HEIGHT//3, :WIDTH//3] == 1) & (rng.random((HEIGHT//3, WIDTH//3)) < .55),
+                     np.where(y[::3][:HEIGHT//3] > 54, 6, 5), 0).astype('uint8')
     indexed(path / 'trees.bmp', trees, {0: 'ff0000', 5: '144736', 6: '22552d'})
     indexed(path / 'rivers.bmp', rivers, RIVER)
 
