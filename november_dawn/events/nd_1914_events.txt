@@ -5,6 +5,7 @@ country_event = {
 	id = nd_1914.1
 	title = nd_1914.1.t
 	desc = nd_1914.1.d
+	picture = GFX_nd_report_goeben
 	is_triggered_only = yes
 
 	option = {
@@ -33,6 +34,7 @@ country_event = {
 	id = nd_1914.2
 	title = nd_1914.2.t
 	desc = nd_1914.2.d
+	picture = GFX_nd_report_romania
 	is_triggered_only = yes
 
 	option = {
@@ -136,6 +138,7 @@ country_event = {
 	id = nd_1914.30
 	title = nd_1914.30.t
 	desc = nd_1914.30.d
+	picture = GFX_nd_report_hindenburg
 	is_triggered_only = yes
 	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
 	immediate = { hidden_effect = { nd_1914_ger_arrivals_1 = yes } }
@@ -146,6 +149,7 @@ country_event = {
 	id = nd_1914.31
 	title = nd_1914.31.t
 	desc = nd_1914.31.d
+	picture = GFX_nd_report_hindenburg
 	is_triggered_only = yes
 	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
 	immediate = { hidden_effect = { nd_1914_ger_arrivals_2 = yes } }
@@ -156,6 +160,7 @@ country_event = {
 	id = nd_1914.32
 	title = nd_1914.32.t
 	desc = nd_1914.32.d
+	picture = GFX_nd_report_warsaw
 	is_triggered_only = yes
 	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
 	immediate = { hidden_effect = { nd_1914_ger_arrivals_3 = yes } }
@@ -166,6 +171,7 @@ country_event = {
 	id = nd_1914.33
 	title = nd_1914.33.t
 	desc = nd_1914.33.d
+	picture = GFX_nd_report_warsaw
 	is_triggered_only = yes
 	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
 	immediate = { hidden_effect = { nd_1914_ger_arrivals_4 = yes } }
@@ -176,6 +182,7 @@ country_event = {
 	id = nd_1914.34
 	title = nd_1914.34.t
 	desc = nd_1914.34.d
+	picture = GFX_nd_report_warsaw
 	is_triggered_only = yes
 	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
 	immediate = { hidden_effect = { nd_1914_ger_arrivals_5 = yes } }
@@ -186,6 +193,7 @@ country_event = {
 	id = nd_1914.35
 	title = nd_1914.35.t
 	desc = nd_1914.35.d
+	picture = GFX_nd_report_gorlice
 	is_triggered_only = yes
 	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
 	immediate = { hidden_effect = { nd_1914_ger_arrivals_6 = yes } }
@@ -196,6 +204,7 @@ country_event = {
 	id = nd_1914.36
 	title = nd_1914.36.t
 	desc = nd_1914.36.d
+	picture = GFX_nd_report_gorlice
 	is_triggered_only = yes
 	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
 	immediate = { hidden_effect = { nd_1914_ger_arrivals_7 = yes } }
@@ -206,6 +215,7 @@ country_event = {
 	id = nd_1914.37
 	title = nd_1914.37.t
 	desc = nd_1914.37.d
+	picture = GFX_nd_report_gorlice
 	is_triggered_only = yes
 	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
 	immediate = { hidden_effect = { nd_1914_ger_arrivals_8 = yes } }
@@ -216,6 +226,7 @@ country_event = {
 	id = nd_1914.38
 	title = nd_1914.38.t
 	desc = nd_1914.38.d
+	picture = GFX_nd_report_bucharest
 	is_triggered_only = yes
 	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
 	immediate = { hidden_effect = { nd_1914_ger_arrivals_9 = yes } }
@@ -226,6 +237,7 @@ country_event = {
 	id = nd_1914.39
 	title = nd_1914.39.t
 	desc = nd_1914.39.d
+	picture = GFX_nd_report_gorlice
 	is_triggered_only = yes
 	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
 	immediate = { hidden_effect = { nd_1914_ger_arrivals_10 = yes } }
@@ -236,6 +248,7 @@ country_event = {
 	id = nd_1914.4
 	title = nd_1914.4.t
 	desc = nd_1914.4.d
+	picture = GFX_nd_report_italy
 	is_triggered_only = yes
 
 	option = {
@@ -283,6 +296,7 @@ country_event = {
 	id = nd_1914.5
 	title = nd_1914.5.t
 	desc = nd_1914.5.d
+	picture = GFX_nd_report_bulgaria
 	is_triggered_only = yes
 
 	option = {

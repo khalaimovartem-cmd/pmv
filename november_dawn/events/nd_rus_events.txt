@@ -4,6 +4,7 @@ country_event = {
 	id = nd_rus.1
 	title = nd_rus.1.t
 	desc = nd_rus.1.d
+	picture = GFX_nd_report_shells
 	is_triggered_only = yes
 
 	option = {
@@ -17,6 +18,7 @@ country_event = {
 	id = nd_rus.7
 	title = nd_rus.7.t
 	desc = nd_rus.7.d
+	picture = GFX_nd_report_refugees
 	is_triggered_only = yes
 
 	option = {
@@ -30,6 +32,7 @@ country_event = {
 	id = nd_rus.3
 	title = nd_rus.3.t
 	desc = nd_rus.3.d
+	picture = GFX_nd_report_warsaw
 	is_triggered_only = yes
 
 	option = {
@@ -48,6 +51,7 @@ country_event = {
 	id = nd_rus.8
 	title = nd_rus.8.t
 	desc = nd_rus.8.d
+	picture = GFX_nd_report_bread
 	is_triggered_only = yes
 
 	option = {
@@ -71,6 +75,7 @@ country_event = {
 	id = nd_rus.20
 	title = nd_rus.20.t
 	desc = nd_rus.20.d
+	picture = GFX_nd_report_february
 	is_triggered_only = yes
 
 	option = {
@@ -84,6 +89,7 @@ country_event = {
 	id = nd_rus.21
 	title = nd_rus.21.t
 	desc = nd_rus.21.d
+	picture = GFX_nd_report_nevsky
 	is_triggered_only = yes
 
 	option = {
@@ -110,6 +116,7 @@ country_event = {
 	id = nd_rus.22
 	title = nd_rus.22.t
 	desc = nd_rus.22.d
+	picture = GFX_nd_report_october
 	is_triggered_only = yes
 
 	option = {
@@ -123,6 +130,7 @@ country_event = {
 	id = nd_rus.23
 	title = nd_rus.23.t
 	desc = nd_rus.23.d
+	picture = GFX_nd_report_kerensky
 	is_triggered_only = yes
 
 	option = {
@@ -146,6 +154,7 @@ country_event = {
 	id = nd_rus.11
 	title = nd_rus.11.t
 	desc = nd_rus.11.d
+	picture = GFX_nd_report_june_1917
 	is_triggered_only = yes
 
 	option = {
@@ -160,6 +169,7 @@ country_event = {
 	id = nd_rus.12
 	title = nd_rus.12.t
 	desc = nd_rus.12.d
+	picture = GFX_nd_report_turkestan
 	is_triggered_only = yes
 
 	option = {
@@ -181,6 +191,7 @@ country_event = {
 	id = nd_rus.13
 	title = nd_rus.13.t
 	desc = nd_rus.13.d
+	picture = GFX_nd_report_april_1917
 	is_triggered_only = yes
 	immediate = {
 		set_country_flag = nd_rus_april_crisis
@@ -209,6 +220,7 @@ country_event = {
 	id = nd_rus.14
 	title = nd_rus.14.t
 	desc = nd_rus.14.d
+	picture = GFX_nd_report_lvov
 	is_triggered_only = yes
 
 	option = {
@@ -229,6 +241,7 @@ country_event = {
 	id = nd_rus.15
 	title = nd_rus.15.t
 	desc = nd_rus.15.d
+	picture = GFX_nd_report_gorlice
 	is_triggered_only = yes
 
 	option = {
@@ -247,6 +260,7 @@ country_event = {
 	id = nd_rus.16
 	title = nd_rus.16.t
 	desc = nd_rus.16.d
+	picture = GFX_nd_report_stavka
 	is_triggered_only = yes
 
 	option = {
@@ -260,6 +274,7 @@ country_event = {
 	id = nd_rus.17
 	title = nd_rus.17.t
 	desc = nd_rus.17.d
+	picture = GFX_nd_report_duma
 	is_triggered_only = yes
 
 	option = {
@@ -278,6 +293,7 @@ country_event = {
 	id = nd_rus.18
 	title = nd_rus.18.t
 	desc = nd_rus.18.d
+	picture = GFX_nd_report_sarikamish
 	is_triggered_only = yes
 
 	option = {
@@ -292,6 +308,7 @@ country_event = {
 	id = nd_rus.30
 	title = nd_rus.30.t
 	desc = nd_rus.30.d
+	picture = GFX_nd_report_kaiser
 	is_triggered_only = yes
 
 	option = {
@@ -311,6 +328,7 @@ country_event = {
 	id = nd_rus.31
 	title = nd_rus.31.t
 	desc = nd_rus.31.d
+	picture = GFX_nd_report_brest
 	is_triggered_only = yes
 
 	option = {
@@ -330,6 +348,7 @@ country_event = {
 	id = nd_rus.32
 	title = nd_rus.32.t
 	desc = nd_rus.32.d
+	picture = GFX_nd_report_brest
 	is_triggered_only = yes
 
 	option = {
@@ -344,6 +363,7 @@ country_event = {
 	id = nd_rus.33
 	title = nd_rus.33.t
 	desc = nd_rus.33.d
+	picture = GFX_nd_report_kaiser
 	is_triggered_only = yes
 
 	option = {
@@ -357,6 +377,7 @@ country_event = {
 	id = nd_rus.34
 	title = nd_rus.34.t
 	desc = nd_rus.34.d
+	picture = GFX_nd_report_brest
 	is_triggered_only = yes
 
 	option = {

@@ -2,7 +2,7 @@ import os, math, shutil, textwrap
 from PIL import Image, ImageDraw
 from build_map import build, CAPITALS
 from oob import SPLIT, TEMPLATES, units
-import neutrals, generals, tech
+import neutrals, generals, tech, chronicle
 # own focus trees; when a tree is ready, add its country here. SOV: gen.py, the others: gen_trees.py
 TREES={'SOV':'nd_rus_focus_tree','GER':'nd_ger_focus_tree','AUS':'nd_aus_focus_tree','SER':'nd_ser_focus_tree'}
 TEMPLATES.update(neutrals.TEMPLATES)
@@ -499,3 +499,4 @@ for d_,_,fs in os.walk(FT):
         os.makedirs(os.path.dirname(dst),exist_ok=True); shutil.copyfile(src,dst)
 
 build(M)
+chronicle.build(M,w,loc)

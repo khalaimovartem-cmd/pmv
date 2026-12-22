@@ -1,0 +1,242 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_nd_news_america"
+		texturefile = "gfx/event_pictures/ND/nd_news_america.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_belgrade"
+		texturefile = "gfx/event_pictures/ND/nd_news_belgrade.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_brusilov"
+		texturefile = "gfx/event_pictures/ND/nd_news_brusilov.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_bucharest"
+		texturefile = "gfx/event_pictures/ND/nd_news_bucharest.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_caporetto"
+		texturefile = "gfx/event_pictures/ND/nd_news_caporetto.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_cer"
+		texturefile = "gfx/event_pictures/ND/nd_news_cer.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_erzurum"
+		texturefile = "gfx/event_pictures/ND/nd_news_erzurum.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_gallipoli"
+		texturefile = "gfx/event_pictures/ND/nd_news_gallipoli.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_influenza"
+		texturefile = "gfx/event_pictures/ND/nd_news_influenza.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_insterburg"
+		texturefile = "gfx/event_pictures/ND/nd_news_insterburg.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_jutland"
+		texturefile = "gfx/event_pictures/ND/nd_news_jutland.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_lusitania"
+		texturefile = "gfx/event_pictures/ND/nd_news_lusitania.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_marne"
+		texturefile = "gfx/event_pictures/ND/nd_news_marne.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_osowiec"
+		texturefile = "gfx/event_pictures/ND/nd_news_osowiec.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_przemysl"
+		texturefile = "gfx/event_pictures/ND/nd_news_przemysl.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_riga"
+		texturefile = "gfx/event_pictures/ND/nd_news_riga.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_tank"
+		texturefile = "gfx/event_pictures/ND/nd_news_tank.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_tannenberg"
+		texturefile = "gfx/event_pictures/ND/nd_news_tannenberg.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_truce"
+		texturefile = "gfx/event_pictures/ND/nd_news_truce.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_verdun"
+		texturefile = "gfx/event_pictures/ND/nd_news_verdun.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_ypres"
+		texturefile = "gfx/event_pictures/ND/nd_news_ypres.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_america"
+		texturefile = "gfx/event_pictures/ND/nd_report_america.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_april_1917"
+		texturefile = "gfx/event_pictures/ND/nd_report_april_1917.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_bread"
+		texturefile = "gfx/event_pictures/ND/nd_report_bread.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_brest"
+		texturefile = "gfx/event_pictures/ND/nd_report_brest.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_bucharest"
+		texturefile = "gfx/event_pictures/ND/nd_report_bucharest.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_bulgaria"
+		texturefile = "gfx/event_pictures/ND/nd_report_bulgaria.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_duma"
+		texturefile = "gfx/event_pictures/ND/nd_report_duma.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_emperor_karl"
+		texturefile = "gfx/event_pictures/ND/nd_report_emperor_karl.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_february"
+		texturefile = "gfx/event_pictures/ND/nd_report_february.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_franz_joseph"
+		texturefile = "gfx/event_pictures/ND/nd_report_franz_joseph.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_goeben"
+		texturefile = "gfx/event_pictures/ND/nd_report_goeben.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_gorlice"
+		texturefile = "gfx/event_pictures/ND/nd_report_gorlice.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_hindenburg"
+		texturefile = "gfx/event_pictures/ND/nd_report_hindenburg.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_italy"
+		texturefile = "gfx/event_pictures/ND/nd_report_italy.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_june_1917"
+		texturefile = "gfx/event_pictures/ND/nd_report_june_1917.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_kaiser"
+		texturefile = "gfx/event_pictures/ND/nd_report_kaiser.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_kerensky"
+		texturefile = "gfx/event_pictures/ND/nd_report_kerensky.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_kolubara"
+		texturefile = "gfx/event_pictures/ND/nd_report_kolubara.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_kryuchkov"
+		texturefile = "gfx/event_pictures/ND/nd_report_kryuchkov.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_lusitania"
+		texturefile = "gfx/event_pictures/ND/nd_report_lusitania.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_lvov"
+		texturefile = "gfx/event_pictures/ND/nd_report_lvov.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_marne"
+		texturefile = "gfx/event_pictures/ND/nd_report_marne.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_muromets"
+		texturefile = "gfx/event_pictures/ND/nd_report_muromets.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_nevsky"
+		texturefile = "gfx/event_pictures/ND/nd_report_nevsky.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_november_1918"
+		texturefile = "gfx/event_pictures/ND/nd_report_november_1918.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_october"
+		texturefile = "gfx/event_pictures/ND/nd_report_october.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_rasputin"
+		texturefile = "gfx/event_pictures/ND/nd_report_rasputin.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_refugees"
+		texturefile = "gfx/event_pictures/ND/nd_report_refugees.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_reichstag"
+		texturefile = "gfx/event_pictures/ND/nd_report_reichstag.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_romania"
+		texturefile = "gfx/event_pictures/ND/nd_report_romania.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_sarikamish"
+		texturefile = "gfx/event_pictures/ND/nd_report_sarikamish.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_serbian_retreat"
+		texturefile = "gfx/event_pictures/ND/nd_report_serbian_retreat.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_shells"
+		texturefile = "gfx/event_pictures/ND/nd_report_shells.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_stavka"
+		texturefile = "gfx/event_pictures/ND/nd_report_stavka.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_turkestan"
+		texturefile = "gfx/event_pictures/ND/nd_report_turkestan.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_turnip_winter"
+		texturefile = "gfx/event_pictures/ND/nd_report_turnip_winter.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_typhus"
+		texturefile = "gfx/event_pictures/ND/nd_report_typhus.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_warsaw"
+		texturefile = "gfx/event_pictures/ND/nd_report_warsaw.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_womens_battalion"
+		texturefile = "gfx/event_pictures/ND/nd_report_womens_battalion.dds"
+	}
+}
