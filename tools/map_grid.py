@@ -242,14 +242,25 @@ def settle(point, owner, seeds, gap):
     return shift
 
 
-def zone(lon, lat):
-    """Spacing of province centres: about 8 km at the front, 24 km in the rear."""
+# Countries that only frame the theatre: nobody fights there.
+SCENERY = {'SWE', 'NOR', 'DEN', 'ALB', 'TUR'}
+
+
+def zone(lon, lat, tag):
+    """How finely to cut the land. Far from any fighting, cells are large.
+
+    Every province costs time each game day, so the detail goes to the front:
+    about 8 km there, 24 km behind it and 50 km in the deep rear.
+    """
     if (17.8 < lon < 27.2 and 48.3 <= lat < 55.6 or
             20.8 < lon < 27.2 and 55.6 <= lat < 57.3):
         return 'front'
-    if (16.5 < lon < 31 and 47 <= lat < 58 or 20 < lon < 30 and 43.6 < lat < 47 or
-            18.5 < lon < 23 and 43 < lat < 46 or 22 < lon < 31.5 and 58 <= lat < 60.3 or
-            36.6 < lon < 38.6 and 55.1 < lat < 56.4):
+    if (tag in SCENERY or lon > 32.5 or lat > 59.7 or lon > 30.5 and lat > 56 or
+            lon < 15.5 and lat > 48.5):
+        return 'deep'
+    # Not Silesia, the Hungarian plain or Estonia: the front never came close.
+    if (17.4 < lon < 29.5 and 48.3 <= lat < 58 or 22 < lon < 30 and 43.6 < lat < 48.3 or
+            18.5 < lon < 23 and 43 < lat < 45.6):
         return 'theatre'
     return 'rear'
 
@@ -277,13 +288,13 @@ def generate(towns, spots):
     anchors = seeds > 0
     # Jittered hexagonal sampling with higher density in the manoeuvre zone.
     lats, lons = (axis.ravel() for axis in degrees())
-    for step, name in [(11, 'front'), (19, 'theatre'), (32, 'rear'), (86, 'sea')]:
+    for step, name in [(11, 'front'), (19, 'theatre'), (32, 'rear'), (66, 'deep'), (86, 'sea')]:
         for row, y0 in enumerate(range(step//2, HEIGHT, round(step*.87))):
             for x0 in range(LEFT + (step//2 if row%2 else step), RIGHT, step):
                 x, y = np.array([x0, y0]) + rng.integers(-step//4, step//4+1, 2)
                 if not (LEFT <= x < RIGHT and 0 <= y < HEIGHT):
                     continue
-                if name != (zone(lons[x], lats[y]) if land[y, x] else 'sea'):
+                if name != (zone(lons[x], lats[y], TAGS[owner[y, x]]) if land[y, x] else 'sea'):
                     continue
                 r = step//2
                 if not seeds[max(0, y-r):y+r, max(0, x-r):x+r].any():
