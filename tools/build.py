@@ -2,7 +2,7 @@ import os, math, shutil, textwrap
 from PIL import Image, ImageDraw
 from build_map import build, CAPITALS
 from oob import SPLIT, TEMPLATES, units
-import neutrals, generals
+import neutrals, generals, tech
 # own focus trees; when a tree is ready, add its country here. SOV: gen.py, the others: gen_trees.py
 TREES={'SOV':'nd_rus_focus_tree','GER':'nd_ger_focus_tree','AUS':'nd_aus_focus_tree','SER':'nd_ser_focus_tree'}
 TEMPLATES.update(neutrals.TEMPLATES)
@@ -30,6 +30,7 @@ supported_version="1.20.*"
 replace_path="events"
 replace_path="common/bookmarks"
 replace_path="common/on_actions"
+replace_path="common/technologies"
 replace_path="common/decisions"
 replace_path="history/states"
 replace_path="history/countries"
@@ -111,6 +112,7 @@ nd_setup_1914 = {
 		nd_1914_factions = yes
 		nd_1914_wars = yes
 		nd_1914_units = yes
+		nd_1914_aviation = yes
 		SOV = { nd_rus_setup = yes }
 	}
 }
@@ -120,13 +122,6 @@ nd_minor_army_setup = {
 	set_popularities = { democratic = 30 fascism = 0 communism = 0 neutrality = 70 }
 	set_stability = 0.6
 	set_war_support = 0.9
-	set_technology = {
-		infantry_weapons = 1
-		tech_support = 1
-		tech_engineers = 1
-		gw_artillery = 1
-		basic_train = 1
-	}
 	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 3000 }
 '''+textwrap.indent(tpl(*next(iter(TEMPLATES['SER'].items()))),'\t')+'''}
 
@@ -154,6 +149,7 @@ for a,b in [('AUS','SER'),('GER','SOV'),('AUS','SOV'),('AUS','MNT')]:
 	}}
 '''
 t+='}\n'
+t+=tech.aviation(CAPITALS)
 w('common/scripted_effects/nd_1914_effects.txt',t)
 
 # ---- units: eastern front from the order-of-battle table, other fronts estimated, all by regiments
@@ -361,14 +357,7 @@ set_research_slots = {sl}
 set_stability = {st}
 set_war_support = {ws}
 
-set_technology = {{
-	infantry_weapons = 1
-	tech_support = 1
-	tech_engineers = 1
-	gw_artillery = 1
-	basic_train = 1
-}}
-
+{tech.start(tag)}
 add_ideas = {{ {ideas} }}
 
 add_equipment_to_stockpile = {{ type = infantry_equipment_0 amount = {ri} producer = {tag} }}
@@ -401,7 +390,8 @@ set_politics = {{ ruling_party = neutrality elections_allowed = no }}
 set_popularities = {{ neutrality = 100 }}
 set_stability = 0.6
 set_war_support = 0.4
-""")
+
+{tech.start(tag)}""")
 
 # ---- factions
 w('common/factions/templates/nd_faction_templates.txt',''.join(f'''faction_template_nd_{k} = {{
@@ -464,6 +454,9 @@ for c in generals.PEOPLE:
     if c['key'] not in generals.SHARED: D[c['key']]=c['name']
 loc('localisation/russian/nd_1914_l_russian.yml',D)
 loc('localisation/russian/replace/nd_replace_l_russian.yml',R)
+
+# ---- technologies, equipment and their window
+tech.write(w, loc, M)
 
 # ---- flags
 S=8; W,H=82*S,52*S
