@@ -133,6 +133,106 @@ country_event = {
 }
 
 country_event = {
+	id = nd_1914.30
+	title = nd_1914.30.t
+	desc = nd_1914.30.d
+	is_triggered_only = yes
+	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
+	immediate = { hidden_effect = { nd_1914_ger_arrivals_1 = yes } }
+	option = { name = nd_1914.30.a }
+}
+
+country_event = {
+	id = nd_1914.31
+	title = nd_1914.31.t
+	desc = nd_1914.31.d
+	is_triggered_only = yes
+	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
+	immediate = { hidden_effect = { nd_1914_ger_arrivals_2 = yes } }
+	option = { name = nd_1914.30.a }
+}
+
+country_event = {
+	id = nd_1914.32
+	title = nd_1914.32.t
+	desc = nd_1914.32.d
+	is_triggered_only = yes
+	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
+	immediate = { hidden_effect = { nd_1914_ger_arrivals_3 = yes } }
+	option = { name = nd_1914.30.a }
+}
+
+country_event = {
+	id = nd_1914.33
+	title = nd_1914.33.t
+	desc = nd_1914.33.d
+	is_triggered_only = yes
+	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
+	immediate = { hidden_effect = { nd_1914_ger_arrivals_4 = yes } }
+	option = { name = nd_1914.30.a }
+}
+
+country_event = {
+	id = nd_1914.34
+	title = nd_1914.34.t
+	desc = nd_1914.34.d
+	is_triggered_only = yes
+	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
+	immediate = { hidden_effect = { nd_1914_ger_arrivals_5 = yes } }
+	option = { name = nd_1914.30.a }
+}
+
+country_event = {
+	id = nd_1914.35
+	title = nd_1914.35.t
+	desc = nd_1914.35.d
+	is_triggered_only = yes
+	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
+	immediate = { hidden_effect = { nd_1914_ger_arrivals_6 = yes } }
+	option = { name = nd_1914.30.a }
+}
+
+country_event = {
+	id = nd_1914.36
+	title = nd_1914.36.t
+	desc = nd_1914.36.d
+	is_triggered_only = yes
+	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
+	immediate = { hidden_effect = { nd_1914_ger_arrivals_7 = yes } }
+	option = { name = nd_1914.30.a }
+}
+
+country_event = {
+	id = nd_1914.37
+	title = nd_1914.37.t
+	desc = nd_1914.37.d
+	is_triggered_only = yes
+	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
+	immediate = { hidden_effect = { nd_1914_ger_arrivals_8 = yes } }
+	option = { name = nd_1914.30.a }
+}
+
+country_event = {
+	id = nd_1914.38
+	title = nd_1914.38.t
+	desc = nd_1914.38.d
+	is_triggered_only = yes
+	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
+	immediate = { hidden_effect = { nd_1914_ger_arrivals_9 = yes } }
+	option = { name = nd_1914.30.a }
+}
+
+country_event = {
+	id = nd_1914.39
+	title = nd_1914.39.t
+	desc = nd_1914.39.d
+	is_triggered_only = yes
+	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
+	immediate = { hidden_effect = { nd_1914_ger_arrivals_10 = yes } }
+	option = { name = nd_1914.30.a }
+}
+
+country_event = {
 	id = nd_1914.4
 	title = nd_1914.4.t
 	desc = nd_1914.4.d

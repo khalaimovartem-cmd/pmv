@@ -723,7 +723,19 @@ nd_1914_schedule = {
 		country_event = { id = nd_1914.13 days = 23 } # 1914-08-29
 		country_event = { id = nd_1914.14 days = 24 } # 1914-08-30
 	}
-	GER = { country_event = { id = nd_1914.3 days = 16 } } # Schleswig Landwehr
+	GER = {
+		country_event = { id = nd_1914.3 days = 16 } # Schleswig Landwehr
+		country_event = { id = nd_1914.30 days = 27 } # 1914-09-02
+		country_event = { id = nd_1914.31 days = 65 } # 1914-10-10
+		country_event = { id = nd_1914.32 days = 113 } # 1914-11-27
+		country_event = { id = nd_1914.33 days = 118 } # 1914-12-02
+		country_event = { id = nd_1914.34 days = 183 } # 1915-02-05
+		country_event = { id = nd_1914.35 days = 262 } # 1915-04-25
+		country_event = { id = nd_1914.36 days = 287 } # 1915-05-20
+		country_event = { id = nd_1914.37 days = 776 } # 1916-09-20
+		country_event = { id = nd_1914.38 days = 822 } # 1916-11-05
+		country_event = { id = nd_1914.39 days = 1069 } # 1917-07-10
+	}
 	TUR = { country_event = { id = nd_1914.1 days = 84 } } # 29 October 1914
 	ROM = { country_event = { id = nd_1914.2 days = 752 } } # 27 August 1916
 }
@@ -1259,6 +1271,498 @@ nd_1914_reinforcements_5 = {
 			create_unit = { division = "name = \"206-й пехотный полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 1 }
 			create_unit = { division = "name = \"207-й пехотный полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 1 }
 			create_unit = { division = "name = \"208-й пехотный полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 1 }
+		}
+	}
+}
+
+# From the Western Front, 1914-09-02; a lost state is replaced by the German capital
+nd_1914_ger_arrivals_1 = {
+	if = {
+		limit = { 124 = { is_owned_by = GER is_controlled_by = GER } }
+		124 = {
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 82\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 83\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 32\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 167\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 71\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 95\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 94\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 96\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"8. Kavallerie-Division, 1-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"8. Kavallerie-Division, 2-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 82\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 83\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 32\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 167\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 71\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 95\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 94\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 96\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"8. Kavallerie-Division, 1-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"8. Kavallerie-Division, 2-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	if = {
+		limit = { 126 = { is_owned_by = GER is_controlled_by = GER } }
+		126 = {
+			create_unit = { division = "name = \"5. Garde-Regiment zu Fuß\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"5. Garde-Grenadier-Regiment\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Garde-Füsilier-Regiment\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Lehr-Infanterie-Regiment\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"1. Garde-Reserve-Regiment zu Fuß\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"2. Garde-Reserve-Regiment zu Fuß\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 64\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 93\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"5. Garde-Regiment zu Fuß\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"5. Garde-Grenadier-Regiment\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Garde-Füsilier-Regiment\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Lehr-Infanterie-Regiment\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"1. Garde-Reserve-Regiment zu Fuß\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"2. Garde-Reserve-Regiment zu Fuß\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 64\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 93\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+}
+
+# From the Western Front, 1914-10-10; a lost state is replaced by the German capital
+nd_1914_ger_arrivals_2 = {
+	if = {
+		limit = { 5 = { is_owned_by = GER is_controlled_by = GER } }
+		5 = {
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 225\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 226\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 227\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 228\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 229\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 230\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 231\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 232\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 225\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 226\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 227\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 228\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 229\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 230\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 231\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 232\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+}
+
+# From the Western Front, 1914-11-27; a lost state is replaced by the German capital
+nd_1914_ger_arrivals_3 = {
+	if = {
+		limit = { 130 = { is_owned_by = GER is_controlled_by = GER } }
+		130 = {
+			create_unit = { division = "name = \"5. Kavallerie-Division, 1-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"5. Kavallerie-Division, 2-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"6. Kavallerie-Division, 1-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"6. Kavallerie-Division, 2-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"9. Kavallerie-Division, 1-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"9. Kavallerie-Division, 2-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"5. Kavallerie-Division, 1-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"5. Kavallerie-Division, 2-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"6. Kavallerie-Division, 1-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"6. Kavallerie-Division, 2-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"9. Kavallerie-Division, 1-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"9. Kavallerie-Division, 2-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	if = {
+		limit = { 128 = { is_owned_by = GER is_controlled_by = GER } }
+		128 = {
+			create_unit = { division = "name = \"2. Kavallerie-Division, 1-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"2. Kavallerie-Division, 2-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"4. Kavallerie-Division, 1-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"4. Kavallerie-Division, 2-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"2. Kavallerie-Division, 1-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"2. Kavallerie-Division, 2-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"4. Kavallerie-Division, 1-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"4. Kavallerie-Division, 2-я бригада\" division_template = \"Kavallerie-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+}
+
+# From the Western Front, 1914-12-02; a lost state is replaced by the German capital
+nd_1914_ger_arrivals_4 = {
+	if = {
+		limit = { 128 = { is_owned_by = GER is_controlled_by = GER } }
+		128 = {
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 8\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 48\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 12\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 52\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 20\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 24\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 26\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 35\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 8\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 48\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 12\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 52\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 20\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 24\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 26\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 35\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	if = {
+		limit = { 129 = { is_owned_by = GER is_controlled_by = GER } }
+		129 = {
+			create_unit = { division = "name = \"Grenadier-Regiment Nr. 119\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 125\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 121\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Füsilier-Regiment Nr. 122\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 116\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 118\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 168\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 83\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Grenadier-Regiment Nr. 119\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 125\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 121\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Füsilier-Regiment Nr. 122\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 116\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 118\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 168\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 83\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	if = {
+		limit = { 138 = { is_owned_by = GER is_controlled_by = GER } }
+		138 = {
+			create_unit = { division = "name = \"Grenadier-Regiment Nr. 2\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Grenadier-Regiment Nr. 9\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Füsilier-Regiment Nr. 34\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 42\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 14\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 149\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 49\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 140\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Grenadier-Regiment Nr. 2\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Grenadier-Regiment Nr. 9\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Füsilier-Regiment Nr. 34\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 42\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 14\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 149\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 49\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 140\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	if = {
+		limit = { 140 = { is_owned_by = GER is_controlled_by = GER } }
+		140 = {
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 217\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 218\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 219\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 220\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 221\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 222\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 223\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 224\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 217\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 218\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 219\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 220\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 221\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 222\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 223\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 224\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+}
+
+# From the Western Front, 1915-02-05; a lost state is replaced by the German capital
+nd_1914_ger_arrivals_5 = {
+	if = {
+		limit = { 116 = { is_owned_by = GER is_controlled_by = GER } }
+		116 = {
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 70\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 174\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 60\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 137\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 166\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 97\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 138\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 17\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 131\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 70\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 174\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 60\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 137\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 166\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 97\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 138\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 17\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 131\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	if = {
+		limit = { 117 = { is_owned_by = GER is_controlled_by = GER } }
+		117 = {
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 249\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 250\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 251\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 252\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 253\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 254\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 255\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 256\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 257\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 258\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 259\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 260\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 249\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 250\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 251\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 252\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 253\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 254\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 255\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 256\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 257\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 258\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 259\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 260\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	if = {
+		limit = { 120 = { is_owned_by = GER is_controlled_by = GER } }
+		120 = {
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 261\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 262\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 263\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 264\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 265\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 266\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 261\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 262\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 263\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 264\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 265\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 266\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+}
+
+# From the Western Front, 1915-04-25; a lost state is replaced by the German capital
+nd_1914_ger_arrivals_6 = {
+	if = {
+		limit = { 140 = { is_owned_by = GER is_controlled_by = GER } }
+		140 = {
+			create_unit = { division = "name = \"1. Garde-Regiment zu Fuß\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"3. Garde-Regiment zu Fuß\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"2. Garde-Regiment zu Fuß\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"4. Garde-Regiment zu Fuß\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Garde-Grenadier-Regiment Nr. 1\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Garde-Grenadier-Regiment Nr. 3\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Garde-Grenadier-Regiment Nr. 2\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Garde-Grenadier-Regiment Nr. 4\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 267\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 268\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 269\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 270\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 271\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 272\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"1. Garde-Regiment zu Fuß\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"3. Garde-Regiment zu Fuß\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"2. Garde-Regiment zu Fuß\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"4. Garde-Regiment zu Fuß\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Garde-Grenadier-Regiment Nr. 1\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Garde-Grenadier-Regiment Nr. 3\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Garde-Grenadier-Regiment Nr. 2\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Garde-Grenadier-Regiment Nr. 4\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 267\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 268\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 269\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 270\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 271\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 272\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	if = {
+		limit = { 139 = { is_owned_by = GER is_controlled_by = GER } }
+		139 = {
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 78\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 91\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Füsilier-Regiment Nr. 73\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 74\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 79\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 164\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 77\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 92\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 46\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 58\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 46\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Kgl. Bayer. Infanterie-Regiment Nr. 3\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Kgl. Bayer. Infanterie-Regiment Nr. 22\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 13\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 78\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 91\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Füsilier-Regiment Nr. 73\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 74\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 79\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 164\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 77\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 92\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 46\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 58\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 46\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Kgl. Bayer. Infanterie-Regiment Nr. 3\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Kgl. Bayer. Infanterie-Regiment Nr. 22\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 13\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+}
+
+# From the Western Front, 1915-05-20; a lost state is replaced by the German capital
+nd_1914_ger_arrivals_7 = {
+	if = {
+		limit = { 140 = { is_owned_by = GER is_controlled_by = GER } }
+		140 = {
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 35\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 88\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 118\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Kgl. Bayer. Reserve-Infanterie-Regiment Nr. 18\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Kgl. Bayer. Reserve-Infanterie-Regiment Nr. 19\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Kgl. Bayer. Reserve-Infanterie-Regiment Nr. 22\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Kgl. Bayer. Reserve-Infanterie-Regiment Nr. 23\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 35\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 88\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 118\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Kgl. Bayer. Reserve-Infanterie-Regiment Nr. 18\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Kgl. Bayer. Reserve-Infanterie-Regiment Nr. 19\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Kgl. Bayer. Reserve-Infanterie-Regiment Nr. 22\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Kgl. Bayer. Reserve-Infanterie-Regiment Nr. 23\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+}
+
+# From the Western Front, 1916-09-20; a lost state is replaced by the German capital
+nd_1914_ger_arrivals_8 = {
+	if = {
+		limit = { 140 = { is_owned_by = GER is_controlled_by = GER } }
+		140 = {
+			create_unit = { division = "name = \"Bayerisches Infanterie-Leib-Regiment\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Bayerisches Jäger-Regiment Nr. 1\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Jäger-Regiment Nr. 2\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 187\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 188\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 189\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Bayerisches Infanterie-Leib-Regiment\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Bayerisches Jäger-Regiment Nr. 1\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Jäger-Regiment Nr. 2\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 187\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 188\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 189\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+}
+
+# From the Western Front, 1916-11-05; a lost state is replaced by the German capital
+nd_1914_ger_arrivals_9 = {
+	if = {
+		limit = { 140 = { is_owned_by = GER is_controlled_by = GER } }
+		140 = {
+			create_unit = { division = "name = \"Kgl. Bayer. Infanterie-Regiment Nr. 26\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Kgl. Bayer. Infanterie-Regiment Nr. 27\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Kgl. Bayer. Infanterie-Regiment Nr. 28\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Kgl. Bayer. Infanterie-Regiment Nr. 26\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Kgl. Bayer. Infanterie-Regiment Nr. 27\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Kgl. Bayer. Infanterie-Regiment Nr. 28\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+}
+
+# From the Western Front, 1917-07-10; a lost state is replaced by the German capital
+nd_1914_ger_arrivals_10 = {
+	if = {
+		limit = { 140 = { is_owned_by = GER is_controlled_by = GER } }
+		140 = {
+			create_unit = { division = "name = \"Leib-Grenadier-Regiment Nr. 8\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Grenadier-Regiment Nr. 12\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 52\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 24\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 64\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 396\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Leib-Grenadier-Regiment Nr. 8\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Grenadier-Regiment Nr. 12\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 52\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 24\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 64\" division_template = \"Infanterie-Regiment mit Artillerie\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment Nr. 396\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = GER count = 1 }
 		}
 	}
 }
