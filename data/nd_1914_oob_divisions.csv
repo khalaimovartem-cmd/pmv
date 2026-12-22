@@ -1,0 +1,209 @@
+﻿tag,army,corps,corps_commander,division,template,state_id,state,wave,arrival,destination_state,start_experience,confidence,note
+SOV,1-я армия,III,Епанчин,25-я пехотная дивизия,Pekhotnaya Diviziya,814,Судува,1,1914-08-06,,0.2,A,
+SOV,1-я армия,III,Епанчин,27-я пехотная дивизия,Pekhotnaya Diviziya,814,Судува,1,1914-08-06,,0.2,A,
+SOV,1-я армия,IV,Хан Алиев,30-я пехотная дивизия,Pekhotnaya Diviziya,814,Судува,1,1914-08-06,,0.2,A,
+SOV,1-я армия,IV,Хан Алиев,40-я пехотная дивизия,Pekhotnaya Diviziya,814,Судува,1,1914-08-06,,0.2,A,
+SOV,1-я армия,XX,Смирнов,28-я пехотная дивизия,Pekhotnaya Diviziya,11,Каунас,1,1914-08-06,,0.2,A,
+SOV,1-я армия,XX,Смирнов,29-я пехотная дивизия,Pekhotnaya Diviziya,11,Каунас,1,1914-08-06,,0.2,A,
+SOV,1-я армия,Армейские части,Шрейдер,5-я стрелковая бригада,Strelkovaya Brigada,814,Судува,1,1914-08-06,,0.25,A,
+SOV,1-я армия,Конница,Хан Нахичеванский,1-я гвардейская кавалерийская дивизия,Kavaleriyskaya Diviziya,814,Судува,1,1914-08-06,,0.2,A,Группа хана Нахичеванского
+SOV,1-я армия,Конница,Хан Нахичеванский,2-я гвардейская кавалерийская дивизия,Kavaleriyskaya Diviziya,814,Судува,1,1914-08-06,,0.2,A,Группа хана Нахичеванского
+SOV,1-я армия,Конница,Хан Нахичеванский,2-я кавалерийская дивизия,Kavaleriyskaya Diviziya,814,Судува,1,1914-08-06,,0.2,A,Группа хана Нахичеванского
+SOV,1-я армия,Конница,Хан Нахичеванский,3-я кавалерийская дивизия,Kavaleriyskaya Diviziya,814,Судува,1,1914-08-06,,0.2,A,Группа хана Нахичеванского
+SOV,1-я армия,Конница,Гурко,1-я кавалерийская дивизия,Kavaleriyskaya Diviziya,814,Судува,1,1914-08-06,,0.2,A,
+SOV,1-я армия,Конница,Орановский Н. А.,1-я отдельная кавалерийская бригада,Kavaleriyskaya Brigada,11,Каунас,1,1914-08-06,,0.2,A,
+SOV,1-я армия,Второочередные,,54-я пехотная дивизия,Pekhotnaya Diviziya,11,Каунас,2,1914-08-22,,0.05,B,Срок и точка сбора оценочные; 73-я: гарнизон Ковны
+SOV,1-я армия,Второочередные,,56-я пехотная дивизия,Pekhotnaya Diviziya,11,Каунас,2,1914-08-22,,0.05,B,Срок и точка сбора оценочные; 73-я: гарнизон Ковны
+SOV,1-я армия,Второочередные,,57-я пехотная дивизия,Pekhotnaya Diviziya,11,Каунас,2,1914-08-22,,0.05,B,Срок и точка сбора оценочные; 73-я: гарнизон Ковны
+SOV,1-я армия,Второочередные,,72-я пехотная дивизия,Pekhotnaya Diviziya,11,Каунас,2,1914-08-22,,0.05,B,Срок и точка сбора оценочные; 73-я: гарнизон Ковны
+SOV,1-я армия,Второочередные,,73-я пехотная дивизия,Pekhotnaya Diviziya,11,Каунас,2,1914-08-22,,0.05,B,Срок и точка сбора оценочные; 73-я: гарнизон Ковны
+SOV,1-я армия,Второочередные,,53-я пехотная дивизия,Pekhotnaya Diviziya,189,Жемайтия,2,1914-08-22,,0.05,C,"Риго-Шавельский район по Головину, номер дивизии там догадка"
+SOV,1-я армия,Второочередные,,68-я пехотная дивизия,Pekhotnaya Diviziya,808,Рига,2,1914-08-22,,0.05,B,Гарнизон Усть-Двинска
+SOV,2-я армия,II,Шейдеман,26-я пехотная дивизия,Pekhotnaya Diviziya,97,Белосток,1,1914-08-06,,0.2,A,Район Августова; до 26 августа передан 1-й армии
+SOV,2-я армия,II,Шейдеман,43-я пехотная дивизия,Pekhotnaya Diviziya,97,Белосток,1,1914-08-06,,0.2,A,Район Августова; до 26 августа передан 1-й армии
+SOV,2-я армия,VI,Благовещенский,4-я пехотная дивизия,Pekhotnaya Diviziya,97,Белосток,1,1914-08-06,,0.2,A,Ломжа
+SOV,2-я армия,VI,Благовещенский,16-я пехотная дивизия,Pekhotnaya Diviziya,97,Белосток,1,1914-08-06,,0.2,A,Ломжа
+SOV,2-я армия,XIII,Клюев,1-я пехотная дивизия,Pekhotnaya Diviziya,97,Белосток,1,1914-08-06,,0.2,A,"Высадка у Белостока, затем Остроленка"
+SOV,2-я армия,XIII,Клюев,36-я пехотная дивизия,Pekhotnaya Diviziya,97,Белосток,1,1914-08-06,,0.2,A,"Высадка у Белостока, затем Остроленка"
+SOV,2-я армия,XV,Мартос,6-я пехотная дивизия,Pekhotnaya Diviziya,98,Плоцк,1,1914-08-06,,0.2,A,Рожаны
+SOV,2-я армия,XV,Мартос,8-я пехотная дивизия,Pekhotnaya Diviziya,98,Плоцк,1,1914-08-06,,0.2,A,Рожаны
+SOV,2-я армия,XXIII,Кондратович,3-я гвардейская пехотная дивизия,Pekhotnaya Diviziya,10,Варшава,1,1914-08-06,,0.2,A,Варшава и Новогеоргиевск
+SOV,2-я армия,XXIII,Кондратович,2-я пехотная дивизия,Pekhotnaya Diviziya,10,Варшава,1,1914-08-06,,0.2,A,Варшава и Новогеоргиевск
+SOV,2-я армия,I,Артамонов,22-я пехотная дивизия,Pekhotnaya Diviziya,10,Варшава,1,1914-08-06,,0.2,A,"Из Петербургского округа, подчинён 2-й армии 21 августа"
+SOV,2-я армия,I,Артамонов,24-я пехотная дивизия,Pekhotnaya Diviziya,10,Варшава,1,1914-08-06,,0.2,A,"Из Петербургского округа, подчинён 2-й армии 21 августа"
+SOV,2-я армия,Армейские части,Васильев,1-я стрелковая бригада,Strelkovaya Brigada,10,Варшава,1,1914-08-06,,0.25,A,
+SOV,2-я армия,Конница,Толпыго,4-я кавалерийская дивизия,Kavaleriyskaya Diviziya,97,Белосток,1,1914-08-06,,0.2,A,
+SOV,2-я армия,Конница,Любомиров,6-я кавалерийская дивизия,Kavaleriyskaya Diviziya,98,Плоцк,1,1914-08-06,,0.2,A,Район Цеханова
+SOV,2-я армия,Конница,Любомиров,15-я кавалерийская дивизия,Kavaleriyskaya Diviziya,98,Плоцк,1,1914-08-06,,0.2,A,Район Цеханова
+SOV,2-я армия,Второочередные,,76-я пехотная дивизия,Pekhotnaya Diviziya,95,Новогрудок (Гродно),2,1914-08-22,97,0.05,B,Гродно
+SOV,2-я армия,Второочередные,,79-я пехотная дивизия,Pekhotnaya Diviziya,97,Белосток,2,1914-08-22,,0.05,A,"Малкин, с 22-го дня мобилизации"
+SOV,2-я армия,Второочередные,,59-я пехотная дивизия,Pekhotnaya Diviziya,10,Варшава,2,1914-08-29,,0.05,C,
+SOV,2-я армия,Второочередные,,77-я пехотная дивизия,Pekhotnaya Diviziya,10,Варшава,2,1914-08-29,,0.05,C,
+SOV,4-я армия,XIV,Войшин-Мурдас-Жилинский,18-я пехотная дивизия,Pekhotnaya Diviziya,92,Люблин,1,1914-08-06,,0.2,A,
+SOV,4-я армия,XIV,Войшин-Мурдас-Жилинский,45-я пехотная дивизия,Pekhotnaya Diviziya,92,Люблин,1,1914-08-06,,0.2,A,
+SOV,4-я армия,XIV,Войшин-Мурдас-Жилинский,2-я стрелковая бригада,Strelkovaya Brigada,92,Люблин,1,1914-08-06,,0.25,A,
+SOV,4-я армия,XVI,Гейсман,41-я пехотная дивизия,Pekhotnaya Diviziya,92,Люблин,1,1914-08-06,,0.2,A,
+SOV,4-я армия,XVI,Гейсман,47-я пехотная дивизия,Pekhotnaya Diviziya,92,Люблин,1,1914-08-06,,0.2,A,
+SOV,4-я армия,Гренадерский,Мрозовский,1-я гренадерская дивизия,Pekhotnaya Diviziya,92,Люблин,1,1914-08-06,,0.2,A,
+SOV,4-я армия,Гренадерский,Мрозовский,2-я гренадерская дивизия,Pekhotnaya Diviziya,92,Люблин,1,1914-08-06,,0.2,A,
+SOV,4-я армия,Конница,,14-я кавалерийская дивизия,Kavaleriyskaya Diviziya,90,Кельце,1,1914-08-06,,0.2,A,"Левый берег Вислы, бои у Кельце"
+SOV,4-я армия,Конница,Туманов,13-я кавалерийская дивизия,Kavaleriyskaya Diviziya,92,Люблин,1,1914-08-06,,0.2,A,
+SOV,4-я армия,Конница,,Отдельная гвардейская кавалерийская бригада,Kavaleriyskaya Brigada,92,Люблин,1,1914-08-06,,0.2,A,
+SOV,4-я армия,Конница,,3-я Донская казачья дивизия,Kavaleriyskaya Diviziya,92,Люблин,2,1914-08-22,,0.2,B,
+SOV,4-я армия,Конница,,Уральская казачья дивизия,Kavaleriyskaya Diviziya,92,Люблин,2,1914-08-22,,0.2,B,
+SOV,4-я армия,Второочередные,,80-я пехотная дивизия,Pekhotnaya Diviziya,92,Люблин,2,1914-08-29,,0.05,A,
+SOV,4-я армия,Второочередные,,82-я пехотная дивизия,Pekhotnaya Diviziya,92,Люблин,2,1914-08-29,,0.05,A,
+SOV,4-я армия,Второочередные,,83-я пехотная дивизия,Pekhotnaya Diviziya,92,Люблин,2,1914-08-29,,0.05,A,
+SOV,4-я армия,III Кавказский,Ирманов,21-я пехотная дивизия,Pekhotnaya Diviziya,231,Грузия,2,1914-08-30,92,0.2,A,28–40-й день мобилизации
+SOV,4-я армия,III Кавказский,Ирманов,52-я пехотная дивизия,Pekhotnaya Diviziya,231,Грузия,2,1914-08-30,92,0.2,A,28–40-й день мобилизации
+SOV,5-я армия,XXV,Зуев,3-я гренадерская дивизия,Pekhotnaya Diviziya,92,Люблин,1,1914-08-06,,0.2,A,Холм
+SOV,5-я армия,XXV,Зуев,46-я пехотная дивизия,Pekhotnaya Diviziya,92,Люблин,1,1914-08-06,,0.2,A,Холм
+SOV,5-я армия,XIX,Горбатовский,17-я пехотная дивизия,Pekhotnaya Diviziya,92,Люблин,1,1914-08-06,,0.2,A,Холм
+SOV,5-я армия,XIX,Горбатовский,38-я пехотная дивизия,Pekhotnaya Diviziya,92,Люблин,1,1914-08-06,,0.2,A,Холм
+SOV,5-я армия,V,Литвинов,7-я пехотная дивизия,Pekhotnaya Diviziya,93,Волынь,1,1914-08-06,,0.2,A,Ковель
+SOV,5-я армия,V,Литвинов,10-я пехотная дивизия,Pekhotnaya Diviziya,93,Волынь,1,1914-08-06,,0.2,A,Ковель
+SOV,5-я армия,XVII,Яковлев,3-я пехотная дивизия,Pekhotnaya Diviziya,93,Волынь,1,1914-08-06,,0.2,A,Ковель
+SOV,5-я армия,XVII,Яковлев,35-я пехотная дивизия,Pekhotnaya Diviziya,93,Волынь,1,1914-08-06,,0.2,A,Ковель
+SOV,5-я армия,Конница,,7-я кавалерийская дивизия,Kavaleriyskaya Diviziya,93,Волынь,1,1914-08-06,,0.2,A,
+SOV,5-я армия,Конница,,1-я Донская казачья дивизия,Kavaleriyskaya Diviziya,93,Волынь,1,1914-08-06,,0.2,A,
+SOV,5-я армия,Конница,,2-я отдельная кавалерийская бригада,Kavaleriyskaya Brigada,93,Волынь,1,1914-08-06,,0.2,A,
+SOV,5-я армия,Конница,,3-я отдельная кавалерийская бригада,Kavaleriyskaya Brigada,93,Волынь,1,1914-08-06,,0.2,A,
+SOV,5-я армия,Конница,,4-я Донская казачья дивизия,Kavaleriyskaya Diviziya,93,Волынь,2,1914-08-22,,0.2,B,
+SOV,5-я армия,Конница,,5-я Донская казачья дивизия,Kavaleriyskaya Diviziya,93,Волынь,2,1914-08-22,,0.2,B,
+SOV,5-я армия,Второочередные,,61-я пехотная дивизия,Pekhotnaya Diviziya,93,Волынь,2,1914-08-22,,0.05,A,При XVII корпусе
+SOV,5-я армия,Второочередные,,70-я пехотная дивизия,Pekhotnaya Diviziya,92,Люблин,2,1914-08-22,,0.05,A,При XXV корпусе
+SOV,5-я армия,Второочередные,,75-я пехотная дивизия,Pekhotnaya Diviziya,94,Полесье (Брест),2,1914-08-22,,0.05,A,Гарнизон Брест-Литовска
+SOV,5-я армия,Второочередные,,81-я пехотная дивизия,Pekhotnaya Diviziya,92,Люблин,2,1914-08-29,,0.05,C,
+SOV,3-я армия,XXI,Шкинский,33-я пехотная дивизия,Pekhotnaya Diviziya,93,Волынь,1,1914-08-06,,0.2,A,
+SOV,3-я армия,XXI,Шкинский,44-я пехотная дивизия,Pekhotnaya Diviziya,93,Волынь,1,1914-08-06,,0.2,A,
+SOV,3-я армия,XI,Сахаров,11-я пехотная дивизия,Pekhotnaya Diviziya,93,Волынь,1,1914-08-06,,0.2,A,
+SOV,3-я армия,XI,Сахаров,32-я пехотная дивизия,Pekhotnaya Diviziya,93,Волынь,1,1914-08-06,,0.2,A,
+SOV,3-я армия,IX,Щербачёв,5-я пехотная дивизия,Pekhotnaya Diviziya,93,Волынь,1,1914-08-06,,0.2,A,
+SOV,3-я армия,IX,Щербачёв,42-я пехотная дивизия,Pekhotnaya Diviziya,93,Волынь,1,1914-08-06,,0.2,A,
+SOV,3-я армия,X,Сиверс,9-я пехотная дивизия,Pekhotnaya Diviziya,93,Волынь,1,1914-08-06,,0.2,A,
+SOV,3-я армия,X,Сиверс,31-я пехотная дивизия,Pekhotnaya Diviziya,93,Волынь,1,1914-08-06,,0.2,A,
+SOV,3-я армия,Конница,,9-я кавалерийская дивизия,Kavaleriyskaya Diviziya,93,Волынь,1,1914-08-06,,0.2,A,10-я: Келлер
+SOV,3-я армия,Конница,,10-я кавалерийская дивизия,Kavaleriyskaya Diviziya,93,Волынь,1,1914-08-06,,0.2,A,10-я: Келлер
+SOV,3-я армия,Конница,,11-я кавалерийская дивизия,Kavaleriyskaya Diviziya,93,Волынь,1,1914-08-06,,0.2,A,10-я: Келлер
+SOV,3-я армия,Конница,,3-я Кавказская казачья дивизия,Kavaleriyskaya Diviziya,93,Волынь,2,1914-08-22,,0.2,B,
+SOV,3-я армия,Второочередные,,58-я пехотная дивизия,Pekhotnaya Diviziya,93,Волынь,2,1914-08-22,,0.05,A,"58-я в IX, 60-я в X, 69-я в XXI, 78-я в XI корпусе"
+SOV,3-я армия,Второочередные,,60-я пехотная дивизия,Pekhotnaya Diviziya,93,Волынь,2,1914-08-22,,0.05,A,"58-я в IX, 60-я в X, 69-я в XXI, 78-я в XI корпусе"
+SOV,3-я армия,Второочередные,,69-я пехотная дивизия,Pekhotnaya Diviziya,93,Волынь,2,1914-08-22,,0.05,A,"58-я в IX, 60-я в X, 69-я в XXI, 78-я в XI корпусе"
+SOV,3-я армия,Второочередные,,78-я пехотная дивизия,Pekhotnaya Diviziya,93,Волынь,2,1914-08-22,,0.05,A,"58-я в IX, 60-я в X, 69-я в XXI, 78-я в XI корпусе"
+SOV,8-я армия,VII,Экк,13-я пехотная дивизия,Pekhotnaya Diviziya,199,Проскуров,1,1914-08-06,,0.2,A,
+SOV,8-я армия,VII,Экк,34-я пехотная дивизия,Pekhotnaya Diviziya,199,Проскуров,1,1914-08-06,,0.2,A,
+SOV,8-я армия,VIII,Радко-Дмитриев,14-я пехотная дивизия,Pekhotnaya Diviziya,199,Проскуров,1,1914-08-06,,0.2,A,Переброшен из Одесского округа
+SOV,8-я армия,VIII,Радко-Дмитриев,15-я пехотная дивизия,Pekhotnaya Diviziya,199,Проскуров,1,1914-08-06,,0.2,A,Переброшен из Одесского округа
+SOV,8-я армия,VIII,Радко-Дмитриев,4-я стрелковая бригада,Strelkovaya Brigada,199,Проскуров,1,1914-08-06,,0.25,A,
+SOV,8-я армия,XII,Леш,12-я пехотная дивизия,Pekhotnaya Diviziya,199,Проскуров,1,1914-08-06,,0.2,A,
+SOV,8-я армия,XII,Леш,19-я пехотная дивизия,Pekhotnaya Diviziya,199,Проскуров,1,1914-08-06,,0.2,A,
+SOV,8-я армия,XII,Леш,3-я стрелковая бригада,Strelkovaya Brigada,199,Проскуров,1,1914-08-06,,0.25,A,
+SOV,8-я армия,XXIV,Цуриков,48-я пехотная дивизия,Pekhotnaya Diviziya,199,Проскуров,2,1914-08-20,,0.2,A,18–29-й день мобилизации
+SOV,8-я армия,XXIV,Цуриков,49-я пехотная дивизия,Pekhotnaya Diviziya,199,Проскуров,2,1914-08-20,,0.2,A,18–29-й день мобилизации
+SOV,8-я армия,Конница,,12-я кавалерийская дивизия,Kavaleriyskaya Diviziya,199,Проскуров,1,1914-08-06,,0.2,A,
+SOV,8-я армия,Конница,,2-я Сводная казачья дивизия,Kavaleriyskaya Diviziya,199,Проскуров,1,1914-08-06,,0.2,A,
+SOV,8-я армия,Конница,,1-я Кубанская казачья дивизия,Kavaleriyskaya Diviziya,199,Проскуров,2,1914-08-20,,0.2,B,
+SOV,8-я армия,Конница,,2-я Кубанская казачья дивизия,Kavaleriyskaya Diviziya,199,Проскуров,2,1914-08-20,,0.2,B,
+SOV,8-я армия,Конница,,Терская казачья дивизия,Kavaleriyskaya Diviziya,199,Проскуров,2,1914-08-20,,0.2,B,
+SOV,8-я армия,Второочередные,,65-я пехотная дивизия,Pekhotnaya Diviziya,199,Проскуров,2,1914-08-22,,0.05,A,При XII корпусе
+SOV,9-я армия,Гвардейский,Безобразов,1-я гвардейская пехотная дивизия,Pekhotnaya Diviziya,10,Варшава,2,1914-08-18,92,0.2,B,"Варшава, затем Люблин"
+SOV,9-я армия,Гвардейский,Безобразов,2-я гвардейская пехотная дивизия,Pekhotnaya Diviziya,10,Варшава,2,1914-08-18,92,0.2,B,"Варшава, затем Люблин"
+SOV,9-я армия,Гвардейский,Безобразов,Гвардейская стрелковая бригада,Strelkovaya Brigada,10,Варшава,2,1914-08-18,92,0.25,B,
+SOV,9-я армия,XVIII,Крузенштерн,23-я пехотная дивизия,Pekhotnaya Diviziya,195,Петербург,1,1914-08-06,92,0.2,A,Перечислен в 9-ю армию 22 августа
+SOV,9-я армия,XVIII,Крузенштерн,37-я пехотная дивизия,Pekhotnaya Diviziya,195,Петербург,1,1914-08-06,92,0.2,A,Перечислен в 9-ю армию 22 августа
+SOV,9-я армия,Конница,,5-я кавалерийская дивизия,Kavaleriyskaya Diviziya,92,Люблин,2,1914-08-20,90,0.2,C,Позже конный корпус Новикова вместе с 14-й
+SOV,9-я армия,Конница,,8-я кавалерийская дивизия,Kavaleriyskaya Diviziya,92,Люблин,2,1914-08-20,90,0.2,C,Позже конный корпус Новикова вместе с 14-й
+SOV,6-я армия,XXII,Бринкен,1-я Финляндская стрелковая бригада,Strelkovaya Brigada,111,Уусимаа,1,1914-08-06,97,0.25,A,"Затем 9-я и 10-я армии, даты в источниках расходятся"
+SOV,6-я армия,XXII,Бринкен,2-я Финляндская стрелковая бригада,Strelkovaya Brigada,111,Уусимаа,1,1914-08-06,97,0.25,A,"Затем 9-я и 10-я армии, даты в источниках расходятся"
+SOV,6-я армия,XXII,Бринкен,3-я Финляндская стрелковая бригада,Strelkovaya Brigada,111,Уусимаа,1,1914-08-06,97,0.25,A,"Затем 9-я и 10-я армии, даты в источниках расходятся"
+SOV,6-я армия,XXII,Бринкен,4-я Финляндская стрелковая бригада,Strelkovaya Brigada,111,Уусимаа,1,1914-08-06,97,0.25,A,"Затем 9-я и 10-я армии, даты в источниках расходятся"
+SOV,6-я армия,Оборона побережья,,50-я пехотная дивизия,Pekhotnaya Diviziya,195,Петербург,1,1914-08-06,,0.2,C,
+SOV,6-я армия,Второочередные,,55-я пехотная дивизия,Pekhotnaya Diviziya,195,Петербург,2,1914-08-29,,0.05,B,
+SOV,6-я армия,Второочередные,,67-я пехотная дивизия,Pekhotnaya Diviziya,195,Петербург,2,1914-08-29,,0.05,B,
+SOV,6-я армия,Второочередные,,74-я пехотная дивизия,Pekhotnaya Diviziya,195,Петербург,2,1914-08-29,,0.05,B,
+SOV,6-я армия,Второочередные,,84-я пехотная дивизия,Pekhotnaya Diviziya,195,Петербург,2,1914-08-29,,0.05,B,
+SOV,6-я армия,Конница,,Оренбургская казачья дивизия,Kavaleriyskaya Diviziya,195,Петербург,2,1914-08-29,,0.2,B,По плану 1912 года
+SOV,7-я армия,Второочередные,,62-я пехотная дивизия,Pekhotnaya Diviziya,192,Одесса,2,1914-08-20,,0.05,B,
+SOV,7-я армия,Второочередные,,64-я пехотная дивизия,Pekhotnaya Diviziya,192,Одесса,2,1914-08-20,,0.05,B,
+SOV,7-я армия,Второочередные,,71-я пехотная дивизия,Pekhotnaya Diviziya,192,Одесса,2,1914-08-20,,0.05,B,
+SOV,7-я армия,Второочередные,,63-я пехотная дивизия,Pekhotnaya Diviziya,78,Бессарабия,2,1914-08-20,,0.05,B,Сформирована в Кишинёве
+GER,8-я армия,I,von François,1. Infanterie-Division,Infanterie-Division,763,Кёнигсберг,1,1914-08-06,,0.3,A,Гумбиннен и Инстербург
+GER,8-я армия,I,von François,2. Infanterie-Division,Infanterie-Division,763,Кёнигсберг,1,1914-08-06,,0.3,A,Гумбиннен и Инстербург
+GER,8-я армия,XVII,von Mackensen,35. Infanterie-Division,Infanterie-Division,5,Эрмланд-Мазуры,1,1914-08-06,,0.3,A,Дойч-Эйлау; к 20 августа переброшен под Инстербург
+GER,8-я армия,XVII,von Mackensen,36. Infanterie-Division,Infanterie-Division,5,Эрмланд-Мазуры,1,1914-08-06,,0.3,A,Дойч-Эйлау; к 20 августа переброшен под Инстербург
+GER,8-я армия,XX,von Scholtz,37. Infanterie-Division,Infanterie-Division,5,Эрмланд-Мазуры,1,1914-08-06,,0.3,A,Алленштейн и Ортельсбург
+GER,8-я армия,XX,von Scholtz,41. Infanterie-Division,Infanterie-Division,5,Эрмланд-Мазуры,1,1914-08-06,,0.3,A,Алленштейн и Ортельсбург
+GER,8-я армия,I резервный,von Below,1. Reserve-Division,Reserve-Division,5,Эрмланд-Мазуры,1,1914-08-06,,0.2,A,Норденбург и линия Ангераппа
+GER,8-я армия,I резервный,von Below,36. Reserve-Division,Reserve-Division,5,Эрмланд-Мазуры,1,1914-08-06,,0.2,A,Норденбург и линия Ангераппа
+GER,8-я армия,Армейские части,von Morgen,3. Reserve-Division,Reserve-Division,86,Познань,1,1914-08-06,,0.2,A,Гогензальца; к 14 августа у Лётцена
+GER,8-я армия,Конница,Brecht,1. Kavallerie-Division,Kavallerie-Division,763,Кёнигсберг,1,1914-08-06,,0.3,A,Гумбиннен
+GER,8-я армия,Ландвер,,2. Landwehr-Brigade,Landwehr-Brigade,188,Мемель,1,1914-08-06,,0.1,A,Линия Мемеля
+GER,8-я армия,Ландвер,Krahmer,6. Landwehr-Brigade,Landwehr-Brigade,5,Эрмланд-Мазуры,1,1914-08-06,,0.1,A,С 3-й резервной дивизией у Лётцена
+GER,8-я армия,Ландвер,Breithaupt,70. Landwehr-Brigade,Landwehr-Brigade,5,Эрмланд-Мазуры,1,1914-08-06,,0.1,A,Сольдау
+GER,Крепости,Кёнигсберг,Brodrück,Hauptreserve Königsberg,Landwehr-Division,763,Кёнигсберг,1,1914-08-06,,0.1,A,9-я ландверная и эрзац-бригада
+GER,Крепости,Торн,von Schmettau,35. Reserve-Division,Landwehr-Division,807,Гдыня (Торн),1,1914-08-06,,0.1,A,5-я и 20-я ландверные бригады
+GER,Крепости,Грауденц,von Semmern,Ersatz-Brigade Graudenz,Landwehr-Brigade,807,Гдыня (Торн),1,1914-08-06,,0.1,A,В других росписях: временная 69-я бригада
+GER,Крепости,Позен,,19. Landwehr-Brigade,Landwehr-Brigade,86,Познань,1,1914-08-06,,0.1,A,
+GER,Ландверный корпус,Ландверный корпус,von Woyrsch,3. Landwehr-Division,Landwehr-Division,67,Верхняя Силезия,1,1914-08-06,,0.1,A,К 30 августа на Висле рядом с Данклем
+GER,Ландверный корпус,Ландверный корпус,von Woyrsch,4. Landwehr-Division,Landwehr-Division,67,Верхняя Силезия,1,1914-08-06,,0.1,A,К 30 августа на Висле рядом с Данклем
+GER,8-я армия,Ландвер,von der Goltz,1. Landwehr-Division,Landwehr-Division,909,Шлезвиг,1,1914-08-06,5,0.1,A,До 22 августа охраняла побережье Шлезвиг-Гольштейна
+AUS,Группа Куммера,Группа,Kummer von Falkenfeld,7. Kavallerietruppendivision,Kavallerietruppendivision,88,Краков,1,1914-08-06,,0.15,A,
+AUS,Группа Куммера,Группа,Kummer von Falkenfeld,"95. Landsturm-Division, 1-я бригада",Landsturm-Brigade,88,Краков,1,1914-08-06,,0,A,Дивизия ландштурма записана двумя бригадами
+AUS,Группа Куммера,Группа,Kummer von Falkenfeld,"95. Landsturm-Division, 2-я бригада",Landsturm-Brigade,88,Краков,1,1914-08-06,,0,A,Дивизия ландштурма записана двумя бригадами
+AUS,Группа Куммера,Группа,Kummer von Falkenfeld,"106. Landsturm-Division, 1-я бригада",Landsturm-Brigade,88,Краков,1,1914-08-06,,0,A,Дивизия ландштурма записана двумя бригадами
+AUS,Группа Куммера,Группа,Kummer von Falkenfeld,"106. Landsturm-Division, 2-я бригада",Landsturm-Brigade,88,Краков,1,1914-08-06,,0,A,Дивизия ландштурма записана двумя бригадами
+AUS,1-я армия,I,von Kirchbach,5. Infanterietruppendivision,Infanterietruppendivision,88,Краков,1,1914-08-06,,0.15,A,
+AUS,1-я армия,I,von Kirchbach,46. Landwehr-Infanterietruppendivision,Landwehr-Honved-Division,88,Краков,1,1914-08-06,,0.15,A,
+AUS,1-я армия,V,von Puhallo,14. Infanterietruppendivision,Infanterietruppendivision,88,Краков,1,1914-08-06,,0.15,A,
+AUS,1-я армия,V,von Puhallo,33. Infanterietruppendivision,Infanterietruppendivision,88,Краков,1,1914-08-06,,0.15,A,
+AUS,1-я армия,V,von Puhallo,37. Honvéd-Infanteriedivision,Landwehr-Honved-Division,88,Краков,1,1914-08-06,,0.15,A,
+AUS,1-я армия,X,Meixner,2. Infanterietruppendivision,Infanterietruppendivision,91,Львов,1,1914-08-06,,0.15,A,Перемышль
+AUS,1-я армия,X,Meixner,24. Infanterietruppendivision,Infanterietruppendivision,91,Львов,1,1914-08-06,,0.15,A,Перемышль
+AUS,1-я армия,X,Meixner,45. Landwehr-Infanterietruppendivision,Landwehr-Honved-Division,91,Львов,1,1914-08-06,,0.15,A,Перемышль
+AUS,1-я армия,Армейские части,Kestranek,12. Infanterietruppendivision,Infanterietruppendivision,88,Краков,1,1914-08-06,,0.15,A,
+AUS,1-я армия,Конница,,3. Kavallerietruppendivision,Kavallerietruppendivision,88,Краков,1,1914-08-06,,0.15,A,"A. von Brudermann, von Hauer"
+AUS,1-я армия,Конница,,9. Kavallerietruppendivision,Kavallerietruppendivision,88,Краков,1,1914-08-06,,0.15,A,"A. von Brudermann, von Hauer"
+AUS,1-я армия,Ландштурм,,1. Landsturm-Brigade,Landsturm-Brigade,88,Краков,1,1914-08-06,,0,A,
+AUS,1-я армия,Ландштурм,,36. Landsturm-Brigade,Landsturm-Brigade,88,Краков,1,1914-08-06,,0,A,
+AUS,1-я армия,Ландштурм,,101. Landsturm-Brigade,Landsturm-Brigade,88,Краков,1,1914-08-06,,0,A,
+AUS,1-я армия,Ландштурм,,110. Landsturm-Brigade,Landsturm-Brigade,88,Краков,1,1914-08-06,,0,A,
+AUS,4-я армия,II,von Schemua,4. Infanterietruppendivision,Infanterietruppendivision,91,Львов,1,1914-08-06,,0.15,A,
+AUS,4-я армия,II,von Schemua,25. Infanterietruppendivision,Infanterietruppendivision,91,Львов,1,1914-08-06,,0.15,A,
+AUS,4-я армия,II,von Schemua,13. Landwehr-Infanterietruppendivision,Landwehr-Honved-Division,91,Львов,1,1914-08-06,,0.15,A,
+AUS,4-я армия,VI,Boroević,15. Infanterietruppendivision,Infanterietruppendivision,91,Львов,1,1914-08-06,,0.15,A,
+AUS,4-я армия,VI,Boroević,27. Infanterietruppendivision,Infanterietruppendivision,91,Львов,1,1914-08-06,,0.15,A,
+AUS,4-я армия,VI,Boroević,39. Honvéd-Infanteriedivision,Landwehr-Honved-Division,91,Львов,1,1914-08-06,,0.15,A,
+AUS,4-я армия,IX,von Friedel,10. Infanterietruppendivision,Infanterietruppendivision,91,Львов,1,1914-08-06,,0.15,A,С 27 августа Hortstein
+AUS,4-я армия,IX,von Friedel,26. Landwehr-Infanterietruppendivision,Landwehr-Honved-Division,91,Львов,1,1914-08-06,,0.15,A,
+AUS,4-я армия,XVII,Huyn,19. Infanterietruppendivision,Infanterietruppendivision,91,Львов,1,1914-08-06,,0.15,A,
+AUS,4-я армия,Конница,Wittmann,6. Kavallerietruppendivision,Kavallerietruppendivision,91,Львов,1,1914-08-06,,0.15,A,
+AUS,4-я армия,Конница,Wittmann,10. Kavallerietruppendivision,Kavallerietruppendivision,45,Воеводина,1,1914-08-06,91,0.15,B,С сербского фронта с 19 августа
+AUS,3-я армия,XI,Kolossváry,30. Infanterietruppendivision,Infanterietruppendivision,91,Львов,1,1914-08-06,,0.15,A,
+AUS,3-я армия,XI,Kolossváry,23. Honvéd-Infanteriedivision,Landwehr-Honved-Division,45,Воеводина,1,1914-08-06,91,0.15,B,С сербского фронта с 19 августа
+AUS,3-я армия,XIV,эрцгерцог Joseph Ferdinand,3. Infanterietruppendivision,Infanterietruppendivision,91,Львов,1,1914-08-06,,0.15,A,
+AUS,3-я армия,XIV,эрцгерцог Joseph Ferdinand,8. Infanterietruppendivision,Infanterietruppendivision,91,Львов,1,1914-08-06,,0.15,A,
+AUS,3-я армия,XIV,эрцгерцог Joseph Ferdinand,44. Landwehr-Infanterietruppendivision,Landwehr-Honved-Division,91,Львов,1,1914-08-06,,0.15,A,
+AUS,3-я армия,Армейские части,Nikić,41. Honvéd-Infanteriedivision,Landwehr-Honved-Division,91,Львов,1,1914-08-06,,0.15,A,
+AUS,3-я армия,Конница,,2. Kavallerietruppendivision,Kavallerietruppendivision,91,Львов,1,1914-08-06,,0.15,A,"Ziegler, Zaremba, Nagy"
+AUS,3-я армия,Конница,,4. Kavallerietruppendivision,Kavallerietruppendivision,91,Львов,1,1914-08-06,,0.15,A,"Ziegler, Zaremba, Nagy"
+AUS,3-я армия,Конница,,11. Honvéd-Kavalleriedivision,Kavallerietruppendivision,91,Львов,1,1914-08-06,,0.15,A,"Ziegler, Zaremba, Nagy"
+AUS,3-я армия,Ландштурм,,Ландштурменная бригада А 3-й армии,Landsturm-Brigade,91,Львов,1,1914-08-06,,0,C,Источник даёт только число: 4 бригады. Номера не найдены
+AUS,3-я армия,Ландштурм,,Ландштурменная бригада Б 3-й армии,Landsturm-Brigade,91,Львов,1,1914-08-06,,0,C,Источник даёт только число: 4 бригады. Номера не найдены
+AUS,3-я армия,Ландштурм,,Ландштурменная бригада В 3-й армии,Landsturm-Brigade,91,Львов,1,1914-08-06,,0,C,Источник даёт только число: 4 бригады. Номера не найдены
+AUS,3-я армия,Ландштурм,,Ландштурменная бригада Г 3-й армии,Landsturm-Brigade,91,Львов,1,1914-08-06,,0,C,Источник даёт только число: 4 бригады. Номера не найдены
+AUS,Группа Кёвесса,III,Colerus von Geldern,6. Infanterietruppendivision,Infanterietruppendivision,89,Станислав,1,1914-08-06,,0.15,A,22 августа передан 3-й армии
+AUS,Группа Кёвесса,III,Colerus von Geldern,28. Infanterietruppendivision,Infanterietruppendivision,89,Станислав,1,1914-08-06,,0.15,A,22 августа передан 3-й армии
+AUS,Группа Кёвесса,III,Colerus von Geldern,22. Landwehr-Infanterietruppendivision,Landwehr-Honved-Division,89,Станислав,1,1914-08-06,,0.15,A,
+AUS,Группа Кёвесса,XII,Kövess,16. Infanterietruppendivision,Infanterietruppendivision,89,Станислав,1,1914-08-06,,0.15,A,
+AUS,Группа Кёвесса,XII,Kövess,35. Infanterietruppendivision,Infanterietruppendivision,89,Станислав,1,1914-08-06,,0.15,A,
+AUS,Группа Кёвесса,XII,Kövess,38. Honvéd-Infanteriedivision,Landwehr-Honved-Division,89,Станислав,1,1914-08-06,,0.15,A,
+AUS,Группа Кёвесса,Отдельные,Pokorny,11. Infanterietruppendivision,Infanterietruppendivision,89,Станислав,1,1914-08-06,,0.15,A,
+AUS,Группа Кёвесса,Отдельные,Schmidt von Georgenegg,43. Landwehr-Infanterietruppendivision,Landwehr-Honved-Division,89,Станислав,1,1914-08-06,,0.15,A,
+AUS,Группа Кёвесса,Отдельные,Csanády,20. Honvéd-Infanteriedivision,Landwehr-Honved-Division,89,Станислав,1,1914-08-06,,0.15,A,
+AUS,Группа Кёвесса,Конница,,1. Kavallerietruppendivision,Kavallerietruppendivision,89,Станислав,1,1914-08-06,,0.15,A,"Peteani, Lehmann, Froreich"
+AUS,Группа Кёвесса,Конница,,8. Kavallerietruppendivision,Kavallerietruppendivision,89,Станислав,1,1914-08-06,,0.15,A,"Peteani, Lehmann, Froreich"
+AUS,Группа Кёвесса,Конница,,5. Honvéd-Kavalleriedivision,Kavallerietruppendivision,89,Станислав,1,1914-08-06,,0.15,A,"Peteani, Lehmann, Froreich"
+AUS,2-я армия,IV,Tersztyánszky,31. Infanterietruppendivision,Infanterietruppendivision,45,Воеводина,1,1914-08-06,89,0.15,A,Уходит на восток около 30 августа
+AUS,2-я армия,IV,Tersztyánszky,32. Infanterietruppendivision,Infanterietruppendivision,45,Воеводина,1,1914-08-06,89,0.15,A,Уходит на восток около 30 августа
+AUS,2-я армия,VII,Meixner O.,17. Infanterietruppendivision,Infanterietruppendivision,764,Западный Банат,1,1914-08-06,89,0.15,A,Уходит на восток около 24 августа
+AUS,2-я армия,VII,Meixner O.,34. Infanterietruppendivision,Infanterietruppendivision,764,Западный Банат,1,1914-08-06,89,0.15,A,Уходит на восток около 24 августа

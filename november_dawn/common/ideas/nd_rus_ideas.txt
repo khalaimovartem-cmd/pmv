@@ -1,0 +1,550 @@
+ideas = {
+	country = {
+		ND_RUS_autocracy = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.10
+				stability_factor = 0.05
+				drift_defence_factor = 0.20
+			}
+		}
+		ND_RUS_slow_mobilization = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = -0.10
+				planning_speed = -0.15
+			}
+		}
+		ND_RUS_shell_hunger_1 = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = -0.05
+				army_artillery_attack_factor = -0.10
+			}
+		}
+		ND_RUS_shell_hunger_2 = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = -0.10
+				army_artillery_attack_factor = -0.20
+			}
+		}
+		ND_RUS_shell_hunger_3 = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = -0.18
+				army_artillery_attack_factor = -0.35
+			}
+		}
+		ND_RUS_rail_crisis_1 = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				supply_factor = -0.05
+				production_speed_buildings_factor = -0.05
+			}
+		}
+		ND_RUS_rail_crisis_2 = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				supply_factor = -0.12
+				production_speed_buildings_factor = -0.10
+			}
+		}
+		ND_RUS_food_crisis = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_weekly = -0.002
+				war_support_weekly = -0.002
+				consumer_goods_factor = 0.05
+			}
+		}
+		ND_RUS_dual_power = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.25
+				stability_factor = -0.15
+			}
+		}
+		ND_RUS_army_decay_1 = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -0.10
+				army_morale_factor = -0.10
+				army_attack_factor = -0.05
+			}
+		}
+		ND_RUS_army_decay_2 = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -0.25
+				army_morale_factor = -0.25
+				army_attack_factor = -0.15
+			}
+		}
+		ND_RUS_shell_council = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+			}
+		}
+		ND_RUS_constitutional_monarchy = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.05
+				stability_factor = 0.05
+			}
+		}
+		ND_RUS_democratic_republic = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.15
+				war_support_factor = 0.05
+			}
+		}
+		ND_RUS_june_failure = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -0.15
+			}
+		}
+		ND_RUS_turkestan_revolt = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.05
+				conscription_factor = -0.03
+			}
+		}
+		ND_RUS_armistice = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.10
+			}
+		}
+		ND_GER_armistice = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SOV attack_bonus_against = -0.25 }
+		}
+		ND_RUS_save_paris_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.20
+			}
+			targeted_modifier = { tag = GER attack_bonus_against = 0.10 }
+		}
+		ND_RUS_galicia_first_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.20
+			}
+			targeted_modifier = { tag = AUS attack_bonus_against = 0.10 }
+		}
+		ND_RUS_caucasus_front_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = TUR attack_bonus_against = 0.10 }
+		}
+		ND_RUS_warsaw_ivangorod_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.10
+			}
+		}
+		ND_RUS_carpathian_battle_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				attrition = 0.10
+			}
+			targeted_modifier = { tag = AUS attack_bonus_against = 0.15 }
+		}
+		ND_RUS_strategic_defence_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.10
+				max_dig_in_factor = 0.15
+				army_attack_factor = -0.10
+			}
+		}
+		ND_RUS_erzurum_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				winter_attrition_factor = -0.25
+			}
+			targeted_modifier = { tag = TUR attack_bonus_against = 0.15 }
+		}
+		ND_RUS_great_retreat_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 0.10
+				army_org_factor = 0.05
+				army_attack_factor = -0.10
+			}
+		}
+		ND_RUS_hold_fortresses_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.15
+				army_speed_factor = -0.10
+			}
+		}
+		ND_RUS_tsar_stavka_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.05
+				political_power_factor = -0.10
+			}
+		}
+		ND_RUS_grand_duke_stavka_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.05
+				planning_speed = 0.10
+			}
+		}
+		ND_RUS_rebuild_army_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				training_time_army_factor = -0.15
+				army_org_factor = 0.05
+			}
+		}
+		ND_RUS_brusilov_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				breakthrough_factor = 0.10
+				planning_speed = 0.25
+			}
+			targeted_modifier = { tag = AUS attack_bonus_against = 0.20 }
+		}
+		ND_RUS_western_front_strike_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				attrition = 0.10
+			}
+			targeted_modifier = { tag = GER attack_bonus_against = 0.15 }
+		}
+		ND_RUS_romanian_front_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.05
+			}
+		}
+		ND_RUS_campaign_1917_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.10
+				max_planning = 0.10
+			}
+		}
+		ND_RUS_state_arsenals_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_factory_max_efficiency_factor = 0.05
+				political_power_factor = -0.05
+			}
+		}
+		ND_RUS_private_industry_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				democratic_drift = 0.02
+			}
+		}
+		ND_RUS_rail_order_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_rail_way_factor = 0.15
+			}
+		}
+		ND_RUS_zemgor_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				attrition = -0.05
+				supply_consumption_factor = -0.05
+				democratic_drift = 0.02
+			}
+		}
+		ND_RUS_heavy_artillery_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_artillery_attack_factor = 0.05
+			}
+		}
+		ND_RUS_grain_levy_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.03
+			}
+		}
+		ND_RUS_free_grain_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.03
+			}
+		}
+		ND_RUS_prohibition_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				consumer_goods_factor = 0.03
+			}
+		}
+		ND_RUS_keep_vodka_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.03
+				stability_factor = -0.03
+			}
+		}
+		ND_RUS_national_units_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.03
+			}
+		}
+		ND_RUS_ministry_of_trust_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.10
+			}
+		}
+		ND_RUS_land_for_soldiers_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.05
+			}
+		}
+		ND_RUS_okhrana_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				drift_defence_factor = 0.15
+			}
+		}
+		ND_RUS_order_no1_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -0.10
+			}
+		}
+		ND_RUS_democratic_peace_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.05
+			}
+		}
+		ND_RUS_june_offensive_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.15
+			}
+		}
+		ND_RUS_hold_the_front_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.10
+				army_attack_factor = -0.15
+			}
+		}
+		ND_RUS_militarized_rear_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.10
+				stability_factor = -0.05
+				supply_factor = 0.05
+			}
+		}
+		ND_RUS_last_offensive_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.10
+				planning_speed = 0.20
+			}
+		}
+		ND_RUS_decree_on_land_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.05
+			}
+		}
+		ND_RUS_revolutionary_war_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.15
+				army_org_factor = -0.10
+			}
+		}
+		ND_RUS_red_army_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.10
+				training_time_army_factor = -0.10
+			}
+		}
+	}
+}

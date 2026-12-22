@@ -1,0 +1,19 @@
+nd_manifest_entente = {
+	name = ND_MANIFEST_ENTENTE
+	description = ND_MANIFEST_ENTENTE_DESC
+	is_manifest = yes
+	ratio_progress = {
+		total_amount = 10
+		completed_amount = 5
+	}
+}
+
+nd_manifest_central_powers = {
+	name = ND_MANIFEST_CENTRAL_POWERS
+	description = ND_MANIFEST_CENTRAL_POWERS_DESC
+	is_manifest = yes
+	ratio_progress = {
+		total_amount = 10
+		completed_amount = 5
+	}
+}

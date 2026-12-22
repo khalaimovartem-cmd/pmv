@@ -1,0 +1,11 @@
+# Picks the setup by start date. Every new scenario gets its own branch here.
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { has_start_date < 1914.12.31 }
+				nd_setup_1914 = yes
+			}
+		}
+	}
+}

@@ -1,0 +1,76 @@
+﻿id,x,y,cost,days,prerequisite_and_groups,mutually_exclusive,start_condition,tension,army_trust,historical_ai
+ND_RUS_general_mobilization,4,0,2,14,,,,0,0,1
+ND_RUS_save_paris,2,1,3,21,(ND_RUS_general_mobilization),ND_RUS_galicia_first,,0,-5,0
+ND_RUS_galicia_first,4,1,3,21,(ND_RUS_general_mobilization),ND_RUS_save_paris,,0,5,1
+ND_RUS_caucasus_front,8,1,5,35,(ND_RUS_general_mobilization),,,0,0,1
+ND_RUS_warsaw_ivangorod,3,2,5,35,(ND_RUS_save_paris OR ND_RUS_galicia_first),,,0,0,1
+ND_RUS_carpathian_battle,2,3,5,35,(ND_RUS_warsaw_ivangorod),ND_RUS_strategic_defence,date from 1915.1.1,3,-10,1
+ND_RUS_strategic_defence,4,3,5,35,(ND_RUS_warsaw_ivangorod),ND_RUS_carpathian_battle,date from 1915.1.1,0,5,0
+ND_RUS_straits,7,2,5,35,(ND_RUS_caucasus_front),,,-3,0,1
+ND_RUS_erzurum,9,2,5,35,(ND_RUS_caucasus_front),,date from 1915.10.1,-3,5,0
+ND_RUS_great_retreat,2,4,5,35,(ND_RUS_carpathian_battle OR ND_RUS_strategic_defence),ND_RUS_hold_fortresses,date from 1915.5.1,5,5,1
+ND_RUS_hold_fortresses,4,4,5,35,(ND_RUS_carpathian_battle OR ND_RUS_strategic_defence),ND_RUS_great_retreat,date from 1915.5.1,0,-15,0
+ND_RUS_tsar_stavka,2,5,3,21,(ND_RUS_great_retreat OR ND_RUS_hold_fortresses),ND_RUS_grand_duke_stavka,date from 1915.8.1,8,5,1
+ND_RUS_grand_duke_stavka,4,5,3,21,(ND_RUS_great_retreat OR ND_RUS_hold_fortresses),ND_RUS_tsar_stavka,date from 1915.8.1,0,10,0
+ND_RUS_rebuild_army,3,6,7,49,(ND_RUS_tsar_stavka OR ND_RUS_grand_duke_stavka),,,0,10,1
+ND_RUS_assault_units,6,7,5,35,(ND_RUS_rebuild_army),,,0,5,0
+ND_RUS_brusilov,2,7,5,35,(ND_RUS_rebuild_army),ND_RUS_western_front_strike,date from 1916.5.1,-5,5,1
+ND_RUS_western_front_strike,4,7,5,35,(ND_RUS_rebuild_army),ND_RUS_brusilov,date from 1916.5.1,0,-5,0
+ND_RUS_romanian_front,3,8,5,35,(ND_RUS_brusilov OR ND_RUS_western_front_strike),,,0,-5,0
+ND_RUS_campaign_1917,5,8,7,49,(ND_RUS_brusilov OR ND_RUS_western_front_strike),ND_RUS_separate_peace,date from 1917.1.1,0,10,0
+ND_RUS_war_economy,16,0,5,35,,,,0,0,1
+ND_RUS_foreign_orders,14,1,5,35,(ND_RUS_war_economy),,,0,0,1
+ND_RUS_state_arsenals,16,1,5,35,(ND_RUS_war_economy),ND_RUS_private_industry,,0,0,0
+ND_RUS_private_industry,18,1,5,35,(ND_RUS_war_economy),ND_RUS_state_arsenals,,-3,0,1
+ND_RUS_rail_order,20,1,7,49,(ND_RUS_war_economy),,,-3,0,1
+ND_RUS_aviation,12,2,5,35,(ND_RUS_foreign_orders),,,0,0,0
+ND_RUS_arkhangelsk_port,14,2,5,35,(ND_RUS_foreign_orders),,,0,0,1
+ND_RUS_special_council,17,2,7,49,(ND_RUS_state_arsenals OR ND_RUS_private_industry),,date from 1915.5.1,-5,5,1
+ND_RUS_zemgor,20,2,5,35,(ND_RUS_rail_order),,date from 1915.6.1,-3,5,1
+ND_RUS_murman_railway,14,3,10,70,(ND_RUS_arkhangelsk_port),,date from 1915.3.1,0,0,1
+ND_RUS_shell_program,16,3,7,49,(ND_RUS_special_council) AND (ND_RUS_foreign_orders),,,0,10,1
+ND_RUS_evacuate_industry,18,3,5,35,(ND_RUS_special_council),,great_retreat OR hold_fortresses completed,0,0,1
+ND_RUS_rolling_stock,21,3,7,49,(ND_RUS_rail_order) AND (ND_RUS_foreign_orders),,,-5,0,0
+ND_RUS_heavy_artillery,15,4,7,49,(ND_RUS_shell_program),,date from 1916.1.1,0,5,0
+ND_RUS_motor_plants,17,4,7,49,(ND_RUS_shell_program),,date from 1916.1.1,0,0,0
+ND_RUS_grain_levy,20,4,5,35,(ND_RUS_rolling_stock OR ND_RUS_zemgor),ND_RUS_free_grain,date from 1916.10.1,-5,0,1
+ND_RUS_free_grain,22,4,5,35,(ND_RUS_rolling_stock OR ND_RUS_zemgor),ND_RUS_grain_levy,date from 1916.10.1,-3,-5,0
+ND_RUS_sacred_union,28,0,3,21,,,,-10,5,1
+ND_RUS_prohibition,26,1,3,21,(ND_RUS_sacred_union),ND_RUS_keep_vodka,,-3,0,1
+ND_RUS_keep_vodka,28,1,3,21,(ND_RUS_sacred_union),ND_RUS_prohibition,,3,0,0
+ND_RUS_polish_appeal,31,1,5,35,(ND_RUS_sacred_union),,,0,0,0
+ND_RUS_national_units,31,2,5,35,(ND_RUS_polish_appeal),,date from 1915.6.1,0,5,0
+ND_RUS_progressive_bloc,28,3,5,35,(ND_RUS_prohibition OR ND_RUS_keep_vodka),ND_RUS_prorogue_duma,date from 1915.7.1,-8,0,0
+ND_RUS_prorogue_duma,25,3,5,35,(ND_RUS_prohibition OR ND_RUS_keep_vodka),ND_RUS_progressive_bloc,date from 1915.7.1,8,0,1
+ND_RUS_ministry_of_trust,28,4,7,49,(ND_RUS_progressive_bloc),,,-6,5,0
+ND_RUS_land_for_soldiers,30,5,7,49,(ND_RUS_ministry_of_trust),,,-6,10,0
+ND_RUS_responsible_ministry,28,5,7,49,(ND_RUS_ministry_of_trust),,date from 1916.3.1,-8,0,0
+ND_RUS_sturmer_cabinet,24,4,5,35,(ND_RUS_prorogue_duma),,date from 1916.1.1,8,0,1
+ND_RUS_okhrana,26,4,5,35,(ND_RUS_prorogue_duma),,date from 1915.10.1,-8,-5,0
+ND_RUS_turkestan_draft,22,5,5,35,(ND_RUS_sturmer_cabinet),,date from 1916.6.1,7,0,1
+ND_RUS_remove_rasputin,24,5,3,21,(ND_RUS_sturmer_cabinet),,date from 1916.11.1,-5,0,1
+ND_RUS_petrograd_garrison,26,5,5,35,(ND_RUS_okhrana),,date from 1916.8.1,-12,5,0
+ND_RUS_separate_peace,24,8,10,70,(ND_RUS_sturmer_cabinet) AND (ND_RUS_petrograd_garrison),ND_RUS_campaign_1917,date from 1916.9.1,-15,-15,0
+ND_RUS_empire_endured,27,7,5,35,(ND_RUS_responsible_ministry OR ND_RUS_petrograd_garrison),,flag nd_rus_february_averted,-15,10,0
+ND_RUS_provisional_government,38,0,3,21,,,flag nd_rus_february_happened,-10,0,1
+ND_RUS_order_no1,36,1,3,21,(ND_RUS_provisional_government),ND_RUS_restore_discipline,,-10,-15,1
+ND_RUS_restore_discipline,38,1,3,21,(ND_RUS_provisional_government),ND_RUS_order_no1,,10,5,0
+ND_RUS_war_to_victory,40,1,3,21,(ND_RUS_provisional_government),ND_RUS_democratic_peace,,12,0,1
+ND_RUS_democratic_peace,42,1,3,21,(ND_RUS_provisional_government),ND_RUS_war_to_victory,,-5,0,0
+ND_RUS_coalition_government,41,2,3,21,(ND_RUS_war_to_victory OR ND_RUS_democratic_peace),,date from 1917.5.1,-10,0,1
+ND_RUS_shock_battalions,38,2,3,21,(ND_RUS_restore_discipline),,,0,10,0
+ND_RUS_june_offensive,40,3,5,35,(ND_RUS_coalition_government),ND_RUS_hold_the_front,date from 1917.6.1,10,-15,1
+ND_RUS_hold_the_front,42,3,5,35,(ND_RUS_coalition_government),ND_RUS_june_offensive,date from 1917.6.1,-5,0,0
+ND_RUS_july_days,41,4,3,21,(ND_RUS_june_offensive OR ND_RUS_hold_the_front),,date from 1917.7.1,-10,5,1
+ND_RUS_kornilov,39,5,3,21,(ND_RUS_july_days) AND (ND_RUS_shock_battalions),ND_RUS_proclaim_republic,date from 1917.8.1,10,10,0
+ND_RUS_proclaim_republic,42,5,3,21,(ND_RUS_july_days),ND_RUS_kornilov,date from 1917.8.1,-5,0,1
+ND_RUS_militarized_rear,38,6,5,35,(ND_RUS_kornilov),,,-10,0,0
+ND_RUS_last_offensive,40,6,5,35,(ND_RUS_kornilov),,,0,5,0
+ND_RUS_land_committees,42,6,5,35,(ND_RUS_proclaim_republic),,NOT flag nd_rus_october_happened,-8,-5,1
+ND_RUS_constituent_assembly,42,7,7,49,(ND_RUS_land_committees),,date from 1917.11.8; NOT flag nd_rus_october_happened,-15,0,0
+ND_RUS_october,48,0,2,14,,,flag nd_rus_october_happened,0,0,1
+ND_RUS_decree_on_land,46,1,3,21,(ND_RUS_october),,,-15,0,1
+ND_RUS_decree_on_peace,48,1,2,14,(ND_RUS_october),,,-10,0,1
+ND_RUS_brest_peace,46,2,5,35,(ND_RUS_decree_on_peace),ND_RUS_revolutionary_war,,0,0,1
+ND_RUS_revolutionary_war,48,2,5,35,(ND_RUS_decree_on_peace),ND_RUS_brest_peace,,10,0,0
+ND_RUS_red_army,47,3,7,49,(ND_RUS_brest_peace OR ND_RUS_revolutionary_war),,,0,20,1

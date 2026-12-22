@@ -1,0 +1,29 @@
+faction_template_nd_entente = {
+	name = ND_FACTION_ENTENTE
+	icon = GFX_faction_logo_nd_entente
+	color = { 60 100 190 }
+	manifest = nd_manifest_entente
+	goals = {
+	}
+	default_rules = {
+		call_to_war_rule_independent_only
+		joining_rule_non_communist
+		faction_peace_rule_conquest_focus
+		change_leader_rule_manpower
+	}
+}
+
+faction_template_nd_central_powers = {
+	name = ND_FACTION_CENTRAL_POWERS
+	icon = GFX_faction_logo_nd_central_powers
+	color = { 110 110 110 }
+	manifest = nd_manifest_central_powers
+	goals = {
+	}
+	default_rules = {
+		call_to_war_rule_independent_only
+		joining_rule_non_communist
+		faction_peace_rule_conquest_focus
+		change_leader_rule_manpower
+	}
+}

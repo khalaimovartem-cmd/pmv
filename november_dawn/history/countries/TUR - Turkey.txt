@@ -1,0 +1,42 @@
+# November Dawn. Replaces the vanilla file with the same name.
+# Undated part = 1914. For later scenarios add blocks such as 1916.6.1 = { ... };
+# a dated block runs only when the start date is later than its date.
+
+capital = 797
+oob = "ND_TUR_1914"
+
+set_research_slots = 2
+set_stability = 0.4
+set_war_support = 0.5
+
+set_technology = {
+	infantry_weapons = 1
+	tech_support = 1
+	tech_engineers = 1
+	gw_artillery = 1
+	basic_train = 1
+}
+
+add_ideas = { limited_conscription partial_economic_mobilisation }
+
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 6000 producer = TUR }
+add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 150 producer = TUR }
+
+recruit_character = ND_mehmed_v
+recruit_character = ND_enver
+recruit_character = ND_liman
+
+set_popularities = {
+	democratic = 15
+	fascism = 0
+	communism = 0
+	neutrality = 85
+}
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1914.4.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_cosmetic_tag = ND_OTTOMAN_EMPIRE
