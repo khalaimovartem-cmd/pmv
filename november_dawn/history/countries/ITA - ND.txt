@@ -1,5 +1,0 @@
-capital = 13
-set_politics = { ruling_party = neutrality elections_allowed = no }
-set_popularities = { neutrality = 100 }
-set_stability = 0.6
-set_war_support = 0.4

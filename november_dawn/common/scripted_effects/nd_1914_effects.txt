@@ -45,8 +45,16 @@ nd_1914_focus_trees = {
 	SOV = { load_focus_tree = nd_rus_focus_tree }
 	GER = { load_focus_tree = generic_focus }
 	AUS = { load_focus_tree = generic_focus }
-	TUR = { load_focus_tree = generic_focus }
 	ROM = { load_focus_tree = generic_focus }
+	SER = { load_focus_tree = generic_focus }
+	MNT = { load_focus_tree = generic_focus }
+	BUL = { load_focus_tree = generic_focus }
+	SWE = { load_focus_tree = generic_focus }
+	DEN = { load_focus_tree = generic_focus }
+	ITA = { load_focus_tree = generic_focus }
+	ALB = { load_focus_tree = generic_focus }
+	NOR = { load_focus_tree = generic_focus }
+	TUR = { load_focus_tree = generic_focus }
 }
 
 nd_1914_factions = {

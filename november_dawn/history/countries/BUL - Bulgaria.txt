@@ -1,0 +1,43 @@
+# November Dawn. Replaces the vanilla file with the same name.
+# Undated part = 1914. For later scenarios add blocks such as 1916.6.1 = { ... };
+# a dated block runs only when the start date is later than its date.
+
+capital = 7
+oob = "ND_BUL_1914"
+
+set_research_slots = 2
+set_stability = 0.5
+set_war_support = 0.5
+
+set_technology = {
+	infantry_weapons = 1
+	tech_support = 1
+	tech_engineers = 1
+	gw_artillery = 1
+	basic_train = 1
+}
+
+add_ideas = { limited_conscription }
+
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 6000 producer = BUL }
+add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 120 producer = BUL }
+
+recruit_character = ND_ferdinand_i
+recruit_character = ND_zhekov
+recruit_character = ND_boyadzhiev
+recruit_character = ND_todorov
+
+set_popularities = {
+	democratic = 30
+	fascism = 0
+	communism = 10
+	neutrality = 60
+}
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1914.3.8"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_cosmetic_tag = ND_BUL_KINGDOM

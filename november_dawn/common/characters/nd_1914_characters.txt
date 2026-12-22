@@ -330,4 +330,118 @@ characters = {
 			legacy_id = -1
 		}
 	}
+	ND_vittorio_emanuele_iii = {
+		name = ND_vittorio_emanuele_iii
+		portraits = {
+			civilian = { large = GFX_nd_portrait_placeholder }
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_cadorna = {
+		name = ND_cadorna
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		field_marshal = {
+			traits = { }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_aosta = {
+		name = ND_aosta
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_frugoni = {
+		name = ND_frugoni
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_ferdinand_i = {
+		name = ND_ferdinand_i
+		portraits = {
+			civilian = { large = GFX_nd_portrait_placeholder }
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_zhekov = {
+		name = ND_zhekov
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		field_marshal = {
+			traits = { }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_boyadzhiev = {
+		name = ND_boyadzhiev
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_todorov = {
+		name = ND_todorov
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
 }

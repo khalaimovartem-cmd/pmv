@@ -6,6 +6,7 @@ nd_1914_units = {
 	nd_1914_units_east = yes
 	nd_1914_units_other_fronts = yes
 	nd_1914_schedule = yes
+	nd_1914_neutrals_schedule = yes
 }
 
 nd_1914_units_east = {
@@ -617,7 +618,7 @@ nd_1914_units_east = {
 	}
 }
 
-# ESTIMATES by the author of the skeleton: Serbia, Montenegro, Romania and Austrian Balkan forces.
+# ESTIMATES by the author of the skeleton: Serbia, Montenegro, Romania, Italy, Bulgaria and Austrian Balkan forces.
 nd_1914_units_other_fronts = {
 	192 = {
 		create_unit = { division = "division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 16 }
@@ -653,6 +654,32 @@ nd_1914_units_other_fronts = {
 	}
 	6 = {
 		create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = MNT count = 12 }
+	}
+	13 = {
+		create_unit = { division = "division_template = \"Reggimento di Fanteria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA count = 8 }
+		create_unit = { division = "division_template = \"Brigata di Cavalleria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA count = 2 }
+	}
+	217 = {
+		create_unit = { division = "division_template = \"Reggimento di Fanteria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA count = 12 }
+	}
+	216 = {
+		create_unit = { division = "division_template = \"Reggimento di Fanteria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA count = 4 }
+	}
+	7 = {
+		create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL count = 8 }
+		create_unit = { division = "division_template = \"Konna Brigada\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL count = 1 }
+	}
+	205 = {
+		create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL count = 2 }
+	}
+	203 = {
+		create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL count = 4 }
+	}
+	204 = {
+		create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL count = 4 }
+	}
+	202 = {
+		create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL count = 2 }
 	}
 }
 
@@ -1201,6 +1228,148 @@ nd_1914_reinforcements_5 = {
 			create_unit = { division = "name = \"206-й пехотный полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 1 }
 			create_unit = { division = "name = \"207-й пехотный полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 1 }
 			create_unit = { division = "name = \"208-й пехотный полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 1 }
+		}
+	}
+}
+
+# Entry of Italy and Bulgaria, see tools/neutrals.py
+nd_1914_neutrals_schedule = {
+	ITA = { country_event = { id = nd_1914.6 days = 268 } } # 1915-05-01 Italian mobilisation
+	ITA = { country_event = { id = nd_1914.4 days = 290 } } # 1915-05-23 Italy chooses
+	BUL = { country_event = { id = nd_1914.7 days = 418 } } # 1915-09-28 Bulgarian mobilisation completed
+	BUL = { country_event = { id = nd_1914.5 days = 434 } } # 1915-10-14 Bulgaria chooses
+}
+
+nd_1914_mobilise_italy = {
+	if = {
+		limit = { 13 = { is_owned_by = ITA is_controlled_by = ITA } }
+		13 = {
+			create_unit = { division = "division_template = \"Reggimento di Fanteria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA count = 16 }
+			create_unit = { division = "division_template = \"Brigata di Cavalleria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA count = 4 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "division_template = \"Reggimento di Fanteria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA count = 16 }
+			create_unit = { division = "division_template = \"Brigata di Cavalleria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA count = 4 }
+		}
+	}
+	if = {
+		limit = { 217 = { is_owned_by = ITA is_controlled_by = ITA } }
+		217 = {
+			create_unit = { division = "division_template = \"Reggimento di Fanteria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA count = 32 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "division_template = \"Reggimento di Fanteria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA count = 32 }
+		}
+	}
+}
+
+nd_1914_mobilise_bulgaria = {
+	if = {
+		limit = { 7 = { is_owned_by = BUL is_controlled_by = BUL } }
+		7 = {
+			create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL count = 22 }
+			create_unit = { division = "division_template = \"Konna Brigada\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL count = 22 }
+			create_unit = { division = "division_template = \"Konna Brigada\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL count = 1 }
+		}
+	}
+	if = {
+		limit = { 205 = { is_owned_by = BUL is_controlled_by = BUL } }
+		205 = {
+			create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL count = 4 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL count = 4 }
+		}
+	}
+	if = {
+		limit = { 203 = { is_owned_by = BUL is_controlled_by = BUL } }
+		203 = {
+			create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL count = 8 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL count = 8 }
+		}
+	}
+	if = {
+		limit = { 204 = { is_owned_by = BUL is_controlled_by = BUL } }
+		204 = {
+			create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL count = 4 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL count = 4 }
+		}
+	}
+	if = {
+		limit = { 201 = { is_owned_by = BUL is_controlled_by = BUL } }
+		201 = {
+			create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL count = 4 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL count = 4 }
+		}
+	}
+	if = {
+		limit = { 202 = { is_owned_by = BUL is_controlled_by = BUL } }
+		202 = {
+			create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL count = 2 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL count = 2 }
+		}
+	}
+}
+
+nd_1914_austrian_frontier_guard = {
+	if = {
+		limit = { 187 = { is_owned_by = AUS is_controlled_by = AUS } }
+		187 = {
+			create_unit = { division = "division_template = \"Landsturm-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = AUS count = 6 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "division_template = \"Landsturm-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = AUS count = 6 }
+		}
+	}
+	if = {
+		limit = { 186 = { is_owned_by = AUS is_controlled_by = AUS } }
+		186 = {
+			create_unit = { division = "division_template = \"Landsturm-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = AUS count = 4 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "division_template = \"Landsturm-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = AUS count = 4 }
+		}
+	}
+	if = {
+		limit = { 185 = { is_owned_by = AUS is_controlled_by = AUS } }
+		185 = {
+			create_unit = { division = "division_template = \"Landsturm-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = AUS count = 2 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "division_template = \"Landsturm-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = AUS count = 2 }
 		}
 	}
 }
