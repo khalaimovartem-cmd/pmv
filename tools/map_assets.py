@@ -1,15 +1,36 @@
 """Indexed bitmaps and colour maps for the 1914 theatre."""
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
 from scipy import ndimage as ndi
 
-from geography import degrees, layer
-from map_grid import WIDTH, HEIGHT, SIZE, LAKE, noise
+from geography import WIDTH, HEIGHT, degrees, layer
+from map_grid import SIZE, LAKE, noise
 
-TERRAIN = {0: 'plains', 1: 'forest', 6: 'mountain', 9: 'marsh', 13: 'urban',
-           14: 'lakes', 15: 'ocean', 17: 'hills'}
-PALETTE = {0: '9fbf60', 1: '236d38', 6: '906642', 9: '59a6b0', 13: 'ffe658',
-           14: '518dc6', 15: '193f74', 17: 'b6a36f'}
+# Graphical terrain. Several textures share one combat terrain: 4 is open
+# woodland, 5 farmland, 2 and 17 hills, 6, 10 and 16 bare, wooded and snowy mountains.
+TERRAIN = {0: 'plains', 1: 'forest', 2: 'hills', 4: 'forest', 5: 'plains',
+           6: 'mountain', 9: 'marsh', 10: 'mountain', 13: 'urban', 14: 'lakes',
+           15: 'ocean', 16: 'mountain', 17: 'hills'}
+PALETTE = {0: '9fbf60', 1: '236d38', 2: '8f9a4c', 4: '5a9a4a', 5: 'cdbf62',
+           6: '906642', 9: '59a6b0', 10: '6b5a3a', 13: 'ffe658', 14: '518dc6',
+           15: '193f74', 16: 'e8ecf0', 17: 'b6a36f'}
+GROUPS = ['plains', 'forest', 'hills', 'mountain', 'marsh', 'urban', 'lakes', 'ocean']
+# Historic wetlands: centre, half-axes in degrees, strength. These only say how
+# wet a region was before drainage; relief and rivers decide where the bog lies.
+WETLANDS = [
+    (25.3, 51.95, 1.7, .55, 1.0), (27.6, 52.05, 2.0, .6, 1.0),  # Pripyat basin
+    (25.6, 51.35, 1.2, .45, .8), (29.6, 52.1, 1.1, .45, .7),    # Stokhod, Styr, Mozyr
+    (22.7, 53.55, .55, .28, 1.0), (22.5, 53.1, .8, .2, .8),     # Biebrza, Narew
+    (23.7, 56.8, .5, .16, .9), (26.7, 56.8, .6, .25, .8),       # Tirelis, Lubana
+    (24.6, 58.5, .8, .35, .6), (27.4, 59.1, .8, .25, .6),       # Estonia
+    (31.4, 58.3, .6, .4, .8), (32.4, 59.9, 1.1, .3, .7),        # Ilmen, Ladoga
+    (28.6, 57.2, .7, .4, .5), (30.6, 58.9, .8, .4, .5),         # Pskov, Luga
+    (37.5, 58.6, .9, .5, .7), (26.0, 53.1, 1.2, .3, .5),        # Mologa, Shchara
+    (29.3, 53.6, .7, .7, .5), (26.8, 54.9, .4, .2, .6),         # Berezina, Naroch
+    (29.2, 45.2, .55, .25, 1.0), (21.6, 54.95, .5, .2, .5),     # Danube delta, Nemunas
+    (20.2, 47.6, .7, .8, .35), (32.2, 51.3, .8, .4, .4),        # Tisza, Desna
+    (34.0, 45.95, .5, .15, .4), (31.0, 51.5, .5, .4, .4),       # Syvash, lower Desna
+]
 RIVER = {0: '00ff00', 1: 'ff0000', 2: 'fffc00', 3: '00e1ff', 4: '00c8ff',
          5: '0096ff', 6: '0064ff', 7: '0000ff', 8: '0000e1', 9: '0000c8',
          10: '000096', 11: '000064', 12: '005500', 13: '007d00', 14: '009e00',
@@ -27,69 +48,174 @@ def indexed(path, data, palette):
         file.write(bytes(8))
 
 
-def textures(path, grid, country, towns, rivers):
+def smooth(data, sigma):
+    return ndi.gaussian_filter(data, sigma, truncate=3)
+
+
+def wetlands(cover, altitude, relief, rivers, lon, lat, texture):
+    """Flat ground barely above the local streams, in regions that were wet."""
+    region = np.zeros(SIZE, 'f')
+    for x, y, a, b, strength in WETLANDS:
+        d = ((lon-x)/a)**2 + ((lat-y)/b)**2
+        np.maximum(region, strength*np.exp(-.5*d), out=region)
+    base = smooth(ndi.minimum_filter(altitude, 41), 12)
+    low = np.clip(1 - (smooth(altitude, 2)-base) / 20, 0, 1)
+    flat = np.clip(1 - relief / 48, 0, 1)
+    stream = ndi.distance_transform_edt(rivers >= 254)
+    near = np.exp(-stream / 16).astype('f')
+    # Mapped modern wetland counts everywhere; drained land needs the prior.
+    present = smooth(cover[..., 2], 2.5)
+    score = region * low * flat * (.7 + .6*near) + 1.5*present*flat + .16*texture
+    return (score > .39) & (altitude < 320) & (relief < 45)
+
+
+def settlements(towns, places, water):
+    """Built-up ground: a ragged patch around every town and city quarter."""
+    rng = np.random.default_rng(19)
+    ragged = noise(rng, 3)
+    urban = np.zeros(SIZE, bool)
+    glow = np.zeros(SIZE, 'f')
+    spots = [(c.x, c.y, 1.6 + c.vp**.5*.62) for c in towns.values()]
+    spots += [(p.x, p.y, 4.6 if p.city else 1.7) for p in places]
+    for x, y, radius in spots:
+        r = int(radius*2+4)
+        rows, cols = slice(max(0, y-r), y+r+1), slice(max(0, x-r), x+r+1)
+        yy, xx = np.mgrid[rows, cols]
+        yy, xx = np.minimum(yy, HEIGHT-1), np.minimum(xx, WIDTH-1)
+        distance = np.hypot(yy-y, xx-x)
+        window = urban[rows, cols]
+        inside = distance[:window.shape[0], :window.shape[1]]
+        window |= inside < radius + ragged[rows, cols]*.9
+        halo = glow[rows, cols]
+        np.maximum(halo, np.exp(-(inside/radius)**2), out=halo)
+    return urban & ~water, glow * ~water
+
+
+def colour_map(terrain, cover, h, water, distance, rivers, texture, urban):
+    """Ground colour with land use, field pattern, relief shading and shores."""
+    colors = np.zeros((18, 3), 'f')
+    for index, rgb in {0: (134, 142, 84), 1: (52, 84, 50), 2: (122, 126, 78),
+                       4: (84, 110, 62), 5: (148, 145, 90), 6: (142, 132, 116),
+                       9: (74, 104, 86), 10: (76, 92, 66), 13: (128, 112, 96),
+                       14: (72, 108, 122), 15: (72, 108, 122), 16: (226, 230, 234),
+                       17: (134, 128, 84)}.items():
+        colors[index] = rgb
+    tint = colors[terrain]
+    # Blend classes by the real cover shares so that edges are not cut-outs.
+    tint = np.stack([smooth(tint[..., k], 1.4) for k in range(3)], axis=2)
+    trees, crops = smooth(cover[..., 0], 1)[..., None], smooth(cover[..., 1], 1)[..., None]
+    open_land = np.isin(terrain, (0, 2, 5, 17))[..., None]
+    tint += open_land * (trees*np.float32([-34, -18, -20]) + crops*np.float32([8, 3, -2]))
+    # Strip fields: patches a few pixels wide, each with its own shade.
+    rng = np.random.default_rng(7)
+    patch = rng.normal(size=(HEIGHT//4+1, WIDTH//6+1)).astype('f')
+    patch = patch.repeat(4, 0).repeat(6, 1)[:HEIGHT, :WIDTH]
+    tint += (open_land*crops) * patch[..., None] * np.float32([10, 9, 4])
+    tint += texture[..., None] * 6
+    # Green valleys along the rivers.
+    valley = np.exp(-ndi.distance_transform_edt(rivers >= 254)/5).astype('f')[..., None]
+    tint += valley * open_land * np.float32([-22, 2, -10])
+    # Light from the north-west, on a slightly smoothed relief.
+    dy, dx = np.gradient(smooth(h, 1.1))
+    shade = np.clip((dx+dy) * 9, -34, 38)
+    tint += shade[..., None] * ~water[..., None]
+    shore = np.exp(-ndi.distance_transform_edt(~water)/1.8).astype('f')[..., None]
+    tint += shore * ~water[..., None] * np.float32([26, 22, 8])
+    tint[water] = colors[15]
+    return np.clip(tint, 0, 255).astype('uint8')
+
+
+def textures(path, grid, country, towns, places, rivers):
     rng = np.random.default_rng(1914)
-    altitude = layer('elevation.png', 0, Image.Resampling.BILINEAR).astype('f')
     owner = country[grid]
     water = (owner == 0) | (owner == LAKE)
+    altitude = layer('elevation.png', 0, Image.Resampling.BILINEAR).astype('f') / 10
     altitude[water] = 0
-    y, x = degrees()
-    h = np.clip(98 + altitude**.79 * .224, 98, 244)
+    cover = layer('cover.png', 0).astype('f') / 255
+    lat, lon = (axis.astype('f') for axis in degrees())
+    texture = noise(rng, 23)*.5 + noise(rng, 7)*.4
+
+    # Sharpen ridges and valleys: at this scale the true relief looks flat.
+    detail = altitude - smooth(altitude, 9)
+    h = 98 + altitude**.8 * .215 + np.clip(detail*.05, -7, 16)
+    h -= 1.2 * smooth((rivers < 254).astype('f'), .8)
+    h = np.clip(h, 97, 244)
     distance = ndi.distance_transform_cdt(water)
-    h[water] = np.maximum(52, 94-distance[water]*1.6)
+    h[water] = np.maximum(52, 94-distance[water]*2.1)
     heights = h.round().astype('uint8')
     Image.fromarray(heights).save(path / 'heightmap.bmp')
-    dy, dx = np.gradient(ndi.gaussian_filter(h, 1.6)[::2, ::2] / 6)
+    dy, dx = np.gradient(smooth(h, 1.1)[::2, ::2] / 4.4)
     normal = np.stack([-dx, dy, np.ones_like(dx)], axis=2)
     normal /= np.linalg.norm(normal, axis=2, keepdims=True)
     Image.fromarray((127.5 + 127.5*normal).round().astype('uint8')).save(path / 'world_normal.bmp')
 
-    urban = Image.new('L', (WIDTH, HEIGHT))
-    draw = ImageDraw.Draw(urban)
-    for city in towns.values():
-        radius = round(2 + city.vp**.7)
-        draw.ellipse((city.x-radius, city.y-radius, city.x+radius, city.y+radius), 1)
-    urban = np.asarray(urban).astype(bool) & ~water
-    # Forest and wetland cover is a regional approximation, not a land survey.
-    vegetation = noise(rng, 88)*.54 + noise(rng, 23)*.55 + noise(rng, 6)*.32
-    polesia = ((x-27.5)/4.3)**2 + ((y-52.04)/.76)**2 < 1
-    bogs = polesia | (((x-26.8)/1.9)**2 + ((y-56.9)/.42)**2 < 1)
-    forest = vegetation + np.clip((y-53)*.09, -.38, .72) + .25*polesia > .38
-    terrain = np.zeros(SIZE, 'uint8')
-    terrain[forest] = 1
-    terrain[bogs & (vegetation < .14) & (altitude < 185)] = 9
-    relief = ndi.maximum_filter(altitude, 19) - ndi.minimum_filter(altitude, 19)
-    terrain[(altitude > 385) | (relief > 230)] = 17
-    terrain[(altitude > 840) | (relief > 560)] = 6
+    relief = ndi.maximum_filter(altitude, 15) - ndi.minimum_filter(altitude, 15)
+    relief = smooth(relief, 3)
+    urban, glow = settlements(towns, places, water)
+    trees = smooth(cover[..., 0], 1.3) + .07*texture
+    crops = smooth(cover[..., 1], 2) + .06*texture
+    # Fields between Pskov, Smolensk and Moscow have grown over since 1914.
+    trees -= .15 * np.clip((lon-26)/4, 0, 1) * np.clip((lat-53.5)/2, 0, 1)
+    terrain = np.where(crops > .5, 5, 0).astype('uint8')
+    terrain[trees > .40] = 4
+    terrain[trees > .60] = 1
+    terrain[wetlands(cover, altitude, relief, rivers, lon, lat, texture)] = 9
+    hills = (relief > 125) | (altitude > 480)
+    terrain[hills & (trees <= .5)] = 17
+    terrain[hills & (trees <= .5) & (crops > .3)] = 2
+    mountain = (relief > 420) | ((altitude > 900) & (relief > 180))
+    terrain[mountain] = 6
+    terrain[mountain & (trees > .5)] = 10
+    terrain[altitude > 2350 + 90*texture] = 16
     terrain[urban] = 13
     terrain[owner == 0] = 15
     terrain[owner == LAKE] = 14
     indexed(path / 'terrain.bmp', terrain, PALETTE)
     indexed(path / 'cities.bmp', np.full(SIZE, 15, 'uint8'), PALETTE)
-    trees = np.where((terrain[::3, ::3][:HEIGHT//3, :WIDTH//3] == 1) & (rng.random((HEIGHT//3, WIDTH//3)) < .55),
-                     np.where(y[::3][:HEIGHT//3] > 54, 6, 5), 0).astype('uint8')
-    indexed(path / 'trees.bmp', trees, {0: 'ff0000', 5: '144736', 6: '22552d'})
+    # The game samples this layer at 75/256 of the province raster.
+    rows = (np.arange(HEIGHT*75//256) + .5) * 256/75
+    cols = (np.arange(WIDTH*75//256) + .5) * 256/75
+    at = np.ix_(rows.astype(int), cols.astype(int))
+    share, ground = trees[at], terrain[at]
+    wood = np.zeros(share.shape, 'uint8')
+    wooded = ~np.isin(ground, (13, 14, 15, 16)) & (altitude[at] < 1650)
+    chance = rng.random(share.shape)
+    wood[wooded & (share > .28) & (chance < share)] = 5
+    wood[wooded & (share > .60) & (chance < .85)] = 6
+    indexed(path / 'trees.bmp', wood, {0: 'ff0000', 5: '144736', 6: '22552d'})
     indexed(path / 'rivers.bmp', rivers, RIVER)
 
     directory = path / 'terrain'
     directory.mkdir(exist_ok=True)
-    colors = np.zeros((18, 3), 'f')
-    for index, rgb in {0:(128,137,86), 1:(69,98,63), 6:(138,129,111),
-                       9:(85,118,92), 13:(124,112,96), 14:(83,113,123),
-                       15:(83,113,123), 17:(132,130,86)}.items():
-        colors[index] = rgb
-    tint = colors[terrain[::2, ::2]] + 7*vegetation[::2, ::2, None]
-    texture = Image.fromarray(np.clip(tint, 0, 255).astype('uint8'))
-    texture.putalpha(Image.fromarray((urban[::2, ::2]*160).astype('uint8')))
-    texture.save(directory / 'colormap_rgb_cityemissivemask_a.dds')
-    depth = np.clip(distance[::2, ::2, None] / 72, 0, 1)
-    ocean = Image.fromarray(np.uint8([70,118,129] - depth * [40,51,43]))
+    tint = colour_map(terrain, cover, h, water, distance, rivers, texture, urban)
+    half = Image.fromarray(tint).resize((WIDTH//2, HEIGHT//2), Image.Resampling.BOX)
+    light = np.clip(glow[::2, ::2]*190, 0, 255).astype('uint8')
+    half.putalpha(Image.fromarray(light))
+    half.save(directory / 'colormap_rgb_cityemissivemask_a.dds')
+    # Pale shallows, a green shelf, dark open sea.
+    depth = np.clip(distance[::2, ::2].astype('f') / 58, 0, 1) ** .6
+    depth = smooth(depth, 2)
+    stops = [0, .25, .6, 1]
+    ramp = [(104, 142, 138), (70, 116, 126), (42, 82, 104), (24, 54, 82)]
+    ocean = np.stack([np.interp(depth, stops, [c[k] for c in ramp]) for k in range(3)], axis=2)
+    ocean = Image.fromarray(ocean.astype('uint8'))
     for level in range(3):
         ocean.convert('RGBA').save(directory / f'colormap_water_{level}.dds')
         ocean = ocean.resize((ocean.width//2, ocean.height//2))
-    counts = np.bincount((grid*18 + terrain).ravel(), minlength=len(country)*18)
-    types = counts.reshape(-1, 18).argmax(axis=1)
+
+    # Combat terrain: the most common group, not the most common texture.
+    group = np.array([GROUPS.index(TERRAIN.get(i, 'plains')) for i in range(18)])
+    counts = np.bincount((grid*len(GROUPS) + group[terrain]).ravel(),
+                         minlength=len(country)*len(GROUPS)).reshape(-1, len(GROUPS))
+    area = counts.sum(axis=1)
+    types = counts.argmax(axis=1)
+    dry = types < GROUPS.index('mountain')
+    types[dry & (counts[:, GROUPS.index('marsh')] > .33*area)] = GROUPS.index('marsh')
+    # A small town does not turn the countryside around it into a city.
     for city in towns.values():
         if city.vp >= 10:
-            types[grid[city.y, city.x]] = 13
-    return heights, types
+            types[grid[city.y, city.x]] = GROUPS.index('urban')
+    for place in places:
+        if place.city:
+            types[grid[place.y, place.x]] = GROUPS.index('urban')
+    return heights, np.array(GROUPS)[types]

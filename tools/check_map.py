@@ -47,10 +47,12 @@ def check(mod):
     directory = mod / 'map'
     assert WIDTH % 256 == HEIGHT % 256 == 0 and WIDTH*HEIGHT <= 13_238_272
     for name, mode, ratio in [('provinces','RGB',1), ('heightmap','L',1), ('world_normal','RGB',2),
-                              ('rivers','P',1), ('terrain','P',1), ('trees','P',3), ('cities','P',1)]:
+                              ('rivers','P',1), ('terrain','P',1), ('cities','P',1)]:
         with Image.open(directory / (name+'.bmp')) as image:
             assert image.mode == mode and image.size == (WIDTH//ratio, HEIGHT//ratio), name
             assert not image.info.get('compression', 0)
+    with Image.open(directory / 'trees.bmp') as image:
+        assert image.mode == 'P' and image.size == (WIDTH*75//256, HEIGHT*75//256)
     definitions, grid = read_grid(directory)
     all_ids = set(range(1, len(definitions)))
     land = {i for i in all_ids if definitions[i][4] == 'land'}

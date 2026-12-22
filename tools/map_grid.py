@@ -15,8 +15,10 @@ from geography import (DATA, WIDTH, HEIGHT, LEFT, RIGHT, TAGS, degrees,
 
 LAKE = TAGS.index('LAKE')
 SIZE = (HEIGHT, WIDTH)
-# Cell sizes below were chosen on a raster 3840 pixels high.
-SCALE = HEIGHT / 3840
+# Distance between the centres of city quarters, pixels.
+QUARTER = 12
+# Smallest province, pixels. City quarters and named places are exempt.
+SMALLEST = 34
 
 
 @dataclass
@@ -31,15 +33,49 @@ class City:
     core: str
 
 
+@dataclass
+class Place:
+    """A named province: a small town or fort, or a quarter of a city."""
+    name: str
+    x: int
+    y: int
+    vp: int
+    bunker: int
+    coastal: int
+    owner: str
+    city: int  # number of the city for a quarter, otherwise 0
+
+
+def table(name):
+    with (DATA / name).open(encoding='utf-8-sig') as file:
+        yield from csv.DictReader(file, delimiter=';')
+
+
+def places(towns):
+    """City quarters from their offsets, then the towns by coordinates."""
+    by_name = {city.name: city for city in towns.values()}
+    result = []
+    for row in table('quarters.csv'):
+        city = by_name[row['city']]
+        x = city.x + round(float(row['east'])*QUARTER)
+        y = city.y + round(float(row['south'])*QUARTER)
+        result.append(Place(f"{row['name']} ({city.name})", x, y, int(row['vp']),
+                            int(row['bunker']), int(row['coastal']), city.tag, city.id))
+    for row in table('places.csv'):
+        x, y = pixel(float(row['lon']), float(row['lat']))
+        result.append(Place(row['name'], x, y, int(row['vp']), int(row['bunker']),
+                            int(row['coastal']), row['owner'], 0))
+    return result
+
+
 def cities():
     result = {}
-    with (DATA / 'cities.csv').open(encoding='utf-8-sig') as file:
-        for row in csv.DictReader(file, delimiter=';'):
-            x, y = pixel(float(row['lon']), float(row['lat']))
-            city = City(int(row['id']), row['city'], x, y, row['owner'],
-                        row['region'], int(row['vp']), row['core'])
-            assert city.id == len(result) + 1
-            result[city.id] = city
+    for row in table('cities.csv'):
+        x, y = pixel(float(row['lon']), float(row['lat']))
+        city = City(int(row['id']), row['city'], x, y, row['owner'],
+                    row['region'], int(row['vp']), row['core'])
+        assert city.id == len(result) + 1
+        result[city.id] = city
     return result
 
 
@@ -91,7 +127,9 @@ def waterways(land):
                 # A red end joins a channel already drawn downstream.
                 merge = y >= 0 and occupied[y, x] and raster[y, x] == 255
                 for index, (ry, rx) in enumerate(run):
-                    raster[ry, rx] = width if index else 0
+                    # Widen downstream, from a brook to the full channel.
+                    grown = 3 + round((width-3) * min(1, 1.6*index/len(run)))
+                    raster[ry, rx] = grown if index else 0
                     occupied[ry, rx] = True
                     for dy, dx in neighbours:
                         occupied[ry+dy, rx+dx] = True
@@ -120,12 +158,13 @@ def crosses(grid):
 def clean(grid, owners, anchors):
     # Relabel after each pass so an isthmus cut by a corner fix cannot leave
     # a disconnected province. Preserve the country boundary when possible.
-    for _ in range(24):
+    rng = np.random.default_rng(6)
+    for attempt in range(24):
         grid = label(grid, background=-1, connectivity=1).astype('int32')
         sizes = np.bincount(grid.ravel())
         country = np.zeros(len(sizes), 'uint8')
         country[grid] = owners
-        small = sizes < 65*SCALE**2
+        small = sizes < SMALLEST
         small[grid[anchors]] = False
         small[0] = False
         if small.any():
@@ -157,7 +196,9 @@ def clean(grid, owners, anchors):
                 score = (country[old] == country[new], np.count_nonzero(around == new)
                          - np.count_nonzero(around == old))
                 options.append((score, row, col, new))
-            _, row, col, new = max(options)
+            # The best fix of one corner may restore its neighbour: break the cycle.
+            best = max(options) if attempt < 8 else options[rng.integers(len(options))]
+            _, row, col, new = best
             grid[row, col] = new
             owners[row, col] = country[new]
     raise ValueError('Unresolved small provinces or four-way junctions')
@@ -181,44 +222,75 @@ def margins(grid, first):
         grid[:, start:stop] = first + index*(rows+1) + cells[:, None]
 
 
-def generate(towns):
+def settle(point, owner, seeds, gap):
+    """Move a point to the nearest free pixel inside its country."""
+    radius = 26
+    col, row = max(0, point.x-radius), max(0, point.y-radius)
+    window = slice(row, point.y+radius+1), slice(col, point.x+radius+1)
+    tag = point.owner if isinstance(point, Place) else point.tag
+    inside = ndi.distance_transform_edt(owner[window] == TAGS.index(tag))
+    free = ndi.distance_transform_edt(seeds[window] == 0)
+    if (seeds[window] == 0).all():
+        free[:] = np.inf
+    allowed = (inside > 0) & (free >= gap)
+    assert allowed.any(), point
+    inside[~allowed] = 0
+    ys, xs = np.where(inside >= min(inside.max(), 2))
+    best = np.argmin((ys+row-point.y)**2 + (xs+col-point.x)**2)
+    shift = np.hypot(xs[best]+col-point.x, ys[best]+row-point.y)
+    point.x, point.y = int(xs[best]+col), int(ys[best]+row)
+    return shift
+
+
+def zone(lon, lat):
+    """Spacing of province centres: about 9 km at the front, 17 km in the rear."""
+    if (17.8 < lon < 27.2 and 48.3 <= lat < 55.6 or
+            20.8 < lon < 27.2 and 55.6 <= lat < 57.3):
+        return 'front'
+    if (16.5 < lon < 31 and 47 <= lat < 58 or 20 < lon < 30 and 43.6 < lat < 47 or
+            18.5 < lon < 23 and 43 < lat < 46 or 22 < lon < 31.5 and 58 <= lat < 60.3 or
+            36.6 < lon < 38.6 and 55.1 < lat < 56.4):
+        return 'theatre'
+    return 'rear'
+
+
+def generate(towns, spots):
     rng = np.random.default_rng(19140806)
     owner = layer('borders.png', LAKE)
     land = (owner > 0) & (owner != LAKE)
     rivers = waterways(land)
     seeds = np.zeros(SIZE, 'int32')
+    # Towns first: quarters are laid out around the settled centre.
     for city in towns.values():
         x, y = city.x, city.y
-        col, row = max(0, x-24), max(0, y-24)
-        mask = owner[row:y+25, col:x+25] == TAGS.index(city.tag)
-        inside = ndi.distance_transform_edt(mask)
-        ys, xs = np.where(inside >= min(inside.max(), 3))
-        assert inside.max() > 0, city
-        best = np.argmin((ys+row-y)**2 + (xs+col-x)**2)
-        city.x, city.y = int(xs[best]+col), int(ys[best]+row)
-        seeds[city.y, city.x] = city.id
+        settle(city, owner, seeds, 9)
+        for spot in spots:
+            if spot.city == city.id:
+                spot.x += city.x-x
+                spot.y += city.y-y
+        seeds[city.y, city.x] = 1
+    for spot in spots:
+        shift = settle(spot, owner, seeds, 8)
+        if shift > 10:
+            print(f'{spot.name} moved by {shift:.0f} px')
+        seeds[spot.y, spot.x] = 1
     anchors = seeds > 0
     # Jittered hexagonal sampling with higher density in the manoeuvre zone.
     lats, lons = (axis.ravel() for axis in degrees())
-    for size, zone in [(29, 'front'), (49, 'rear'), (119, 'sea')]:
-        step = round(size*SCALE)
+    for step, name in [(13, 'front'), (19, 'theatre'), (29, 'rear'), (86, 'sea')]:
         for row, y0 in enumerate(range(step//2, HEIGHT, round(step*.87))):
             for x0 in range(LEFT + (step//2 if row%2 else step), RIGHT, step):
                 x, y = np.array([x0, y0]) + rng.integers(-step//4, step//4+1, 2)
                 if not (LEFT <= x < RIGHT and 0 <= y < HEIGHT):
                     continue
-                lon, lat = lons[x], lats[y]
-                front = (17 < lon < 29.5 and 48 <= lat < 56.8 or
-                         20 < lon < 30 and 44 < lat < 48 or
-                         21 < lon < 28 and 56.8 <= lat < 58.8)
-                if zone != ('sea' if not land[y, x] else 'front' if front else 'rear'):
+                if name != (zone(lons[x], lats[y]) if land[y, x] else 'sea'):
                     continue
                 r = step//2
                 if not seeds[max(0, y-r):y+r, max(0, x-r):x+r].any():
                     seeds[y, x] = 1
     seeds[seeds > 0] = np.arange(1, np.count_nonzero(seeds)+1)
     cost = 4*noise(rng, 9) + 1.6*noise(rng, 3)
-    cost[(rivers < 254) & ~ndi.maximum_filter(anchors, size=17)] += 32
+    cost[(rivers < 254) & ~ndi.maximum_filter(anchors, size=7)] += 32
     grid = np.zeros(SIZE, 'int32')
     theatre = slice(LEFT, RIGHT)
     grid[:, theatre] = watershed(cost[:, theatre], seeds[:, theatre], compactness=.62)
@@ -228,7 +300,9 @@ def generate(towns):
     sea, _ = ndi.label(country[grid] == 0)
     areas = np.bincount(sea.ravel())
     # Small enclosed saltwater lagoons use the lake mechanics.
-    country[grid[areas[sea] < 30000*SCALE**2]] = LAKE
+    country[grid[areas[sea] < 16000]] = LAKE
     for city in towns.values():
         assert country[grid[city.y, city.x]] == TAGS.index(city.tag), city
+    for spot in spots:
+        assert country[grid[spot.y, spot.x]] == TAGS.index(spot.owner), spot
     return grid, country, rivers
