@@ -704,12 +704,28 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/nd/nd_trench_raids_1915.dds"
 	}
 	spriteType = {
-		name = "GFX_nd_assault_troops_1916_medium"
-		texturefile = "gfx/interface/technologies/nd/nd_assault_troops_1916.dds"
+		name = "GFX_nd_assault_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/nd_assault_equipment_1.dds"
 	}
 	spriteType = {
-		name = "GFX_nd_flamethrowers_1917_medium"
-		texturefile = "gfx/interface/technologies/nd/nd_flamethrowers_1917.dds"
+		name = "GFX_nd_flamethrower_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/nd_flamethrower_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_gas_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/nd_gas_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_hunters_1915_medium"
+		texturefile = "gfx/interface/technologies/nd/nd_hunters_1915.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_hunters_1918_medium"
+		texturefile = "gfx/interface/technologies/nd/nd_hunters_1918.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_ski_1916_medium"
+		texturefile = "gfx/interface/technologies/nd/nd_ski_1916.dds"
 	}
 	spriteType = {
 		name = "GFX_nd_infiltration_1918_medium"
@@ -854,10 +870,6 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_nd_searchlights_1918_medium"
 		texturefile = "gfx/interface/technologies/nd/nd_searchlights_1918.dds"
-	}
-	spriteType = {
-		name = "GFX_nd_gas_1915_medium"
-		texturefile = "gfx/interface/technologies/nd/nd_gas_1915.dds"
 	}
 	spriteType = {
 		name = "GFX_nd_gas_1916_medium"
@@ -1060,6 +1072,14 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/nd/nd_infantry_equipment_1922.dds"
 	}
 	spriteType = {
+		name = "GFX_nd_assault_troops_1916_medium"
+		texturefile = "gfx/interface/technologies/nd/nd_assault_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_flamethrowers_1917_medium"
+		texturefile = "gfx/interface/technologies/nd/nd_flamethrower_equipment_1.dds"
+	}
+	spriteType = {
 		name = "GFX_nd_support_1914_medium"
 		texturefile = "gfx/interface/technologies/nd/support_equipment_1.dds"
 	}
@@ -1102,6 +1122,10 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_nd_aa_guns_1917_medium"
 		texturefile = "gfx/interface/technologies/nd/nd_anti_air_equipment_1917.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_gas_1915_medium"
+		texturefile = "gfx/interface/technologies/nd/nd_gas_equipment_1.dds"
 	}
 	spriteType = {
 		name = "GFX_nd_armoured_car_1914_medium"
@@ -1190,6 +1214,86 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_nd_bomber_1922_medium"
 		texturefile = "gfx/interface/technologies/nd/nd_bomber_1922_equipment.dds"
+	}
+	spriteType = {
+		name = "GFX_unit_nd_assault_company_icon_medium"
+		textureFile = "gfx/interface/counters/divisions_large/unit_sturmtruppe_battalion_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_nd_assault_company_icon_medium_white"
+		textureFile = "gfx/interface/counters/divisions_small/onmap_unit_sturmtruppe_battalion_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_nd_flamethrower_company_icon_medium"
+		textureFile = "gfx/interface/counters/divisions_large/unit_medium_flamethrower_tank_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_nd_flamethrower_company_icon_medium_white"
+		textureFile = "gfx/interface/counters/divisions_small/onmap_unit_medium_flamethrower_tank_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_nd_gas_company_icon_medium"
+		textureFile = "gfx/interface/counters/divisions_large/support_unit_rocket_art_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_nd_gas_company_icon_medium_white"
+		textureFile = "gfx/interface/counters/divisions_small/onmap_unit_fire_support_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_nd_mortar_company_icon_medium"
+		textureFile = "gfx/interface/counters/divisions_large/support_unit_fire_support_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_nd_mortar_company_icon_medium_white"
+		textureFile = "gfx/interface/counters/divisions_small/onmap_unit_fire_support_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_nd_mining_company_icon_medium"
+		textureFile = "gfx/interface/counters/divisions_large/unit_engineer_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_nd_mining_company_icon_medium_white"
+		textureFile = "gfx/interface/counters/divisions_small/onmap_unit_engineer_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_nd_pontoon_company_icon_medium"
+		textureFile = "gfx/interface/counters/divisions_large/pioneers_support.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_nd_pontoon_company_icon_medium_white"
+		textureFile = "gfx/interface/counters/divisions_small/onmap_unit_engineer_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_nd_hunter_company_icon_medium"
+		textureFile = "gfx/interface/counters/divisions_large/support_unit_rangers_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_nd_hunter_company_icon_medium_white"
+		textureFile = "gfx/interface/counters/divisions_small/onmap_unit_fire_support_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_nd_ski_company_icon_medium"
+		textureFile = "gfx/interface/counters/divisions_large/unit_winter_logistics_support_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_nd_ski_company_icon_medium_white"
+		textureFile = "gfx/interface/counters/divisions_small/onmap_unit_winter_logistics_support_icon.dds"
+		noOfFrames = 2
 	}
 	corneredTileSpriteType = {
 		name = "GFX_nd_techtree_column"
