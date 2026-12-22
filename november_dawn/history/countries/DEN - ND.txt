@@ -4,6 +4,8 @@ recruit_character = ND_christian_x
 recruit_character = ND_gortz
 recruit_character = ND_tuxen
 recruit_character = ND_wolff
+recruit_character = ND_adv_zahle
+recruit_character = ND_adv_scavenius
 
 set_politics = { ruling_party = neutrality elections_allowed = no }
 set_popularities = { neutrality = 100 }

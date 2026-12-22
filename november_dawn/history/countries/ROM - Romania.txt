@@ -44,6 +44,10 @@ recruit_character = ND_valeanu
 recruit_character = ND_petala
 recruit_character = ND_patrascu
 recruit_character = ND_cihoski
+recruit_character = ND_adv_bratianu
+recruit_character = ND_adv_take_ionescu
+recruit_character = ND_adv_marghiloman
+recruit_character = ND_adv_costinescu
 
 set_popularities = {
 	democratic = 40

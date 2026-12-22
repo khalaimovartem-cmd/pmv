@@ -42,6 +42,12 @@ recruit_character = ND_hafiz_hakki
 recruit_character = ND_abdulkerim
 recruit_character = ND_mahmud_kamil
 recruit_character = ND_halil
+recruit_character = ND_adv_said_halim
+recruit_character = ND_adv_talaat
+recruit_character = ND_adv_cavid
+recruit_character = ND_adv_halil
+recruit_character = ND_adv_hayri
+recruit_character = ND_adv_gokalp
 
 set_popularities = {
 	democratic = 15

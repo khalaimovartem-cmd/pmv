@@ -2,7 +2,7 @@ import os, math, shutil, textwrap
 from PIL import Image, ImageDraw
 from build_map import build, CAPITALS
 from oob import SPLIT, TEMPLATES, units
-import neutrals, generals, tech, chronicle, portraits
+import neutrals, generals, tech, chronicle, portraits, advisors
 # own focus trees; when a tree is ready, add its country here. SOV: gen.py, the others: gen_trees.py
 TREES={'SOV':'nd_rus_focus_tree','GER':'nd_ger_focus_tree','AUS':'nd_aus_focus_tree','SER':'nd_ser_focus_tree'}
 TEMPLATES.update(neutrals.TEMPLATES)
@@ -340,7 +340,7 @@ C={ # file, capital, cosmetic, slots, stab, ws, pops(d,f,c,n), ideas, rifles, gu
 'TUR':('TUR - Turkey',16,'ND_OTTOMAN_EMPIRE',2,.4,.5,(15,0,0,85),'limited_conscription partial_economic_mobilisation',6000,150,'1914.4.1','Османская империя','Османская империя','Османский'),
 'ROM':('ROM - Romania',3,'ND_ROM_KINGDOM',2,.6,.4,(40,0,2,58),'limited_conscription',5000,120,'1914.6.1','Королевство Румыния','Румыния','Румынский')}|neutrals.COUNTRIES
 for tag,(f,cap,cos,sl,st,ws,(d,fa,co,ne),ideas,ri,gu,el,*_) in C.items():
-    recruits = generals.recruits(tag)
+    recruits = generals.recruits(tag) + advisors.recruits(tag)
     if tag == 'SOV':
         recruits += ''.join(f'recruit_character = ND_{k}\n' for k in ('lvov','kerensky','lenin'))
     # Later leaders join here: the game lets a character be recruited only by the history files.
@@ -388,7 +388,7 @@ for tag, capital in CAPITALS.items():
         w(f'history/countries/{tag} - ND.txt',f"""
 capital = {capital}
 
-{generals.recruits(tag)}
+{generals.recruits(tag)}{advisors.recruits(tag)}
 set_politics = {{ ruling_party = neutrality elections_allowed = no }}
 set_popularities = {{ neutrality = 100 }}
 set_stability = 0.6
@@ -460,6 +460,9 @@ loc('localisation/russian/replace/nd_replace_l_russian.yml',R)
 
 # ---- technologies, equipment and their window
 tech.write(w, loc, M)
+
+# ---- political advisors
+advisors.write(w, loc, M)
 
 # ---- flags
 S=8; W,H=82*S,52*S

@@ -6,6 +6,9 @@ recruit_character = ND_tingsten
 recruit_character = ND_matern
 recruit_character = ND_platen
 recruit_character = ND_malm
+recruit_character = ND_adv_hammarskjold
+recruit_character = ND_adv_wallenberg
+recruit_character = ND_adv_branting
 
 set_politics = { ruling_party = neutrality elections_allowed = no }
 set_popularities = { neutrality = 100 }

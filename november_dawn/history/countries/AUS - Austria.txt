@@ -71,6 +71,12 @@ recruit_character = ND_csanady
 recruit_character = ND_kestranek
 recruit_character = ND_zaremba
 recruit_character = ND_hauer
+recruit_character = ND_adv_berchtold
+recruit_character = ND_adv_tisza
+recruit_character = ND_adv_stuergkh
+recruit_character = ND_adv_burian
+recruit_character = ND_adv_bilinski
+recruit_character = ND_adv_skoda
 recruit_character = ND_emperor_karl
 promote_character = ND_franz_joseph
 

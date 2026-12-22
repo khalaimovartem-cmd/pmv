@@ -52,6 +52,10 @@ recruit_character = ND_badoglio
 recruit_character = ND_giardino
 recruit_character = ND_caviglia
 recruit_character = ND_pecori
+recruit_character = ND_adv_salandra
+recruit_character = ND_adv_sonnino
+recruit_character = ND_adv_giolitti
+recruit_character = ND_adv_nitti
 
 set_popularities = {
 	democratic = 45

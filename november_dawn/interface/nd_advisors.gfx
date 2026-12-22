@@ -1,0 +1,6 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_nd_adv_placeholder"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_placeholder.dds"
+	}
+}
