@@ -1,0 +1,63 @@
+# Written by tools/staff.py. Scope: SOV.
+
+nd_staff_setup = {
+	set_variable = { nd_staff_chosen = 1 }
+	add_ideas = {
+		ND_staff_supreme_nikolai
+		ND_staff_chief_yanushkevich
+		ND_staff_quarter_danilov
+		ND_staff_general_belyaev
+		ND_staff_minister_sukhomlinov
+		ND_staff_guns_kuzmin
+		ND_staff_roads_ronzhin
+	}
+}
+
+nd_staff_clear_supreme = {
+	if = { limit = { has_idea = ND_staff_supreme_nikolai } remove_ideas = ND_staff_supreme_nikolai }
+	if = { limit = { has_idea = ND_staff_supreme_emperor } remove_ideas = ND_staff_supreme_emperor }
+	if = { limit = { has_idea = ND_staff_supreme_kuropatkin } remove_ideas = ND_staff_supreme_kuropatkin }
+	if = { limit = { has_idea = ND_staff_supreme_mikhail } remove_ideas = ND_staff_supreme_mikhail }
+}
+
+nd_staff_clear_chief = {
+	if = { limit = { has_idea = ND_staff_chief_yanushkevich } remove_ideas = ND_staff_chief_yanushkevich }
+	if = { limit = { has_idea = ND_staff_chief_palitsyn } remove_ideas = ND_staff_chief_palitsyn }
+	if = { limit = { has_idea = ND_staff_chief_klembovsky } remove_ideas = ND_staff_chief_klembovsky }
+	if = { limit = { has_idea = ND_staff_chief_diterikhs } remove_ideas = ND_staff_chief_diterikhs }
+}
+
+nd_staff_clear_quarter = {
+	if = { limit = { has_idea = ND_staff_quarter_danilov } remove_ideas = ND_staff_quarter_danilov }
+	if = { limit = { has_idea = ND_staff_quarter_pustovoitenko } remove_ideas = ND_staff_quarter_pustovoitenko }
+	if = { limit = { has_idea = ND_staff_quarter_lukomsky } remove_ideas = ND_staff_quarter_lukomsky }
+	if = { limit = { has_idea = ND_staff_quarter_borisov } remove_ideas = ND_staff_quarter_borisov }
+}
+
+nd_staff_clear_general = {
+	if = { limit = { has_idea = ND_staff_general_belyaev } remove_ideas = ND_staff_general_belyaev }
+	if = { limit = { has_idea = ND_staff_general_averyanov } remove_ideas = ND_staff_general_averyanov }
+	if = { limit = { has_idea = ND_staff_general_mikhnevich } remove_ideas = ND_staff_general_mikhnevich }
+	if = { limit = { has_idea = ND_staff_general_zankevich } remove_ideas = ND_staff_general_zankevich }
+}
+
+nd_staff_clear_minister = {
+	if = { limit = { has_idea = ND_staff_minister_sukhomlinov } remove_ideas = ND_staff_minister_sukhomlinov }
+	if = { limit = { has_idea = ND_staff_minister_polivanov } remove_ideas = ND_staff_minister_polivanov }
+	if = { limit = { has_idea = ND_staff_minister_shuvaev } remove_ideas = ND_staff_minister_shuvaev }
+	if = { limit = { has_idea = ND_staff_minister_vernander } remove_ideas = ND_staff_minister_vernander }
+}
+
+nd_staff_clear_guns = {
+	if = { limit = { has_idea = ND_staff_guns_kuzmin } remove_ideas = ND_staff_guns_kuzmin }
+	if = { limit = { has_idea = ND_staff_guns_sergei } remove_ideas = ND_staff_guns_sergei }
+	if = { limit = { has_idea = ND_staff_guns_manikovsky } remove_ideas = ND_staff_guns_manikovsky }
+	if = { limit = { has_idea = ND_staff_guns_barsukov } remove_ideas = ND_staff_guns_barsukov }
+}
+
+nd_staff_clear_roads = {
+	if = { limit = { has_idea = ND_staff_roads_ronzhin } remove_ideas = ND_staff_roads_ronzhin }
+	if = { limit = { has_idea = ND_staff_roads_tikhmenev } remove_ideas = ND_staff_roads_tikhmenev }
+	if = { limit = { has_idea = ND_staff_roads_kislyakov } remove_ideas = ND_staff_roads_kislyakov }
+	if = { limit = { has_idea = ND_staff_roads_dobryshin } remove_ideas = ND_staff_roads_dobryshin }
+}

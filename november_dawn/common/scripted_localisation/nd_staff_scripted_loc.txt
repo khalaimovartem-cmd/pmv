@@ -1,0 +1,883 @@
+# Written by tools/staff.py.
+defined_text = {
+	name = get_staff_post_1_photo
+	text = {
+		trigger = { has_idea = ND_staff_supreme_nikolai }
+		localization_key = GFX_nd_portrait_grand_duke_nicholas
+	}
+	text = {
+		trigger = { has_idea = ND_staff_supreme_emperor }
+		localization_key = GFX_nd_portrait_nicholas_ii
+	}
+	text = {
+		trigger = { has_idea = ND_staff_supreme_kuropatkin }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { has_idea = ND_staff_supreme_mikhail }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		localization_key = GFX_nd_portrait_placeholder
+	}
+}
+defined_text = {
+	name = get_staff_post_1_name
+	text = {
+		trigger = { has_idea = ND_staff_supreme_nikolai }
+		localization_key = ND_staff_nikolai
+	}
+	text = {
+		trigger = { has_idea = ND_staff_supreme_emperor }
+		localization_key = ND_staff_emperor
+	}
+	text = {
+		trigger = { has_idea = ND_staff_supreme_kuropatkin }
+		localization_key = ND_staff_kuropatkin
+	}
+	text = {
+		trigger = { has_idea = ND_staff_supreme_mikhail }
+		localization_key = ND_staff_mikhail
+	}
+	text = {
+		localization_key = ND_staff_vacant
+	}
+}
+defined_text = {
+	name = get_staff_post_1_bonus
+	text = {
+		trigger = { has_idea = ND_staff_supreme_nikolai }
+		localization_key = ND_staff_nikolai_bonus
+	}
+	text = {
+		trigger = { has_idea = ND_staff_supreme_emperor }
+		localization_key = ND_staff_emperor_bonus
+	}
+	text = {
+		trigger = { has_idea = ND_staff_supreme_kuropatkin }
+		localization_key = ND_staff_kuropatkin_bonus
+	}
+	text = {
+		trigger = { has_idea = ND_staff_supreme_mikhail }
+		localization_key = ND_staff_mikhail_bonus
+	}
+	text = {
+		localization_key = ND_staff_no_bonus
+	}
+}
+defined_text = {
+	name = get_staff_post_2_photo
+	text = {
+		trigger = { has_idea = ND_staff_chief_yanushkevich }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { has_idea = ND_staff_chief_palitsyn }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { has_idea = ND_staff_chief_klembovsky }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { has_idea = ND_staff_chief_diterikhs }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		localization_key = GFX_nd_portrait_placeholder
+	}
+}
+defined_text = {
+	name = get_staff_post_2_name
+	text = {
+		trigger = { has_idea = ND_staff_chief_yanushkevich }
+		localization_key = ND_staff_yanushkevich
+	}
+	text = {
+		trigger = { has_idea = ND_staff_chief_palitsyn }
+		localization_key = ND_staff_palitsyn
+	}
+	text = {
+		trigger = { has_idea = ND_staff_chief_klembovsky }
+		localization_key = ND_staff_klembovsky
+	}
+	text = {
+		trigger = { has_idea = ND_staff_chief_diterikhs }
+		localization_key = ND_staff_diterikhs
+	}
+	text = {
+		localization_key = ND_staff_vacant
+	}
+}
+defined_text = {
+	name = get_staff_post_2_bonus
+	text = {
+		trigger = { has_idea = ND_staff_chief_yanushkevich }
+		localization_key = ND_staff_yanushkevich_bonus
+	}
+	text = {
+		trigger = { has_idea = ND_staff_chief_palitsyn }
+		localization_key = ND_staff_palitsyn_bonus
+	}
+	text = {
+		trigger = { has_idea = ND_staff_chief_klembovsky }
+		localization_key = ND_staff_klembovsky_bonus
+	}
+	text = {
+		trigger = { has_idea = ND_staff_chief_diterikhs }
+		localization_key = ND_staff_diterikhs_bonus
+	}
+	text = {
+		localization_key = ND_staff_no_bonus
+	}
+}
+defined_text = {
+	name = get_staff_post_3_photo
+	text = {
+		trigger = { has_idea = ND_staff_quarter_danilov }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { has_idea = ND_staff_quarter_pustovoitenko }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { has_idea = ND_staff_quarter_lukomsky }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { has_idea = ND_staff_quarter_borisov }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		localization_key = GFX_nd_portrait_placeholder
+	}
+}
+defined_text = {
+	name = get_staff_post_3_name
+	text = {
+		trigger = { has_idea = ND_staff_quarter_danilov }
+		localization_key = ND_staff_danilov
+	}
+	text = {
+		trigger = { has_idea = ND_staff_quarter_pustovoitenko }
+		localization_key = ND_staff_pustovoitenko
+	}
+	text = {
+		trigger = { has_idea = ND_staff_quarter_lukomsky }
+		localization_key = ND_staff_lukomsky
+	}
+	text = {
+		trigger = { has_idea = ND_staff_quarter_borisov }
+		localization_key = ND_staff_borisov
+	}
+	text = {
+		localization_key = ND_staff_vacant
+	}
+}
+defined_text = {
+	name = get_staff_post_3_bonus
+	text = {
+		trigger = { has_idea = ND_staff_quarter_danilov }
+		localization_key = ND_staff_danilov_bonus
+	}
+	text = {
+		trigger = { has_idea = ND_staff_quarter_pustovoitenko }
+		localization_key = ND_staff_pustovoitenko_bonus
+	}
+	text = {
+		trigger = { has_idea = ND_staff_quarter_lukomsky }
+		localization_key = ND_staff_lukomsky_bonus
+	}
+	text = {
+		trigger = { has_idea = ND_staff_quarter_borisov }
+		localization_key = ND_staff_borisov_bonus
+	}
+	text = {
+		localization_key = ND_staff_no_bonus
+	}
+}
+defined_text = {
+	name = get_staff_post_4_photo
+	text = {
+		trigger = { has_idea = ND_staff_general_belyaev }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { has_idea = ND_staff_general_averyanov }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { has_idea = ND_staff_general_mikhnevich }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { has_idea = ND_staff_general_zankevich }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		localization_key = GFX_nd_portrait_placeholder
+	}
+}
+defined_text = {
+	name = get_staff_post_4_name
+	text = {
+		trigger = { has_idea = ND_staff_general_belyaev }
+		localization_key = ND_staff_belyaev
+	}
+	text = {
+		trigger = { has_idea = ND_staff_general_averyanov }
+		localization_key = ND_staff_averyanov
+	}
+	text = {
+		trigger = { has_idea = ND_staff_general_mikhnevich }
+		localization_key = ND_staff_mikhnevich
+	}
+	text = {
+		trigger = { has_idea = ND_staff_general_zankevich }
+		localization_key = ND_staff_zankevich
+	}
+	text = {
+		localization_key = ND_staff_vacant
+	}
+}
+defined_text = {
+	name = get_staff_post_4_bonus
+	text = {
+		trigger = { has_idea = ND_staff_general_belyaev }
+		localization_key = ND_staff_belyaev_bonus
+	}
+	text = {
+		trigger = { has_idea = ND_staff_general_averyanov }
+		localization_key = ND_staff_averyanov_bonus
+	}
+	text = {
+		trigger = { has_idea = ND_staff_general_mikhnevich }
+		localization_key = ND_staff_mikhnevich_bonus
+	}
+	text = {
+		trigger = { has_idea = ND_staff_general_zankevich }
+		localization_key = ND_staff_zankevich_bonus
+	}
+	text = {
+		localization_key = ND_staff_no_bonus
+	}
+}
+defined_text = {
+	name = get_staff_post_5_photo
+	text = {
+		trigger = { has_idea = ND_staff_minister_sukhomlinov }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { has_idea = ND_staff_minister_polivanov }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { has_idea = ND_staff_minister_shuvaev }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { has_idea = ND_staff_minister_vernander }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		localization_key = GFX_nd_portrait_placeholder
+	}
+}
+defined_text = {
+	name = get_staff_post_5_name
+	text = {
+		trigger = { has_idea = ND_staff_minister_sukhomlinov }
+		localization_key = ND_staff_sukhomlinov
+	}
+	text = {
+		trigger = { has_idea = ND_staff_minister_polivanov }
+		localization_key = ND_staff_polivanov
+	}
+	text = {
+		trigger = { has_idea = ND_staff_minister_shuvaev }
+		localization_key = ND_staff_shuvaev
+	}
+	text = {
+		trigger = { has_idea = ND_staff_minister_vernander }
+		localization_key = ND_staff_vernander
+	}
+	text = {
+		localization_key = ND_staff_vacant
+	}
+}
+defined_text = {
+	name = get_staff_post_5_bonus
+	text = {
+		trigger = { has_idea = ND_staff_minister_sukhomlinov }
+		localization_key = ND_staff_sukhomlinov_bonus
+	}
+	text = {
+		trigger = { has_idea = ND_staff_minister_polivanov }
+		localization_key = ND_staff_polivanov_bonus
+	}
+	text = {
+		trigger = { has_idea = ND_staff_minister_shuvaev }
+		localization_key = ND_staff_shuvaev_bonus
+	}
+	text = {
+		trigger = { has_idea = ND_staff_minister_vernander }
+		localization_key = ND_staff_vernander_bonus
+	}
+	text = {
+		localization_key = ND_staff_no_bonus
+	}
+}
+defined_text = {
+	name = get_staff_post_6_photo
+	text = {
+		trigger = { has_idea = ND_staff_guns_kuzmin }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { has_idea = ND_staff_guns_sergei }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { has_idea = ND_staff_guns_manikovsky }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { has_idea = ND_staff_guns_barsukov }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		localization_key = GFX_nd_portrait_placeholder
+	}
+}
+defined_text = {
+	name = get_staff_post_6_name
+	text = {
+		trigger = { has_idea = ND_staff_guns_kuzmin }
+		localization_key = ND_staff_kuzmin
+	}
+	text = {
+		trigger = { has_idea = ND_staff_guns_sergei }
+		localization_key = ND_staff_sergei
+	}
+	text = {
+		trigger = { has_idea = ND_staff_guns_manikovsky }
+		localization_key = ND_staff_manikovsky
+	}
+	text = {
+		trigger = { has_idea = ND_staff_guns_barsukov }
+		localization_key = ND_staff_barsukov
+	}
+	text = {
+		localization_key = ND_staff_vacant
+	}
+}
+defined_text = {
+	name = get_staff_post_6_bonus
+	text = {
+		trigger = { has_idea = ND_staff_guns_kuzmin }
+		localization_key = ND_staff_kuzmin_bonus
+	}
+	text = {
+		trigger = { has_idea = ND_staff_guns_sergei }
+		localization_key = ND_staff_sergei_bonus
+	}
+	text = {
+		trigger = { has_idea = ND_staff_guns_manikovsky }
+		localization_key = ND_staff_manikovsky_bonus
+	}
+	text = {
+		trigger = { has_idea = ND_staff_guns_barsukov }
+		localization_key = ND_staff_barsukov_bonus
+	}
+	text = {
+		localization_key = ND_staff_no_bonus
+	}
+}
+defined_text = {
+	name = get_staff_post_7_photo
+	text = {
+		trigger = { has_idea = ND_staff_roads_ronzhin }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { has_idea = ND_staff_roads_tikhmenev }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { has_idea = ND_staff_roads_kislyakov }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { has_idea = ND_staff_roads_dobryshin }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		localization_key = GFX_nd_portrait_placeholder
+	}
+}
+defined_text = {
+	name = get_staff_post_7_name
+	text = {
+		trigger = { has_idea = ND_staff_roads_ronzhin }
+		localization_key = ND_staff_ronzhin
+	}
+	text = {
+		trigger = { has_idea = ND_staff_roads_tikhmenev }
+		localization_key = ND_staff_tikhmenev
+	}
+	text = {
+		trigger = { has_idea = ND_staff_roads_kislyakov }
+		localization_key = ND_staff_kislyakov
+	}
+	text = {
+		trigger = { has_idea = ND_staff_roads_dobryshin }
+		localization_key = ND_staff_dobryshin
+	}
+	text = {
+		localization_key = ND_staff_vacant
+	}
+}
+defined_text = {
+	name = get_staff_post_7_bonus
+	text = {
+		trigger = { has_idea = ND_staff_roads_ronzhin }
+		localization_key = ND_staff_ronzhin_bonus
+	}
+	text = {
+		trigger = { has_idea = ND_staff_roads_tikhmenev }
+		localization_key = ND_staff_tikhmenev_bonus
+	}
+	text = {
+		trigger = { has_idea = ND_staff_roads_kislyakov }
+		localization_key = ND_staff_kislyakov_bonus
+	}
+	text = {
+		trigger = { has_idea = ND_staff_roads_dobryshin }
+		localization_key = ND_staff_dobryshin_bonus
+	}
+	text = {
+		localization_key = ND_staff_no_bonus
+	}
+}
+defined_text = {
+	name = get_staff_officer_1_photo
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 1 } }
+		localization_key = GFX_nd_portrait_grand_duke_nicholas
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 2 } }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 3 } }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 4 } }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 5 } }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 6 } }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		localization_key = GFX_nd_portrait_placeholder
+	}
+}
+defined_text = {
+	name = get_staff_officer_1_name
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 1 } }
+		localization_key = ND_staff_nikolai
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 2 } }
+		localization_key = ND_staff_yanushkevich
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 3 } }
+		localization_key = ND_staff_danilov
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 4 } }
+		localization_key = ND_staff_belyaev
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 5 } }
+		localization_key = ND_staff_sukhomlinov
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 6 } }
+		localization_key = ND_staff_kuzmin
+	}
+	text = {
+		localization_key = ND_staff_ronzhin
+	}
+}
+defined_text = {
+	name = get_staff_officer_1_bonus
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 1 } }
+		localization_key = ND_staff_nikolai_bonus
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 2 } }
+		localization_key = ND_staff_yanushkevich_bonus
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 3 } }
+		localization_key = ND_staff_danilov_bonus
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 4 } }
+		localization_key = ND_staff_belyaev_bonus
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 5 } }
+		localization_key = ND_staff_sukhomlinov_bonus
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 6 } }
+		localization_key = ND_staff_kuzmin_bonus
+	}
+	text = {
+		localization_key = ND_staff_ronzhin_bonus
+	}
+}
+defined_text = {
+	name = get_staff_officer_2_photo
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 1 } }
+		localization_key = GFX_nd_portrait_nicholas_ii
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 2 } }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 3 } }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 4 } }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 5 } }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 6 } }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		localization_key = GFX_nd_portrait_placeholder
+	}
+}
+defined_text = {
+	name = get_staff_officer_2_name
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 1 } }
+		localization_key = ND_staff_emperor
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 2 } }
+		localization_key = ND_staff_palitsyn
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 3 } }
+		localization_key = ND_staff_pustovoitenko
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 4 } }
+		localization_key = ND_staff_averyanov
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 5 } }
+		localization_key = ND_staff_polivanov
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 6 } }
+		localization_key = ND_staff_sergei
+	}
+	text = {
+		localization_key = ND_staff_tikhmenev
+	}
+}
+defined_text = {
+	name = get_staff_officer_2_bonus
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 1 } }
+		localization_key = ND_staff_emperor_bonus
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 2 } }
+		localization_key = ND_staff_palitsyn_bonus
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 3 } }
+		localization_key = ND_staff_pustovoitenko_bonus
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 4 } }
+		localization_key = ND_staff_averyanov_bonus
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 5 } }
+		localization_key = ND_staff_polivanov_bonus
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 6 } }
+		localization_key = ND_staff_sergei_bonus
+	}
+	text = {
+		localization_key = ND_staff_tikhmenev_bonus
+	}
+}
+defined_text = {
+	name = get_staff_officer_3_photo
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 1 } }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 2 } }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 3 } }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 4 } }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 5 } }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 6 } }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		localization_key = GFX_nd_portrait_placeholder
+	}
+}
+defined_text = {
+	name = get_staff_officer_3_name
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 1 } }
+		localization_key = ND_staff_kuropatkin
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 2 } }
+		localization_key = ND_staff_klembovsky
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 3 } }
+		localization_key = ND_staff_lukomsky
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 4 } }
+		localization_key = ND_staff_mikhnevich
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 5 } }
+		localization_key = ND_staff_shuvaev
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 6 } }
+		localization_key = ND_staff_manikovsky
+	}
+	text = {
+		localization_key = ND_staff_kislyakov
+	}
+}
+defined_text = {
+	name = get_staff_officer_3_bonus
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 1 } }
+		localization_key = ND_staff_kuropatkin_bonus
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 2 } }
+		localization_key = ND_staff_klembovsky_bonus
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 3 } }
+		localization_key = ND_staff_lukomsky_bonus
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 4 } }
+		localization_key = ND_staff_mikhnevich_bonus
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 5 } }
+		localization_key = ND_staff_shuvaev_bonus
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 6 } }
+		localization_key = ND_staff_manikovsky_bonus
+	}
+	text = {
+		localization_key = ND_staff_kislyakov_bonus
+	}
+}
+defined_text = {
+	name = get_staff_officer_4_photo
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 1 } }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 2 } }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 3 } }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 4 } }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 5 } }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 6 } }
+		localization_key = GFX_nd_portrait_placeholder
+	}
+	text = {
+		localization_key = GFX_nd_portrait_placeholder
+	}
+}
+defined_text = {
+	name = get_staff_officer_4_name
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 1 } }
+		localization_key = ND_staff_mikhail
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 2 } }
+		localization_key = ND_staff_diterikhs
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 3 } }
+		localization_key = ND_staff_borisov
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 4 } }
+		localization_key = ND_staff_zankevich
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 5 } }
+		localization_key = ND_staff_vernander
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 6 } }
+		localization_key = ND_staff_barsukov
+	}
+	text = {
+		localization_key = ND_staff_dobryshin
+	}
+}
+defined_text = {
+	name = get_staff_officer_4_bonus
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 1 } }
+		localization_key = ND_staff_mikhail_bonus
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 2 } }
+		localization_key = ND_staff_diterikhs_bonus
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 3 } }
+		localization_key = ND_staff_borisov_bonus
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 4 } }
+		localization_key = ND_staff_zankevich_bonus
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 5 } }
+		localization_key = ND_staff_vernander_bonus
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 6 } }
+		localization_key = ND_staff_barsukov_bonus
+	}
+	text = {
+		localization_key = ND_staff_dobryshin_bonus
+	}
+}
+defined_text = {
+	name = get_staff_chosen_post
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 1 } }
+		localization_key = ND_staff_title_supreme
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 2 } }
+		localization_key = ND_staff_title_chief
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 3 } }
+		localization_key = ND_staff_title_quarter
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 4 } }
+		localization_key = ND_staff_title_general
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 5 } }
+		localization_key = ND_staff_title_minister
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 6 } }
+		localization_key = ND_staff_title_guns
+	}
+	text = {
+		localization_key = ND_staff_title_roads
+	}
+}
+defined_text = {
+	name = get_staff_chosen_cost
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 1 } }
+		localization_key = ND_staff_cost_supreme
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 2 } }
+		localization_key = ND_staff_cost_chief
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 3 } }
+		localization_key = ND_staff_cost_quarter
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 4 } }
+		localization_key = ND_staff_cost_general
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 5 } }
+		localization_key = ND_staff_cost_minister
+	}
+	text = {
+		trigger = { check_variable = { nd_staff_chosen = 6 } }
+		localization_key = ND_staff_cost_guns
+	}
+	text = {
+		localization_key = ND_staff_cost_roads
+	}
+}
