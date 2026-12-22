@@ -552,8 +552,8 @@ w('events/nd_rus_events.txt',pretty('add_namespace = nd_rus\n\n'+'\n\n'.join(E))
 s='characters = {\n'
 for k,nm,ideo in(('lvov','Георгий Львов','liberalism'),('kerensky','Александр Керенский','socialism'),('kornilov','Лавр Корнилов','fascism_ideology'),('lenin','Владимир Ленин','leninism')):
     gens=[g for g in generals.PEOPLE if g['key']=='ND_'+k] # Kornilov commands troops before 1917
-    army=generals.ARMY_PORTRAIT if gens else ''; role=''.join(map(generals.military_role,gens))
-    loc['ND_'+k]=nm; s+=f'ND_{k} = {{\nname = ND_{k}\nportraits = {{\ncivilian = {{ large = GFX_nd_portrait_placeholder }}\n{army}}}\ncountry_leader = {{\nideology = {ideo}\ntraits = {{ }}\nexpire = "1965.1.1.1"\nid = -1\n}}\n{role}}}\n'
+    army=generals.army_portrait('ND_'+k) if gens else ''; role=''.join(map(generals.military_role,gens))
+    loc['ND_'+k]=nm; s+=f'ND_{k} = {{\nname = ND_{k}\nportraits = {{\n{generals.civilian_portrait('ND_'+k)}{army}}}\ncountry_leader = {{\nideology = {ideo}\ntraits = {{ }}\nexpire = "1965.1.1.1"\nid = -1\n}}\n{role}}}\n'
 w('common/characters/nd_rus_characters.txt',pretty(s+'}'))
 # decisions
 w('common/decisions/categories/nd_rus_categories.txt',pretty('''nd_rus_crisis_category = {

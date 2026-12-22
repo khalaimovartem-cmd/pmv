@@ -5,7 +5,9 @@ import re
 import sys
 
 import generals
+import portraits
 from build_map import CAPITALS
+from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MOD = sys.argv[1] if len(sys.argv) > 1 else ROOT + '/november_dawn'
@@ -63,6 +65,23 @@ for person in generals.PEOPLE:
     if not good:
         errors.append(f'{key} character')
 
+files = {name[:-4] for name in os.listdir(portraits.FOLDER) if name.endswith('.jpg')}
+if files != set(portraits.SOURCES):
+    errors.append(f'portraits without a source or file {files ^ set(portraits.SOURCES)}')
+sprites = read('interface/nd_sprites.gfx')
+for key, source in portraits.SOURCES.items():
+    if key not in keys:
+        errors.append(f'{key} portrait of nobody')
+    if not source['page'].startswith('https://') or not source['status']:
+        errors.append(f'{key} portrait source')
+    if f'large = {portraits.sprite(key)} ' not in blocks.get(key, ''):
+        errors.append(f'{key} portrait not used')
+    for size, shape in (('', portraits.LARGE), ('_small', portraits.SMALL)):
+        texture = portraits.path(key, size)
+        if f'"{texture}"' not in sprites or Image.open(f'{MOD}/{texture}').size != shape:
+            errors.append(f'{key} {texture}')
+
+print(len(portraits.SOURCES), 'portraits')
 print(', '.join(f'{tag} {sum(p["role"] != "lead" for p in generals.of(tag))}' for tag in CAPITALS))
 print(sum(p['role'] != 'lead' for p in generals.PEOPLE), 'commanders; errors:', errors)
 sys.exit(bool(errors))
