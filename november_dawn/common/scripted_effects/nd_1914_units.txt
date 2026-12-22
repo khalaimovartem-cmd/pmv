@@ -394,226 +394,257 @@ nd_1914_units_east = {
 		create_unit = { division = "name = \"4. Landwehr-Division, 4-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
 	}
 	151 = {
-		create_unit = { division = "name = \"7. Kavallerietruppendivision, 1-я бригада\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"7. Kavallerietruppendivision, 2-я бригада\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"95. Landsturm-Division, 1-я бригада, 1-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"95. Landsturm-Division, 1-я бригада, 2-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"95. Landsturm-Division, 2-я бригада, 1-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"95. Landsturm-Division, 2-я бригада, 2-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"106. Landsturm-Division, 1-я бригада, 1-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"106. Landsturm-Division, 1-я бригада, 2-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"106. Landsturm-Division, 2-я бригада, 1-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"106. Landsturm-Division, 2-я бригада, 2-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"12. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"12. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"12. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"12. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"1. Landsturm-Brigade, 1-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"1. Landsturm-Brigade, 2-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"36. Landsturm-Brigade, 1-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"36. Landsturm-Brigade, 2-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"101. Landsturm-Brigade, 1-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"101. Landsturm-Brigade, 2-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"110. Landsturm-Brigade, 1-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"110. Landsturm-Brigade, 2-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"11. Kavalleriebrigade\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"20. Kavalleriebrigade\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 6\" division_template = \"Landsturm-Regiment zu 4 Bataillonen\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 7\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 8\" division_template = \"Landsturm-Regiment zu 4 Bataillonen\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 28\" division_template = \"Landsturm-Regiment zu 4 Bataillonen\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 29\" division_template = \"Landsturm-Regiment zu 4 Bataillonen\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 13\" division_template = \"Landsturm-Regiment zu 4 Bataillonen\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 15\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 31\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 25\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 38\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 3\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 56\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 100\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 20\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 57\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 1\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 2\" division_template = \"Landsturm-Regiment zu 4 Bataillonen\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 11\" division_template = \"Landsturm-Regiment zu 4 Bataillonen\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 12\" division_template = \"Landsturm-Regiment zu 4 Bataillonen\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 30\" division_template = \"Landsturm-Regiment zu 4 Bataillonen\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Landsturm-Infanterieregiment Nr. 18\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Landsturm-Infanterieregiment Nr. 20\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Landsturm-Infanterieregiment Nr. 31\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 16\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 32\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Landsturm-Infanterieregiment Nr. 13\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Landsturm-Infanterieregiment Nr. 14\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Landsturm-Infanterieregiment Nr. 15\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
 	}
 	152 = {
-		create_unit = { division = "name = \"5. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"5. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"5. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"5. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"46. Landwehr-Infanterietruppendivision, 1-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"46. Landwehr-Infanterietruppendivision, 2-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"46. Landwehr-Infanterietruppendivision, 3-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"46. Landwehr-Infanterietruppendivision, 4-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 54\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 93\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 1\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 13\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 16\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 31\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 32\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 13\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 15\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
 	}
 	154 = {
-		create_unit = { division = "name = \"14. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"14. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"14. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"14. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"33. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"33. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"33. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"33. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"37. Honvéd-Infanteriedivision, 1-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"37. Honvéd-Infanteriedivision, 2-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"37. Honvéd-Infanteriedivision, 3-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"37. Honvéd-Infanteriedivision, 4-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"3. Kavallerietruppendivision, 1-я бригада\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"3. Kavallerietruppendivision, 2-я бригада\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"9. Kavallerietruppendivision, 1-я бригада\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"9. Kavallerietruppendivision, 2-я бригада\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 71\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 72\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 48\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 76\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 19\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 26\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 12\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 83\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 13\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 18\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 14\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 15\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"10. Kavalleriebrigade\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"17. Kavalleriebrigade\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"1. Kavalleriebrigade\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"9. Kavalleriebrigade\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
 	}
 	155 = {
-		create_unit = { division = "name = \"2. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"2. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"2. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"2. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"24. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"24. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"24. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"24. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"45. Landwehr-Infanterietruppendivision, 1-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"45. Landwehr-Infanterietruppendivision, 2-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"45. Landwehr-Infanterietruppendivision, 3-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"45. Landwehr-Infanterietruppendivision, 4-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"19. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"19. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"19. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"19. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 40\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"Bosnisch-Hercegovinisches Infanterieregiment Nr. 4\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 89\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 90\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 9\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 45\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 10\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 77\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 18\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 33\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 17\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 34\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 35\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 75\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 29\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 88\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
 	}
 	156 = {
-		create_unit = { division = "name = \"4. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"4. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"4. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"4. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"25. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"25. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"25. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"25. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"13. Landwehr-Infanterietruppendivision, 1-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"13. Landwehr-Infanterietruppendivision, 2-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"13. Landwehr-Infanterietruppendivision, 3-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"13. Landwehr-Infanterietruppendivision, 4-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"10. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"10. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"10. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"10. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"26. Landwehr-Infanterietruppendivision, 1-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"26. Landwehr-Infanterietruppendivision, 2-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"26. Landwehr-Infanterietruppendivision, 3-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"26. Landwehr-Infanterietruppendivision, 4-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 81\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 99\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 8\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 49\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 84\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"Bosnisch-Hercegovinisches Infanterieregiment Nr. 1\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 4\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Feldjägerbataillone Nr. 10, 17, 31\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 1\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 24\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 14\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 25\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 36\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 98\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 18\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 21\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 11\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 12\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 30\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 9\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 10\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
 	}
 	157 = {
-		create_unit = { division = "name = \"15. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"15. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"15. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"15. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"27. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"27. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"27. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"27. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"39. Honvéd-Infanteriedivision, 1-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"39. Honvéd-Infanteriedivision, 2-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"39. Honvéd-Infanteriedivision, 3-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"39. Honvéd-Infanteriedivision, 4-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"6. Kavallerietruppendivision, 1-я бригада\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"6. Kavallerietruppendivision, 2-я бригада\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"11. Honvéd-Kavalleriedivision, 1-я бригада\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"11. Honvéd-Kavalleriedivision, 2-я бригада\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 5\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 66\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 60\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 65\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 25\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 34\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 67\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 85\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 9\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 11\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 10\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 16\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"5. Kavalleriebrigade\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"14. Kavalleriebrigade\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"22. Kavalleriebrigade\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"24. Kavalleriebrigade\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
 	}
 	175 = {
-		create_unit = { division = "name = \"10. Kavallerietruppendivision, 1-я бригада\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"10. Kavallerietruppendivision, 2-я бригада\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"23. Honvéd-Infanteriedivision, 1-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"23. Honvéd-Infanteriedivision, 2-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"23. Honvéd-Infanteriedivision, 3-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"23. Honvéd-Infanteriedivision, 4-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"31. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"31. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"31. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"31. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"32. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"32. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"32. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"32. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"4. Kavalleriebrigade\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"8. Kavalleriebrigade\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 2\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 5\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 7\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 8\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 32\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 69\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 44\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"Bosnisch-Hercegovinisches Infanterieregiment Nr. 3\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 23\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 70\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 6\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 86\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
 	}
 	158 = {
-		create_unit = { division = "name = \"30. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"30. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"30. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"30. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"41. Honvéd-Infanteriedivision, 1-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"41. Honvéd-Infanteriedivision, 2-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"41. Honvéd-Infanteriedivision, 3-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"41. Honvéd-Infanteriedivision, 4-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"2. Kavallerietruppendivision, 1-я бригада\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"2. Kavallerietruppendivision, 2-я бригада\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"4. Kavallerietruppendivision, 1-я бригада\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"4. Kavallerietruppendivision, 2-я бригада\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"Ландштурменная бригада А 3-й армии, 1-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"Ландштурменная бригада А 3-й армии, 2-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"Ландштурменная бригада Б 3-й армии, 1-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"Ландштурменная бригада Б 3-й армии, 2-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"Ландштурменная бригада В 3-й армии, 1-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"Ландштурменная бригада В 3-й армии, 2-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"Ландштурменная бригада Г 3-й армии, 1-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"Ландштурменная бригада Г 3-й армии, 2-й полк\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 30\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 80\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 19\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 35\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 12\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 32\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 20\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 31\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"3. Kavalleriebrigade\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"16. Kavalleriebrigade\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"18. Kavalleriebrigade\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"21. Kavalleriebrigade\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 19\" division_template = \"Landsturm-Regiment zu 4 Bataillonen\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 35\" division_template = \"Landsturm-Regiment zu 4 Bataillonen\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Landsturm-Infanterieregiment Nr. 9\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Landsturm-Infanterieregiment Nr. 10\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Landsturm-Infanterieregiment Nr. 11\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Landsturm-Infanterieregiment Nr. 16\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. II\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 21\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
 	}
 	161 = {
-		create_unit = { division = "name = \"3. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"3. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"3. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"3. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"8. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"8. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"8. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"8. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"44. Landwehr-Infanterietruppendivision, 1-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"44. Landwehr-Infanterietruppendivision, 2-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"44. Landwehr-Infanterietruppendivision, 3-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"44. Landwehr-Infanterietruppendivision, 4-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 28\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 59\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 14\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"Tiroler Kaiserjäger-Regiment Nr. 2\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Feldjägerbataillone Nr. 1, 13, 14\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Feldjägerbataillone Nr. 16, 18\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"Tiroler Kaiserjäger-Regiment Nr. 3\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"Tiroler Kaiserjäger-Regiment Nr. 4\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"Tiroler Kaiserjäger-Regiment Nr. 1\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 2\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 21\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landesschützen-Regiment Nr. I, I–III батальоны\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landesschützen-Regiment Nr. I, с IV батальона\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landesschützen-Regiment Nr. II, I–III батальоны\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landesschützen-Regiment Nr. II, с IV батальона\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landesschützen-Regiment Nr. III, I–III батальоны\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landesschützen-Regiment Nr. III, с IV батальона\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
 	}
 	162 = {
-		create_unit = { division = "name = \"6. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"6. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"6. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"6. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"28. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"28. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"28. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"28. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"22. Landwehr-Infanterietruppendivision, 1-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"22. Landwehr-Infanterietruppendivision, 2-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"22. Landwehr-Infanterietruppendivision, 3-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"22. Landwehr-Infanterietruppendivision, 4-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"16. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"16. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"16. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"16. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"35. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"35. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"35. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"35. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"38. Honvéd-Infanteriedivision, 1-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"38. Honvéd-Infanteriedivision, 2-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"38. Honvéd-Infanteriedivision, 3-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"38. Honvéd-Infanteriedivision, 4-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 7\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"Bosnisch-Hercegovinisches Infanterieregiment Nr. 2\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 17\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 87\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 97\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 27\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 47\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 3\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 26\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 4, I–III батальоны\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 4, с IV батальона\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 27\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 2\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 82\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 31\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 64\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 50\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 51\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 62\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 63\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 21\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 22\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 23\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 24\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
 	}
 	237 = {
-		create_unit = { division = "name = \"11. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"11. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"11. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"11. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 15\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 55\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 58\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 95\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
 	}
 	160 = {
-		create_unit = { division = "name = \"43. Landwehr-Infanterietruppendivision, 1-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"43. Landwehr-Infanterietruppendivision, 2-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"43. Landwehr-Infanterietruppendivision, 3-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"43. Landwehr-Infanterietruppendivision, 4-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"1. Kavallerietruppendivision, 1-я бригада\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"1. Kavallerietruppendivision, 2-я бригада\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"8. Kavallerietruppendivision, 1-я бригада\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"8. Kavallerietruppendivision, 2-я бригада\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"5. Honvéd-Kavalleriedivision, 1-я бригада\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"5. Honvéd-Kavalleriedivision, 2-я бригада\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 24\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 41\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 20\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 22\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landwehr-Infanterieregiment Nr. 36\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"6. Kavalleriebrigade\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"7. Kavalleriebrigade\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"13. Kavalleriebrigade\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"15. Kavalleriebrigade\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"19. Kavalleriebrigade\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"23. Kavalleriebrigade\" division_template = \"Kavalleriebrigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
 	}
 	163 = {
-		create_unit = { division = "name = \"20. Honvéd-Infanteriedivision, 1-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"20. Honvéd-Infanteriedivision, 2-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"20. Honvéd-Infanteriedivision, 3-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"20. Honvéd-Infanteriedivision, 4-й полк\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 3\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 4\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 1\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Honvéd-Infanterieregiment Nr. 17\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+	}
+	164 = {
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 3\" division_template = \"Landsturm-Regiment zu 4 Bataillonen\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 4\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Landsturm-Infanterieregiment Nr. 21\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Landsturm-Infanterieregiment Nr. 22\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Landsturm-Infanterieregiment Nr. 23\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Landsturm-Infanterieregiment Nr. 24\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Landsturm-Infanterieregiment Nr. 5\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Landsturm-Infanterieregiment Nr. 7\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u. Landsturm-Infanterieregiment Nr. 8\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 14\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 24\" division_template = \"Landsturm-Regiment zu 4 Bataillonen\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 22\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.k. Landsturm-Infanterieregiment Nr. 36\" division_template = \"Landsturm-Regiment\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 1 }
 	}
 	176 = {
-		create_unit = { division = "name = \"17. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"17. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"17. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"17. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"34. Infanterietruppendivision, 1-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"34. Infanterietruppendivision, 2-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"34. Infanterietruppendivision, 3-й полк\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
-		create_unit = { division = "name = \"34. Infanterietruppendivision, 4-й полк\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 39\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 101\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 33\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 46\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 61\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 96\" division_template = \"Infanterieregiment zu 3 Bataillonen\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 29\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
+		create_unit = { division = "name = \"k.u.k. Infanterieregiment Nr. 43\" division_template = \"Infanterieregiment\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
 	}
 }
 

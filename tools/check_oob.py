@@ -12,8 +12,6 @@ STRENGTH = {
     'Kavaleriyskaya Diviziya': (0, 4), 'Kavaleriyskaya Brigada': (0, 2),
     'Infanterie-Division': (12, 0), 'Reserve-Division': (12, 0), 'Landwehr-Division': (12, 0),
     'Landwehr-Brigade': (6, 0), 'Kavallerie-Division': (0, 4),
-    'Infanterietruppendivision': (14, 0), 'Landwehr-Honved-Division': (12, 0),
-    'Kavallerietruppendivision': (0, 4), 'Landsturm-Brigade': (6, 0),
 }
 
 
@@ -31,7 +29,14 @@ def check(mod):
         totals[r['tag'], r['division']][1] += r['cavalry']
     assert totals.keys() == source.keys()
     for key, value in totals.items():
-        assert tuple(value) == STRENGTH[source[key]], (key, value)
+        if key[0] != 'AUS':
+            assert tuple(value) == STRENGTH[source[key]], (key, value)
+    # Austria-Hungary follows the regimental table, rounded to 3 or 4 battalions.
+    with open(DATA / 'nd_1914_ah_regiments.csv', encoding='utf-8-sig') as file:
+        regiments = [r for r in csv.DictReader(file) if r['strength_unit'] == 'батальоны']
+    listed = sum(int(r['strength']) for r in regiments)
+    actual = sum(r['infantry'] for r in table if r['tag'] == 'AUS')
+    assert abs(actual - listed) <= listed*.02, (actual, listed)
     assert max(Counter((r['tag'], r['unit']) for r in table).values()) == 1
     owner = {}
     for path in (mod / 'history/states').glob('*.txt'):
@@ -44,7 +49,7 @@ def check(mod):
     # Reinforcements are written twice: for their state and for the fallback capital.
     late = {r['unit'] for r in table if r['wave'] == '2' or r['division'] == '1. Landwehr-Division'}
     assert placed == Counter({(r['unit'], r['template']): 1 + (r['unit'] in late) for r in table})
-    print(f'OK: {len(source)} formations, {len(table)} units, battalions preserved')
+    print(f'OK: {len(source)} formations, {len(table)} units, Austro-Hungarian battalions {actual} of {listed}')
 
 
 if __name__ == '__main__':
