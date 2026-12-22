@@ -1,14 +1,21 @@
 # Crisis of the Russian Empire: variables, monthly change, revolutions.
-# nd_rus_setup is called once from nd_setup_1914 (scope: SOV).
+# nd_rus_setup and one of the schedules are called once at the start (scope: SOV).
 
 nd_rus_setup = {
 	set_variable = { nd_rus_tension = 20 }
 	set_variable = { nd_rus_army_trust = 65 }
 	set_variable = { nd_rus_war_months = 0 }
 	add_ideas = { ND_RUS_autocracy ND_RUS_slow_mobilization ND_RUS_shell_hunger_1 ND_RUS_rail_crisis_1 }
-	# days are counted from 6 August 1914
+}
+# days are counted from 1914-08-06
+nd_rus_schedule_1914 = {
 	country_event = { id = nd_rus.5 days = 945 } # 8.3.1917
 	country_event = { id = nd_rus.6 days = 1189 } # 7.11.1917
+}
+# days are counted from 1916-01-01
+nd_rus_schedule_1916 = {
+	country_event = { id = nd_rus.5 days = 432 } # 8.3.1917
+	country_event = { id = nd_rus.6 days = 676 } # 7.11.1917
 }
 
 # Input: temp variables nd_tension_change and nd_trust_change

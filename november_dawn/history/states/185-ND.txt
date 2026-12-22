@@ -13,5 +13,10 @@ state = {
             arms_factory = 0
             industrial_complex = 0
         }
+        1915.12.31 = {
+            ITA = {
+                set_province_controller = 13453
+            }
+        }
     }
 }

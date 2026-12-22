@@ -16,5 +16,47 @@ state = {
             arms_factory = 0
             industrial_complex = 0
         }
+        1915.12.31 = {
+            GER = {
+                set_province_controller = 3119
+                set_province_controller = 3120
+                set_province_controller = 3170
+                set_province_controller = 3174
+                set_province_controller = 3183
+                set_province_controller = 3184
+                set_province_controller = 3263
+                set_province_controller = 3264
+                set_province_controller = 3279
+                set_province_controller = 3335
+                set_province_controller = 3352
+                set_province_controller = 3362
+                set_province_controller = 3405
+                set_province_controller = 3433
+                set_province_controller = 3451
+                set_province_controller = 3465
+                set_province_controller = 3473
+                set_province_controller = 3507
+                set_province_controller = 3531
+                set_province_controller = 3584
+                set_province_controller = 3635
+                set_province_controller = 3642
+                set_province_controller = 3781
+                set_province_controller = 3782
+                set_province_controller = 3871
+                set_province_controller = 3891
+                set_province_controller = 3896
+                set_province_controller = 3935
+                set_province_controller = 3976
+                set_province_controller = 4023
+                set_province_controller = 4049
+                set_province_controller = 4069
+                set_province_controller = 4121
+                set_province_controller = 4151
+                set_province_controller = 4162
+                set_province_controller = 4259
+                set_province_controller = 4288
+                set_province_controller = 4367
+            }
+        }
     }
 }

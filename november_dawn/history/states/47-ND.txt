@@ -16,5 +16,8 @@ state = {
             industrial_complex = 0
             945 = { naval_base = 1 }
         }
+        1915.12.31 = {
+            controller = GER
+        }
     }
 }

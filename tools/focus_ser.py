@@ -9,6 +9,7 @@ T.idea('empty_arsenals', 'Пустые арсеналы', 'После двух �
 T.idea('weary', 'Усталость', 'Третья война за три года, поля некому убирать.', 'army_morale_factor = -0.08; stability_factor = -0.05')
 T.idea('broken', 'Надлом', 'Солдаты уходят в свои сёла, пока сёла ещё не заняты.', 'army_morale_factor = -0.20; army_org_factor = -0.15; stability_factor = -0.10')
 T.idea('typhus', 'Сыпной тиф', 'Болезнь убивает больше солдат, чем противник. Врачей почти не осталось.', 'conscription_factor = -0.10; training_time_army_factor = 0.25; army_morale_factor = -0.10; attrition = 0.05', MEN)
+T.idea('scutari', 'Армия в Скутари', 'Правительство, король и остатки полков стоят у моря. Пока этот город свой, Сербия не сдалась.', 'surrender_limit = 0.20', MEN)  # 1916 scenario
 T.two_levels(('weary', 40), ('broken', 20), low_is_bad=True)
 BELGRADE = none_of(controls('Белград'))
 T.monthly = f'''set_temp_variable = {{ nd_ser_change = -1 }}

@@ -2,7 +2,7 @@ import os, re, math, shutil, textwrap
 from PIL import Image, ImageDraw
 from build_map import build, CAPITALS
 from oob import SPLIT, TEMPLATES, units
-import neutrals, generals, tech, chronicle, portraits, buildings, advisors, staff, off_map, ai, unit_templates
+import neutrals, generals, tech, chronicle, portraits, buildings, advisors, staff, off_map, ai, unit_templates, scenario_1916
 # own focus trees; when a tree is ready, add its country here. SOV: gen.py, the others: gen_trees.py
 TREES={'SOV':'nd_rus_focus_tree','GER':'nd_ger_focus_tree','AUS':'nd_aus_focus_tree','SER':'nd_ser_focus_tree'}
 TEMPLATES.update(neutrals.TEMPLATES)
@@ -20,7 +20,7 @@ def tpl(name,spec):
     r=''.join(f'\t\t{u} = {{ x = {x} y = {y} }}\n' for u,x,y in cells); q=''.join(f'\t\t{u} = {{ x = 0 y = {y} }}\n' for y,u in enumerate(sup))
     return f'division_template = {{\n\tname = "{name}"\n\tregiments = {{\n{r}\t}}\n'+(f'\tsupport = {{\n{q}\t}}\n' if sup else '')+'}\n'
 
-desc='''version="0.8.1"
+desc='''version="0.9.0"
 tags={
 	"Historical"
 	"Map"
@@ -96,6 +96,10 @@ on_actions = {
 				limit = { has_start_date < 1914.12.31 }
 				SOV = { nd_setup_1914 = yes }
 			}
+			if = {
+				limit = { has_start_date > 1915.12.31 }
+				SOV = { nd_setup_1916 = yes }
+			}
 		}
 	}
 }
@@ -115,7 +119,7 @@ nd_setup_1914 = {
 		nd_1914_units = yes
 		nd_1914_aviation = yes
 		nd_off_map_setup = yes
-		SOV = { nd_rus_setup = yes nd_staff_setup = yes }
+		SOV = { nd_rus_setup = yes nd_rus_schedule_1914 = yes nd_staff_setup = yes }
 	}
 }
 
@@ -128,8 +132,12 @@ nd_minor_army_setup = {
 '''+textwrap.indent(tpl(*next(iter(TEMPLATES['SER'].items()))),'\t')+'''}
 
 # Vanilla national trees are replaced: countries in TREES have their own tree, the others get the generic one.
+nd_load_focus_trees = {
+'''+''.join(f'\tif = {{ limit = {{ country_exists = {c} }} {c} = {{ load_focus_tree = {TREES.get(c,"generic_focus")} }} }}\n' for c in CAPITALS)+'''}
+
 nd_1914_focus_trees = {
-'''+''.join(f'\t{c} = {{ load_focus_tree = {TREES.get(c,"generic_focus")} }}\n' for c in CAPITALS)+''.join(f'\t{c} = {{ nd_{c.lower()}_setup = yes }}\n' for c in TREES if c!='SOV')+'''}
+	nd_load_focus_trees = yes
+'''+''.join(f'\t{c} = {{ nd_{c.lower()}_setup = yes }}\n' for c in TREES if c!='SOV')+'''}
 
 nd_1914_factions = {
 	SOV = {
@@ -322,6 +330,9 @@ for tag,(fi,fa) in F.items():
     w(f'history/units/ND_{tag}_1914.txt','# Templates and production. Divisions are placed in common/scripted_effects/nd_1914_units.txt\n\n'
       +'\n'.join(tpl(n,sp) for n,sp in TEMPLATES[tag].items())+'\nunits = {\n}\n\ninstant_effect = {\n'+prod+'}\n')
 
+# ---- the second scenario: files that do not need the map
+scenario_1916.early(w,tpl,TEMPLATES)
+
 # ---- countries
 t='# Leaders and generals of the 1914 scenario. Portraits are placeholders.\ncharacters = {\n'
 for c in generals.PEOPLE:
@@ -341,6 +352,7 @@ C={ # file, capital, cosmetic, slots, stab, ws, pops(d,f,c,n), ideas, rifles, gu
 'AUS':('AUS - Austria',2,'ND_AUS_HUNGARY',3,.45,.7,(20,0,10,70),'extensive_conscription war_economy',12000,350,'1911.6.13','Австро-Венгрия','Австро-Венгрия','Австро-венгерский'),
 'TUR':('TUR - Turkey',16,'ND_OTTOMAN_EMPIRE',2,.4,.5,(15,0,0,85),'limited_conscription partial_economic_mobilisation',6000,150,'1914.4.1','Османская империя','Османская империя','Османский'),
 'ROM':('ROM - Romania',3,'ND_ROM_KINGDOM',2,.6,.4,(40,0,2,58),'limited_conscription',5000,120,'1914.6.1','Королевство Румыния','Румыния','Румынский')}|neutrals.COUNTRIES
+scenario_1916.STOCK.update({t:(*v[8:10],buildings.TRAINS[t],v[7]) for t,v in C.items()})
 for tag,(f,cap,cos,sl,st,ws,(d,fa,co,ne),ideas,ri,gu,el,*_) in C.items():
     recruits = generals.recruits(tag) + advisors.recruits(tag)
     if tag == 'SOV':
@@ -352,8 +364,7 @@ for tag,(f,cap,cos,sl,st,ws,(d,fa,co,ne),ideas,ri,gu,el,*_) in C.items():
     assert d+fa+co+ne==100
     w(f'history/countries/{f}.txt',f'''
 # November Dawn. Replaces the vanilla file with the same name.
-# Undated part = 1914. For later scenarios add blocks such as 1916.6.1 = {{ ... }};
-# a dated block runs only when the start date is later than its date.
+# Undated part = 1914. A dated block runs only when the start date is not earlier than its date.
 
 capital = {cap}
 oob = "ND_{tag}_1914"
@@ -383,7 +394,7 @@ set_politics = {{
 }}
 
 set_cosmetic_tag = {cos}
-''')
+'''+scenario_1916.country(tag))
 
 for tag, capital in CAPITALS.items():
     if tag not in C:
@@ -396,7 +407,7 @@ set_popularities = {{ neutrality = 100 }}
 set_stability = 0.6
 set_war_support = 0.4
 
-{tech.start(tag)}{buildings.trains(tag)}""")
+{tech.start(tag)}{buildings.trains(tag)}{scenario_1916.country(tag)}""")
 
 # ---- colours: the game reads only these two file names, so both are full copies with Russia in green
 GREEN='color = rgb { 58 110 62 }\n\tcolor_ui = rgb { 78 143 82 }'
@@ -525,6 +536,7 @@ for d_,_,fs in os.walk(FT):
         assert not os.path.exists(dst),dst
         os.makedirs(os.path.dirname(dst),exist_ok=True); shutil.copyfile(src,dst)
 
-build(M)
+world=build(M,scenario_1916.states)
 chronicle.build(M,w,loc)
+scenario_1916.write(w,loc,world,{'nd_1914.2':('ROM',datetime.date(1916,8,27))}|{f'nd_1914.{30+i}':('GER',d) for i,d in enumerate(w3)})
 unit_templates.write(w, M)

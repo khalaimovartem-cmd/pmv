@@ -53,6 +53,15 @@ ideas = {
 				attrition = 0.05
 			}
 		}
+		ND_SER_scutari = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				surrender_limit = 0.20
+			}
+		}
 		ND_SER_cer_idea = {
 			picture = generic_morale_bonus
 			allowed = { always = no }

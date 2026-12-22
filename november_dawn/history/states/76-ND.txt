@@ -22,5 +22,8 @@ state = {
             arms_factory = 3
             industrial_complex = 3
         }
+        1915.12.31 = {
+            controller = GER
+        }
     }
 }

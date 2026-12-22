@@ -15,5 +15,21 @@ state = {
             arms_factory = 0
             industrial_complex = 0
         }
+        1915.12.31 = {
+            AUS = {
+                set_province_controller = 7778
+                set_province_controller = 7863
+                set_province_controller = 7864
+                set_province_controller = 7904
+                set_province_controller = 7918
+                set_province_controller = 8000
+                set_province_controller = 8001
+                set_province_controller = 8079
+                set_province_controller = 8096
+                set_province_controller = 8176
+                set_province_controller = 8186
+                set_province_controller = 8265
+            }
+        }
     }
 }

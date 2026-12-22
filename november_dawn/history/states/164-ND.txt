@@ -17,5 +17,29 @@ state = {
             industrial_complex = 1
             11885 = { bunker = 1 }
         }
+        1915.12.31 = {
+            SOV = {
+                set_province_controller = 11668
+                set_province_controller = 11711
+                set_province_controller = 11735
+                set_province_controller = 11736
+                set_province_controller = 11737
+                set_province_controller = 11738
+                set_province_controller = 11794
+                set_province_controller = 11804
+                set_province_controller = 11842
+                set_province_controller = 11843
+                set_province_controller = 11866
+                set_province_controller = 11885
+                set_province_controller = 11886
+                set_province_controller = 11917
+                set_province_controller = 11926
+                set_province_controller = 11927
+                set_province_controller = 11980
+                set_province_controller = 12052
+                set_province_controller = 12073
+                set_province_controller = 12074
+            }
+        }
     }
 }

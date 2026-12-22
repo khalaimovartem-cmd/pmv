@@ -25,5 +25,64 @@ state = {
             1202 = { bunker = 2 coastal_bunker = 5 }
             1371 = { bunker = 1 }
         }
+        1915.12.31 = {
+            GER = {
+                set_province_controller = 962
+                set_province_controller = 996
+                set_province_controller = 997
+                set_province_controller = 1025
+                set_province_controller = 1069
+                set_province_controller = 1070
+                set_province_controller = 1071
+                set_province_controller = 1088
+                set_province_controller = 1118
+                set_province_controller = 1134
+                set_province_controller = 1168
+                set_province_controller = 1177
+                set_province_controller = 1200
+                set_province_controller = 1216
+                set_province_controller = 1247
+                set_province_controller = 1349
+                set_province_controller = 1424
+                set_province_controller = 1439
+                set_province_controller = 1450
+                set_province_controller = 1473
+                set_province_controller = 1474
+                set_province_controller = 1481
+                set_province_controller = 1499
+                set_province_controller = 1515
+                set_province_controller = 1516
+                set_province_controller = 1517
+                set_province_controller = 1544
+                set_province_controller = 1545
+                set_province_controller = 1563
+                set_province_controller = 1564
+                set_province_controller = 1580
+                set_province_controller = 1581
+                set_province_controller = 1590
+                set_province_controller = 1609
+                set_province_controller = 1622
+                set_province_controller = 1623
+                set_province_controller = 1630
+                set_province_controller = 1631
+                set_province_controller = 1632
+                set_province_controller = 1633
+                set_province_controller = 1681
+                set_province_controller = 1682
+                set_province_controller = 1692
+                set_province_controller = 1705
+                set_province_controller = 1706
+                set_province_controller = 1722
+                set_province_controller = 1756
+                set_province_controller = 1766
+                set_province_controller = 1767
+                set_province_controller = 1768
+                set_province_controller = 1814
+                set_province_controller = 1835
+                set_province_controller = 1836
+                set_province_controller = 1847
+                set_province_controller = 1899
+            }
+        }
     }
 }

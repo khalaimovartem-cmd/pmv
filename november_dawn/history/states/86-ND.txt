@@ -15,5 +15,17 @@ state = {
             arms_factory = 1
             industrial_complex = 1
         }
+        1915.12.31 = {
+            controller = AUS
+            SOV = {
+                set_province_controller = 8400
+                set_province_controller = 8475
+                set_province_controller = 8586
+                set_province_controller = 8628
+                set_province_controller = 8678
+                set_province_controller = 8757
+                set_province_controller = 8912
+            }
+        }
     }
 }

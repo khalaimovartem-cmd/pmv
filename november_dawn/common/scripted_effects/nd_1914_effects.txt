@@ -11,7 +11,7 @@ nd_setup_1914 = {
 		nd_1914_units = yes
 		nd_1914_aviation = yes
 		nd_off_map_setup = yes
-		SOV = { nd_rus_setup = yes nd_staff_setup = yes }
+		SOV = { nd_rus_setup = yes nd_rus_schedule_1914 = yes nd_staff_setup = yes }
 	}
 }
 
@@ -35,20 +35,24 @@ nd_minor_army_setup = {
 }
 
 # Vanilla national trees are replaced: countries in TREES have their own tree, the others get the generic one.
+nd_load_focus_trees = {
+	if = { limit = { country_exists = SOV } SOV = { load_focus_tree = nd_rus_focus_tree } }
+	if = { limit = { country_exists = GER } GER = { load_focus_tree = nd_ger_focus_tree } }
+	if = { limit = { country_exists = AUS } AUS = { load_focus_tree = nd_aus_focus_tree } }
+	if = { limit = { country_exists = ROM } ROM = { load_focus_tree = generic_focus } }
+	if = { limit = { country_exists = SER } SER = { load_focus_tree = nd_ser_focus_tree } }
+	if = { limit = { country_exists = MNT } MNT = { load_focus_tree = generic_focus } }
+	if = { limit = { country_exists = BUL } BUL = { load_focus_tree = generic_focus } }
+	if = { limit = { country_exists = SWE } SWE = { load_focus_tree = generic_focus } }
+	if = { limit = { country_exists = DEN } DEN = { load_focus_tree = generic_focus } }
+	if = { limit = { country_exists = ITA } ITA = { load_focus_tree = generic_focus } }
+	if = { limit = { country_exists = ALB } ALB = { load_focus_tree = generic_focus } }
+	if = { limit = { country_exists = NOR } NOR = { load_focus_tree = generic_focus } }
+	if = { limit = { country_exists = TUR } TUR = { load_focus_tree = generic_focus } }
+}
+
 nd_1914_focus_trees = {
-	SOV = { load_focus_tree = nd_rus_focus_tree }
-	GER = { load_focus_tree = nd_ger_focus_tree }
-	AUS = { load_focus_tree = nd_aus_focus_tree }
-	ROM = { load_focus_tree = generic_focus }
-	SER = { load_focus_tree = nd_ser_focus_tree }
-	MNT = { load_focus_tree = generic_focus }
-	BUL = { load_focus_tree = generic_focus }
-	SWE = { load_focus_tree = generic_focus }
-	DEN = { load_focus_tree = generic_focus }
-	ITA = { load_focus_tree = generic_focus }
-	ALB = { load_focus_tree = generic_focus }
-	NOR = { load_focus_tree = generic_focus }
-	TUR = { load_focus_tree = generic_focus }
+	nd_load_focus_trees = yes
 	GER = { nd_ger_setup = yes }
 	AUS = { nd_aus_setup = yes }
 	SER = { nd_ser_setup = yes }

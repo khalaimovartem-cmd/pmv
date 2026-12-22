@@ -1,6 +1,5 @@
 # November Dawn. Replaces the vanilla file with the same name.
-# Undated part = 1914. For later scenarios add blocks such as 1916.6.1 = { ... };
-# a dated block runs only when the start date is later than its date.
+# Undated part = 1914. A dated block runs only when the start date is not earlier than its date.
 
 capital = 18
 oob = "ND_SOV_1914"
@@ -110,3 +109,23 @@ set_politics = {
 }
 
 set_cosmetic_tag = ND_RUS_EMPIRE
+
+# Second scenario, 1 January 1916: tools/scenario_1916.py
+1915.12.31 = {
+	set_technology = {
+		nd_grenades_1915 = 1
+		nd_cavalry_1915 = 1
+		nd_engineers_1915 = 1
+		nd_armoured_train_1915 = 1
+		nd_shells_1915 = 1
+		nd_masks_1915 = 1
+		nd_fighter_1915 = 1
+		nd_war_science_1915 = 1
+	}
+	set_oob = "ND_SOV_1916"
+	set_stability = 0.4
+	set_war_support = 0.55
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = -19000 producer = SOV }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = -300 producer = SOV }
+	add_equipment_to_stockpile = { type = train_equipment_1 amount = -150 producer = SOV }
+}

@@ -17,5 +17,8 @@ state = {
             industrial_complex = 1
             1348 = { bunker = 1 }
         }
+        1915.12.31 = {
+            controller = GER
+        }
     }
 }

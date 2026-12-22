@@ -18,5 +18,8 @@ state = {
             5961 = { bunker = 2 }
             5710 = { bunker = 1 }
         }
+        1915.12.31 = {
+            controller = GER
+        }
     }
 }

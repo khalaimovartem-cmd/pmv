@@ -39,3 +39,11 @@ set_technology = {
 	nd_engineers_1914 = 1
 }
 add_equipment_to_stockpile = { type = train_equipment_1 amount = 50 producer = SER }
+
+# Second scenario, 1 January 1916: tools/scenario_1916.py
+1915.12.31 = {
+	set_technology = {
+		nd_grenades_1915 = 1
+	}
+	capital = 14
+}
