@@ -27,21 +27,11 @@ nd_minor_army_setup = {
 	}
 	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 3000 }
 	division_template = {
-		name = "Pesadijska Divizija"
+		name = "Pesadijski Puk"
 		regiments = {
 			infantry = { x = 0 y = 0 }
 			infantry = { x = 0 y = 1 }
 			infantry = { x = 0 y = 2 }
-			infantry = { x = 1 y = 0 }
-			infantry = { x = 1 y = 1 }
-			infantry = { x = 1 y = 2 }
-			infantry = { x = 2 y = 0 }
-			infantry = { x = 2 y = 1 }
-			infantry = { x = 2 y = 2 }
-			infantry = { x = 3 y = 0 }
-			infantry = { x = 3 y = 1 }
-			infantry = { x = 3 y = 2 }
-			artillery_brigade = { x = 4 y = 0 }
 		}
 		support = {
 			artillery = { x = 0 y = 0 }
@@ -55,8 +45,16 @@ nd_1914_focus_trees = {
 	SOV = { load_focus_tree = nd_rus_focus_tree }
 	GER = { load_focus_tree = generic_focus }
 	AUS = { load_focus_tree = generic_focus }
-	TUR = { load_focus_tree = generic_focus }
 	ROM = { load_focus_tree = generic_focus }
+	SER = { load_focus_tree = generic_focus }
+	MNT = { load_focus_tree = generic_focus }
+	BUL = { load_focus_tree = generic_focus }
+	SWE = { load_focus_tree = generic_focus }
+	DEN = { load_focus_tree = generic_focus }
+	ITA = { load_focus_tree = generic_focus }
+	ALB = { load_focus_tree = generic_focus }
+	NOR = { load_focus_tree = generic_focus }
+	TUR = { load_focus_tree = generic_focus }
 }
 
 nd_1914_factions = {

@@ -1,1 +1,2 @@
-NDefines.NGeography.MEDITERRANEAN_SEA_REGIONS = { 75 }
+NDefines.NGeography.MEDITERRANEAN_SEA_REGIONS = { 76 }
+NDefines.NGame.MAP_SCALE_PIXEL_TO_KM = 0.75

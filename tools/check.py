@@ -75,7 +75,7 @@ for path,tokens in txt.items():
 u=open(R+'/common/scripted_effects/nd_1914_units.txt').read()
 used={}
 for s,body in re.findall(r'^\t+(\d+) = \{\n(.*?)^\t+\}',u,re.M|re.S):
-    for tn2,o in re.findall(r'division_template = ..([^"\\]+).*?owner = (\w+)',body):
+    for tn2,o in re.findall(r'division_template = \\"([^"\\]+).*?owner = (\w+)',body):
         if own.get(s)!=o: err.append(f'unit {s} {o}')
         used.setdefault(o,set()).add(tn2)
 for o,names in used.items():

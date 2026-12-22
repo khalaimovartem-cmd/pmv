@@ -80,12 +80,18 @@ country_event = {
 		if = {
 			limit = { 5 = { is_owned_by = GER is_controlled_by = GER } }
 			5 = {
-                create_unit = { division = "division_template = \"Landwehr-Division\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+                create_unit = { division = "name = \"1. Landwehr-Division, 1-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+                create_unit = { division = "name = \"1. Landwehr-Division, 2-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+                create_unit = { division = "name = \"1. Landwehr-Division, 3-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+                create_unit = { division = "name = \"1. Landwehr-Division, 4-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
 			}
 		}
 		else = {
 			capital_scope = {
-                create_unit = { division = "division_template = \"Landwehr-Division\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+                create_unit = { division = "name = \"1. Landwehr-Division, 1-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+                create_unit = { division = "name = \"1. Landwehr-Division, 2-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+                create_unit = { division = "name = \"1. Landwehr-Division, 3-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+                create_unit = { division = "name = \"1. Landwehr-Division, 4-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
 			}
 		}
 	}
@@ -124,4 +130,109 @@ country_event = {
 	hidden = yes
 	is_triggered_only = yes
 	immediate = { nd_1914_reinforcements_5 = yes }
+}
+
+country_event = {
+	id = nd_1914.4
+	title = nd_1914.4.t
+	desc = nd_1914.4.d
+	is_triggered_only = yes
+
+	option = {
+		name = nd_1914.4.a
+		trigger = {
+			is_in_faction = no
+			SOV = { is_faction_leader = yes }
+			country_exists = AUS
+		}
+		ai_chance = { base = 85 }
+		SOV = { add_to_faction = ROOT }
+		if = {
+			limit = { NOT = { has_war_with = AUS } }
+			declare_war_on = { target = AUS type = annex_everything }
+		}
+		if = {
+			limit = { has_war_with = AUS }
+			AUS = { nd_1914_austrian_frontier_guard = yes }
+		}
+	}
+
+	option = {
+		name = nd_1914.4.b
+		ai_chance = { base = 12 }
+		add_stability = 0.05
+	}
+
+	option = {
+		name = nd_1914.4.c
+		trigger = {
+			is_in_faction = no
+			GER = { is_faction_leader = yes }
+			country_exists = SOV
+		}
+		ai_chance = { base = 3 }
+		GER = { add_to_faction = ROOT }
+		if = {
+			limit = { NOT = { has_war_with = SOV } }
+			declare_war_on = { target = SOV type = annex_everything }
+		}
+	}
+}
+
+country_event = {
+	id = nd_1914.5
+	title = nd_1914.5.t
+	desc = nd_1914.5.d
+	is_triggered_only = yes
+
+	option = {
+		name = nd_1914.5.a
+		trigger = {
+			is_in_faction = no
+			GER = { is_faction_leader = yes }
+			country_exists = SER
+		}
+		ai_chance = { base = 85 modifier = { factor = 0.25 SOV = { controls_state = 158 controls_state = 10 } } }
+		GER = { add_to_faction = ROOT }
+		if = {
+			limit = { NOT = { has_war_with = SER } }
+			declare_war_on = { target = SER type = annex_everything }
+		}
+	}
+
+	option = {
+		name = nd_1914.5.b
+		ai_chance = { base = 12 }
+		add_stability = 0.05
+	}
+
+	option = {
+		name = nd_1914.5.c
+		trigger = {
+			is_in_faction = no
+			SOV = { is_faction_leader = yes }
+			country_exists = TUR
+			SOV = { has_war_with = TUR }
+		}
+		ai_chance = { base = 3 modifier = { factor = 8 SOV = { controls_state = 158 controls_state = 10 } } }
+		SOV = { add_to_faction = ROOT }
+		if = {
+			limit = { NOT = { has_war_with = TUR } }
+			declare_war_on = { target = TUR type = annex_everything }
+		}
+	}
+}
+
+country_event = {
+	id = nd_1914.6
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { nd_1914_mobilise_italy = yes }
+}
+
+country_event = {
+	id = nd_1914.7
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { nd_1914_mobilise_bulgaria = yes }
 }

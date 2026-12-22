@@ -1,0 +1,169 @@
+"""Split the divisional order of battle of August 1914 into regiments.
+
+Infantry fights as regiments, cavalry as brigades. Battalion totals stay equal
+to the source division. Reads data/nd_1914_oob_divisions.csv, build.py uses
+units(); running this file refreshes data/nd_1914_oob_units.csv.
+"""
+import csv
+import re
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parents[1] / 'data'
+FIELDS = ['tag', 'army', 'corps', 'division', 'unit', 'template', 'state_id', 'city',
+          'wave', 'arrival', 'start_experience', 'infantry', 'cavalry']
+
+# name -> (infantry columns, cavalry columns, artillery battalions, support companies)
+TEMPLATES = {
+    'SOV': {'Pekhotnyi Polk': ([4], [], 0, ['artillery']),
+            'Strelkovyi Polk': ([2, 2], [], 0, ['artillery']),
+            'Kavaleriyskaya Brigada': ([], [2], 0, ['artillery'])},
+    'GER': {'Infanterie-Regiment': ([3], [], 0, []),
+            'Infanterie-Regiment mit Artillerie': ([3], [], 1, []),
+            'Reserve-Regiment': ([3], [], 0, ['artillery']),
+            'Landwehr-Regiment': ([3], [], 0, []),
+            'Kavallerie-Brigade': ([], [2], 0, ['artillery'])},
+    'AUS': {'Infanterieregiment': ([4], [], 0, ['artillery']),
+            'Infanterieregiment zu 3 Bataillonen': ([3], [], 0, ['artillery']),
+            'Landwehr-Honved-Regiment': ([3], [], 0, ['artillery']),
+            'Landsturm-Regiment': ([3], [], 0, []),
+            'Kavalleriebrigade': ([], [2], 0, ['artillery'])},
+    'TUR': {'Piyade Alayi': ([3], [], 0, ['artillery']),
+            'Suvari Tugayi': ([], [2], 0, [])},
+    'ROM': {'Regiment de Infanterie': ([3], [], 0, ['artillery']),
+            'Brigada de Cavalerie': ([], [2], 0, ['artillery'])},
+    'SER': {'Pesadijski Puk': ([3], [], 0, ['artillery'])},
+}
+TEMPLATES['MNT'] = TEMPLATES['SER']
+
+# Divisional name in the source table -> its regiments or brigades.
+SPLIT = {
+    'Pekhotnaya Diviziya': ['Pekhotnyi Polk'] * 4,
+    'Strelkovaya Brigada': ['Strelkovyi Polk'] * 2,
+    'Kavaleriyskaya Diviziya': ['Kavaleriyskaya Brigada'] * 2,
+    'Kavaleriyskaya Brigada': ['Kavaleriyskaya Brigada'],
+    # 72 field guns per active division: one regiment of each brigade carries 36.
+    'Infanterie-Division': ['Infanterie-Regiment', 'Infanterie-Regiment mit Artillerie'] * 2,
+    'Reserve-Division': ['Reserve-Regiment'] * 4,
+    'Landwehr-Division': ['Landwehr-Regiment'] * 4,
+    'Landwehr-Brigade': ['Landwehr-Regiment'] * 2,
+    'Kavallerie-Division': ['Kavallerie-Brigade'] * 2,
+    'Infanterietruppendivision': ['Infanterieregiment', 'Infanterieregiment zu 3 Bataillonen'] * 2,
+    'Landwehr-Honved-Division': ['Landwehr-Honved-Regiment'] * 4,
+    'Kavallerietruppendivision': ['Kavalleriebrigade'] * 2,
+    'Landsturm-Brigade': ['Landsturm-Regiment'] * 2,
+    'Divizie de Infanterie': ['Regiment de Infanterie'] * 4,
+    'Divizie de Cavalerie': ['Brigada de Cavalerie'] * 2,
+    'Pesadijska Divizija': ['Pesadijski Puk'] * 4,
+}
+
+# Table district -> game state, used when no corps rule below applies.
+DISTRICTS = {
+    45: 175, 88: 151, 89: 162, 91: 158, 764: 176, 5: 5, 67: 139, 86: 130, 188: 116,
+    763: 118, 807: 128, 909: 5, 10: 10, 11: 11, 90: 80, 92: 82, 93: 87, 94: 68, 95: 56,
+    97: 69, 98: 73, 111: 22, 195: 18, 199: 93, 814: 55, 78: 112, 189: 50, 192: 108, 231: 82, 808: 12,
+}
+# (tag, table district, corps) -> assembly area. Estimates after the notes in the table.
+CORPS = {
+    ('SOV', 814, 'IV'): 54, ('SOV', 814, 'Армейские части'): 54,
+    ('SOV', 97, 'II'): 70, ('SOV', 97, 'VI'): 71, ('SOV', 98, 'XV'): 71, ('SOV', 98, 'Конница'): 72,
+    ('SOV', 92, 'XIV'): 81, ('SOV', 92, 'XXV'): 83, ('SOV', 92, 'XIX'): 83,
+    ('SOV', 93, 'V'): 85, ('SOV', 93, 'XVII'): 85, ('SOV', 93, 'XXI'): 86, ('SOV', 93, 'XI'): 86,
+    ('SOV', 93, 'X'): 88, ('SOV', 199, 'VIII'): 94,
+    ('GER', 5, 'XVII'): 123, ('GER', 5, 'I резервный'): 120,
+    ('AUS', 88, 'I'): 152, ('AUS', 88, 'V'): 154, ('AUS', 88, 'Конница'): 154,
+    ('AUS', 91, 'X'): 155, ('AUS', 91, 'XVII'): 155, ('AUS', 91, 'II'): 156, ('AUS', 91, 'IX'): 156,
+    ('AUS', 91, 'VI'): 157, ('AUS', 91, 'XIV'): 161, ('AUS', 89, 'Конница'): 160,
+}
+# Single formations whose place differs from the rest of their corps.
+PLACES = {
+    '1-я кавалерийская дивизия': 54, '2-я пехотная дивизия': 74,
+    '7-я кавалерийская дивизия': 85, '1-я Донская казачья дивизия': 85,
+    '4-я Донская казачья дивизия': 85, '5-я Донская казачья дивизия': 85,
+    '2-я отдельная кавалерийская бригада': 85, '3-я отдельная кавалерийская бригада': 85,
+    '61-я пехотная дивизия': 85, '9-я кавалерийская дивизия': 88,
+    '10-я кавалерийская дивизия': 88, '11-я кавалерийская дивизия': 88,
+    '1. Infanterie-Division': 119, '2. Infanterie-Division': 117, '1. Kavallerie-Division': 119,
+    '41. Infanterie-Division': 122, '3. Reserve-Division': 129, '6. Landwehr-Brigade': 120,
+    '70. Landwehr-Brigade': 123, 'Ersatz-Brigade Graudenz': 127,
+    '11. Infanterietruppendivision': 237, '43. Landwehr-Infanterietruppendivision': 160,
+    '20. Honvéd-Infanteriedivision': 163, '11. Honvéd-Kavalleriedivision': 157,
+    '6. Kavallerietruppendivision': 157,
+}
+
+# https://en.wikipedia.org/wiki/German_Army_order_of_battle_(1914) and the division articles.
+GERMAN = {
+    '1. Infanterie-Division': (['Grenadier-Regiment Nr. 1', 41, 'Grenadier-Regiment Nr. 3', 43], 'Infanterie-Regiment'),
+    '2. Infanterie-Division': (['Grenadier-Regiment Nr. 4', 44, 'Füsilier-Regiment Nr. 33', 45], 'Infanterie-Regiment'),
+    '35. Infanterie-Division': ([21, 61, 141, 176], 'Infanterie-Regiment'),
+    '36. Infanterie-Division': ([129, 175, 'Grenadier-Regiment Nr. 5', 128], 'Infanterie-Regiment'),
+    '37. Infanterie-Division': ([147, 151, 146, 150], 'Infanterie-Regiment'),
+    '41. Infanterie-Division': ([18, 59, 148, 152], 'Infanterie-Regiment'),
+    '1. Reserve-Division': ([1, 3, 18, 59], 'Reserve-Infanterie-Regiment'),
+    '3. Reserve-Division': ([2, 9, 34, 49], 'Reserve-Infanterie-Regiment'),
+    '36. Reserve-Division': ([21, 61, 'Infanterie-Regiment Nr. 54', 5], 'Reserve-Infanterie-Regiment'),
+    '35. Reserve-Division': ([2, 9, 19, 107], 'Landwehr-Infanterie-Regiment'),
+}
+GUARDS = {
+    '1-я гвардейская пехотная дивизия': ['Преображенский', 'Семёновский', 'Измайловский', 'Егерский'],
+    '2-я гвардейская пехотная дивизия': ['Московский', 'Гренадерский', 'Павловский', 'Финляндский'],
+    '3-я гвардейская пехотная дивизия': ['Литовский', 'Кексгольмский', 'Санкт-Петербургский', 'Волынский'],
+}
+GRENADIERS = ['Екатеринославский', 'Ростовский', 'Перновский', 'Несвижский', 'Киевский', 'Таврический',
+              'Самогитский', 'Московский', 'Сибирский', 'Малороссийский', 'Фанагорийский', 'Астраханский']
+
+
+def names(division, count):
+    """Historical names of the parts. Numbers follow the pattern 4N-3 ... 4N."""
+    if division in GERMAN:
+        numbers, kind = GERMAN[division]
+        return [n if isinstance(n, str) else f'{kind} Nr. {n}' for n in numbers]
+    if division in GUARDS:
+        return [f'Л.-гв. {n} полк' for n in GUARDS[division]]
+    if match := re.fullmatch(r'(\d+)-я гренадерская дивизия', division):
+        first = 4*int(match[1]) - 4
+        return [f'{first+i+1}-й гренадерский {GRENADIERS[first+i]} полк' for i in range(4)]
+    if match := re.fullmatch(r'(\d+)-я пехотная дивизия', division):
+        first = 4*int(match[1]) - 3
+        return [f'{first+i}-й пехотный полк' for i in range(4)]
+    if match := re.fullmatch(r'(?:(\d+)-я |Гвардейская )(Финляндская )?стрелковая бригада', division):
+        first = 4*int(match[1] or 1) - 3
+        kind = 'Финляндские стрелковые' if match[2] else 'стрелковые' if match[1] else 'л.-гв. стрелковые'
+        return [f'{first+i}-й и {first+i+1}-й {kind} полки' for i in (0, 2)]
+    if count == 1:
+        return [division]
+    kind = 'бригада' if 'кавалер' in division or 'казач' in division or 'aval' in division else 'полк'
+    return [f'{division}, {i}-{"я" if kind == "бригада" else "й"} {kind}' for i in range(1, count+1)]
+
+
+def place(row):
+    district = int(row['state_id'])
+    return PLACES.get(row['division'],
+                      CORPS.get((row['tag'], district, row['corps']), DISTRICTS.get(district)))
+
+
+def units():
+    with open(DATA / 'map/cities.csv', encoding='utf-8-sig') as file:
+        towns = {int(r['id']): r['city'] for r in csv.DictReader(file, delimiter=';')}
+    with open(DATA / 'nd_1914_oob_divisions.csv', encoding='utf-8-sig') as file:
+        divisions = list(csv.DictReader(file))
+    result = []
+    for row in divisions:
+
+        state = place(row)
+        parts = SPLIT[row['template']]
+        for name, template in zip(names(row['division'], len(parts)), parts, strict=True):
+            infantry, cavalry, *_ = TEMPLATES[row['tag']][template]
+            result.append({
+                **{k: row[k] for k in ('tag', 'army', 'corps', 'division', 'wave', 'arrival', 'start_experience')},
+                'unit': name, 'template': template, 'state_id': state, 'city': towns[state],
+                'infantry': sum(infantry), 'cavalry': sum(cavalry)})
+    return result
+
+
+if __name__ == '__main__':
+    table = units()
+    with open(DATA / 'nd_1914_oob_units.csv', 'w', encoding='utf-8-sig', newline='') as file:
+        writer = csv.DictWriter(file, FIELDS, lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(table)
+    print(len(table), 'units')

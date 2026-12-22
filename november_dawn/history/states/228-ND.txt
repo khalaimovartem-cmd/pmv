@@ -1,14 +1,14 @@
 state = {
     id = 228
     name = "ND_DISTRICT_228"
-    manpower = 545200
+    manpower = 530400
     state_category = town
     resources = { steel = 24 coal = 30 }
-    provinces = { 341 361 381 394 405 407 435 444 452 460 474 486 488 509 513 527 531 549 561 573 580 586 587 611 612 618 620 625 638 679 680 743 744 }
+    provinces = { 336 401 404 409 416 440 460 461 481 484 494 512 520 542 554 573 578 584 618 625 631 635 636 645 646 648 651 674 724 734 798 }
     history = {
         owner = SWE
         add_core_of = SWE
-        victory_points = { 561 8 }
+        victory_points = { 554 8 }
         buildings = {
             infrastructure = 2
             arms_factory = 1

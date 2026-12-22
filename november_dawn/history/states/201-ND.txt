@@ -3,16 +3,16 @@ state = {
     name = "ND_DISTRICT_201"
     manpower = 453800
     state_category = city
-    provinces = { 8465 8478 8499 8512 8521 8541 8542 8554 8558 8561 8598 8610 }
+    provinces = { 8611 8625 8638 8652 8665 8666 8674 8679 8688 8700 8729 8741 }
     history = {
         owner = BUL
         add_core_of = BUL
-        victory_points = { 8561 10 }
+        victory_points = { 8688 10 }
         buildings = {
             infrastructure = 3
             arms_factory = 1
             industrial_complex = 1
-            8561 = { naval_base = 1 }
+            8688 = { naval_base = 1 }
         }
     }
 }

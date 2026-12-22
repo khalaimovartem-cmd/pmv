@@ -1,18 +1,18 @@
 state = {
     id = 9
     name = "ND_DISTRICT_9"
-    manpower = 919000
+    manpower = 941200
     state_category = metropolis
-    provinces = { 1854 1857 1975 1979 2004 2021 2044 2322 2385 2392 }
+    provinces = { 1886 1892 1959 2001 2009 2033 2070 2167 2343 2344 2349 2379 2417 }
     history = {
         owner = DEN
         add_core_of = DEN
-        victory_points = { 1979 25 }
+        victory_points = { 2033 25 }
         buildings = {
             infrastructure = 4
             arms_factory = 3
             industrial_complex = 3
-            1979 = { naval_base = 4 }
+            2033 = { naval_base = 4 }
         }
     }
 }
