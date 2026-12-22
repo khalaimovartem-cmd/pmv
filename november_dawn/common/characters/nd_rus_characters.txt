@@ -26,8 +26,8 @@ characters = {
 	ND_kornilov = {
 		name = ND_kornilov
 		portraits = {
-			civilian = { large = GFX_nd_portrait_placeholder }
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			civilian = { large = GFX_nd_portrait_kornilov }
+			army = { large = GFX_nd_portrait_kornilov small = GFX_nd_portrait_kornilov_small }
 		}
 		country_leader = {
 			ideology = fascism_ideology
