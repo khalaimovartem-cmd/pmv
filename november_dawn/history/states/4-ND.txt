@@ -1,24 +1,24 @@
 state = {
     id = 4
     name = "ND_DISTRICT_4"
-    manpower = 799400
+    manpower = 794200
     state_category = metropolis
-    provinces = { 17579 17644 17675 17684 17711 17712 17717 17732 17750 17772 17782 17783 17786 17789 17790 17809 17831 17832 17833 17835 17844 17853 17859 17860 17875 17883 17884 17885 17895 17896 17897 17903 17904 17905 17955 17970 17971 17978 17984 17985 17986 18008 18034 18056 }
+    provinces = { 14285 14347 14381 14387 14409 14414 14416 14434 14448 14476 14480 14483 14485 14486 14515 14530 14531 14532 14534 14539 14547 14555 14557 14567 14573 14579 14580 14590 14591 14596 14597 14598 14599 14644 14651 14663 14671 14672 14673 14693 14708 14737 }
     history = {
         owner = SER
         add_core_of = SER
-        victory_points = { 17717 20 }
-        victory_points = { 17786 3 }
-        victory_points = { 17750 1 }
-        victory_points = { 17711 1 }
+        victory_points = { 14416 20 }
+        victory_points = { 14483 3 }
+        victory_points = { 14448 1 }
+        victory_points = { 14414 1 }
         buildings = {
             infrastructure = 4
             arms_factory = 3
             industrial_complex = 3
-            17717 = { bunker = 2 }
-            17786 = { bunker = 1 }
-            17750 = { bunker = 1 }
-            17711 = { bunker = 1 }
+            14416 = { bunker = 2 }
+            14483 = { bunker = 1 }
+            14448 = { bunker = 1 }
+            14414 = { bunker = 1 }
         }
     }
 }
