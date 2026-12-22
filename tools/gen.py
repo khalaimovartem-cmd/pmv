@@ -398,19 +398,19 @@ limit = {{ NOT = {{ has_country_flag = nd_rus_february_happened }} }}
 nd_rus_raise_national_units = {{
 if = {{
 limit = {{ controls_state = {RIGA} }}
-{unit(RIGA,'Strelkovaya Brigada',2)}
+{unit(RIGA,'Strelkovyi Polk',4)}
 }}
 else = {{
-{unit(PETROGRAD,'Strelkovaya Brigada',2)}
+{unit(PETROGRAD,'Strelkovyi Polk',4)}
 }}
 }}
 
 nd_rus_raise_garrison = {{
-{unit(PETROGRAD,'Pekhotnaya Diviziya',2,.5)}
+{unit(PETROGRAD,'Pekhotnyi Polk',8,.5)}
 }}
 
 nd_rus_raise_shock_battalions = {{
-{unit(PETROGRAD,'Strelkovaya Brigada',2,.5)}
+{unit(PETROGRAD,'Strelkovyi Polk',4,.5)}
 }}
 
 nd_rus_february = {{
