@@ -140,7 +140,8 @@ class World:
             elif k in COUNTRIES: self.run(v, k, tag)
             elif k == 'FROM': self.run(v, frm, tag)
             elif k in OWNER:
-                bad = {x for x, _, _ in v} - STATE_EFFECTS
+                # tools/unit_templates.py puts `TAG = { nd_template_TAG_1 = yes }` before a new unit
+                bad = {x for x, _, y in v if not (x in COUNTRIES and all(e.startswith('nd_template_') for e, _, _ in y))} - STATE_EFFECTS
                 if bad: raise ValueError(f'unknown state effect {bad}')
             elif k in EFFECT and v == 'yes': self.run(EFFECT[k], tag, frm)
             elif k not in INERT: raise ValueError(f'unknown effect {k}')

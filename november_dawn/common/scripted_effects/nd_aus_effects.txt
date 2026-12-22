@@ -149,7 +149,7 @@ nd_aus_raise_legions = {
 	if = {
 		limit = { controls_state = 151 }
 		151 = {
-			create_unit = { division = "name = \"1. Regiment der Polnischen Legion\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = AUS count = 1 }
+			AUS = { nd_template_AUS_6 = yes } create_unit = { division = "name = \"1. Regiment der Polnischen Legion\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = AUS count = 1 }
 			create_unit = { division = "name = \"2. Regiment der Polnischen Legion\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = AUS count = 1 }
 			create_unit = { division = "name = \"3. Regiment der Polnischen Legion\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = AUS count = 1 }
 		}
