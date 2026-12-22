@@ -7,4 +7,19 @@ on_actions = {
 			}
 		}
 	}
+	# ROOT is the new controller, FROM the old one
+	on_state_control_changed = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = nd_scenario_1914
+					OR = {
+						tag = SOV
+						FROM = { tag = SOV }
+					}
+				}
+				SOV = { nd_rus_check_front = yes }
+			}
+		}
+	}
 }

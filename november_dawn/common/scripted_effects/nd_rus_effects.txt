@@ -4,11 +4,9 @@
 nd_rus_setup = {
 	set_variable = { nd_rus_tension = 20 }
 	set_variable = { nd_rus_army_trust = 65 }
+	set_variable = { nd_rus_war_months = 0 }
 	add_ideas = { ND_RUS_autocracy ND_RUS_slow_mobilization ND_RUS_shell_hunger_1 ND_RUS_rail_crisis_1 }
 	# days are counted from 6 August 1914
-	country_event = { id = nd_rus.1 days = 117 } # 1.12.1914
-	country_event = { id = nd_rus.2 days = 391 } # 1.9.1915
-	country_event = { id = nd_rus.4 days = 787 } # 1.10.1916
 	country_event = { id = nd_rus.5 days = 945 } # 8.3.1917
 	country_event = { id = nd_rus.6 days = 1189 } # 7.11.1917
 }
@@ -78,15 +76,119 @@ nd_rus_monthly = {
 		add_to_temp_variable = { nd_trust_change = -1 }
 	}
 	nd_rus_change_crisis = yes
+	if = { limit = { has_war = yes } add_to_variable = { nd_rus_war_months = 1 } }
+	nd_rus_check_front = yes
+	nd_rus_check_rear = yes
+}
+
+# Events that follow the control of states. Called when a state changes hands and every month.
+nd_rus_check_front = {
 	if = {
-		limit = {
-			date > 1915.8.31
-			NOT = { controls_state = 10 }
-			NOT = { has_country_flag = nd_rus_warsaw_lost }
-			NOT = { has_country_flag = nd_rus_february_happened }
+		limit = { NOT = { has_country_flag = nd_rus_february_happened } }
+		if = {
+			limit = {
+				NOT = { has_country_flag = nd_rus_lvov_taken }
+				has_war_with = AUS controls_state = 158
+			}
+			set_country_flag = nd_rus_lvov_taken
+			country_event = { id = nd_rus.14 }
 		}
-		set_country_flag = nd_rus_warsaw_lost
-		country_event = { id = nd_rus.3 }
+		if = {
+			limit = {
+				NOT = { has_country_flag = nd_rus_warsaw_lost }
+				NOT = { controls_state = 10 }
+			}
+			set_country_flag = nd_rus_warsaw_lost
+			country_event = { id = nd_rus.3 }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = nd_rus_salient_broken }
+				OR = {
+					AND = {
+						has_country_flag = nd_rus_lvov_taken NOT = { controls_state = 158 }
+					}
+					OR = {
+						NOT = { controls_state = 10 }
+						NOT = { controls_state = 81 }
+						NOT = { controls_state = 82 }
+						NOT = { controls_state = 71 }
+						NOT = { controls_state = 69 }
+					}
+				}
+			}
+			set_country_flag = nd_rus_salient_broken
+			country_event = { id = nd_rus.15 }
+		}
+	}
+}
+
+# Events that follow losses, supply and the length of the war.
+nd_rus_check_rear = {
+	if = {
+		limit = { NOT = { has_country_flag = nd_rus_february_happened } }
+		if = {
+			limit = {
+				NOT = { has_country_flag = nd_rus_shell_crisis }
+				OR = { check_variable = { nd_rus_war_months > 3 } casualties_k > 300 }
+			}
+			set_country_flag = nd_rus_shell_crisis
+			country_event = { id = nd_rus.1 }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = nd_rus_rail_crisis }
+				has_idea = ND_RUS_rail_crisis_1 NOT = { has_country_flag = nd_rus_rail_order }
+				OR = {
+					check_variable = { nd_rus_war_months > 12 }
+					OR = {
+						NOT = { controls_state = 53 }
+						NOT = { controls_state = 68 }
+						NOT = { controls_state = 10 }
+					}
+				}
+			}
+			set_country_flag = nd_rus_rail_crisis
+			country_event = { id = nd_rus.7 }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = nd_rus_duma_crisis }
+				has_country_flag = nd_rus_shell_crisis
+				OR = { check_variable = { nd_rus_war_months > 10 } AND = { check_variable = { nd_rus_war_months > 6 } has_country_flag = nd_rus_salient_broken } }
+			}
+			set_country_flag = nd_rus_duma_crisis
+			country_event = { id = nd_rus.17 }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = nd_rus_command_crisis }
+				has_country_flag = nd_rus_duma_crisis
+				OR = {
+					check_variable = { nd_rus_war_months > 14 }
+					OR = {
+						NOT = { controls_state = 10 }
+						NOT = { controls_state = 11 }
+						NOT = { controls_state = 68 }
+					}
+				}
+			}
+			set_country_flag = nd_rus_command_crisis
+			country_event = { id = nd_rus.16 }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = nd_rus_bread_crisis }
+				OR = { check_variable = { nd_rus_war_months > 25 } AND = { check_variable = { nd_rus_war_months > 12 } has_idea = ND_RUS_rail_crisis_2 OR = {
+							NOT = { controls_state = 91 }
+							NOT = { controls_state = 101 }
+							NOT = { controls_state = 103 }
+							NOT = { controls_state = 107 }
+						} } }
+			}
+			set_country_flag = nd_rus_bread_crisis
+			country_event = { id = nd_rus.8 }
+		}
 	}
 }
 
