@@ -70,6 +70,7 @@ technologies = {
 	nd_engineers_1914 = {
 		enable_subunits = {
 			engineer
+			nd_pontoon_company
 		}
 		enable_subunits = {
 			limit = { has_dlc = "Thunder at Our Gates" }
@@ -119,6 +120,9 @@ technologies = {
 	}
 
 	nd_engineers_1916 = {
+		enable_subunits = {
+			nd_mining_company
+		}
 		engineer = { entrenchment = 0.5 fort = { attack = 0.1 defence = 0.1 } }
 		path = {
 			leads_to_tech = nd_engineers_1918
@@ -141,6 +145,7 @@ technologies = {
 
 	nd_engineers_1918 = {
 		engineer = { river = { attack = 0.1 } }
+		nd_pontoon_company = { river = { attack = 0.1 movement = 0.1 } }
 		research_cost = 1.5
 		start_year = 1918
 		folder = {

@@ -608,26 +608,61 @@ def trench_raid(a, i):
     a.line(WOOD, 6, (46, 46), (55, 58))
 
 
-@small('nd_assault_troops_1916')
-def assault(a, i):
-    a.helmet(32, 28, 46)
-    a.disc(SKIN, 32, 35, 12, 9)
-    a.box(FIELD, 10, 26, 44, 5, 2)
-    for x in (10, 54):
-        s = 1 if x == 10 else -1
-        a.line(WOOD, 4, (x, 60), (x + 10 * s, 46))
-        a.box(DARK, x + 10 * s - 5, 36, 10, 11, 2)
-    a.poly(FIELD, (18, 62), (24, 45), (40, 45), (46, 62))
+@wide('nd_assault_equipment_1')
+def assault_gear(a, i):
+    a.box(STEEL, 8, 8, 26, 38, 3)
+    a.box(BLACK, 14, 15, 14, 3, 1)
+    a.helmet(58, 22, 34)
+    a.line(BLACK, 3, (50, 44), (72, 30))
+    a.line(BLACK, 3, (50, 32), (72, 42))
+    for x in (92, 110, 128):
+        a.line(WOOD, 4.5, (x - 6, 44), (x, 22))
+        a.box(DARK, x - 5, 8, 12, 15, 2)
 
 
-@small('nd_flamethrowers_1917')
+@wide('nd_flamethrower_equipment_1')
 def flamethrower(a, i):
-    a.box(STEEL, 6, 18, 14, 38, 6)
-    a.box(DARK, 21, 24, 8, 30, 4)
-    a.line(BLACK, 2.6, (14, 18), (20, 9), (32, 16), (36, 28))
-    a.line(STEEL, 3, (34, 30), (46, 20))
-    a.poly(FIRE, (45, 22), (47, 8), (53, 13), (58, 2), (63, 14), (62, 27), (55, 32))
-    a.poly('#f6d06a', (48, 21), (52, 15), (57, 11), (59, 19), (55, 26))
+    a.box(STEEL, 10, 8, 16, 38, 7)
+    a.box(DARK, 28, 14, 10, 32, 5)
+    a.line(BLACK, 3, (18, 8), (30, 4), (46, 12), (52, 30))
+    a.line(STEEL, 4, (48, 30), (92, 22))
+    a.poly(FIRE, (90, 24), (102, 8), (108, 15), (122, 4), (124, 14), (140, 14), (130, 24), (138, 34), (118, 33), (106, 38))
+    a.poly('#f6d06a', (94, 24), (106, 15), (118, 13), (122, 22), (114, 29), (104, 30))
+
+
+@wide('nd_gas_equipment_1')
+def gas_equipment(a, i):
+    a.cloud(GAS, 108, 22, 56)
+    for x in (12, 32, 52):
+        a.box(STEEL, x, 15, 15, 33, 5)
+        a.box(DARK, x + 5, 8, 5, 8)
+        a.box(BRASS, x + 2, 5, 11, 3, 1)
+        a.box(GAS, x, 28, 15, 4)
+    a.line(BLACK, 3, (60, 10), (74, 8), (86, 18))
+
+
+@small('nd_hunters_1915', 'nd_hunters_1918')
+def hunters(a, i):
+    a.box(WOOD, 13, 44, 6, 16)
+    a.poly(GREEN, (0, 48), (16, 20), (32, 48))
+    a.poly(GREEN, (4, 32), (16, 6), (28, 32))
+    a.disc(SKIN, 46, 30, 6)
+    a.pie(FIELD, 46, 28, 8, 180, 360)
+    a.poly(FIELD, (37, 38), (55, 38), (58, 60), (35, 60))
+    a.line(WOOD, 3.6, (32, 56), (60, 26))
+    if i:
+        a.badge('II')
+
+
+@small('nd_ski_1916')
+def skis(a, i):
+    a.line(WOOD, 5, (12, 58), (44, 14), (52, 10))
+    a.line(WOOD, 5, (52, 58), (20, 14), (12, 10))
+    a.line(DARK, 5, (24, 42), (29, 35))
+    a.line(DARK, 5, (40, 42), (35, 35))
+    for k in range(3):
+        t = math.pi * k / 3
+        a.line(WHITE, 2, (32 - 9 * math.cos(t), 10 - 9 * math.sin(t)), (32 + 9 * math.cos(t), 10 + 9 * math.sin(t)))
 
 
 @small('nd_infiltration_1918')
@@ -967,16 +1002,6 @@ def searchlight(a, i):
     a.box(OLIVE, 14, 50, 26, 5, 1)
     a.disc(BLACK, 18, 57, 5)
     a.disc(BLACK, 36, 57, 5)
-
-
-@small('nd_gas_1915')
-def gas_cylinder(a, i):
-    a.cloud(GAS, 38, 18, 46)
-    for x in (10, 28):
-        a.box(STEEL, x, 28, 15, 33, 5)
-        a.box(DARK, x + 5, 21, 5, 8)
-        a.box(BRASS, x + 2, 19, 11, 3, 1)
-        a.box(GAS, x, 40, 15, 4)
 
 
 @small('nd_gas_1916', 'nd_gas_1917')

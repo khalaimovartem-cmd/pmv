@@ -17,6 +17,7 @@
  electronics_folder_desc: "Радио и телеграф, крепости и окопы, военная наука."
  industry_folder: "Промышленность"
  industry_folder_desc: "Военное производство, стройка, добыча сырья и топливо."
+ sturmtruppe_battalion: "Штурмовой батальон"
  infantry_equipment_0: "Магазинные винтовки"
  infantry_equipment_0_short: "Винтовки"
  infantry_equipment_0_desc: "Винтовка с продольно-скользящим затвором и штык. С этим оружием пехота всех армий выходит на войну."
