@@ -2,7 +2,7 @@
 # Undated part = 1914. For later scenarios add blocks such as 1916.6.1 = { ... };
 # a dated block runs only when the start date is later than its date.
 
-capital = 64
+capital = 1
 oob = "ND_GER_1914"
 
 set_research_slots = 4

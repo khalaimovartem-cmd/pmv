@@ -1,0 +1,1 @@
+NDefines.NGeography.MEDITERRANEAN_SEA_REGIONS = { 75 }

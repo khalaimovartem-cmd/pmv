@@ -1,0 +1,17 @@
+state = {
+    id = 184
+    name = "ND_DISTRICT_184"
+    manpower = 609200
+    state_category = city
+    provinces = { 6454 6504 6541 6582 6588 6595 6614 6649 6684 6691 6694 6698 6727 6779 6785 6798 6799 6812 6829 6843 6899 6904 6908 6913 6922 6923 6970 7000 7040 7048 7055 7118 7123 }
+    history = {
+        owner = AUS
+        add_core_of = AUS
+        victory_points = { 6798 10 }
+        buildings = {
+            infrastructure = 3
+            arms_factory = 1
+            industrial_complex = 1
+        }
+    }
+}

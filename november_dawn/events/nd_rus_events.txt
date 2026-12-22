@@ -15,7 +15,7 @@ country_event = {
 
 country_event = {
 	id = nd_rus.2
-	hide_window = yes
+	hidden = yes
 	is_triggered_only = yes
 	immediate = {
 		if = { limit = { NOT = { has_country_flag = nd_rus_rail_order } has_idea = ND_RUS_rail_crisis_1 } country_event = { id = nd_rus.7 } }
@@ -55,7 +55,7 @@ country_event = {
 
 country_event = {
 	id = nd_rus.4
-	hide_window = yes
+	hidden = yes
 	is_triggered_only = yes
 	immediate = {
 		if = { limit = { NOT = { has_country_flag = nd_rus_february_happened } } country_event = { id = nd_rus.8 } }
@@ -77,7 +77,7 @@ country_event = {
 
 country_event = {
 	id = nd_rus.5
-	hide_window = yes
+	hidden = yes
 	is_triggered_only = yes
 	immediate = {
 		if = { limit = { check_variable = { nd_rus_tension > 49 } } country_event = { id = nd_rus.20 } }
@@ -113,7 +113,7 @@ country_event = {
 
 country_event = {
 	id = nd_rus.6
-	hide_window = yes
+	hidden = yes
 	is_triggered_only = yes
 	immediate = {
 		if = {
@@ -152,7 +152,7 @@ country_event = {
 
 country_event = {
 	id = nd_rus.10
-	hide_window = yes
+	hidden = yes
 	is_triggered_only = yes
 	immediate = {
 		if = { limit = { NOT = { has_country_flag = nd_rus_february_happened } } add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 3000 producer = SOV } }
@@ -161,7 +161,7 @@ country_event = {
 
 country_event = {
 	id = nd_rus.11
-	hide_window = yes
+	hidden = yes
 	is_triggered_only = yes
 	immediate = {
 		add_timed_idea = { idea = ND_RUS_june_failure days = 90 }

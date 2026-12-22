@@ -1,0 +1,18 @@
+state = {
+    id = 202
+    name = "ND_DISTRICT_202"
+    manpower = 456400
+    state_category = town
+    provinces = { 8581 8601 8618 8638 8641 8646 8653 8672 8683 8692 8695 8699 8731 8736 8747 8749 8768 8772 8777 8790 8798 }
+    history = {
+        owner = BUL
+        add_core_of = BUL
+        victory_points = { 8695 8 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 1
+            industrial_complex = 1
+            8695 = { naval_base = 1 }
+        }
+    }
+}

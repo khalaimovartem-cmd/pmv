@@ -1,4 +1,12 @@
 ﻿l_russian:
+ SWE_neutrality: "Швеция"
+ DEN_neutrality: "Дания"
+ ITA_neutrality: "Италия"
+ MNT_neutrality: "Черногория"
+ SER_neutrality: "Сербия"
+ BUL_neutrality: "Болгария"
+ ALB_neutrality: "Албания"
+ NOR_neutrality: "Норвегия"
  SOV_neutrality: "Российская империя"
  SOV_neutrality_DEF: "Российская империя"
  SOV_neutrality_ADJ: "Российский"

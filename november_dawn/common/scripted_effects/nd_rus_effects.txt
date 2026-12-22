@@ -96,16 +96,16 @@ nd_rus_raise_national_units = {
 		12 = { create_unit = { division = "division_template = \"Strelkovaya Brigada\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = SOV count = 2 } }
 	}
 	else = {
-		195 = { create_unit = { division = "division_template = \"Strelkovaya Brigada\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = SOV count = 2 } }
+		18 = { create_unit = { division = "division_template = \"Strelkovaya Brigada\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = SOV count = 2 } }
 	}
 }
 
 nd_rus_raise_garrison = {
-	195 = { create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = SOV count = 2 } }
+	18 = { create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = SOV count = 2 } }
 }
 
 nd_rus_raise_shock_battalions = {
-	195 = { create_unit = { division = "division_template = \"Strelkovaya Brigada\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = SOV count = 2 } }
+	18 = { create_unit = { division = "division_template = \"Strelkovaya Brigada\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = SOV count = 2 } }
 }
 
 nd_rus_february = {
@@ -116,7 +116,7 @@ nd_rus_february = {
 	if = { limit = { has_idea = ND_RUS_grand_duke_stavka_idea } remove_ideas = ND_RUS_grand_duke_stavka_idea }
 	if = { limit = { has_idea = ND_RUS_okhrana_idea } remove_ideas = ND_RUS_okhrana_idea }
 	add_ideas = ND_RUS_dual_power
-	recruit_character = ND_lvov
+	promote_character = ND_lvov
 	set_politics = { ruling_party = democratic elections_allowed = no }
 	set_cosmetic_tag = ND_RUS_PROVISIONAL
 	set_variable = { nd_rus_tension = 50 }
@@ -126,7 +126,6 @@ nd_rus_february = {
 }
 
 nd_rus_kerensky_premier = {
-	recruit_character = ND_kerensky
 	promote_character = ND_kerensky
 }
 
@@ -134,7 +133,7 @@ nd_rus_kerensky_premier = {
 nd_rus_kornilov_coup = {
 	set_country_flag = nd_rus_kornilov_victory
 	if = { limit = { has_idea = ND_RUS_dual_power } remove_ideas = ND_RUS_dual_power }
-	recruit_character = ND_kornilov
+	promote_character = ND_kornilov
 	set_party_name = { ideology = fascism long_name = ND_KORNILOV_PARTY name = ND_KORNILOV_PARTY }
 	add_popularity = { ideology = fascism popularity = 0.30 }
 	set_politics = { ruling_party = fascism elections_allowed = no }
@@ -154,7 +153,7 @@ nd_rus_kornilov_coup = {
 nd_rus_october = {
 	set_country_flag = nd_rus_october_happened
 	if = { limit = { has_idea = ND_RUS_dual_power } remove_ideas = ND_RUS_dual_power }
-	recruit_character = ND_lenin
+	promote_character = ND_lenin
 	add_popularity = { ideology = communism popularity = 0.20 }
 	set_politics = { ruling_party = communism elections_allowed = no }
 	set_cosmetic_tag = ND_RUS_SOVIET
@@ -163,7 +162,7 @@ nd_rus_october = {
 nd_rus_leave_war = {
 	if = {
 		limit = { is_faction_leader = yes }
-		ENG = { set_faction_leader = yes }
+		if = { limit = { SER = { is_in_faction_with = SOV } } SER = { set_faction_leader = yes } }
 	}
 	if = {
 		limit = { is_in_faction = yes }

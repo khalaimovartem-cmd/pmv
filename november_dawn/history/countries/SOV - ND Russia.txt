@@ -2,7 +2,7 @@
 # Undated part = 1914. For later scenarios add blocks such as 1916.6.1 = { ... };
 # a dated block runs only when the start date is later than its date.
 
-capital = 195
+capital = 18
 oob = "ND_SOV_1914"
 
 set_research_slots = 3
@@ -28,6 +28,10 @@ recruit_character = ND_ivanov
 recruit_character = ND_brusilov
 recruit_character = ND_rennenkampf
 recruit_character = ND_samsonov
+recruit_character = ND_lvov
+recruit_character = ND_kerensky
+recruit_character = ND_kornilov
+recruit_character = ND_lenin
 
 set_popularities = {
 	democratic = 20

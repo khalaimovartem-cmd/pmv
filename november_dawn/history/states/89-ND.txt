@@ -1,0 +1,18 @@
+state = {
+    id = 89
+    name = "ND_DISTRICT_89"
+    manpower = 708200
+    state_category = town
+    provinces = { 3988 4064 4095 4096 4123 4124 4130 4152 4166 4176 4177 4190 4198 4207 4213 4217 4231 4234 4254 4261 4270 4273 4279 4286 4287 4292 4303 4309 4314 4325 4330 4349 4363 4367 4368 4369 4372 4379 4385 4389 4403 4422 4423 4426 4432 4437 4449 4451 4452 4453 4454 4471 4488 4491 4498 4499 4510 4511 4531 4548 4553 4562 4572 4573 4577 4612 4635 4636 }
+    history = {
+        owner = SOV
+        add_core_of = SOV
+		add_core_of = UKR
+        victory_points = { 4385 5 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+        }
+    }
+}

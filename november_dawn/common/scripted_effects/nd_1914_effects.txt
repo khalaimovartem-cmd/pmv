@@ -1,175 +1,18 @@
-# November Dawn, 6 August 1914. Called from common/on_actions/nd_on_actions.txt
-# Order matters: borders, then factions, then wars, then units.
-
+# November Dawn, 6 August 1914
 nd_setup_1914 = {
-	nd_1914_borders = yes
-	nd_1914_new_countries = yes
-	nd_1914_focus_trees = yes
-	nd_1914_factions = yes
-	nd_1914_wars = yes
-	nd_1914_units = yes
-	SOV = { nd_rus_setup = yes }
-	set_global_flag = nd_scenario_1914
-}
-
-nd_1914_borders = {
-	# --- German Empire
-	85 = { transfer_state_to = GER add_core_of = GER } # Danzig
-	807 = { transfer_state_to = GER add_core_of = GER } # Gdynia
-	86 = { transfer_state_to = GER add_core_of = GER } # Poznan
-	762 = { transfer_state_to = GER add_core_of = GER } # Katowice
-	188 = { transfer_state_to = GER add_core_of = GER } # Memel
-	28 = { transfer_state_to = GER add_core_of = GER } # Alsace-Lorraine
-
-	# --- Austrian Galicia
-	88 = { transfer_state_to = AUS add_core_of = AUS } # Krakow
-	91 = { transfer_state_to = AUS add_core_of = AUS } # Lwow
-	89 = { transfer_state_to = AUS add_core_of = AUS } # Stanislawow
-
-	# --- Rest of Poland, the Baltic states and Finland go to the Russian Empire
 	if = {
-		limit = { country_exists = POL }
-		POL = { every_owned_state = { add_core_of = SOV } }
-		SOV = { annex_country = { target = POL transfer_troops = no } }
-	}
-	if = {
-		limit = { country_exists = LIT }
-		LIT = { every_owned_state = { add_core_of = SOV } }
-		SOV = { annex_country = { target = LIT transfer_troops = no } }
-	}
-	if = {
-		limit = { country_exists = LAT }
-		LAT = { every_owned_state = { add_core_of = SOV } }
-		SOV = { annex_country = { target = LAT transfer_troops = no } }
-	}
-	if = {
-		limit = { country_exists = EST }
-		EST = { every_owned_state = { add_core_of = SOV } }
-		SOV = { annex_country = { target = EST transfer_troops = no } }
-	}
-	if = {
-		limit = { country_exists = FIN }
-		FIN = { every_owned_state = { add_core_of = SOV } }
-		SOV = { annex_country = { target = FIN transfer_troops = no } }
-	}
-	78 = { transfer_state_to = SOV add_core_of = SOV } # Bessarabia
-	766 = { transfer_state_to = SOV add_core_of = SOV } # Southern Bessarabia
-
-	# --- Austria-Hungary
-	45 = { transfer_state_to = AUS add_core_of = AUS } # Vojvodina
-	764 = { transfer_state_to = AUS add_core_of = AUS } # West Banat
-	102 = { transfer_state_to = AUS add_core_of = AUS } # North Slovenia
-	853 = { transfer_state_to = AUS add_core_of = AUS } # Ljubljana
-	109 = { transfer_state_to = AUS add_core_of = AUS } # Croatia
-	103 = { transfer_state_to = AUS add_core_of = AUS } # Dalmatia
-	104 = { transfer_state_to = AUS add_core_of = AUS } # Bosnia
-	804 = { transfer_state_to = AUS add_core_of = AUS } # Herzegovina
-	39 = { transfer_state_to = AUS add_core_of = AUS } # South Tyrol
-	850 = { transfer_state_to = AUS add_core_of = AUS } # Trentino
-	736 = { transfer_state_to = AUS add_core_of = AUS } # Litorale / Trieste
-	852 = { transfer_state_to = AUS add_core_of = AUS } # Istria
-	163 = { transfer_state_to = AUS add_core_of = AUS } # Zadar
-	76 = { transfer_state_to = AUS add_core_of = AUS } # North Transylvania
-	84 = { transfer_state_to = AUS add_core_of = AUS } # Transylvania
-	83 = { transfer_state_to = AUS add_core_of = AUS } # Crisana
-	82 = { transfer_state_to = AUS add_core_of = AUS } # Banat
-	80 = { transfer_state_to = AUS add_core_of = AUS } # Bucovina
-	if = {
-		limit = { country_exists = CZE }
-		CZE = { every_owned_state = { add_core_of = AUS } }
-		AUS = { annex_country = { target = CZE transfer_troops = no } }
-	}
-	if = {
-		limit = { country_exists = HUN }
-		HUN = { every_owned_state = { add_core_of = AUS } }
-		AUS = { annex_country = { target = HUN transfer_troops = no } }
-	}
-
-	# --- Montenegro and Serbia (1913 borders); Serbia takes whatever is left of Yugoslavia
-	105 = { transfer_state_to = MNT add_core_of = MNT } # Montenegro
-	107 = { transfer_state_to = SER add_core_of = SER } # Serbia
-	108 = { transfer_state_to = SER add_core_of = SER } # Morava
-	803 = { transfer_state_to = SER add_core_of = SER } # Southern Serbia
-	802 = { transfer_state_to = SER add_core_of = SER } # Kosovo
-	106 = { transfer_state_to = SER add_core_of = SER } # Macedonia
-	970 = { transfer_state_to = SER add_core_of = SER } # Debar
-	if = {
-		limit = { country_exists = YUG }
-		YUG = { every_owned_state = { add_core_of = SER } }
-		SER = { annex_country = { target = YUG transfer_troops = no } }
-	}
-
-	# --- Bulgaria keeps Western Thrace until 1919
-	184 = { transfer_state_to = BUL add_core_of = BUL } # Thrace
-
-	# --- Ottoman Empire
-	554 = { transfer_state_to = TUR add_core_of = TUR } # Damascus
-	677 = { transfer_state_to = TUR add_core_of = TUR } # Aleppo
-	680 = { transfer_state_to = TUR add_core_of = TUR } # Deir-az-Zur
-	799 = { transfer_state_to = TUR add_core_of = TUR } # Hatay
-	553 = { transfer_state_to = TUR add_core_of = TUR } # Lebanon
-	454 = { transfer_state_to = TUR add_core_of = TUR } # Palestine
-	455 = { transfer_state_to = TUR add_core_of = TUR } # Jordan
-	291 = { transfer_state_to = TUR add_core_of = TUR } # Baghdad
-	676 = { transfer_state_to = TUR add_core_of = TUR } # Mosul
-	1011 = { transfer_state_to = TUR add_core_of = TUR } # Al Basrah
-	675 = { transfer_state_to = TUR add_core_of = TUR } # Al Hajara
-	1010 = { transfer_state_to = TUR add_core_of = TUR } # Al Anbar
-	679 = { transfer_state_to = TUR add_core_of = TUR } # Madinah
-	856 = { transfer_state_to = TUR add_core_of = TUR } # Asir-Makkah
-	855 = { transfer_state_to = TUR add_core_of = TUR } # Tabuk
-	if = {
-		limit = { country_exists = SYR }
-		SYR = { every_owned_state = { add_core_of = TUR } }
-		TUR = { annex_country = { target = SYR transfer_troops = no } }
-	}
-	if = {
-		limit = { country_exists = LEB }
-		LEB = { every_owned_state = { add_core_of = TUR } }
-		TUR = { annex_country = { target = LEB transfer_troops = no } }
-	}
-	if = {
-		limit = { country_exists = PAL }
-		PAL = { every_owned_state = { add_core_of = TUR } }
-		TUR = { annex_country = { target = PAL transfer_troops = no } }
-	}
-	if = {
-		limit = { country_exists = JOR }
-		JOR = { every_owned_state = { add_core_of = TUR } }
-		TUR = { annex_country = { target = JOR transfer_troops = no } }
-	}
-	if = {
-		limit = { country_exists = IRQ }
-		IRQ = { every_owned_state = { add_core_of = TUR } }
-		TUR = { annex_country = { target = IRQ transfer_troops = no } }
-	}
-
-	# --- Vanilla 1936 war between Italy and Ethiopia must not exist in 1914
-	if = {
-		limit = { ITA = { has_war_with = ETH } }
-		ITA = { white_peace = ETH }
-	}
-
-	# --- Names of 1914 (the capital became Petrograd only on 31 August 1914)
-	195 = { set_state_name = ND_STATE_195 }
-	217 = { set_state_name = ND_STATE_217 }
-	226 = { set_state_name = ND_STATE_226 }
-	227 = { set_state_name = ND_STATE_227 }
-	228 = { set_state_name = ND_STATE_228 }
-}
-
-nd_1914_new_countries = {
-	SER = {
-		set_capital = { state = 107 remember_old_capital = no }
-		nd_minor_army_setup = yes
-	}
-	MNT = {
-		set_capital = { state = 105 remember_old_capital = no }
-		nd_minor_army_setup = yes
+		limit = { NOT = { has_global_flag = nd_scenario_1914 } }
+		set_global_flag = nd_scenario_1914
+		SER = { nd_minor_army_setup = yes }
+		MNT = { nd_minor_army_setup = yes }
+		nd_1914_focus_trees = yes
+		nd_1914_factions = yes
+		nd_1914_wars = yes
+		nd_1914_units = yes
+		SOV = { nd_rus_setup = yes }
 	}
 }
 
-# Serbia and Montenegro appear at start, so their basics are set here, not in history files.
 nd_minor_army_setup = {
 	set_politics = { ruling_party = neutrality last_election = "1912.4.14" election_frequency = 48 elections_allowed = no }
 	set_popularities = { democratic = 30 fascism = 0 communism = 0 neutrality = 70 }
@@ -217,20 +60,11 @@ nd_1914_focus_trees = {
 }
 
 nd_1914_factions = {
-	# Vanilla puts the United Kingdom at the head of the Allies: dissolve that first.
-	if = {
-		limit = { ENG = { is_faction_leader = yes } }
-		ENG = { dismantle_faction = yes }
-	}
 	SOV = {
 		create_faction_from_template = faction_template_nd_entente
-		add_to_faction = FRA
-		add_to_faction = ENG
-		add_to_faction = BEL
 		add_to_faction = SER
 		add_to_faction = MNT
 	}
-	ENG = { every_subject_country = { SOV = { add_to_faction = PREV } } }
 	GER = {
 		create_faction_from_template = faction_template_nd_central_powers
 		add_to_faction = AUS
@@ -246,18 +80,6 @@ nd_1914_wars = {
 	if = {
 		limit = { GER = { NOT = { has_war_with = SOV } } }
 		GER = { declare_war_on = { target = SOV type = annex_everything } }
-	}
-	if = {
-		limit = { GER = { NOT = { has_war_with = FRA } } }
-		GER = { declare_war_on = { target = FRA type = annex_everything } }
-	}
-	if = {
-		limit = { GER = { NOT = { has_war_with = BEL } } }
-		GER = { declare_war_on = { target = BEL type = annex_everything } }
-	}
-	if = {
-		limit = { GER = { NOT = { has_war_with = ENG } } }
-		GER = { declare_war_on = { target = ENG type = annex_everything } }
 	}
 	if = {
 		limit = { AUS = { NOT = { has_war_with = SOV } } }

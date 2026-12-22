@@ -1,0 +1,18 @@
+state = {
+    id = 138
+    name = "ND_DISTRICT_138"
+    manpower = 1032800
+    state_category = metropolis
+    resources = { steel = 24 coal = 30 }
+    provinces = { 4126 4192 4196 4199 4200 4220 4243 4244 4293 4294 4300 4310 4317 4322 4326 4340 4346 4356 4374 4398 4399 4433 4441 4473 4477 4516 4518 4519 4529 4535 4549 4563 4588 4597 4599 4617 4639 4688 4730 4739 4749 4888 4903 4990 5050 5115 5116 }
+    history = {
+        owner = GER
+        add_core_of = GER
+        victory_points = { 4519 20 }
+        buildings = {
+            infrastructure = 4
+            arms_factory = 3
+            industrial_complex = 3
+        }
+    }
+}

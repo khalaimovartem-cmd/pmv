@@ -57,7 +57,7 @@ ideas = {
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
 			modifier = {
-				supply_factor = -0.05
+				supply_consumption_factor = 0.05
 				production_speed_buildings_factor = -0.05
 			}
 		}
@@ -67,7 +67,7 @@ ideas = {
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
 			modifier = {
-				supply_factor = -0.12
+				supply_consumption_factor = 0.12
 				production_speed_buildings_factor = -0.10
 			}
 		}
@@ -504,7 +504,7 @@ ideas = {
 			modifier = {
 				industrial_capacity_factory = 0.10
 				stability_factor = -0.05
-				supply_factor = 0.05
+				supply_consumption_factor = -0.05
 			}
 		}
 		ND_RUS_last_offensive_idea = {

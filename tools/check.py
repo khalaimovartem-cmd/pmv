@@ -20,7 +20,7 @@ def toks(s):
 txt={};loc={}
 for d,_,fs in os.walk(R):
     for f in fs:
-        p=os.path.join(d,f); rel=os.path.relpath(p,R); b=open(p,'rb').read()
+        p=os.path.join(d,f); rel=os.path.relpath(p,R).replace(os.sep,"/"); b=open(p,'rb').read()
         if f.endswith(('.txt','.gfx','.mod')):
             if b[:3]==b'\xef\xbb\xbf': err.append(rel+' BOM')
             t=toks(b.decode()); txt[rel]=t; n=0
@@ -39,14 +39,14 @@ for d,_,fs in os.walk(R):
                 else: loc[m[1]]=m[2]
         elif f.endswith('.tga'):
             t,w,h,bp,ds=b[2],*struct.unpack('<HH',b[12:16]),b[16],b[17]
-            want=(41,26) if '/medium/' in p else (10,7) if '/small/' in p else (82,52)
+            want=(41,26) if '/medium/' in rel else (10,7) if '/small/' in rel else (82,52)
             if (t,w,h,bp)!=(2,*want,32) or ds&0x20: err.append(f'{rel} tga {t,w,h,bp,ds}')
         elif f.endswith('.dds'):
             if b[:4]!=b'DDS ' or struct.unpack('<I',b[80:84])[0]&4: err.append(rel+' dds')
 allt=[x for t in txt.values() for x in t]
 for k in {x for x in allt if x.startswith(('ND_','nd_')) }:
     pass
-chars=set(re.findall(r'^\t(ND_\w+) = \{',open(R+'/common/characters/nd_1914_characters.txt').read(),re.M))
+chars=set(re.findall(r'^\t(ND_\w+) = \{','\n'.join(open(R+'/common/characters/'+name,encoding='utf8').read() for name in ('nd_1914_characters.txt','nd_rus_characters.txt')),re.M))
 rec=[]
 for r,t in txt.items():
     if r.startswith('history/countries'): rec+=[t[i+2] for i,x in enumerate(t) if x=='recruit_character']
@@ -67,16 +67,16 @@ tn=set(re.findall(r'name = "([^"]+)"',' '.join(' '.join(txt[r]) for r in txt if 
 un=set(re.findall(r'division_template = \\"([^"\\]+)\\"',se))
 if un-tn: err.append(f'templates {un-tn}')
 own={}
-for i,t in re.findall(r'(\d+) = \{ transfer_state_to = (\w+)',se):
-    if i in own: err.append('state twice '+i)
-    own[i]=t
-S=lambda x:set(x.split())
-base={**dict.fromkeys(S('10 11 90 92 93 94 95 97 98 111 189 192 195 199 230 231 808 814'),'SOV'),**dict.fromkeys(S('5 763 66 67 42 51 909'),'GER'),**dict.fromkeys(S('797 341 339 354'),'TUR'),**dict.fromkeys(S('46 79 81 77'),'ROM')}
+for path,tokens in txt.items():
+    if path.startswith('history/states/'):
+        sid=tokens[tokens.index('id')+2]
+        if sid in own: err.append('state twice '+sid)
+        own[sid]=tokens[tokens.index('owner')+2]
 u=open(R+'/common/scripted_effects/nd_1914_units.txt').read()
 used={}
 for s,body in re.findall(r'^\t+(\d+) = \{\n(.*?)^\t+\}',u,re.M|re.S):
     for tn2,o in re.findall(r'division_template = ..([^"\\]+).*?owner = (\w+)',body):
-        if {**base,**own}.get(s)!=o: err.append(f'unit {s} {o}')
+        if own.get(s)!=o: err.append(f'unit {s} {o}')
         used.setdefault(o,set()).add(tn2)
 for o,names in used.items():
     p='nd_1914_effects' if o in('SER','MNT') else f'ND_{o}_1914'
@@ -84,4 +84,5 @@ for o,names in used.items():
     if names-have: err.append(f'{o} templates {names-have}')
 evs=' '.join(txt['events/nd_1914_events.txt']); ids=set(re.findall(r' id = (nd_1914\.\d+)',evs)); fired=set(re.findall(r'id = (nd_1914\.\d+) days',se))
 if ids!=fired: err.append(f'events {ids^fired}')
-print(len(txt),'scripts',len(loc),'loc keys',len(own),'transfers; errors:',err)
+print(len(txt),'scripts',len(loc),'loc keys',len(own),'states; errors:',err)
+if err: sys.exit(1)
