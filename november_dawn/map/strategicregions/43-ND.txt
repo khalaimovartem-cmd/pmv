@@ -1,11 +1,11 @@
 strategic_region = {
     id = 43
     name = "ND_SECTOR_43"
-    provinces = { 9048 9534 9576 9678 9693 9708 9780 9789 9799 9826 9971 9982 10052 10053 10097 10100 10209 10304 10322 10333 10352 10353 10565 10597 10618 10619 10623 10644 10711 10818 10888 10906 10907 10940 10941 10948 11072 11142 11155 11203 11204 11269 11391 11472 11570 11571 11900 12116 }
+    provinces = { 6911 7448 7616 7882 7910 8046 8361 8372 8456 8486 8648 8758 8840 8902 9042 9059 9060 9409 9518 9629 9657 9692 9708 9860 9995 10006 10110 10161 10174 10182 10294 10370 10616 10669 10674 10756 10772 10853 11229 }
     weather = {
         period = {
             between = { 0.0 30.0 }
-            temperature = { -11 3 }
+            temperature = { -10 4 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08
@@ -18,7 +18,7 @@ strategic_region = {
         }
         period = {
             between = { 0.1 27.1 }
-            temperature = { -9 5 }
+            temperature = { -8 6 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08
@@ -44,7 +44,7 @@ strategic_region = {
         }
         period = {
             between = { 0.3 29.3 }
-            temperature = { 2 16 }
+            temperature = { 3 17 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08
@@ -122,7 +122,7 @@ strategic_region = {
         }
         period = {
             between = { 0.9 30.9 }
-            temperature = { 2 16 }
+            temperature = { 3 17 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08
@@ -148,7 +148,7 @@ strategic_region = {
         }
         period = {
             between = { 0.11 30.11 }
-            temperature = { -9 5 }
+            temperature = { -8 6 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08
