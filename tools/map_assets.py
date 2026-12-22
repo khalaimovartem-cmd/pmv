@@ -1,9 +1,10 @@
 """Indexed bitmaps and colour maps for the 1914 theatre."""
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
+from shapely.geometry import MultiPoint
 
-from geography import WIDTH, HEIGHT, degrees, layer
+from geography import WIDTH, HEIGHT, TAGS, degrees, layer
 from map_grid import SIZE, LAKE, noise
 
 # Graphical terrain. Several textures share one combat terrain: 4 is open
@@ -14,6 +15,8 @@ TERRAIN = {0: 'plains', 1: 'forest', 2: 'hills', 4: 'forest', 5: 'plains',
 PALETTE = {0: '9fbf60', 1: '236d38', 2: '8f9a4c', 4: '5a9a4a', 5: 'cdbf62',
            6: '906642', 9: '59a6b0', 10: '6b5a3a', 13: 'ffe658', 14: '518dc6',
            15: '193f74', 16: 'e8ecf0', 17: 'b6a36f'}
+# Fortresses whose quarters are separate forts in the field, not a city.
+CAMPS = {'Осовец', 'Модлин', 'Ивангород'}
 GROUPS = ['plains', 'forest', 'hills', 'mountain', 'marsh', 'urban', 'lakes', 'ocean']
 # Historic wetlands: centre, half-axes in degrees, strength. These only say how
 # wet a region was before drainage; relief and rivers decide where the bog lies.
@@ -69,26 +72,49 @@ def wetlands(cover, altitude, relief, rivers, lon, lat, texture):
     return (score > .39) & (altitude < 320) & (relief < 45)
 
 
-def settlements(towns, places, water):
-    """Built-up ground: a ragged patch around every town and city quarter."""
+def outline(points, rows, cols):
+    """Raster of the convex hull of a few points inside a window."""
+    window = Image.new('L', (cols.stop-cols.start, rows.stop-rows.start))
+    hull = MultiPoint([(x-cols.start, y-rows.start) for x, y in points]).convex_hull
+    draw = ImageDraw.Draw(window)
+    if hull.geom_type == 'Polygon':
+        draw.polygon(hull.exterior.coords, 1)
+    else:
+        draw.line([tuple(c) for c in hull.coords]*2, 1)
+    return np.asarray(window) > 0
+
+
+def settlements(towns, places, owner):
+    """Built-up ground: one ragged patch for every town.
+
+    A city with quarters is a single body that spans all of them. The forts of
+    CAMPS stay apart, because there was no city between them.
+    """
     rng = np.random.default_rng(19)
     ragged = noise(rng, 3)
     urban = np.zeros(SIZE, bool)
     glow = np.zeros(SIZE, 'f')
-    spots = [(c.x, c.y, 1.6 + c.vp**.5*.62) for c in towns.values()]
-    spots += [(p.x, p.y, 4.6 if p.city else 1.7) for p in places]
-    for x, y, radius in spots:
+    bodies = []
+    for city in towns.values():
+        quarters = [(p.x, p.y) for p in places if p.city == city.id]
+        if quarters and city.name not in CAMPS:
+            bodies.append(([(city.x, city.y)] + quarters, 5.2, city.tag))
+        else:
+            bodies.append(([(city.x, city.y)], 1.6 + city.vp**.5*.62, city.tag))
+            bodies += [([point], 2.8, city.tag) for point in quarters]
+    bodies += [([(p.x, p.y)], 1.7, p.owner) for p in places if not p.city]
+    for points, radius, tag in bodies:
+        xs, ys = zip(*points)
         r = int(radius*2+4)
-        rows, cols = slice(max(0, y-r), y+r+1), slice(max(0, x-r), x+r+1)
-        yy, xx = np.mgrid[rows, cols]
-        yy, xx = np.minimum(yy, HEIGHT-1), np.minimum(xx, WIDTH-1)
-        distance = np.hypot(yy-y, xx-x)
-        window = urban[rows, cols]
-        inside = distance[:window.shape[0], :window.shape[1]]
-        window |= inside < radius + ragged[rows, cols]*.9
+        rows = slice(max(0, min(ys)-r), min(HEIGHT, max(ys)+r+1))
+        cols = slice(max(0, min(xs)-r), min(WIDTH, max(xs)+r+1))
+        distance = ndi.distance_transform_edt(~outline(points, rows, cols))
+        # Built-up ground does not cross the border: Zemun is not Belgrade.
+        home = owner[rows, cols] == TAGS.index(tag)
+        urban[rows, cols] |= home & (distance < radius + ragged[rows, cols]*.9)
         halo = glow[rows, cols]
-        np.maximum(halo, np.exp(-(inside/radius)**2), out=halo)
-    return urban & ~water, glow * ~water
+        np.maximum(halo, home*np.exp(-(distance/radius)**2), out=halo)
+    return urban, glow
 
 
 def colour_map(terrain, cover, h, water, distance, rivers, texture, urban):
@@ -112,6 +138,9 @@ def colour_map(terrain, cover, h, water, distance, rivers, texture, urban):
     patch = patch.repeat(4, 0).repeat(6, 1)[:HEIGHT, :WIDTH]
     tint += (open_land*crops) * patch[..., None] * np.float32([10, 9, 4])
     tint += texture[..., None] * 6
+    # Blocks of a city, finer and greyer than fields.
+    blocks = rng.normal(size=(HEIGHT//2, WIDTH//2)).astype('f').repeat(2, 0).repeat(2, 1)
+    tint += urban[..., None] * blocks[..., None] * 7
     # Green valleys along the rivers.
     valley = np.exp(-ndi.distance_transform_edt(rivers >= 254)/5).astype('f')[..., None]
     tint += valley * open_land * np.float32([-22, 2, -10])
@@ -151,7 +180,7 @@ def textures(path, grid, country, towns, places, rivers):
 
     relief = ndi.maximum_filter(altitude, 15) - ndi.minimum_filter(altitude, 15)
     relief = smooth(relief, 3)
-    urban, glow = settlements(towns, places, water)
+    urban, glow = settlements(towns, places, owner)
     trees = smooth(cover[..., 0], 1.3) + .07*texture
     crops = smooth(cover[..., 1], 2) + .06*texture
     # Fields between Pskov, Smolensk and Moscow have grown over since 1914.
