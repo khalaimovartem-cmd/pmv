@@ -256,7 +256,7 @@ nd_infantry_GER = {
 		can_upgrade_in_field = { has_equipment = { infantry_equipment > 3000 } has_equipment = { support_equipment > 1000 } }
 		target_template = {
 			support = { artillery = 1 engineer = 1 }
-			regiments = { infantry = 3 }
+			regiments = { infantry = 3 artillery_brigade = 1 }
 		}
 
 		replace_at_match = 1.5
@@ -276,7 +276,7 @@ nd_infantry_GER = {
 		target_template = {
 			support = { artillery = 1 engineer = 1 }
 			regimental_support = { fire_support = 1 }
-			regiments = { infantry = 3 }
+			regiments = { infantry = 3 artillery_brigade = 1 }
 		}
 
 		replace_at_match = 1.5
@@ -296,7 +296,7 @@ nd_infantry_GER = {
 		target_template = {
 			support = { artillery = 1 engineer = 1 nd_mortar_company = 1 }
 			regimental_support = { fire_support = 1 }
-			regiments = { infantry = 3 }
+			regiments = { infantry = 3 artillery_brigade = 1 }
 		}
 
 		replace_at_match = 1.5
@@ -317,7 +317,7 @@ nd_infantry_GER = {
 		target_template = {
 			support = { artillery = 1 engineer = 1 nd_mortar_company = 1 nd_assault_company = 1 nd_gas_company = 1 }
 			regimental_support = { fire_support = 1 }
-			regiments = { infantry = 3 }
+			regiments = { infantry = 3 artillery_brigade = 1 }
 		}
 	}
 }

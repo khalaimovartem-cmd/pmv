@@ -23,7 +23,7 @@ ideas = {
 				country_resource_steel = 120
 				country_resource_coal = 100
 				country_resource_rubber = 16
-				weekly_manpower = 5000
+				weekly_manpower = 8000
 			}
 		}
 		ND_AUS_off_map = {

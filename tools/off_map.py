@@ -14,7 +14,7 @@ RESOURCES = {
 # Russian industry stood in the European part.
 FACTORIES = {'GER': 35}
 # Recruits a week. Most men of western Germany go to the Western Front.
-RECRUITS = {'GER': 5000}
+RECRUITS = {'GER': 8000}
 TEXT = {
     'SOV': ('Урал, Баку и Сибирь', 'Восток империи лежит за краем карты, но кормит фронт: уральская сталь, кузнецкий уголь, '
             'бакинская нефть. Каучук для шин везут через Владивосток и Архангельск.'),

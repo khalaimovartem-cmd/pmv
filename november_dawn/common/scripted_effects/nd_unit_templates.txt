@@ -20,31 +20,25 @@ nd_template_SOV_3 = {
 nd_template_GER_1 = {
 	if = {
 		limit = { NOT = { has_template = "Infanterie-Regiment" } }
-		division_template = { name = "Infanterie-Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } support = { engineer = { x = 0 y = 0 } } }
+		division_template = { name = "Infanterie-Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } artillery_brigade = { x = 1 y = 0 } } support = { artillery = { x = 0 y = 0 } engineer = { x = 0 y = 1 } } }
 	}
 }
 nd_template_GER_2 = {
-	if = {
-		limit = { NOT = { has_template = "Infanterie-Regiment mit Artillerie" } }
-		division_template = { name = "Infanterie-Regiment mit Artillerie" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } artillery_brigade = { x = 1 y = 0 } } support = { engineer = { x = 0 y = 0 } } }
-	}
-}
-nd_template_GER_3 = {
 	if = {
 		limit = { NOT = { has_template = "Kavallerie-Brigade" } }
 		division_template = { name = "Kavallerie-Brigade" regiments = { cavalry = { x = 0 y = 0 } cavalry = { x = 0 y = 1 } } support = { artillery = { x = 0 y = 0 } } }
 	}
 }
-nd_template_GER_4 = {
+nd_template_GER_3 = {
 	if = {
 		limit = { NOT = { has_template = "Landwehr-Regiment" } }
-		division_template = { name = "Landwehr-Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
+		division_template = { name = "Landwehr-Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } support = { artillery = { x = 0 y = 0 } } }
 	}
 }
-nd_template_GER_5 = {
+nd_template_GER_4 = {
 	if = {
 		limit = { NOT = { has_template = "Reserve-Regiment" } }
-		division_template = { name = "Reserve-Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } support = { artillery = { x = 0 y = 0 } } }
+		division_template = { name = "Reserve-Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } support = { artillery = { x = 0 y = 0 } engineer = { x = 0 y = 1 } } }
 	}
 }
 nd_template_AUS_1 = {
