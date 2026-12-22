@@ -52,18 +52,49 @@ occupied = Counter(holder[p] for p in holder if holder[p] != owner[place[p]])
 
 # ---- regiments
 script = read('common/scripted_effects/nd_1916_units.txt')
-units = re.findall(r'^\t(\w+) = \{.*?create_unit = \{ division = "(?:name = \\"([^"\\]+)\\" )?division_template = \\"([^"\\]+)\\".*?owner = (\w+) '
+units = re.findall(r'^\t(\d+) = \{.*?create_unit = \{ division = "(?:name = \\"([^"\\]+)\\" )?division_template = \\"([^"\\]+)\\".*?owner = (\w+) '
                    r'prioritize_location = (\d+)', script, re.M)
-if len(units) != script.count('create_unit'):
+if len(units) != script.count('create_unit = {'):
     errors.append('a regiment that the script cannot read')
-for scope, name, template, tag, p in units:
+for sid, name, template, tag, p in units:
     friends = {tag} | {t for t in s.ENEMY if t not in s.ENEMY[tag]}
-    if scope != tag or holder.get(p) not in friends:
+    if place.get(p) != sid:
+        errors.append(f'{tag} {name or template}: province {p} is not in state {sid}')
+    if holder.get(p) not in friends:
         errors.append(f'{tag} {name or template}: province {p} belongs to {holder.get(p)}')
-for (tag, name), n in Counter((u[0], u[1]) for u in units if u[1]).items():
+for (tag, name), n in Counter((u[3], u[1]) for u in units if u[1]).items():
     if n > 1:
         errors.append(f'{tag}: {name} stands on the map {n} times')
-crowd = Counter((u[0], u[4]) for u in units).most_common(1)[0]
+crowd = Counter((u[3], u[4]) for u in units).most_common(1)[0]
+
+# ---- the effect that runs after the declarations of war gives the same map
+effects = {k: v for path in glob.glob(MOD + 'common/scripted_effects/*.txt') for k, _, v in s.parse(read(os.path.relpath(path, MOD)))}
+result = {p: owner[sid] for p, sid in place.items()}
+for tag, _, body in effects['nd_1916_control']:
+    for key, _, value in body if tag in s.ENEMY else []:
+        for p in [p for p in place if place[p] == value] if key == 'set_state_controller' else [value]:
+            result[p] = tag
+if result != holder:
+    errors.append(f'nd_1916_control differs in {sum(result[p] != holder[p] for p in holder)} provinces')
+steps = [k for k, _, _ in get(effects['nd_setup_1916'], 'if')]
+if not steps.index('nd_1916_wars') < steps.index('nd_1916_control') < steps.index('nd_1916_units'):
+    errors.append('wars, control, units: wrong order')
+
+
+# create_unit works only in a state: a number, capital_scope or a loop over states
+def scopes(block, here, path):
+    for key, _, value in block:
+        if key == 'create_unit' and not here:
+            errors.append(f'{path}: create_unit outside a state')
+        if isinstance(value, list):
+            inside = key.isdigit() or key == 'capital_scope' or key.endswith('_state')
+            scopes(value, inside or here and not re.fullmatch('[A-Z]{3}|ROOT|FROM|PREV|overlord', key), path)
+
+
+for folder in ('common', 'events'):
+    for path in glob.glob(f'{MOD}{folder}/**/*.txt', recursive=True):
+        if 'create_unit' in (text := read(os.path.relpath(path, MOD))):
+            scopes(s.parse(text), False, os.path.basename(path))
 
 # ---- countries
 for path in glob.glob(MOD + 'history/countries/*.txt'):
@@ -85,7 +116,6 @@ for path in glob.glob(MOD + 'history/countries/*.txt'):
     errors += [f'{tag}: {n} of {kind} in stock' for kind, n in stock.items() if n < 0]
 
 # ---- events: everything dated is still ahead, nothing is lost
-effects = {k: v for path in glob.glob(MOD + 'common/scripted_effects/*.txt') for k, _, v in s.parse(read(os.path.relpath(path, MOD)))}
 
 
 def schedule(name):
@@ -115,6 +145,6 @@ texts = read('localisation/russian/nd_1916_l_russian.yml')
 errors += [f'no text {k}' for k in re.findall(r'\bND_1916_\w+|ND_BOOKMARK_1916_\w+', read('common/bookmarks/nd_1916_january.txt')) if f' {k}:' not in texts]
 
 print('occupied provinces', dict(occupied))
-print('regiments', dict(Counter(u[0] for u in units)), 'largest stack', crowd)
+print('regiments', dict(Counter(u[3] for u in units)), 'largest stack', crowd)
 print('errors:', errors)
 sys.exit(bool(errors))
