@@ -1,0 +1,59 @@
+﻿tag,key,name,cost,title,modifiers,available,note
+SOV,goremykin,Иван Горемыкин,75,Старик у руля,stability_factor=0.06 political_power_factor=-0.05,has_government = neutrality,Председатель Совета министров
+SOV,sazonov,Сергей Сазонов,100,Голос Антанты,trade_opinion_factor=0.15 war_support_factor=0.05,NOT = { has_government = communism },Министр иностранных дел
+SOV,krivoshein,Александр Кривошеин,150,Наследник Столыпина,political_power_factor=0.10 consumer_goods_factor=-0.075,NOT = { has_government = communism },Главноуправляющий землеустройством и земледелием
+SOV,bark,Пётр Барк,125,Казна без водки,production_speed_buildings_factor=0.10 stability_factor=-0.03,has_government = neutrality,Министр финансов
+SOV,maklakov,Николай Маклаков,100,Твёрдая рука,drift_defence_factor=0.25 stability_factor=0.05 political_power_factor=-0.05,has_government = neutrality,Министр внутренних дел
+SOV,rukhlov,Сергей Рухлов,100,Хозяин железных дорог,production_speed_rail_way_factor=0.20 production_speed_infrastructure_factor=0.10,has_government = neutrality,Министр путей сообщения
+SOV,rasputin,Григорий Распутин,50,Друг семьи,political_power_factor=0.15 stability_factor=-0.08 war_support_factor=-0.05,has_government = neutrality NOT = { has_completed_focus = ND_RUS_remove_rasputin },Приближённый царской семьи
+SOV,guchkov,Александр Гучков,150,Промышленность для фронта,industrial_capacity_factory=0.08 production_speed_arms_factory_factor=0.10 stability_factor=-0.03,OR = { has_government = democratic has_completed_focus = ND_RUS_special_council has_completed_focus = ND_RUS_progressive_bloc },Лидер октябристов
+SOV,milyukov,Павел Милюков,100,Война до победы,war_support_factor=0.08 political_power_factor=0.05 drift_defence_factor=-0.10,OR = { has_government = democratic has_completed_focus = ND_RUS_progressive_bloc },Лидер кадетов
+GER,bethmann,Теобальд фон Бетман-Гольвег,100,Политика диагонали,stability_factor=0.08 war_support_factor=-0.03,NOT = { has_government = communism },Рейхсканцлер
+GER,jagow,Готлиб фон Ягов,75,Тихая дипломатия,trade_opinion_factor=0.15 political_power_factor=0.03,has_government = neutrality,Статс-секретарь иностранных дел
+GER,delbrueck,Клеменс фон Дельбрюк,125,Продовольственный диктатор,consumer_goods_factor=-0.1 stability_factor=-0.02,has_government = neutrality,Статс-секретарь внутренних дел
+GER,rathenau,Вальтер Ратенау,150,Отдел военного сырья,local_resources_factor=0.10 industrial_capacity_factory=0.05,NOT = { has_government = communism },Организатор снабжения сырьём
+GER,helfferich,Карл Гельферих,125,Победа в кредит,production_speed_arms_factory_factor=0.15 consumer_goods_factor=0.05,has_government = neutrality,Директор Дойче банка
+GER,krupp,Густав Крупп,150,Пушечный король,industrial_capacity_factory=0.08 production_factory_max_efficiency_factor=0.05 stability_factor=-0.03,NOT = { has_government = communism },Глава концерна Круппа
+GER,tirpitz,Альфред фон Тирпиц,100,Адмирал пропаганды,war_support_factor=0.10 trade_opinion_factor=-0.10,has_government = neutrality,Статс-секретарь морского ведомства
+GER,erzberger,Маттиас Эрцбергер,100,Голос рейхстага,political_power_factor=0.10 war_support_factor=-0.05,NOT = { has_government = communism },Депутат партии Центра
+AUS,berchtold,Леопольд Берхтольд,75,Автор ультиматума,war_support_factor=0.08 trade_opinion_factor=-0.10,has_government = neutrality,Министр иностранных дел
+AUS,tisza,Иштван Тиса,150,Венгерский вето,political_power_factor=0.10 consumer_goods_factor=-0.05 conscription_factor=-0.05,has_government = neutrality,Премьер-министр Венгрии
+AUS,stuergkh,Карл фон Штюргк,100,Правление без парламента,political_power_factor=0.12 stability_factor=-0.05,has_government = neutrality,Премьер-министр Австрии
+AUS,burian,Иштван Буриан,100,Осторожный дипломат,trade_opinion_factor=0.15 stability_factor=0.03,has_government = neutrality,Дипломат
+AUS,bilinski,Леон Билиньский,125,Общая казна,production_speed_buildings_factor=0.10 stability_factor=0.02,has_government = neutrality,Общий министр финансов
+AUS,skoda,Карел Шкода,150,Заводы в Пльзене,industrial_capacity_factory=0.08 production_speed_arms_factory_factor=0.10,,Промышленник
+TUR,said_halim,Саид Халим-паша,75,Осторожный великий визирь,stability_factor=0.08 war_support_factor=-0.05,has_government = neutrality,Великий визирь
+TUR,talaat,Талаат-бей,150,Человек Комитета,political_power_factor=0.15 stability_factor=-0.05,has_government = neutrality,Министр внутренних дел
+TUR,cavid,Джавид-бей,125,Отмена капитуляций,consumer_goods_factor=-0.075 production_speed_buildings_factor=0.10,,Министр финансов
+TUR,halil,Халил-бей,100,Берлинские переговоры,trade_opinion_factor=0.15 political_power_factor=0.03,,Председатель палаты депутатов
+TUR,hayri,Хайри-эфенди,100,Призыв к джихаду,war_support_factor=0.10 conscription_factor=0.05 trade_opinion_factor=-0.10,has_government = neutrality,Шейх-уль-ислам
+TUR,gokalp,Зия Гёкальп,100,Идеолог младотурок,drift_defence_factor=0.25 war_support_factor=0.05,has_government = neutrality,Идеолог Комитета единения и прогресса
+SER,pasic,Никола Пашич,150,Старый лис,political_power_factor=0.10 stability_factor=0.05,,Председатель правительства
+SER,pacu,Лазар Пачу,125,Скупой министр,consumer_goods_factor=-0.1 production_speed_buildings_factor=0.05,,Министр финансов
+SER,protic,Стоян Протич,100,Радикальная партия,stability_factor=0.05 drift_defence_factor=0.15,,Депутат радикалов
+SER,ljuba_jovanovic,Люба Йованович,75,Министр просвещения,war_support_factor=0.05 political_power_factor=0.03,,Министр просвещения
+SER,davidovic,Любомир Давидович,100,Оппозиция за столом,stability_factor=0.08 political_power_factor=-0.03,,Лидер независимых радикалов
+SER,reiss,Арчибальд Рейсс,75,Свидетель для Европы,trade_opinion_factor=0.15 war_support_factor=0.05,,Швейцарский криминалист
+ROM,bratianu,Ион Брэтиану,150,Мастер выжидания,political_power_factor=0.10 trade_opinion_factor=0.10,,Председатель Совета министров
+ROM,take_ionescu,Таке Ионеску,100,Сторонник Антанты,war_support_factor=0.10 stability_factor=-0.03,,Лидер консервативных демократов
+ROM,marghiloman,Александру Маргиломан,100,Друг Берлина,stability_factor=0.05 war_support_factor=-0.05 consumer_goods_factor=-0.075,,Лидер консерваторов
+ROM,costinescu,Эмил Костинеску,125,Банкир у власти,production_speed_buildings_factor=0.10,,Министр финансов
+BUL,radoslavov,Васил Радославов,100,Немецкий курс,political_power_factor=0.10 stability_factor=-0.03,,Председатель правительства
+BUL,tonchev,Димитр Тончев,125,Берлинский заём,production_speed_buildings_factor=0.10,,Министр финансов
+BUL,malinov,Александр Малинов,100,Умеренная оппозиция,stability_factor=0.06 trade_opinion_factor=0.10,,Лидер демократов
+BUL,stamboliyski,Александр Стамболийский,75,Крестьянский трибун,consumer_goods_factor=-0.1 war_support_factor=-0.10,,Лидер Земледельческого союза
+ITA,salandra,Антонио Саландра,100,Священный эгоизм,political_power_factor=0.08 war_support_factor=0.05 stability_factor=-0.03,,Председатель Совета министров
+ITA,sonnino,Сидней Соннино,100,Торг за союз,trade_opinion_factor=0.15 war_support_factor=0.03,,Политик
+ITA,giolitti,Джованни Джолитти,125,Нейтралитет выгоднее,stability_factor=0.10 war_support_factor=-0.10,,Лидер либералов
+ITA,nitti,Франческо Нитти,125,Экономист,production_speed_buildings_factor=0.10 consumer_goods_factor=-0.05,,Экономист и политик
+MNT,plamenac,Петар Пламенац,75,Дипломатия Цетине,trade_opinion_factor=0.15 stability_factor=0.03,,Министр иностранных дел
+MNT,mijuskovic,Лазар Миюшкович,100,Опытный министр,political_power_factor=0.08 war_support_factor=-0.03,,Политик
+ALB,turhan,Турхан-паша,75,Правительство без страны,trade_opinion_factor=0.10 stability_factor=0.05,,Премьер-министр
+ALB,bib_doda,Пренк Биб Дода,75,Князь Мирдиты,conscription_factor=0.10 stability_factor=-0.03,,Вождь мирдитов
+SWE,hammarskjold,Яльмар Хаммаршёльд,100,Строгий нейтралитет,stability_factor=0.08 trade_opinion_factor=-0.05,,Премьер-министр
+SWE,wallenberg,Кнут Валленберг,125,Банкир и дипломат,trade_opinion_factor=0.15 production_speed_buildings_factor=0.05,,Министр иностранных дел
+SWE,branting,Яльмар Брантинг,100,Рабочее движение,consumer_goods_factor=-0.075 war_support_factor=-0.05,,Лидер социал-демократов
+DEN,zahle,Карл Теодор Сале,100,Кабинет мира,stability_factor=0.08 war_support_factor=-0.05,,Премьер-министр
+DEN,scavenius,Эрик Скавениус,100,Между двух огней,trade_opinion_factor=0.15,,Министр иностранных дел
+NOR,knudsen,Гуннар Кнудсен,100,Судовладелец у власти,production_speed_buildings_factor=0.08 trade_opinion_factor=0.05,,Премьер-министр
+NOR,ihlen,Нильс Клаус Илен,100,Нейтральный союзник,trade_opinion_factor=0.15,,Министр иностранных дел

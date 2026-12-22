@@ -1,0 +1,298 @@
+# Generated from data/nd_1914_advisors.csv
+leader_traits = {
+	nd_adv_goremykin = {
+		random = no
+		stability_factor = 0.06
+		political_power_factor = -0.05
+	}
+	nd_adv_sazonov = {
+		random = no
+		trade_opinion_factor = 0.15
+		war_support_factor = 0.05
+	}
+	nd_adv_krivoshein = {
+		random = no
+		political_power_factor = 0.10
+		consumer_goods_factor = -0.075
+	}
+	nd_adv_bark = {
+		random = no
+		production_speed_buildings_factor = 0.10
+		stability_factor = -0.03
+	}
+	nd_adv_maklakov = {
+		random = no
+		drift_defence_factor = 0.25
+		stability_factor = 0.05
+		political_power_factor = -0.05
+	}
+	nd_adv_rukhlov = {
+		random = no
+		production_speed_rail_way_factor = 0.20
+		production_speed_infrastructure_factor = 0.10
+	}
+	nd_adv_rasputin = {
+		random = no
+		political_power_factor = 0.15
+		stability_factor = -0.08
+		war_support_factor = -0.05
+	}
+	nd_adv_guchkov = {
+		random = no
+		industrial_capacity_factory = 0.08
+		production_speed_arms_factory_factor = 0.10
+		stability_factor = -0.03
+	}
+	nd_adv_milyukov = {
+		random = no
+		war_support_factor = 0.08
+		political_power_factor = 0.05
+		drift_defence_factor = -0.10
+	}
+	nd_adv_bethmann = {
+		random = no
+		stability_factor = 0.08
+		war_support_factor = -0.03
+	}
+	nd_adv_jagow = {
+		random = no
+		trade_opinion_factor = 0.15
+		political_power_factor = 0.03
+	}
+	nd_adv_delbrueck = {
+		random = no
+		consumer_goods_factor = -0.1
+		stability_factor = -0.02
+	}
+	nd_adv_rathenau = {
+		random = no
+		local_resources_factor = 0.10
+		industrial_capacity_factory = 0.05
+	}
+	nd_adv_helfferich = {
+		random = no
+		production_speed_arms_factory_factor = 0.15
+		consumer_goods_factor = 0.05
+	}
+	nd_adv_krupp = {
+		random = no
+		industrial_capacity_factory = 0.08
+		production_factory_max_efficiency_factor = 0.05
+		stability_factor = -0.03
+	}
+	nd_adv_tirpitz = {
+		random = no
+		war_support_factor = 0.10
+		trade_opinion_factor = -0.10
+	}
+	nd_adv_erzberger = {
+		random = no
+		political_power_factor = 0.10
+		war_support_factor = -0.05
+	}
+	nd_adv_berchtold = {
+		random = no
+		war_support_factor = 0.08
+		trade_opinion_factor = -0.10
+	}
+	nd_adv_tisza = {
+		random = no
+		political_power_factor = 0.10
+		consumer_goods_factor = -0.05
+		conscription_factor = -0.05
+	}
+	nd_adv_stuergkh = {
+		random = no
+		political_power_factor = 0.12
+		stability_factor = -0.05
+	}
+	nd_adv_burian = {
+		random = no
+		trade_opinion_factor = 0.15
+		stability_factor = 0.03
+	}
+	nd_adv_bilinski = {
+		random = no
+		production_speed_buildings_factor = 0.10
+		stability_factor = 0.02
+	}
+	nd_adv_skoda = {
+		random = no
+		industrial_capacity_factory = 0.08
+		production_speed_arms_factory_factor = 0.10
+	}
+	nd_adv_said_halim = {
+		random = no
+		stability_factor = 0.08
+		war_support_factor = -0.05
+	}
+	nd_adv_talaat = {
+		random = no
+		political_power_factor = 0.15
+		stability_factor = -0.05
+	}
+	nd_adv_cavid = {
+		random = no
+		consumer_goods_factor = -0.075
+		production_speed_buildings_factor = 0.10
+	}
+	nd_adv_halil = {
+		random = no
+		trade_opinion_factor = 0.15
+		political_power_factor = 0.03
+	}
+	nd_adv_hayri = {
+		random = no
+		war_support_factor = 0.10
+		conscription_factor = 0.05
+		trade_opinion_factor = -0.10
+	}
+	nd_adv_gokalp = {
+		random = no
+		drift_defence_factor = 0.25
+		war_support_factor = 0.05
+	}
+	nd_adv_pasic = {
+		random = no
+		political_power_factor = 0.10
+		stability_factor = 0.05
+	}
+	nd_adv_pacu = {
+		random = no
+		consumer_goods_factor = -0.1
+		production_speed_buildings_factor = 0.05
+	}
+	nd_adv_protic = {
+		random = no
+		stability_factor = 0.05
+		drift_defence_factor = 0.15
+	}
+	nd_adv_ljuba_jovanovic = {
+		random = no
+		war_support_factor = 0.05
+		political_power_factor = 0.03
+	}
+	nd_adv_davidovic = {
+		random = no
+		stability_factor = 0.08
+		political_power_factor = -0.03
+	}
+	nd_adv_reiss = {
+		random = no
+		trade_opinion_factor = 0.15
+		war_support_factor = 0.05
+	}
+	nd_adv_bratianu = {
+		random = no
+		political_power_factor = 0.10
+		trade_opinion_factor = 0.10
+	}
+	nd_adv_take_ionescu = {
+		random = no
+		war_support_factor = 0.10
+		stability_factor = -0.03
+	}
+	nd_adv_marghiloman = {
+		random = no
+		stability_factor = 0.05
+		war_support_factor = -0.05
+		consumer_goods_factor = -0.075
+	}
+	nd_adv_costinescu = {
+		random = no
+		production_speed_buildings_factor = 0.10
+	}
+	nd_adv_radoslavov = {
+		random = no
+		political_power_factor = 0.10
+		stability_factor = -0.03
+	}
+	nd_adv_tonchev = {
+		random = no
+		production_speed_buildings_factor = 0.10
+	}
+	nd_adv_malinov = {
+		random = no
+		stability_factor = 0.06
+		trade_opinion_factor = 0.10
+	}
+	nd_adv_stamboliyski = {
+		random = no
+		consumer_goods_factor = -0.1
+		war_support_factor = -0.10
+	}
+	nd_adv_salandra = {
+		random = no
+		political_power_factor = 0.08
+		war_support_factor = 0.05
+		stability_factor = -0.03
+	}
+	nd_adv_sonnino = {
+		random = no
+		trade_opinion_factor = 0.15
+		war_support_factor = 0.03
+	}
+	nd_adv_giolitti = {
+		random = no
+		stability_factor = 0.10
+		war_support_factor = -0.10
+	}
+	nd_adv_nitti = {
+		random = no
+		production_speed_buildings_factor = 0.10
+		consumer_goods_factor = -0.05
+	}
+	nd_adv_plamenac = {
+		random = no
+		trade_opinion_factor = 0.15
+		stability_factor = 0.03
+	}
+	nd_adv_mijuskovic = {
+		random = no
+		political_power_factor = 0.08
+		war_support_factor = -0.03
+	}
+	nd_adv_turhan = {
+		random = no
+		trade_opinion_factor = 0.10
+		stability_factor = 0.05
+	}
+	nd_adv_bib_doda = {
+		random = no
+		conscription_factor = 0.10
+		stability_factor = -0.03
+	}
+	nd_adv_hammarskjold = {
+		random = no
+		stability_factor = 0.08
+		trade_opinion_factor = -0.05
+	}
+	nd_adv_wallenberg = {
+		random = no
+		trade_opinion_factor = 0.15
+		production_speed_buildings_factor = 0.05
+	}
+	nd_adv_branting = {
+		random = no
+		consumer_goods_factor = -0.075
+		war_support_factor = -0.05
+	}
+	nd_adv_zahle = {
+		random = no
+		stability_factor = 0.08
+		war_support_factor = -0.05
+	}
+	nd_adv_scavenius = {
+		random = no
+		trade_opinion_factor = 0.15
+	}
+	nd_adv_knudsen = {
+		random = no
+		production_speed_buildings_factor = 0.08
+		trade_opinion_factor = 0.05
+	}
+	nd_adv_ihlen = {
+		random = no
+		trade_opinion_factor = 0.15
+	}
+}

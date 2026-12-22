@@ -67,6 +67,14 @@ recruit_character = ND_beseler
 recruit_character = ND_fabeck
 recruit_character = ND_hutier
 recruit_character = ND_kirchbach_g
+recruit_character = ND_adv_bethmann
+recruit_character = ND_adv_jagow
+recruit_character = ND_adv_delbrueck
+recruit_character = ND_adv_rathenau
+recruit_character = ND_adv_helfferich
+recruit_character = ND_adv_krupp
+recruit_character = ND_adv_tirpitz
+recruit_character = ND_adv_erzberger
 recruit_character = ND_ebert
 promote_character = ND_wilhelm_ii
 

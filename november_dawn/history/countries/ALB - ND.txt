@@ -4,6 +4,8 @@ recruit_character = ND_wilhelm_wied
 recruit_character = ND_essad
 recruit_character = ND_prenk_bib_doda
 recruit_character = ND_boletini
+recruit_character = ND_adv_turhan
+recruit_character = ND_adv_bib_doda
 
 set_politics = { ruling_party = neutrality elections_allowed = no }
 set_popularities = { neutrality = 100 }

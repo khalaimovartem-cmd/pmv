@@ -46,6 +46,10 @@ recruit_character = ND_vasilev
 recruit_character = ND_mitov
 recruit_character = ND_zlatarev
 recruit_character = ND_tanev
+recruit_character = ND_adv_radoslavov
+recruit_character = ND_adv_tonchev
+recruit_character = ND_adv_malinov
+recruit_character = ND_adv_stamboliyski
 
 set_popularities = {
 	democratic = 30

@@ -16,6 +16,12 @@ recruit_character = ND_kondic
 recruit_character = ND_milutinovic
 recruit_character = ND_jovanovic
 recruit_character = ND_terzic
+recruit_character = ND_adv_pasic
+recruit_character = ND_adv_pacu
+recruit_character = ND_adv_protic
+recruit_character = ND_adv_ljuba_jovanovic
+recruit_character = ND_adv_davidovic
+recruit_character = ND_adv_reiss
 
 set_politics = { ruling_party = neutrality elections_allowed = no }
 set_popularities = { neutrality = 100 }
