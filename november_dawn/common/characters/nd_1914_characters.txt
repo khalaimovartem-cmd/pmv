@@ -45,7 +45,7 @@ characters = {
 	ND_zhilinsky = {
 		name = ND_zhilinsky
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_zhilinsky small = GFX_nd_portrait_zhilinsky_small }
 		}
 		field_marshal = {
 			traits = { politically_connected inflexible_strategist }
@@ -60,7 +60,7 @@ characters = {
 	ND_alekseev = {
 		name = ND_alekseev
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_alekseev small = GFX_nd_portrait_alekseev_small }
 		}
 		field_marshal = {
 			traits = { organizer }
@@ -165,7 +165,7 @@ characters = {
 	ND_salza = {
 		name = ND_salza
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_salza small = GFX_nd_portrait_salza_small }
 		}
 		corps_commander = {
 			traits = { old_guard }
@@ -180,7 +180,7 @@ characters = {
 	ND_lechitsky = {
 		name = ND_lechitsky
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_lechitsky small = GFX_nd_portrait_lechitsky_small }
 		}
 		corps_commander = {
 			traits = { infantry_officer war_hero }
@@ -210,7 +210,7 @@ characters = {
 	ND_nikitin = {
 		name = ND_nikitin
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_nikitin small = GFX_nd_portrait_nikitin_small }
 		}
 		corps_commander = {
 			traits = { old_guard }
@@ -240,7 +240,7 @@ characters = {
 	ND_khan_nakhichevansky = {
 		name = ND_khan_nakhichevansky
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_khan_nakhichevansky small = GFX_nd_portrait_khan_nakhichevansky_small }
 		}
 		corps_commander = {
 			traits = { cavalry_officer politically_connected }
@@ -255,7 +255,7 @@ characters = {
 	ND_epanchin = {
 		name = ND_epanchin
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_epanchin small = GFX_nd_portrait_epanchin_small }
 		}
 		corps_commander = {
 			traits = { career_officer }
@@ -360,7 +360,7 @@ characters = {
 	ND_kondratovich = {
 		name = ND_kondratovich
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_kondratovich small = GFX_nd_portrait_kondratovich_small }
 		}
 		corps_commander = {
 			traits = { trait_cautious }
@@ -375,7 +375,7 @@ characters = {
 	ND_artamonov = {
 		name = ND_artamonov
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_artamonov small = GFX_nd_portrait_artamonov_small }
 		}
 		corps_commander = {
 			traits = { politically_connected }
@@ -405,7 +405,7 @@ characters = {
 	ND_geisman = {
 		name = ND_geisman
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_geisman small = GFX_nd_portrait_geisman_small }
 		}
 		corps_commander = {
 			traits = { old_guard }
@@ -420,7 +420,7 @@ characters = {
 	ND_mrozovsky = {
 		name = ND_mrozovsky
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_mrozovsky small = GFX_nd_portrait_mrozovsky_small }
 		}
 		corps_commander = {
 			traits = { career_officer }
@@ -525,7 +525,7 @@ characters = {
 	ND_sakharov = {
 		name = ND_sakharov
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_sakharov small = GFX_nd_portrait_sakharov_small }
 		}
 		corps_commander = {
 			traits = { career_officer }
@@ -570,7 +570,7 @@ characters = {
 	ND_keller = {
 		name = ND_keller
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_keller small = GFX_nd_portrait_keller_small }
 		}
 		corps_commander = {
 			traits = { cavalry_officer cavalry_leader }
@@ -630,7 +630,7 @@ characters = {
 	ND_tsurikov = {
 		name = ND_tsurikov
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_tsurikov small = GFX_nd_portrait_tsurikov_small }
 		}
 		corps_commander = {
 			traits = { cavalry_officer }
@@ -660,7 +660,7 @@ characters = {
 	ND_bezobrazov = {
 		name = ND_bezobrazov
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_bezobrazov small = GFX_nd_portrait_bezobrazov_small }
 		}
 		corps_commander = {
 			traits = { cavalry_officer politically_connected }
@@ -675,7 +675,7 @@ characters = {
 	ND_irmanov = {
 		name = ND_irmanov
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_irmanov small = GFX_nd_portrait_irmanov_small }
 		}
 		corps_commander = {
 			traits = { trait_mountaineer war_hero }
@@ -720,7 +720,7 @@ characters = {
 	ND_mannerheim = {
 		name = ND_mannerheim
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_mannerheim small = GFX_nd_portrait_mannerheim_small }
 		}
 		corps_commander = {
 			traits = { cavalry_officer trait_cautious }
@@ -852,7 +852,7 @@ characters = {
 	ND_prittwitz = {
 		name = ND_prittwitz
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_prittwitz small = GFX_nd_portrait_prittwitz_small }
 		}
 		corps_commander = {
 			traits = { politically_connected trait_cautious }
@@ -882,7 +882,7 @@ characters = {
 	ND_francois = {
 		name = ND_francois
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_francois small = GFX_nd_portrait_francois_small }
 		}
 		corps_commander = {
 			traits = { trait_reckless infantry_officer }
@@ -1107,7 +1107,7 @@ characters = {
 	ND_schmettow = {
 		name = ND_schmettow
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_schmettow small = GFX_nd_portrait_schmettow_small }
 		}
 		corps_commander = {
 			traits = { cavalry_officer }
@@ -1137,7 +1137,7 @@ characters = {
 	ND_krafft = {
 		name = ND_krafft
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_krafft small = GFX_nd_portrait_krafft_small }
 		}
 		corps_commander = {
 			traits = { trait_mountaineer }
@@ -1329,7 +1329,7 @@ characters = {
 	ND_brudermann = {
 		name = ND_brudermann
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_brudermann small = GFX_nd_portrait_brudermann_small }
 		}
 		corps_commander = {
 			traits = { cavalry_officer politically_connected }
@@ -1389,7 +1389,7 @@ characters = {
 	ND_frank = {
 		name = ND_frank
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_frank small = GFX_nd_portrait_frank_small }
 		}
 		corps_commander = {
 			traits = { old_guard }
@@ -1404,7 +1404,7 @@ characters = {
 	ND_joseph_ferdinand = {
 		name = ND_joseph_ferdinand
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_joseph_ferdinand small = GFX_nd_portrait_joseph_ferdinand_small }
 		}
 		corps_commander = {
 			traits = { politically_connected }
@@ -1434,7 +1434,7 @@ characters = {
 	ND_peter_ferdinand = {
 		name = ND_peter_ferdinand
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_peter_ferdinand small = GFX_nd_portrait_peter_ferdinand_small }
 		}
 		corps_commander = {
 			traits = { politically_connected }
@@ -1449,7 +1449,7 @@ characters = {
 	ND_kirchbach = {
 		name = ND_kirchbach
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_kirchbach small = GFX_nd_portrait_kirchbach_small }
 		}
 		corps_commander = {
 			traits = { career_officer }
@@ -1464,7 +1464,7 @@ characters = {
 	ND_schemua = {
 		name = ND_schemua
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_schemua small = GFX_nd_portrait_schemua_small }
 		}
 		corps_commander = {
 			traits = { career_officer }
@@ -1479,7 +1479,7 @@ characters = {
 	ND_colerus = {
 		name = ND_colerus
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_colerus small = GFX_nd_portrait_colerus_small }
 		}
 		corps_commander = {
 			traits = { old_guard }
@@ -1509,7 +1509,7 @@ characters = {
 	ND_puhallo = {
 		name = ND_puhallo
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_puhallo small = GFX_nd_portrait_puhallo_small }
 		}
 		corps_commander = {
 			traits = { career_officer }
@@ -1524,7 +1524,7 @@ characters = {
 	ND_friedel = {
 		name = ND_friedel
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_friedel small = GFX_nd_portrait_friedel_small }
 		}
 		corps_commander = {
 			traits = { old_guard }
@@ -1554,7 +1554,7 @@ characters = {
 	ND_kolossvary = {
 		name = ND_kolossvary
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_kolossvary small = GFX_nd_portrait_kolossvary_small }
 		}
 		corps_commander = {
 			traits = { old_guard }
@@ -1569,7 +1569,7 @@ characters = {
 	ND_huyn = {
 		name = ND_huyn
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_huyn small = GFX_nd_portrait_huyn_small }
 		}
 		corps_commander = {
 			traits = { career_officer }
@@ -1584,7 +1584,7 @@ characters = {
 	ND_kummer = {
 		name = ND_kummer
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_kummer small = GFX_nd_portrait_kummer_small }
 		}
 		corps_commander = {
 			traits = { old_guard }
@@ -1599,7 +1599,7 @@ characters = {
 	ND_giesl = {
 		name = ND_giesl
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_giesl small = GFX_nd_portrait_giesl_small }
 		}
 		corps_commander = {
 			traits = { politically_connected }
@@ -1614,7 +1614,7 @@ characters = {
 	ND_rhemen = {
 		name = ND_rhemen
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_rhemen small = GFX_nd_portrait_rhemen_small }
 		}
 		corps_commander = {
 			traits = { career_officer }
@@ -1629,7 +1629,7 @@ characters = {
 	ND_appel = {
 		name = ND_appel
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_appel small = GFX_nd_portrait_appel_small }
 		}
 		corps_commander = {
 			traits = { hill_fighter }
@@ -1644,7 +1644,7 @@ characters = {
 	ND_wurm = {
 		name = ND_wurm
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_wurm small = GFX_nd_portrait_wurm_small }
 		}
 		corps_commander = {
 			traits = { trait_cautious hill_fighter }
@@ -1659,7 +1659,7 @@ characters = {
 	ND_arz = {
 		name = ND_arz
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_arz small = GFX_nd_portrait_arz_small }
 		}
 		corps_commander = {
 			traits = { infantry_officer }
@@ -1674,7 +1674,7 @@ characters = {
 	ND_roth = {
 		name = ND_roth
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_roth small = GFX_nd_portrait_roth_small }
 		}
 		corps_commander = {
 			traits = { trait_mountaineer war_hero }
@@ -1704,7 +1704,7 @@ characters = {
 	ND_szurmay = {
 		name = ND_szurmay
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_szurmay small = GFX_nd_portrait_szurmay_small }
 		}
 		corps_commander = {
 			traits = { hill_fighter war_hero }
@@ -1764,7 +1764,7 @@ characters = {
 	ND_hauer = {
 		name = ND_hauer
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_hauer small = GFX_nd_portrait_hauer_small }
 		}
 		corps_commander = {
 			traits = { cavalry_officer }
@@ -1881,7 +1881,7 @@ characters = {
 	ND_esat = {
 		name = ND_esat
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_esat small = GFX_nd_portrait_esat_small }
 		}
 		corps_commander = {
 			traits = { infantry_officer }
@@ -1896,7 +1896,7 @@ characters = {
 	ND_vehip = {
 		name = ND_vehip
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_vehip small = GFX_nd_portrait_vehip_small }
 		}
 		corps_commander = {
 			traits = { infantry_officer }
@@ -1911,7 +1911,7 @@ characters = {
 	ND_cevat = {
 		name = ND_cevat
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_cevat small = GFX_nd_portrait_cevat_small }
 		}
 		corps_commander = {
 			traits = { trait_cautious }
@@ -1926,7 +1926,7 @@ characters = {
 	ND_yakup_sevki = {
 		name = ND_yakup_sevki
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_yakup_sevki small = GFX_nd_portrait_yakup_sevki_small }
 		}
 		corps_commander = {
 			traits = { infantry_officer }
@@ -1956,7 +1956,7 @@ characters = {
 	ND_fevzi = {
 		name = ND_fevzi
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_fevzi small = GFX_nd_portrait_fevzi_small }
 		}
 		corps_commander = {
 			traits = { career_officer }
@@ -1986,7 +1986,7 @@ characters = {
 	ND_hafiz_hakki = {
 		name = ND_hafiz_hakki
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_hafiz_hakki small = GFX_nd_portrait_hafiz_hakki_small }
 		}
 		corps_commander = {
 			traits = { trait_reckless }
@@ -2088,7 +2088,7 @@ characters = {
 	ND_culcer = {
 		name = ND_culcer
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_culcer small = GFX_nd_portrait_culcer_small }
 		}
 		corps_commander = {
 			traits = { old_guard }
@@ -2103,7 +2103,7 @@ characters = {
 	ND_aslan = {
 		name = ND_aslan
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_aslan small = GFX_nd_portrait_aslan_small }
 		}
 		corps_commander = {
 			traits = { politically_connected }
@@ -2118,7 +2118,7 @@ characters = {
 	ND_crainiceanu = {
 		name = ND_crainiceanu
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_crainiceanu small = GFX_nd_portrait_crainiceanu_small }
 		}
 		corps_commander = {
 			traits = { engineer_officer }
@@ -2163,7 +2163,7 @@ characters = {
 	ND_dragalina = {
 		name = ND_dragalina
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_dragalina small = GFX_nd_portrait_dragalina_small }
 		}
 		corps_commander = {
 			traits = { war_hero infantry_officer }
@@ -2193,7 +2193,7 @@ characters = {
 	ND_mosoiu = {
 		name = ND_mosoiu
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_mosoiu small = GFX_nd_portrait_mosoiu_small }
 		}
 		corps_commander = {
 			traits = { hill_fighter }
@@ -2223,7 +2223,7 @@ characters = {
 	ND_cotescu = {
 		name = ND_cotescu
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_cotescu small = GFX_nd_portrait_cotescu_small }
 		}
 		corps_commander = {
 			traits = { career_officer }
@@ -2238,7 +2238,7 @@ characters = {
 	ND_tanasescu = {
 		name = ND_tanasescu
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_tanasescu small = GFX_nd_portrait_tanasescu_small }
 		}
 		corps_commander = {
 			traits = { career_officer }
@@ -2253,7 +2253,7 @@ characters = {
 	ND_valeanu = {
 		name = ND_valeanu
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_valeanu small = GFX_nd_portrait_valeanu_small }
 		}
 		corps_commander = {
 			traits = { career_officer }
@@ -2268,7 +2268,7 @@ characters = {
 	ND_petala = {
 		name = ND_petala
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_petala small = GFX_nd_portrait_petala_small }
 		}
 		corps_commander = {
 			traits = { infantry_officer }
@@ -2283,7 +2283,7 @@ characters = {
 	ND_patrascu = {
 		name = ND_patrascu
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_patrascu small = GFX_nd_portrait_patrascu_small }
 		}
 		corps_commander = {
 			traits = { infantry_officer }
@@ -2298,7 +2298,7 @@ characters = {
 	ND_cihoski = {
 		name = ND_cihoski
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_cihoski small = GFX_nd_portrait_cihoski_small }
 		}
 		corps_commander = {
 			traits = { engineer_officer }
@@ -2400,7 +2400,7 @@ characters = {
 	ND_jurisic_sturm = {
 		name = ND_jurisic_sturm
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_jurisic_sturm small = GFX_nd_portrait_jurisic_sturm_small }
 		}
 		corps_commander = {
 			traits = { infantry_officer }
@@ -2460,7 +2460,7 @@ characters = {
 	ND_rasic = {
 		name = ND_rasic
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_rasic small = GFX_nd_portrait_rasic_small }
 		}
 		corps_commander = {
 			traits = { infantry_officer }
@@ -2535,7 +2535,7 @@ characters = {
 	ND_terzic = {
 		name = ND_terzic
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_terzic small = GFX_nd_portrait_terzic_small }
 		}
 		corps_commander = {
 			traits = { career_officer }
@@ -2622,7 +2622,7 @@ characters = {
 	ND_gojnic = {
 		name = ND_gojnic
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_gojnic small = GFX_nd_portrait_gojnic_small }
 		}
 		corps_commander = {
 			traits = { hill_fighter }
@@ -2652,7 +2652,7 @@ characters = {
 	ND_bozovic = {
 		name = ND_bozovic
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_bozovic small = GFX_nd_portrait_bozovic_small }
 		}
 		corps_commander = {
 			traits = { trait_mountaineer }
@@ -2754,7 +2754,7 @@ characters = {
 	ND_nava = {
 		name = ND_nava
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_nava small = GFX_nd_portrait_nava_small }
 		}
 		corps_commander = {
 			traits = { trait_cautious }
@@ -2769,7 +2769,7 @@ characters = {
 	ND_lequio = {
 		name = ND_lequio
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_lequio small = GFX_nd_portrait_lequio_small }
 		}
 		corps_commander = {
 			traits = { trait_mountaineer }
@@ -2784,7 +2784,7 @@ characters = {
 	ND_porro = {
 		name = ND_porro
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_porro small = GFX_nd_portrait_porro_small }
 		}
 		corps_commander = {
 			traits = { politically_connected }
@@ -2799,7 +2799,7 @@ characters = {
 	ND_robilant = {
 		name = ND_robilant
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_robilant small = GFX_nd_portrait_robilant_small }
 		}
 		corps_commander = {
 			traits = { career_officer }
@@ -2844,7 +2844,7 @@ characters = {
 	ND_garioni = {
 		name = ND_garioni
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_garioni small = GFX_nd_portrait_garioni_small }
 		}
 		corps_commander = {
 			traits = { career_officer }
@@ -2859,7 +2859,7 @@ characters = {
 	ND_grandi = {
 		name = ND_grandi
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_grandi small = GFX_nd_portrait_grandi_small }
 		}
 		corps_commander = {
 			traits = { politically_connected }
@@ -2889,7 +2889,7 @@ characters = {
 	ND_morrone = {
 		name = ND_morrone
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_morrone small = GFX_nd_portrait_morrone_small }
 		}
 		corps_commander = {
 			traits = { politically_connected }
@@ -2964,7 +2964,7 @@ characters = {
 	ND_caviglia = {
 		name = ND_caviglia
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_caviglia small = GFX_nd_portrait_caviglia_small }
 		}
 		corps_commander = {
 			traits = { infantry_officer }
@@ -2979,7 +2979,7 @@ characters = {
 	ND_pecori = {
 		name = ND_pecori
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_pecori small = GFX_nd_portrait_pecori_small }
 		}
 		corps_commander = {
 			traits = { hill_fighter }
@@ -3006,7 +3006,7 @@ characters = {
 	ND_zhekov = {
 		name = ND_zhekov
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_zhekov small = GFX_nd_portrait_zhekov_small }
 		}
 		field_marshal = {
 			traits = { politically_connected }
@@ -3051,7 +3051,7 @@ characters = {
 	ND_toshev = {
 		name = ND_toshev
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_toshev small = GFX_nd_portrait_toshev_small }
 		}
 		corps_commander = {
 			traits = { infantry_officer }
@@ -3066,7 +3066,7 @@ characters = {
 	ND_zhostov = {
 		name = ND_zhostov
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_zhostov small = GFX_nd_portrait_zhostov_small }
 		}
 		corps_commander = {
 			traits = { career_officer }
@@ -3096,7 +3096,7 @@ characters = {
 	ND_kiselov = {
 		name = ND_kiselov
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_kiselov small = GFX_nd_portrait_kiselov_small }
 		}
 		corps_commander = {
 			traits = { fortress_buster war_hero }
@@ -3126,7 +3126,7 @@ characters = {
 	ND_nerezov = {
 		name = ND_nerezov
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_nerezov small = GFX_nd_portrait_nerezov_small }
 		}
 		corps_commander = {
 			traits = { career_officer }
@@ -3141,7 +3141,7 @@ characters = {
 	ND_draganov = {
 		name = ND_draganov
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_draganov small = GFX_nd_portrait_draganov_small }
 		}
 		corps_commander = {
 			traits = { infantry_officer }
@@ -3156,7 +3156,7 @@ characters = {
 	ND_geshov = {
 		name = ND_geshov
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_geshov small = GFX_nd_portrait_geshov_small }
 		}
 		corps_commander = {
 			traits = { infantry_officer }
@@ -3171,7 +3171,7 @@ characters = {
 	ND_ribarov = {
 		name = ND_ribarov
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_ribarov small = GFX_nd_portrait_ribarov_small }
 		}
 		corps_commander = {
 			traits = { infantry_officer }
@@ -3276,7 +3276,7 @@ characters = {
 	ND_gustaf_v = {
 		name = ND_gustaf_v
 		portraits = {
-			civilian = { large = GFX_nd_portrait_placeholder }
+			civilian = { large = GFX_nd_portrait_gustaf_v }
 		}
 		country_leader = {
 			ideology = despotism
@@ -3288,7 +3288,7 @@ characters = {
 	ND_bildt = {
 		name = ND_bildt
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_bildt small = GFX_nd_portrait_bildt_small }
 		}
 		field_marshal = {
 			traits = { old_guard politically_connected }
@@ -3303,7 +3303,7 @@ characters = {
 	ND_tingsten = {
 		name = ND_tingsten
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_tingsten small = GFX_nd_portrait_tingsten_small }
 		}
 		corps_commander = {
 			traits = { career_officer }
@@ -3318,7 +3318,7 @@ characters = {
 	ND_matern = {
 		name = ND_matern
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_matern small = GFX_nd_portrait_matern_small }
 		}
 		corps_commander = {
 			traits = { old_guard }
@@ -3348,7 +3348,7 @@ characters = {
 	ND_malm = {
 		name = ND_malm
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_malm small = GFX_nd_portrait_malm_small }
 		}
 		corps_commander = {
 			traits = { career_officer }
@@ -3519,7 +3519,7 @@ characters = {
 	ND_boletini = {
 		name = ND_boletini
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_boletini small = GFX_nd_portrait_boletini_small }
 		}
 		corps_commander = {
 			traits = { irregulars_officer hill_fighter }

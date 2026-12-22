@@ -65,7 +65,7 @@ https://esa-worldcover.org/
 
 ПОРТРЕТЫ
 Снимки из Библиотеки Конгресса США (Prints & Photographs Division), статус
-No known restrictions on publication, и с Викисклада, статус Public domain. Список источников: data/portraits/sources.csv
+No known restrictions on publication, и с Викисклада, статус Public domain или CC0. Список источников: data/portraits/sources.csv
 в репозитории.
 
 КАК ДОБАВИТЬ СЛЕДУЮЩУЮ ДАТУ
