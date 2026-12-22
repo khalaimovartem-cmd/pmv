@@ -9,6 +9,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 
+from geography import KM_PER_PIXEL, LEFT, RIGHT
 from map_grid import DATA, HEIGHT, WIDTH, LAKE, borders, cities, generate, pixel
 from map_assets import TERRAIN, textures
 
@@ -18,6 +19,9 @@ PORTS = {8, 9, 12, 13, 17, 18, 22, 23, 24, 25, 26, 29, 30, 46, 47, 108, 109,
          115, 118, 125, 133, 134, 187, 188, 190, 194, 195, 201, 202, 206, 216,
          219, 220, 221, 222, 223, 224, 232}
 FORTS = {5, 10, 11, 42, 56, 68, 70, 74, 81, 109, 118, 120, 128, 151, 155}
+
+
+OUTSIDE = ['За западным краем карты', 'За восточным краем карты']
 
 
 def write(path, content, bom=False):
@@ -207,6 +211,9 @@ def region_files(directory, towns, state, country, centres, loc, grid):
         x, y = centres[p]
         if state[p]:
             name = towns[state[p]].region
+        elif not LEFT <= x < RIGHT:
+            # Two sectors, because one would stretch across the map seam.
+            name = OUTSIDE[x >= RIGHT]
         elif country[p] == LAKE:
             name = min(towns.values(), key=lambda city: math.dist((city.x, city.y), (x, y))).region
         else:
@@ -252,12 +259,14 @@ def region_files(directory, towns, state, country, centres, loc, grid):
     write(directory / 'weatherpositions.txt', ''.join(positions))
     med = list(regions).index('Адриатическое море') + 1
     write(directory.parent / 'common/defines/nd_geography.lua',
-          f'NDefines.NGeography.MEDITERRANEAN_SEA_REGIONS = {{ {med} }}\n')
+          f'NDefines.NGeography.MEDITERRANEAN_SEA_REGIONS = {{ {med} }}\n'
+          f'NDefines.NGame.MAP_SCALE_PIXEL_TO_KM = {KM_PER_PIXEL}\n')
+    playable = [rid for rid, name in enumerate(regions, 1) if name not in OUTSIDE]
     loc['ND_EASTERN_FRONT'] = 'Восточный фронт'
     write(directory.parent / 'common/ai_faction_theaters/ai_faction_theaters.txt',
           f"""nd_eastern_front = {{
     name = ND_EASTERN_FRONT
-    regions = {{ {' '.join(map(str, range(1, len(regions)+1)))} }}
+    regions = {{ {' '.join(map(str, playable))} }}
     can_skip_first_region = yes
     cancel = {{ has_war = no }}
     ai_will_do = {{ base = 1 }}
@@ -324,12 +333,12 @@ def definitions(directory, grid, country, types, land, coast):
         shore = str(p in coastal).lower()
         lines.append(f'{p};{color};{kind};{shore};{TERRAIN[types[p]]};{int(country[p]!=0)}\n')
     write(directory / 'definition.csv', ''.join(lines))
-    # HOI4 folds the west and east edges of its world map together.
-    seam = sorted(set(zip(grid[:, 0], grid[:, -1])))
-    blocked = ''.join(f'{a};{b};impassable;-1;-1;-1;-1;-1;;Map edge\n' for a, b in seam)
+    # Do not block the map seam with impassable entries: the game draws a red
+    # line between the centres of each pair, here across the whole map. The
+    # empty water outside the theatre already stops movement over the seam.
     write(directory / 'adjacencies.csv',
           'From;To;Type;Through;start_x;start_y;stop_x;stop_y;adjacency_rule_name;Comment\n'
-          + blocked + '-1;-1;;-1;-1;-1;-1;-1;-1\n')
+          '-1;-1;;-1;-1;-1;-1;-1;-1\n')
     for name in ['positions', 'adjacency_rules', 'ambient_object']:
         write(directory / (name+'.txt'), '')
 

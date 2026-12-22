@@ -8,7 +8,7 @@ def w(p,t,bom=False,base=M):
     p=os.path.join(base,p); os.makedirs(os.path.dirname(p),exist_ok=True)
     open(p,'w',encoding='utf-8-sig' if bom else 'utf-8',newline='\n').write(t.strip('\n')+'\n')
 
-desc='''version="0.4.0"
+desc='''version="0.4.1"
 tags={
 	"Historical"
 	"Map"
@@ -32,7 +32,6 @@ w('november_dawn.mod',desc+'path="mod/november_dawn"\n',base=OUT)
 w('common/defines/nd_defines.lua','''
 -- November Dawn: allow start dates before 1936.
 -- A future bookmark EARLIER than START_DATE needs this value moved back.
-NDefines.NGame.MAP_SCALE_PIXEL_TO_KM = 0.55
 NDefines.NGame.HANDS_OFF_START_TAG = "SWE"
 NDefines.NGame.START_DATE = "1914.8.1.12"
 NDefines.NGame.END_DATE = "1922.1.1.1"

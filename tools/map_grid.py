@@ -10,10 +10,13 @@ from scipy import ndimage as ndi
 from skimage.measure import label
 from skimage.segmentation import watershed
 
-from geography import DATA, WIDTH, HEIGHT, TAGS, pixel
+from geography import (DATA, WIDTH, HEIGHT, LEFT, RIGHT, TAGS, degrees,
+                       layer, pixel)
 
 LAKE = TAGS.index('LAKE')
 SIZE = (HEIGHT, WIDTH)
+# Cell sizes below were chosen on a raster 3840 pixels high.
+SCALE = HEIGHT / 3840
 
 
 @dataclass
@@ -77,7 +80,7 @@ def waterways(land):
     for name, rank, points in sorted(lines, key=lambda row: (row[1], -len(row[2]))):
         if rank > 10 and name not in {'San', 'Narew', 'Styr', 'Byarezina', 'Łyna'}:
             continue
-        path = trace(points)
+        path = trace([pixel(*point) for point in points])
         width = 9 if name in major else 5 if rank <= 8 else 3
         run = []
         for y, x in path + [(-1, -1)]:
@@ -122,7 +125,7 @@ def clean(grid, owners, anchors):
         sizes = np.bincount(grid.ravel())
         country = np.zeros(len(sizes), 'uint8')
         country[grid] = owners
-        small = sizes < 65
+        small = sizes < 65*SCALE**2
         small[grid[anchors]] = False
         small[0] = False
         if small.any():
@@ -160,9 +163,27 @@ def clean(grid, owners, anchors):
     raise ValueError('Unresolved small provinces or four-way junctions')
 
 
+def margins(grid, first):
+    """Fill the columns outside the theatre with brickwork of numbered cells.
+
+    HOI4 dislikes provinces larger than 1/8 of the map in either direction.
+    Shifting every other column by half a cell avoids four-way junctions,
+    also across the seam, because the number of columns is even.
+    """
+    rows = 10
+    step = HEIGHT / rows
+    columns = max(LEFT, WIDTH-RIGHT) // (WIDTH//9) + 1
+    edges = np.concatenate([np.linspace(0, LEFT, columns+1).astype(int),
+                            np.linspace(RIGHT, WIDTH, columns+1).astype(int)])
+    spans = [span for span in zip(edges, edges[1:]) if span != (LEFT, RIGHT)]
+    for index, (start, stop) in enumerate(spans):
+        cells = ((np.arange(HEIGHT) + index % 2 * step/2) // step).astype(int)
+        grid[:, start:stop] = first + index*(rows+1) + cells[:, None]
+
+
 def generate(towns):
     rng = np.random.default_rng(19140806)
-    owner = np.array(Image.open(DATA / 'borders.png'))
+    owner = layer('borders.png', LAKE)
     land = (owner > 0) & (owner != LAKE)
     rivers = waterways(land)
     seeds = np.zeros(SIZE, 'int32')
@@ -178,13 +199,15 @@ def generate(towns):
         seeds[city.y, city.x] = city.id
     anchors = seeds > 0
     # Jittered hexagonal sampling with higher density in the manoeuvre zone.
-    for step, zone in [(29, 'front'), (49, 'rear'), (119, 'sea')]:
+    lats, lons = (axis.ravel() for axis in degrees())
+    for size, zone in [(29, 'front'), (49, 'rear'), (119, 'sea')]:
+        step = round(size*SCALE)
         for row, y0 in enumerate(range(step//2, HEIGHT, round(step*.87))):
-            for x0 in range(step//2 if row%2 else step, WIDTH, step):
+            for x0 in range(LEFT + (step//2 if row%2 else step), RIGHT, step):
                 x, y = np.array([x0, y0]) + rng.integers(-step//4, step//4+1, 2)
-                if not (0 <= x < WIDTH and 0 <= y < HEIGHT):
+                if not (LEFT <= x < RIGHT and 0 <= y < HEIGHT):
                     continue
-                lon, lat = 12+x*24/WIDTH, 61-y*19/HEIGHT
+                lon, lat = lons[x], lats[y]
                 front = (17 < lon < 29.5 and 48 <= lat < 56.8 or
                          20 < lon < 30 and 44 < lat < 48 or
                          21 < lon < 28 and 56.8 <= lat < 58.8)
@@ -196,22 +219,16 @@ def generate(towns):
     seeds[seeds > 0] = np.arange(1, np.count_nonzero(seeds)+1)
     cost = 4*noise(rng, 9) + 1.6*noise(rng, 3)
     cost[(rivers < 254) & ~ndi.maximum_filter(anchors, size=17)] += 32
-    grid = watershed(cost, seeds, compactness=.62)
+    grid = np.zeros(SIZE, 'int32')
+    theatre = slice(LEFT, RIGHT)
+    grid[:, theatre] = watershed(cost[:, theatre], seeds[:, theatre], compactness=.62)
+    margins(grid, seeds.max()+1)
     # Split at geographic boundaries, including shores of lakes and islands.
-    # On a cylindrical map the engine gives inland provinces ports facing
-    # the opposite edge, even if the adjacency is blocked. Reserve a thin
-    # strip of non-navigable water at the open-sea limits of the crop.
-    for edge in (slice(0, 8), slice(-8, None)):
-        sea_edge = owner[:, edge] == 0
-        owner[:, edge][sea_edge] = LAKE
-        # Avoid short slivers where coastal cells meet the map boundary.
-        grid[:, edge] = np.where(sea_edge, seeds.max()+1+np.arange(HEIGHT)[:, None]//160,
-                                grid[:, edge])
     grid, country = clean(grid * len(TAGS) + owner, owner, anchors)
     sea, _ = ndi.label(country[grid] == 0)
     areas = np.bincount(sea.ravel())
     # Small enclosed saltwater lagoons use the lake mechanics.
-    country[grid[areas[sea] < 30000]] = LAKE
+    country[grid[areas[sea] < 30000*SCALE**2]] = LAKE
     for city in towns.values():
         assert country[grid[city.y, city.x]] == TAGS.index(city.tag), city
     return grid, country, rivers

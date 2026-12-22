@@ -12,8 +12,18 @@ from shapely.geometry import box, shape
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / 'build/geo'
 DATA = ROOT / 'data/map'
-WIDTH, HEIGHT = 3072, 3840
-FRAME = box(12, 42, 36, 61)
+# Canvas. HOI4 needs multiples of 256 and at most about 13 238 272 pixels.
+WIDTH, HEIGHT = 4608, 2816
+# Theatre, degrees. It fills the columns LEFT..RIGHT-1 and the full height.
+WEST, EAST, SOUTH, NORTH = 12, 36, 42, 61
+# HOI4 joins the west and east edges of the map, and a country wider than half
+# of the canvas gets its name laid across that seam. The columns outside the
+# theatre are empty water that keeps every country below that limit.
+THEATRE = round((EAST-WEST) * HEIGHT / (NORTH-SOUTH) * .6333)
+LEFT = (WIDTH-THEATRE) // 2
+RIGHT = LEFT + THEATRE
+KM_PER_PIXEL = round(111.2 * (NORTH-SOUTH) / HEIGHT, 3)
+FRAME = box(WEST, SOUTH, EAST, NORTH)
 TAGS = ['SEA', 'SOV', 'GER', 'AUS', 'SWE', 'NOR', 'DEN', 'ITA',
         'MNT', 'SER', 'ALB', 'BUL', 'ROM', 'TUR', 'LAKE']
 COUNTRIES = ['Russia', 'Germany', 'Austria-Hungary', 'Sweden', 'Norway',
@@ -22,8 +32,25 @@ COUNTRIES = ['Russia', 'Germany', 'Austria-Hungary', 'Sweden', 'Norway',
 
 
 def pixel(lon, lat):
-    return (round((lon - 12) * (WIDTH - 1) / 24),
-            round((61 - lat) * (HEIGHT - 1) / 19))
+    return (LEFT + round((lon - WEST) * (THEATRE - 1) / (EAST - WEST)),
+            round((NORTH - lat) * (HEIGHT - 1) / (NORTH - SOUTH)))
+
+
+def degrees():
+    """Latitude column and longitude row of the canvas, for broadcasting."""
+    lon = WEST + (np.arange(WIDTH) - LEFT) * (EAST - WEST) / (THEATRE - 1)
+    return np.linspace(NORTH, SOUTH, HEIGHT)[:, None], lon[None]
+
+
+def layer(name, outside, resample=Image.Resampling.NEAREST):
+    """Fit a stored layer to the theatre and fill the columns around it."""
+    image = Image.open(DATA / name)
+    dtype = np.asarray(image).dtype
+    if resample != Image.Resampling.NEAREST:
+        image = image.convert('F')
+    result = np.full((HEIGHT, WIDTH), outside, dtype)
+    result[:, LEFT:RIGHT] = np.asarray(image.resize((THEATRE, HEIGHT), resample))
+    return result
 
 
 def fetch(name, url):
@@ -110,23 +137,25 @@ def boundaries():
                              (21.78, 53.63, .027, .046), (21.14, 53.83, .024, .053)]:
         draw.ellipse([pixel(lon-dx, lat+dy), pixel(lon+dx, lat-dy)], 1)
     owner[(np.asarray(lakes) == 1) & ~sea] = TAGS.index('LAKE')
-    Image.fromarray(owner).save(DATA / 'borders.png')
+    Image.fromarray(owner[:, LEFT:RIGHT]).save(DATA / 'borders.png')
 
 
 def elevation():
     # Terrarium zoom 7, exact tile envelope of the map.
+    x = (np.linspace(WEST, EAST, THEATRE) / 360 + .5) * 128
+    y = 64 - 64 * np.arcsinh(np.tan(np.deg2rad(np.linspace(NORTH, SOUTH, HEIGHT)))) / np.pi
+    x0, y0 = int(x[0]), int(y[0])
     rows = []
-    for y in range(36, 48):
+    for row in range(y0, int(y[-1]) + 1):
         tiles = []
-        for x in range(68, 77):
-            url = f'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/{x}/{y}.png'
-            tile = np.asarray(Image.open(fetch(f'tile-{x}-{y}.png', url)), dtype=np.float32)
+        for col in range(x0, int(x[-1]) + 1):
+            url = f'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/{col}/{row}.png'
+            tile = np.asarray(Image.open(fetch(f'tile-{col}-{row}.png', url)), dtype=np.float32)
             tiles.append(tile[..., 0]*256 + tile[..., 1] + tile[..., 2]/256 - 32768)
         rows.append(np.hstack(tiles))
-    lat = np.deg2rad(np.linspace(61, 42, HEIGHT))
-    x = (np.linspace(12, 36, WIDTH) / 360 * 128 + 64 - 68) * 256 - .5
-    y = (64 - 64 * np.arcsinh(np.tan(lat)) / np.pi - 36) * 256 - .5
-    heights = ndi.map_coordinates(np.vstack(rows), np.meshgrid(y, x, indexing='ij'), order=1)
+    x, y = (x - x0) * 256 - .5, (y - y0) * 256 - .5
+    heights = ndi.map_coordinates(np.vstack(rows), np.meshgrid(y, x, indexing='ij'),
+                                  order=1, mode='nearest')
     Image.fromarray(np.maximum(0, heights).round().astype('uint16')).save(DATA / 'elevation.png')
 
 
@@ -139,7 +168,7 @@ def rivers():
             for line in parts(geom):
                 if line.geom_type != 'LineString' or line.length < .20:
                     continue
-                points = [pixel(*p) for p in line.simplify(.006).coords]
+                points = [[round(v, 4) for v in p[:2]] for p in line.simplify(.006).coords]
                 lines.append([record.name, record.scalerank, points])
     (DATA / 'rivers.json').write_text(json.dumps(lines, ensure_ascii=False), encoding='utf-8')
 
