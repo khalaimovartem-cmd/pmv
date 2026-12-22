@@ -14,15 +14,6 @@ country_event = {
 }
 
 country_event = {
-	id = nd_rus.2
-	hidden = yes
-	is_triggered_only = yes
-	immediate = {
-		if = { limit = { NOT = { has_country_flag = nd_rus_rail_order } has_idea = ND_RUS_rail_crisis_1 } country_event = { id = nd_rus.7 } }
-	}
-}
-
-country_event = {
 	id = nd_rus.7
 	title = nd_rus.7.t
 	desc = nd_rus.7.d
@@ -50,15 +41,6 @@ country_event = {
 			set_temp_variable = { nd_trust_change = 0 }
 			nd_rus_change_crisis = yes
 		}
-	}
-}
-
-country_event = {
-	id = nd_rus.4
-	hidden = yes
-	is_triggered_only = yes
-	immediate = {
-		if = { limit = { NOT = { has_country_flag = nd_rus_february_happened } } country_event = { id = nd_rus.8 } }
 	}
 }
 
@@ -146,6 +128,7 @@ country_event = {
 	option = {
 		name = nd_rus.23.a
 		ai_chance = { base = 1 }
+		set_country_flag = nd_rus_october_averted
 		add_popularity = { ideology = communism popularity = -0.1 }
 	}
 }
@@ -161,9 +144,14 @@ country_event = {
 
 country_event = {
 	id = nd_rus.11
-	hidden = yes
+	title = nd_rus.11.t
+	desc = nd_rus.11.d
 	is_triggered_only = yes
-	immediate = {
+
+	option = {
+		name = nd_rus.11.a
+		ai_chance = { base = 1 }
+		set_country_flag = nd_rus_june_failed
 		add_timed_idea = { idea = ND_RUS_june_failure days = 90 }
 	}
 }
@@ -194,6 +182,9 @@ country_event = {
 	title = nd_rus.13.t
 	desc = nd_rus.13.d
 	is_triggered_only = yes
+	immediate = {
+		set_country_flag = nd_rus_april_crisis
+	}
 
 	option = {
 		name = nd_rus.13.a
@@ -211,6 +202,89 @@ country_event = {
 			set_temp_variable = { nd_trust_change = 0 }
 			nd_rus_change_crisis = yes
 		}
+	}
+}
+
+country_event = {
+	id = nd_rus.14
+	title = nd_rus.14.t
+	desc = nd_rus.14.d
+	is_triggered_only = yes
+
+	option = {
+		name = nd_rus.14.a
+		ai_chance = { base = 1 }
+		add_war_support = 0.03
+		custom_effect_tooltip = nd_rus_tension_down_2
+		custom_effect_tooltip = nd_rus_trust_up_3
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = -2 }
+			set_temp_variable = { nd_trust_change = 3 }
+			nd_rus_change_crisis = yes
+		}
+	}
+}
+
+country_event = {
+	id = nd_rus.15
+	title = nd_rus.15.t
+	desc = nd_rus.15.d
+	is_triggered_only = yes
+
+	option = {
+		name = nd_rus.15.a
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = nd_rus_trust_down_3
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = -3 }
+			nd_rus_change_crisis = yes
+		}
+	}
+}
+
+country_event = {
+	id = nd_rus.16
+	title = nd_rus.16.t
+	desc = nd_rus.16.d
+	is_triggered_only = yes
+
+	option = {
+		name = nd_rus.16.a
+		ai_chance = { base = 1 }
+		add_political_power = -15
+	}
+}
+
+country_event = {
+	id = nd_rus.17
+	title = nd_rus.17.t
+	desc = nd_rus.17.d
+	is_triggered_only = yes
+
+	option = {
+		name = nd_rus.17.a
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = nd_rus_tension_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 2 }
+			set_temp_variable = { nd_trust_change = 0 }
+			nd_rus_change_crisis = yes
+		}
+	}
+}
+
+country_event = {
+	id = nd_rus.18
+	title = nd_rus.18.t
+	desc = nd_rus.18.d
+	is_triggered_only = yes
+
+	option = {
+		name = nd_rus.18.a
+		ai_chance = { base = 1 }
+		set_country_flag = nd_rus_sarikamish
+		army_experience = 10
 	}
 }
 
