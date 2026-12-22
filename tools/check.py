@@ -58,7 +58,8 @@ for r in txt:
         if x in('name','title','desc','description','history','set_state_name') and txt[r][i+1]=='=' and txt[r][i+2].startswith(('ND_','nd_1914.')) and txt[r][i+2] not in loc: err.append('no loc '+txt[r][i+2])
         if x=='oob' and not os.path.exists(f'{R}/history/units/{txt[r][i+2][1:-1]}.txt'): err.append('oob')
         if x=='set_cosmetic_tag' and (not os.path.exists(f'{R}/gfx/flags/{txt[r][i+2]}.tga') or txt[r][i+2] not in loc): err.append('cosmetic')
-        if x=='texturefile' and not os.path.exists(R+'/'+txt[r][i+2][1:-1]): err.append('tex '+txt[r][i+2])
+        # A copy of a base game list, its pictures stay in the game.
+        if x=='texturefile' and not r.endswith('countrystateview.gfx') and not os.path.exists(R+'/'+txt[r][i+2][1:-1]): err.append('tex '+txt[r][i+2])
 # scripted effects defined/used, templates
 se=' '.join(' '.join(txt[r]) for r in txt if 'scripted_effects' in r)
 defs=set(re.findall(r'(\bnd_\w+) = \{',se)); used=set(re.findall(r'(\bnd_\w+) = yes',' '.join(allt)))
