@@ -1,18 +1,18 @@
 state = {
     id = 18
     name = "ND_DISTRICT_18"
-    manpower = 1881800
+    manpower = 1874400
     state_category = metropolis
-    provinces = { 52 103 108 130 145 152 182 246 255 265 271 291 336 337 370 374 385 389 390 395 397 406 416 426 431 440 454 458 501 510 511 521 }
+    provinces = { 92 138 153 167 170 231 246 247 250 276 298 316 346 351 377 383 387 389 400 421 438 441 446 447 468 471 506 515 516 522 527 }
     history = {
         owner = SOV
         add_core_of = SOV
-        victory_points = { 336 50 }
+        victory_points = { 346 50 }
         buildings = {
             infrastructure = 5
             arms_factory = 3
             industrial_complex = 3
-            336 = { naval_base = 8 }
+            346 = { naval_base = 8 }
         }
     }
 }

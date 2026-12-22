@@ -1,9 +1,9 @@
 state = {
     id = 222
     name = "ND_DISTRICT_222"
-    manpower = 426800
+    manpower = 412000
     state_category = town
-    provinces = { 1459 1536 1559 1565 1583 1667 1674 1678 1679 1682 1689 1768 1773 1774 1792 1822 1852 }
+    provinces = { 1453 1548 1567 1609 1626 1642 1657 1670 1721 1722 1747 1768 1773 1796 1876 }
     history = {
         owner = SWE
         add_core_of = SWE

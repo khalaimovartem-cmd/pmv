@@ -4,11 +4,11 @@ state = {
     manpower = 572200
     state_category = city
     resources = { steel = 24 coal = 30 }
-    provinces = { 5048 5060 5095 5097 5175 5201 5217 5222 5253 5264 5273 5275 5278 5294 5314 5317 5330 5337 5356 5365 5366 5368 5396 5409 5426 5455 5464 5556 }
+    provinces = { 5110 5158 5240 5251 5282 5299 5316 5340 5353 5362 5363 5372 5377 5388 5397 5407 5414 5415 5444 5445 5453 5473 5509 5515 5527 5532 5536 5630 }
     history = {
         owner = AUS
         add_core_of = AUS
-        victory_points = { 5294 10 }
+        victory_points = { 5388 10 }
         buildings = {
             infrastructure = 3
             arms_factory = 1

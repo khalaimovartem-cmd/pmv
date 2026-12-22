@@ -1,14 +1,14 @@
 state = {
     id = 84
     name = "ND_DISTRICT_84"
-    manpower = 471400
+    manpower = 427000
     state_category = town
-    provinces = { 4633 4643 4644 4671 4676 4677 4682 4683 4700 4743 4751 4759 4761 4773 4778 4797 4802 4815 4836 4837 4838 4845 4854 4855 4862 4905 4913 4917 4924 4943 4946 4947 4952 4977 5009 5010 }
+    provinces = { 4696 4738 4739 4754 4796 4809 4810 4811 4826 4835 4836 4842 4862 4895 4901 4902 4911 4919 4930 4937 4946 4972 4981 4982 5009 5049 5057 5058 5059 5082 }
     history = {
         owner = SOV
         add_core_of = SOV
 		add_core_of = POL
-        victory_points = { 4743 5 }
+        victory_points = { 4796 5 }
         buildings = {
             infrastructure = 2
             arms_factory = 0
