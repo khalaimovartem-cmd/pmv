@@ -218,6 +218,27 @@ def states(world):
     return blocks
 
 
+def control(world):
+    """The same occupation as an effect. The game returns occupied states to their owners when it starts
+    a campaign without wars, and the wars are declared later, by the setup."""
+    out = '# Repeats the dated blocks of the state files. Runs after the declarations of war.\nnd_1916_control = {\n'
+    for sid, city in world.towns.items():
+        owner = {CITIES[n]: o for n, (o, _) in WHOLE.items() if o}.get(sid, city.tag)
+        if owner != city.tag:
+            out += f'\tif = {{ limit = {{ {owner} = {{ NOT = {{ owns_state = {sid} }} }} }} {owner} = {{ transfer_state = {sid} }} }}\n'
+        ids = [int(p) for p in np.flatnonzero(world.state == sid)]
+        master = world.held.get(world.hubs[sid], city.tag)
+        others = defaultdict(list)
+        for p in ids:
+            if (holder := world.held.get(p, city.tag)) != master:
+                others[holder].append(p)
+        if master != owner:
+            out += f'\t{master} = {{ set_state_controller = {sid} }}\n'
+        for tag, provinces in others.items():
+            out += f'\t{tag} = {{\n' + ''.join(f'\t\tset_province_controller = {p}\n' for p in provinces) + '\t}\n'
+    return out + '}\n\n'
+
+
 # ================================================================ armies
 def german_names():
     result = defaultdict(list)
@@ -513,13 +534,14 @@ def setup():
 nd_setup_1916 = {{
 	if = {{
 		limit = {{ NOT = {{ has_global_flag = nd_scenario_1914 }} }}
+		nd_1916_factions = yes
+		nd_1916_wars = yes
+		nd_1916_control = yes # before the flags: the trees must not take it for a fresh loss of cities
 		set_global_flag = nd_scenario_1914
 		set_global_flag = {FLAG}
 		SER = {{ nd_minor_army_setup = yes }}
 		MNT = {{ nd_minor_army_setup = yes }}
 		nd_load_focus_trees = yes
-		nd_1916_factions = yes
-		nd_1916_wars = yes
 ''' + ''.join(f'\t\t{t} = {{ {FLAG}_{t.lower()} = yes }}\n' for t in FOCUSES) + '''		nd_1916_units = yes
 		nd_1916_trenches = yes
 		nd_1916_occupation = yes
@@ -556,15 +578,15 @@ nd_1916_factions = {
 def write(w, loc, world, arrivals):
     """arrivals: event id -> date of the events of the first scenario that are still ahead."""
     d, units = deploy(world)
-    out = '# Written by tools/scenario_1916.py from data/nd_1916_corps.csv. Province ids follow the front line.\nnd_1916_units = {\n'
+    out = '# Written by tools/scenario_1916.py from data/nd_1916_corps.csv. The game accepts create_unit only inside a state.\nnd_1916_units = {\n'
     for tag, p, name, template, experience in units:
         title = f'name = \\"{name}\\" ' if name else ''
-        out += (f'\t{tag} = {{ create_unit = {{ division = "{title}division_template = \\"{template}\\" start_experience_factor = {experience} '
-                f'start_equipment_factor = {EQUIPMENT.get(tag, 1)}" owner = {tag} prioritize_location = {p} count = 1 }} }}\n')
+        out += (f'\t{world.state[p]} = {{ create_unit = {{ division = "{title}division_template = \\"{template}\\" start_experience_factor = {experience} '
+                f'start_equipment_factor = {EQUIPMENT.get(tag, 1)}" owner = {tag} prioritize_location = {p} allow_spawning_on_enemy_provs = yes count = 1 }} }}\n')
     out += '}\n'
     w('common/scripted_effects/nd_1916_units.txt', out)
 
-    out = setup() + '# The front has stood still since autumn, both sides have dug in.\nnd_1916_trenches = {\n'
+    out = setup() + control(world) + '# The front has stood still since autumn, both sides have dug in.\nnd_1916_trenches = {\n'
     trenches = {}
     for tag, line, level in (('SOV', '', 2), ('GER', '', 3), ('AUS', '', 3), ('ITA', 'Изонцо', 2), ('AUS', 'Изонцо', 3)):
         trenches.update({p: level for _, p in d.along(tag, line)})
