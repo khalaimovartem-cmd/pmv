@@ -128,7 +128,7 @@ for key, before in parents.items():
 for folder, cells in places.items():
     if len({c[:2] for c in cells}) != len(cells):
         errors.append(f'{folder}: two technologies in one cell')
-nd_equipment = {k for k in equipment if k.startswith('nd_')}
+nd_equipment = {k for k, b in equipment.items() if k.startswith('nd_') and not get(b, 'is_archetype')}
 errors += [f'nobody unlocks {k}' for k in nd_equipment - set(unlocked_equipment)]
 
 # ---- window: every line needs a grid with the name of its first technology in every folder
@@ -147,7 +147,7 @@ if set(places) != {g for games, *_ in FOLDERS.values() for g in games}:
 # ---- icons and texts
 sprites = {}
 for block in first(parse(MOD + '/interface/nd_technologies.gfx'), 'spriteTypes'):
-    sprites[first(block[1], 'name')] = first(block[1], 'texturefile')
+    sprites[first(block[1], 'name')] = first(block[1], 'texturefile') or first(block[1], 'textureFile')
 texts = {}
 for path in glob.glob(MOD + '/localisation/russian/**/*.yml', recursive=True):
     texts.update(re.findall(r'^ ([\w.]+): "(.*)"$', open(path, encoding='utf-8-sig').read(), re.M))
@@ -164,6 +164,24 @@ for key in list(own) + list(unlocked_equipment):
 for text in re.findall(r'text = "(ND_\w+)"', open(MOD + '/interface/countrytechtreeview.gui').read()):
     if text not in texts:
         errors.append(f'window: no text {text}')
+
+# ---- own support companies: unlocked, named, with a counter, and their equipment is known by then
+companies = dict(first(parse(MOD + '/common/units/nd_support_companies.txt'), 'sub_units'))
+letters = [first(b, 'abbreviation') for b in companies.values()]
+if len(set(letters)) != len(letters):
+    errors.append('two companies share letters')
+for key, body in companies.items():
+    errors += [f'{key}: no text {key + end}' for end in ('', '_desc') if key + end not in texts]
+    errors += [f'{key}: no counter {end}' for end in ('', '_white') if f'GFX_unit_{key}_icon_medium{end}' not in sprites]
+    if not unlocked_units.get(key):
+        errors.append(f'{key}: nobody unlocks it')
+        continue
+    year = min(int(first(own[k], 'start_year')) for k in unlocked_units[key])
+    for need, _ in first(body, 'need'):
+        models = [k for k, b in equipment.items() if first(b, 'archetype') == need and unlocked_equipment.get(k)]
+        if not models or min(int(first(equipment[k], 'year')) for k in models) > year:
+            errors.append(f'{key}: needs {need}, which comes later or never')
+errors += [f'{k}: no such company' for k in unlocked_units if k.startswith('nd_') and k not in companies]
 
 # ---- starting technologies against regiments, stockpiles and production lines
 histories = {}

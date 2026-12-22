@@ -325,7 +325,12 @@ technologies = {
 	}
 
 	nd_gas_1915 = {
-		category_all_infantry = { soft_attack = 0.05 }
+		enable_equipments = {
+			nd_gas_equipment_1
+		}
+		enable_subunits = {
+			nd_gas_company
+		}
 		path = {
 			leads_to_tech = nd_gas_1916
 			research_cost_coeff = 1
@@ -347,6 +352,7 @@ technologies = {
 	nd_gas_1916 = {
 		artillery = { soft_attack = 0.05 }
 		artillery_brigade = { soft_attack = 0.1 }
+		nd_gas_company = { soft_attack = 0.15 }
 		path = {
 			leads_to_tech = nd_gas_1917
 			research_cost_coeff = 1
@@ -368,6 +374,7 @@ technologies = {
 	nd_gas_1917 = {
 		artillery = { soft_attack = 0.05 }
 		artillery_brigade = { soft_attack = 0.05 fort = { attack = 0.05 } }
+		nd_gas_company = { soft_attack = 0.15 fort = { attack = 0.05 } }
 		research_cost = 1.5
 		start_year = 1917
 		folder = {

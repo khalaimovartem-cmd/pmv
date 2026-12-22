@@ -197,6 +197,9 @@ technologies = {
 	}
 
 	nd_trench_mortars_1916 = {
+		enable_subunits = {
+			nd_mortar_company
+		}
 		fire_support = { soft_attack = 0.1 breakthrough = 0.15 }
 		path = {
 			leads_to_tech = nd_light_mortars_1918
@@ -219,6 +222,7 @@ technologies = {
 
 	nd_light_mortars_1918 = {
 		fire_support = { soft_attack = 0.1 breakthrough = 0.15 }
+		nd_mortar_company = { soft_attack = 0.15 }
 		path = {
 			leads_to_tech = nd_heavy_mg_1920
 			research_cost_coeff = 1
@@ -280,8 +284,11 @@ technologies = {
 	}
 
 	nd_assault_troops_1916 = {
+		enable_equipments = {
+			nd_assault_equipment_1
+		}
 		enable_subunits = {
-			sturmtruppe_battalion
+			nd_assault_company
 		}
 		path = {
 			leads_to_tech = nd_flamethrowers_1917
@@ -303,7 +310,12 @@ technologies = {
 	}
 
 	nd_flamethrowers_1917 = {
-		infantry = { fort = { attack = 0.05 } urban = { attack = 0.05 } }
+		enable_equipments = {
+			nd_flamethrower_equipment_1
+		}
+		enable_subunits = {
+			nd_flamethrower_company
+		}
 		path = {
 			leads_to_tech = nd_infiltration_1918
 			research_cost_coeff = 1
@@ -324,6 +336,9 @@ technologies = {
 	}
 
 	nd_infiltration_1918 = {
+		enable_subunits = {
+			sturmtruppe_battalion
+		}
 		category_all_infantry = { breakthrough = 0.1 }
 		land_reinforce_rate = 0.01
 		research_cost = 2
@@ -470,6 +485,70 @@ technologies = {
 		}
 		categories = {
 			mountaineers_tech
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	nd_hunters_1915 = {
+		enable_subunits = {
+			nd_hunter_company
+		}
+		path = {
+			leads_to_tech = nd_ski_1916
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1915
+		folder = {
+			name = infantry_folder
+			position = { x = 10 y = 3 }
+		}
+		categories = {
+			infantry_tech
+			recon_tech
+		}
+		ai_will_do = {
+			factor = 2
+		}
+	}
+
+	nd_ski_1916 = {
+		enable_subunits = {
+			nd_ski_company
+		}
+		path = {
+			leads_to_tech = nd_hunters_1918
+			research_cost_coeff = 1
+		}
+		research_cost = 1.5
+		start_year = 1916
+		folder = {
+			name = infantry_folder
+			position = { x = 10 y = 6 }
+		}
+		categories = {
+			infantry_tech
+			mountaineers_tech
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	nd_hunters_1918 = {
+		nd_hunter_company = { forest = { attack = 0.05 } marsh = { attack = 0.05 } soft_attack = 0.1 }
+		nd_ski_company = { hills = { attack = 0.05 } mountain = { attack = 0.05 } }
+		research_cost = 1.5
+		start_year = 1918
+		folder = {
+			name = infantry_folder
+			position = { x = 10 y = 12 }
+		}
+		categories = {
+			infantry_tech
+			recon_tech
 		}
 		ai_will_do = {
 			factor = 1

@@ -11,7 +11,7 @@ YEARS = [1914, 1915, 1916, 1917, 1918, 1920, 1922]  # columns of every folder
 # The game swaps the armour and air folders depending on DLC, so ours fill both.
 FOLDERS = {
     'infantry': (['infantry_folder'], 'Пехота и конница', 'Стрелковое оружие, пулемёты, штурмовые, конные и горные части.',
-                 ['Стрелковое оружие', 'Пулемёты и миномёты', 'Штурмовые части', 'Конница', 'Горные войска']),
+                 ['Стрелковое оружие', 'Пулемёты и миномёты', 'Штурмовые части', 'Конница', 'Горные войска', 'Егеря и лыжники']),
     'support': (['support_folder'], 'Части обеспечения', 'Сапёры, разведка, медицина, тыл, связь и железные дороги.',
                 ['Снаряжение и мастерские', 'Сапёры', 'Разведка', 'Медицина', 'Тыловая служба', 'Связь в войсках',
                  'Полевая жандармерия', 'Железные дороги']),
@@ -67,11 +67,11 @@ tech('nd_machine_guns_1915', A, 1, 1915, 'Пулемётные роты',
      'Пулемётов вчетверо больше, чем до войны. Их сводят в роты и ставят для перекрёстного огня.',
      'infantry_weapons support_tech', 'fire_support = { defense = 0.15 soft_attack = 0.1 }')
 tech('nd_trench_mortars_1916', A, 1, 1916, 'Траншейные миномёты',
-     'Бомбомёты и миномёты достают противника там, куда не ляжет снаряд полевой пушки.',
-     'infantry_weapons support_tech', 'fire_support = { soft_attack = 0.1 breakthrough = 0.15 }')
+     'Бомбомёты и миномёты достают противника там, куда не ляжет снаряд полевой пушки. Открывает миномётные роты.',
+     'infantry_weapons support_tech', 'fire_support = { soft_attack = 0.1 breakthrough = 0.15 }', units=['nd_mortar_company'])
 tech('nd_light_mortars_1918', A, 1, 1918, 'Лёгкие миномёты',
      'Гладкая труба, опорная плита и двунога. Миномёт системы Стокса переносят три человека.',
-     'infantry_weapons support_tech', 'fire_support = { soft_attack = 0.1 breakthrough = 0.15 }')
+     'infantry_weapons support_tech', 'fire_support = { soft_attack = 0.1 breakthrough = 0.15 }\nnd_mortar_company = { soft_attack = 0.15 }')
 tech('nd_heavy_mg_1920', A, 1, 1920, 'Крупнокалиберные пулемёты',
      'Пулемёт против самолётов и броневиков, созданный по опыту последних боёв.',
      'infantry_weapons support_tech', 'fire_support = { defense = 0.15 hard_attack = 0.15 ap_attack = 0.5 }')
@@ -81,13 +81,13 @@ tech('nd_trench_raids_1915', A, 2, 1915, 'Окопный бой',
      'infantry_weapons infantry_tech', 'infantry = { fort = { attack = 0.05 } urban = { attack = 0.05 } }', after=['nd_rifles_1914'])
 tech('nd_assault_troops_1916', A, 2, 1916, 'Штурмовые отряды',
      'Отборные группы с гранатами и лёгкими орудиями прорывают первую линию. Открывает штурмовые роты.',
-     'infantry_weapons infantry_tech', '', units=['sturmtruppe_battalion'], cost=2, ai=3)
+     'infantry_weapons infantry_tech', '', ['nd_assault_equipment_1'], ['nd_assault_company'], cost=2, ai=3)
 tech('nd_flamethrowers_1917', A, 2, 1917, 'Ранцевые огнемёты',
-     'Струя горящей смеси выбивает гарнизоны дотов и подвалов.',
-     'infantry_weapons infantry_tech', 'infantry = { fort = { attack = 0.05 } urban = { attack = 0.05 } }')
+     'Струя горящей смеси выбивает гарнизоны дотов и подвалов. Открывает огнемётные роты.',
+     'infantry_weapons infantry_tech', '', ['nd_flamethrower_equipment_1'], ['nd_flamethrower_company'])
 tech('nd_infiltration_1918', A, 2, 1918, 'Тактика просачивания',
-     'Штурмовые группы обходят узлы обороны и выходят к батареям. Узлы добивают вторые эшелоны.',
-     'infantry_weapons infantry_tech', 'category_all_infantry = { breakthrough = 0.1 }\nland_reinforce_rate = 0.01', cost=2, ai=3)
+     'Штурмовые группы обходят узлы обороны и выходят к батареям. Открывает штурмовые батальоны.',
+     'infantry_weapons infantry_tech', 'category_all_infantry = { breakthrough = 0.1 }\nland_reinforce_rate = 0.01', units=['sturmtruppe_battalion'], cost=2, ai=3)
 
 tech('nd_cavalry_1914', A, 3, 1914, 'Строевая конница',
      'Шашка, пика и карабин. Конница ведёт разведку, прикрывает фланги и надеется на атаку в конном строю.',
@@ -112,6 +112,17 @@ tech('nd_mountain_troops_1918', A, 4, 1918, 'Горные штурмовые р�
      'Горные части осваивают приёмы штурмовых групп и захватывают вершины с ходу.',
      'mountaineers_tech', 'mountaineers = { soft_attack = 0.05 mountain = { attack = 0.05 } }', ai=1)
 
+tech('nd_hunters_1915', A, 5, 1915, 'Охотничьи команды',
+     'Добровольцы ходят за линию фронта лесами и болотами Полесья. Открывает егерские роты.',
+     'infantry_tech recon_tech', '', units=['nd_hunter_company'], ai=2)
+tech('nd_ski_1916', A, 5, 1916, 'Лыжные команды',
+     'Белые халаты и лыжи держат оборону зимой и в горах. Открывает лыжные роты.',
+     'infantry_tech mountaineers_tech', '', units=['nd_ski_company'], ai=1)
+tech('nd_hunters_1918', A, 5, 1918, 'Партизанские отряды',
+     'Рейды по тылам: мосты, склады и телефонные линии.',
+     'infantry_tech recon_tech', 'nd_hunter_company = { forest = { attack = 0.05 } marsh = { attack = 0.05 } soft_attack = 0.1 }\n'
+     'nd_ski_company = { hills = { attack = 0.05 } mountain = { attack = 0.05 } }', ai=1)
+
 # ---------------------------------------------------------------- support
 A = 'support'
 tech('nd_support_1914', A, 0, 1914, 'Войсковое имущество',
@@ -125,17 +136,17 @@ tech('nd_maintenance_1917', A, 0, 1917, 'Армейские ремонтные �
      'support_tech maintenance_company_tech', 'maintenance_company = { equipment_capture_factor = 0.05 reliability_factor = 0.05 }', ai=1)
 
 tech('nd_engineers_1914', A, 1, 1914, 'Сапёрные роты',
-     'Сапёры роют окопы, ставят проволоку, взрывают и наводят мосты. Открывает сапёрные роты.',
-     'support_tech engineers_tech', '', units=['engineer'], ai=5, needs=['nd_support_1914'])
+     'Сапёры роют окопы, ставят проволоку, взрывают и наводят мосты. Открывает сапёрные и понтонные роты.',
+     'support_tech engineers_tech', '', units=['engineer', 'nd_pontoon_company'], ai=5, needs=['nd_support_1914'])
 tech('nd_engineers_1915', A, 1, 1915, 'Проволочные заграждения',
      'Колючая проволока в несколько рядов держит атакующих под пулемётным огнём.',
      'support_tech engineers_tech', 'engineer = { entrenchment = 0.5 }')
 tech('nd_engineers_1916', A, 1, 1916, 'Блиндажи и минная война',
-     'Убежища на глубине восьми метров и подкопы под чужие траншеи.',
-     'support_tech engineers_tech', 'engineer = { entrenchment = 0.5 fort = { attack = 0.1 defence = 0.1 } }')
+     'Убежища на глубине восьми метров и подкопы под чужие траншеи. Открывает минно-подрывные роты.',
+     'support_tech engineers_tech', 'engineer = { entrenchment = 0.5 fort = { attack = 0.1 defence = 0.1 } }', units=['nd_mining_company'])
 tech('nd_engineers_1918', A, 1, 1918, 'Понтонные парки',
      'Готовые понтоны и штурмовые мостики переправляют дивизию за ночь.',
-     'support_tech engineers_tech', 'engineer = { river = { attack = 0.1 } }')
+     'support_tech engineers_tech', 'engineer = { river = { attack = 0.1 } }\nnd_pontoon_company = { river = { attack = 0.1 movement = 0.1 } }')
 
 tech('nd_recon_1914', A, 2, 1914, 'Войсковая разведка',
      'Конные разъезды и самокатчики ищут противника впереди колонн. Открывает разведывательные роты.',
@@ -248,14 +259,14 @@ tech('nd_searchlights_1918', A, 2, 1918, 'Прожекторы и звукоул
      AA, 'category_anti_air = { air_attack = 0.1 }\nstatic_anti_air_damage_factor = 0.1\nstatic_anti_air_hit_chance_factor = 0.1', ai=1)
 
 tech('nd_gas_1915', A, 3, 1915, 'Газобаллонная атака',
-     'Хлор выпускают из баллонов по ветру. Впервые на Восточном фронте в больших масштабах применён у Болимова.',
-     'artillery', 'category_all_infantry = { soft_attack = 0.05 }', ai=2)
+     'Хлор выпускают из баллонов по ветру. Впервые на Восточном фронте в больших масштабах применён у Болимова. Открывает химические роты.',
+     'artillery', '', ['nd_gas_equipment_1'], ['nd_gas_company'], ai=2)
 tech('nd_gas_1916', A, 3, 1916, 'Химические снаряды',
      'Фосген и дифосген доставляют снарядами, и ветер больше не важен.',
-     'artillery', 'artillery = { soft_attack = 0.05 }\nartillery_brigade = { soft_attack = 0.1 }', ai=2)
+     'artillery', 'artillery = { soft_attack = 0.05 }\nartillery_brigade = { soft_attack = 0.1 }\nnd_gas_company = { soft_attack = 0.15 }', ai=2)
 tech('nd_gas_1917', A, 3, 1917, 'Иприт',
      'Горчичный газ поражает кожу и надолго заражает местность.',
-     'artillery', 'artillery = { soft_attack = 0.05 }\nartillery_brigade = { soft_attack = 0.05 fort = { attack = 0.05 } }', ai=2)
+     'artillery', 'artillery = { soft_attack = 0.05 }\nartillery_brigade = { soft_attack = 0.05 fort = { attack = 0.05 } }\nnd_gas_company = { soft_attack = 0.15 fort = { attack = 0.05 } }', ai=2)
 
 tech('nd_masks_1915', A, 4, 1915, 'Марлевые повязки',
      'Первая защита от хлора, повязка с пропиткой из гипосульфита.',
@@ -562,6 +573,55 @@ EQUIPMENT = {
         'air_range = 900 maximum_speed = 160 air_agility = 9 air_attack = 5 air_defence = 13 air_bombing = 8.5 air_ground_attack = 2.5 build_cost_ic = 28'),
     'nd_bomber_1922_equipment': ('bomber', 1922, 'Дальний бомбардировщик обр. 1922 года', 'Бомбардировщик 1922 г.',
         'air_range = 1100 maximum_speed = 185 air_agility = 11 air_attack = 5 air_defence = 14 air_bombing = 10 air_ground_attack = 3 build_cost_ic = 30'),
+}
+
+# Kinds of equipment that the base game does not have: id -> name.
+ARCHETYPES = {
+    'nd_assault_equipment': 'Штурмовое снаряжение',
+    'nd_flamethrower_equipment': 'Огнемёты',
+    'nd_gas_equipment': 'Химическое снаряжение',
+}
+EQUIPMENT |= {
+    'nd_assault_equipment_1': ('nd_assault_equipment', 1916, 'Штурмовое снаряжение', 'Штурм. снаряж.', 'build_cost_ic = 3'),
+    'nd_flamethrower_equipment_1': ('nd_flamethrower_equipment', 1917, 'Ранцевые огнемёты', 'Огнемёты', 'build_cost_ic = 5'),
+    'nd_gas_equipment_1': ('nd_gas_equipment', 1915, 'Газовые баллоны и газомёты', 'Газ. баллоны', 'build_cost_ic = 4'),
+}
+
+# ---------------------------------------------------------------- support companies
+# id -> name, text, letters, base game counter, men, needs, own stats, bonus to the infantry of the division, terrain
+COMPANIES = {
+    'nd_assault_company': ('Штурмовая рота', 'Гренадеры со щитами, ножницами и мешками гранат. Сильны против укреплений и в городе.', 'NSA',
+        'sturmtruppe_battalion', 400, 'infantry_equipment = 30 support_equipment = 10 nd_assault_equipment = 20',
+        'soft_attack = 0.1 breakthrough = 0.3', 'breakthrough = 0.1',
+        {'fort': 'attack = 0.15', 'urban': 'attack = 0.15', 'forest': 'attack = 0.05'}),
+    'nd_flamethrower_company': ('Огнемётная рота', 'Выжигает доты и подвалы. Лучшее средство против укреплений и кварталов, но в поле уязвима.', 'NFL',
+        'medium_flame_tank', 300, 'infantry_equipment = 10 support_equipment = 10 nd_flamethrower_equipment = 24',
+        'soft_attack = 0.1 breakthrough = 0.2 defense = -0.2', '',
+        {'fort': 'attack = 0.2', 'urban': 'attack = 0.2', 'forest': 'attack = 0.1', 'plains': 'defence = -0.05'}),
+    'nd_gas_company': ('Химическая рота', 'Газобаллонные атаки на открытой местности и по линиям окопов. В лесу и на болоте газ застаивается.', 'NGS',
+        'rocket_battery', 300, 'support_equipment = 15 nd_gas_equipment = 24',
+        'soft_attack = 0.1 defense = -0.2', 'soft_attack = 0.05',
+        {'plains': 'attack = 0.1', 'fort': 'attack = 0.1', 'forest': 'attack = -0.05', 'marsh': 'attack = -0.05'}),
+    'nd_mortar_company': ('Миномётная рота', 'Навесной огонь по траншеям, оврагам и опушкам.', 'NMT',
+        'fire_support', 250, 'infantry_equipment = 10 support_equipment = 15 artillery_equipment = 6',
+        'soft_attack = 0.2 defense = 0.1', '',
+        {'fort': 'attack = 0.1', 'hills': 'attack = 0.1 defence = 0.05', 'forest': 'attack = 0.05 defence = 0.05'}),
+    'nd_mining_company': ('Минно-подрывная рота', 'Ведёт подкопы под чужие траншеи и форты. На марше задерживает колонну.', 'NMN',
+        'engineer', 300, 'infantry_equipment = 10 support_equipment = 45',
+        'entrenchment = 1 soft_attack = -0.3', '',
+        {'fort': 'attack = 0.25 defence = 0.15', 'mountain': 'attack = 0.05', 'plains': 'movement = -0.05'}),
+    'nd_pontoon_company': ('Понтонная рота', 'Наводит мосты и переправляет полк через реку.', 'NPN',
+        'pioneer_support', 300, 'infantry_equipment = 10 support_equipment = 40',
+        'soft_attack = -0.4', '',
+        {'river': 'attack = 0.2 movement = 0.25', 'marsh': 'movement = 0.15', 'amphibious': 'attack = 0.1'}),
+    'nd_hunter_company': ('Егерская рота', 'Охотники и разведчики, привычные к лесам и болотам.', 'NHT',
+        'rangers_support', 300, 'infantry_equipment = 40 support_equipment = 15',
+        'soft_attack = 0.1 defense = 0.1', '',
+        {'forest': 'attack = 0.15 defence = 0.1 movement = 0.1', 'marsh': 'attack = 0.15 defence = 0.1 movement = 0.1', 'urban': 'attack = -0.05'}),
+    'nd_ski_company': ('Лыжная рота', 'Стрелки на лыжах для зимы, холмов и перевалов.', 'NSK',
+        'winter_logistics_support', 300, 'infantry_equipment = 40 support_equipment = 20',
+        'soft_attack = 0.05 defense = 0.1', '',
+        {'mountain': 'attack = 0.15 defence = 0.1 movement = 0.1', 'hills': 'attack = 0.1 defence = 0.05 movement = 0.05', 'forest': 'attack = 0.05'}),
 }
 
 # Base game equipment that opens the tree: new general names.
