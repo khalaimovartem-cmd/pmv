@@ -1,0 +1,108 @@
+# Dated events of the 1914 scenario. Dates are set in nd_1914_schedule.
+add_namespace = nd_1914
+
+country_event = {
+	id = nd_1914.1
+	title = nd_1914.1.t
+	desc = nd_1914.1.d
+	is_triggered_only = yes
+
+	option = {
+		name = nd_1914.1.a
+		trigger = {
+			is_in_faction = no
+			GER = { is_faction_leader = yes }
+			country_exists = SOV
+		}
+		ai_chance = { base = 90 }
+		GER = { add_to_faction = ROOT }
+		if = {
+			limit = { NOT = { has_war_with = SOV } }
+			declare_war_on = { target = SOV type = annex_everything }
+		}
+	}
+
+	option = {
+		name = nd_1914.1.b
+		ai_chance = { base = 10 }
+		add_stability = 0.05
+	}
+}
+
+country_event = {
+	id = nd_1914.2
+	title = nd_1914.2.t
+	desc = nd_1914.2.d
+	is_triggered_only = yes
+
+	option = {
+		name = nd_1914.2.a
+		trigger = {
+			is_in_faction = no
+			SOV = { is_faction_leader = yes }
+			country_exists = AUS
+		}
+		ai_chance = { base = 85 }
+		SOV = { add_to_faction = ROOT }
+		if = {
+			limit = { NOT = { has_war_with = AUS } }
+			declare_war_on = { target = AUS type = annex_everything }
+		}
+	}
+
+	option = {
+		name = nd_1914.2.b
+		ai_chance = { base = 10 }
+		add_stability = 0.05
+	}
+
+	option = {
+		name = nd_1914.2.c
+		trigger = {
+			is_in_faction = no
+			GER = { is_faction_leader = yes }
+			country_exists = SOV
+		}
+		ai_chance = { base = 5 }
+		GER = { add_to_faction = ROOT }
+		if = {
+			limit = { NOT = { has_war_with = SOV } }
+			declare_war_on = { target = SOV type = annex_everything }
+		}
+	}
+}
+
+country_event = {
+	id = nd_1914.10
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = { nd_1914_reinforcements_1 = yes }
+}
+
+country_event = {
+	id = nd_1914.11
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = { nd_1914_reinforcements_2 = yes }
+}
+
+country_event = {
+	id = nd_1914.12
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = { nd_1914_reinforcements_3 = yes }
+}
+
+country_event = {
+	id = nd_1914.13
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = { nd_1914_reinforcements_4 = yes }
+}
+
+country_event = {
+	id = nd_1914.14
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = { nd_1914_reinforcements_5 = yes }
+}

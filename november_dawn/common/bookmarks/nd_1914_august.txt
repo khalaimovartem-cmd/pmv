@@ -1,0 +1,21 @@
+# One file per scenario. To add a date: copy this file, change the date and the keys.
+bookmarks = {
+	bookmark = {
+		name = ND_BOOKMARK_1914_NAME
+		desc = ND_BOOKMARK_1914_DESC
+		date = 1914.8.6.12
+		picture = GFX_select_date_1936 # vanilla picture, placeholder
+		default_country = SOV
+		default = yes
+
+		SOV = { history = ND_1914_SOV_DESC ideology = neutrality }
+		GER = { history = ND_1914_GER_DESC ideology = neutrality }
+		AUS = { history = ND_1914_AUS_DESC ideology = neutrality }
+		TUR = { history = ND_1914_TUR_DESC ideology = neutrality }
+		ROM = { history = ND_1914_ROM_DESC ideology = neutrality }
+
+		"---" = { history = ND_1914_OTHER_DESC }
+
+		effect = { randomize_weather = 19140806 }
+	}
+}

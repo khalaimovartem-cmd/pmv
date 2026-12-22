@@ -1,0 +1,50 @@
+characters = {
+	ND_lvov = {
+		name = ND_lvov
+		portraits = {
+			civilian = { large = GFX_nd_portrait_placeholder }
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_kerensky = {
+		name = ND_kerensky
+		portraits = {
+			civilian = { large = GFX_nd_portrait_placeholder }
+		}
+		country_leader = {
+			ideology = socialism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_kornilov = {
+		name = ND_kornilov
+		portraits = {
+			civilian = { large = GFX_nd_portrait_placeholder }
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_lenin = {
+		name = ND_lenin
+		portraits = {
+			civilian = { large = GFX_nd_portrait_placeholder }
+		}
+		country_leader = {
+			ideology = leninism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

@@ -1,0 +1,54 @@
+nd_rus_historical_plan = {
+	name = nd_rus_historical_plan
+	desc = nd_rus_historical_plan_desc
+	enable = {
+		original_tag = SOV
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+	}
+	ai_national_focuses = {
+		ND_RUS_general_mobilization
+		ND_RUS_sacred_union
+		ND_RUS_galicia_first
+		ND_RUS_war_economy
+		ND_RUS_warsaw_ivangorod
+		ND_RUS_prohibition
+		ND_RUS_caucasus_front
+		ND_RUS_foreign_orders
+		ND_RUS_carpathian_battle
+		ND_RUS_private_industry
+		ND_RUS_straits
+		ND_RUS_great_retreat
+		ND_RUS_special_council
+		ND_RUS_prorogue_duma
+		ND_RUS_tsar_stavka
+		ND_RUS_shell_program
+		ND_RUS_rebuild_army
+		ND_RUS_sturmer_cabinet
+		ND_RUS_rail_order
+		ND_RUS_brusilov
+		ND_RUS_evacuate_industry
+		ND_RUS_zemgor
+		ND_RUS_arkhangelsk_port
+		ND_RUS_murman_railway
+		ND_RUS_turkestan_draft
+		ND_RUS_remove_rasputin
+		ND_RUS_grain_levy
+		ND_RUS_provisional_government
+		ND_RUS_order_no1
+		ND_RUS_war_to_victory
+		ND_RUS_coalition_government
+		ND_RUS_june_offensive
+		ND_RUS_july_days
+		ND_RUS_proclaim_republic
+		ND_RUS_land_committees
+		ND_RUS_october
+		ND_RUS_decree_on_peace
+		ND_RUS_decree_on_land
+		ND_RUS_brest_peace
+		ND_RUS_red_army
+	}
+	weight = {
+		factor = 1.0
+	}
+}

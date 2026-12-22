@@ -1,0 +1,186 @@
+# Crisis of the Russian Empire: variables, monthly change, revolutions.
+# nd_rus_setup is called once from nd_setup_1914 (scope: SOV).
+
+nd_rus_setup = {
+	set_variable = { nd_rus_tension = 20 }
+	set_variable = { nd_rus_army_trust = 65 }
+	add_ideas = { ND_RUS_autocracy ND_RUS_slow_mobilization ND_RUS_shell_hunger_1 ND_RUS_rail_crisis_1 }
+	# days are counted from 6 August 1914
+	country_event = { id = nd_rus.1 days = 117 } # 1.12.1914
+	country_event = { id = nd_rus.2 days = 391 } # 1.9.1915
+	country_event = { id = nd_rus.4 days = 787 } # 1.10.1916
+	country_event = { id = nd_rus.5 days = 945 } # 8.3.1917
+	country_event = { id = nd_rus.6 days = 1189 } # 7.11.1917
+}
+
+# Input: temp variables nd_tension_change and nd_trust_change
+nd_rus_change_crisis = {
+	add_to_variable = { nd_rus_tension = nd_tension_change }
+	add_to_variable = { nd_rus_army_trust = nd_trust_change }
+	clamp_variable = { var = nd_rus_tension min = 0 max = 100 }
+	clamp_variable = { var = nd_rus_army_trust min = 0 max = 100 }
+	set_temp_variable = { nd_tension_change = 0 }
+	set_temp_variable = { nd_trust_change = 0 }
+	nd_rus_update_army_decay = yes
+}
+
+nd_rus_update_army_decay = {
+	if = {
+		limit = { check_variable = { nd_rus_army_trust < 20 } }
+		if = { limit = { has_idea = ND_RUS_army_decay_1 } remove_ideas = ND_RUS_army_decay_1 }
+		if = { limit = { NOT = { has_idea = ND_RUS_army_decay_2 } } add_ideas = ND_RUS_army_decay_2 }
+	}
+	else_if = {
+		limit = { check_variable = { nd_rus_army_trust < 40 } }
+		if = { limit = { has_idea = ND_RUS_army_decay_2 } remove_ideas = ND_RUS_army_decay_2 }
+		if = { limit = { NOT = { has_idea = ND_RUS_army_decay_1 } } add_ideas = ND_RUS_army_decay_1 }
+	}
+	else = {
+		if = { limit = { has_idea = ND_RUS_army_decay_1 } remove_ideas = ND_RUS_army_decay_1 }
+		if = { limit = { has_idea = ND_RUS_army_decay_2 } remove_ideas = ND_RUS_army_decay_2 }
+	}
+}
+
+nd_rus_monthly = {
+	set_temp_variable = { nd_tension_change = 0 }
+	set_temp_variable = { nd_trust_change = -2 }
+	if = {
+		limit = { has_country_flag = nd_rus_october_happened }
+		set_temp_variable = { nd_tension_change = 0 }
+	}
+	else_if = {
+		limit = { has_country_flag = nd_rus_february_happened }
+		set_temp_variable = { nd_tension_change = 6 }
+	}
+	else = {
+		if = {
+			limit = { date > 1915.12.31 }
+			set_temp_variable = { nd_tension_change = 3 }
+		}
+		else = {
+			set_temp_variable = { nd_tension_change = 1 }
+		}
+		if = {
+			limit = { date > 1915.2.28 NOT = { has_completed_focus = ND_RUS_special_council } }
+			add_to_temp_variable = { nd_tension_change = 1 }
+		}
+		if = {
+			limit = { date > 1916.6.30 NOT = { has_completed_focus = ND_RUS_rolling_stock } }
+			add_to_temp_variable = { nd_tension_change = 1 }
+		}
+		if = {
+			limit = { has_idea = ND_RUS_food_crisis }
+			add_to_temp_variable = { nd_tension_change = 2 }
+		}
+	}
+	if = {
+		limit = { date > 1915.2.28 NOT = { has_completed_focus = ND_RUS_shell_program } }
+		add_to_temp_variable = { nd_trust_change = -1 }
+	}
+	nd_rus_change_crisis = yes
+	if = {
+		limit = {
+			date > 1915.8.31
+			NOT = { controls_state = 10 }
+			NOT = { has_country_flag = nd_rus_warsaw_lost }
+			NOT = { has_country_flag = nd_rus_february_happened }
+		}
+		set_country_flag = nd_rus_warsaw_lost
+		country_event = { id = nd_rus.3 }
+	}
+}
+
+nd_rus_raise_national_units = {
+	if = {
+		limit = { controls_state = 12 }
+		12 = { create_unit = { division = "division_template = \"Strelkovaya Brigada\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = SOV count = 2 } }
+	}
+	else = {
+		195 = { create_unit = { division = "division_template = \"Strelkovaya Brigada\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = SOV count = 2 } }
+	}
+}
+
+nd_rus_raise_garrison = {
+	195 = { create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = SOV count = 2 } }
+}
+
+nd_rus_raise_shock_battalions = {
+	195 = { create_unit = { division = "division_template = \"Strelkovaya Brigada\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = SOV count = 2 } }
+}
+
+nd_rus_february = {
+	set_country_flag = nd_rus_february_happened
+	if = { limit = { has_idea = ND_RUS_autocracy } remove_ideas = ND_RUS_autocracy }
+	if = { limit = { has_idea = ND_RUS_constitutional_monarchy } remove_ideas = ND_RUS_constitutional_monarchy }
+	if = { limit = { has_idea = ND_RUS_tsar_stavka_idea } remove_ideas = ND_RUS_tsar_stavka_idea }
+	if = { limit = { has_idea = ND_RUS_grand_duke_stavka_idea } remove_ideas = ND_RUS_grand_duke_stavka_idea }
+	if = { limit = { has_idea = ND_RUS_okhrana_idea } remove_ideas = ND_RUS_okhrana_idea }
+	add_ideas = ND_RUS_dual_power
+	recruit_character = ND_lvov
+	set_politics = { ruling_party = democratic elections_allowed = no }
+	set_cosmetic_tag = ND_RUS_PROVISIONAL
+	set_variable = { nd_rus_tension = 50 }
+	set_temp_variable = { nd_tension_change = 0 }
+	set_temp_variable = { nd_trust_change = -5 }
+	nd_rus_change_crisis = yes
+}
+
+nd_rus_kerensky_premier = {
+	recruit_character = ND_kerensky
+	promote_character = ND_kerensky
+}
+
+# A higher army trust leaves fewer rebels.
+nd_rus_kornilov_coup = {
+	set_country_flag = nd_rus_kornilov_victory
+	if = { limit = { has_idea = ND_RUS_dual_power } remove_ideas = ND_RUS_dual_power }
+	recruit_character = ND_kornilov
+	set_party_name = { ideology = fascism long_name = ND_KORNILOV_PARTY name = ND_KORNILOV_PARTY }
+	add_popularity = { ideology = fascism popularity = 0.30 }
+	set_politics = { ruling_party = fascism elections_allowed = no }
+	if = {
+		limit = { check_variable = { nd_rus_army_trust > 39 } }
+		start_civil_war = { ideology = communism size = 0.2 }
+	}
+	else_if = {
+		limit = { check_variable = { nd_rus_army_trust > 19 } }
+		start_civil_war = { ideology = communism size = 0.35 }
+	}
+	else = {
+		start_civil_war = { ideology = communism size = 0.5 }
+	}
+}
+
+nd_rus_october = {
+	set_country_flag = nd_rus_october_happened
+	if = { limit = { has_idea = ND_RUS_dual_power } remove_ideas = ND_RUS_dual_power }
+	recruit_character = ND_lenin
+	add_popularity = { ideology = communism popularity = 0.20 }
+	set_politics = { ruling_party = communism elections_allowed = no }
+	set_cosmetic_tag = ND_RUS_SOVIET
+}
+
+nd_rus_leave_war = {
+	if = {
+		limit = { is_faction_leader = yes }
+		ENG = { set_faction_leader = yes }
+	}
+	if = {
+		limit = { is_in_faction = yes }
+		leave_faction = yes
+	}
+	if = { limit = { has_war_with = GER } white_peace = GER }
+	if = { limit = { has_war_with = AUS } white_peace = AUS }
+	if = { limit = { has_war_with = TUR } white_peace = TUR }
+	if = { limit = { has_war_with = BUL } white_peace = BUL }
+}
+
+# Poland and the Baltic go to Germany, Finland and Ukraine become independent.
+nd_rus_brest_borders = {
+	every_owned_state = {
+		limit = { OR = { is_core_of = POL is_core_of = LIT is_core_of = LAT is_core_of = EST } }
+		GER = { transfer_state = PREV }
+	}
+	release = FIN
+	release = UKR
+}

@@ -1,0 +1,6 @@
+opinion_modifiers = {
+	nd_rus_opinion_plus_25 = { value = 25 }
+	nd_rus_opinion_plus_50 = { value = 50 }
+	nd_rus_opinion_minus_25 = { value = -25 }
+	nd_rus_opinion_minus_50 = { value = -50 }
+}

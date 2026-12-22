@@ -1,0 +1,333 @@
+# Leaders and generals of the 1914 scenario. Portraits are placeholders.
+characters = {
+	ND_nicholas_ii = {
+		name = ND_nicholas_ii
+		portraits = {
+			civilian = { large = GFX_nd_portrait_placeholder }
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_grand_duke_nicholas = {
+		name = ND_grand_duke_nicholas
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		field_marshal = {
+			traits = { }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_ivanov = {
+		name = ND_ivanov
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		field_marshal = {
+			traits = { }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_brusilov = {
+		name = ND_brusilov
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 3
+			planning_skill = 5
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_rennenkampf = {
+		name = ND_rennenkampf
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_samsonov = {
+		name = ND_samsonov
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_wilhelm_ii = {
+		name = ND_wilhelm_ii
+		portraits = {
+			civilian = { large = GFX_nd_portrait_placeholder }
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_moltke = {
+		name = ND_moltke
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		field_marshal = {
+			traits = { }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_hindenburg = {
+		name = ND_hindenburg
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		field_marshal = {
+			traits = { }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_ludendorff = {
+		name = ND_ludendorff
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 3
+			planning_skill = 5
+			logistics_skill = 4
+			legacy_id = -1
+		}
+	}
+	ND_prittwitz = {
+		name = ND_prittwitz
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_mackensen = {
+		name = ND_mackensen
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_franz_joseph = {
+		name = ND_franz_joseph
+		portraits = {
+			civilian = { large = GFX_nd_portrait_placeholder }
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_conrad = {
+		name = ND_conrad
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		field_marshal = {
+			traits = { }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 1
+			planning_skill = 4
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_potiorek = {
+		name = ND_potiorek
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_dankl = {
+		name = ND_dankl
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_auffenberg = {
+		name = ND_auffenberg
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_mehmed_v = {
+		name = ND_mehmed_v
+		portraits = {
+			civilian = { large = GFX_nd_portrait_placeholder }
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_enver = {
+		name = ND_enver
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		field_marshal = {
+			traits = { }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_liman = {
+		name = ND_liman
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { }
+			skill = 4
+			attack_skill = 2
+			defense_skill = 5
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_carol_i = {
+		name = ND_carol_i
+		portraits = {
+			civilian = { large = GFX_nd_portrait_placeholder }
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_averescu = {
+		name = ND_averescu
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_prezan = {
+		name = ND_prezan
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+}

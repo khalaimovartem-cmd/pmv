@@ -1,0 +1,18 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_nd_portrait_placeholder"
+		texturefile = "gfx/leaders/ND/nd_placeholder.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_placeholder_small"
+		texturefile = "gfx/leaders/ND/nd_placeholder_small.dds"
+	}
+	spriteType = {
+		name = "GFX_faction_logo_nd_entente"
+		texturefile = "gfx/interface/faction_logos/nd_entente.dds"
+	}
+	spriteType = {
+		name = "GFX_faction_logo_nd_central_powers"
+		texturefile = "gfx/interface/faction_logos/nd_central_powers.dds"
+	}
+}
