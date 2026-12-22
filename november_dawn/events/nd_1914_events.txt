@@ -80,12 +80,18 @@ country_event = {
 		if = {
 			limit = { 5 = { is_owned_by = GER is_controlled_by = GER } }
 			5 = {
-                create_unit = { division = "division_template = \"Landwehr-Division\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+                create_unit = { division = "name = \"1. Landwehr-Division, 1-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+                create_unit = { division = "name = \"1. Landwehr-Division, 2-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+                create_unit = { division = "name = \"1. Landwehr-Division, 3-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+                create_unit = { division = "name = \"1. Landwehr-Division, 4-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
 			}
 		}
 		else = {
 			capital_scope = {
-                create_unit = { division = "division_template = \"Landwehr-Division\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+                create_unit = { division = "name = \"1. Landwehr-Division, 1-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+                create_unit = { division = "name = \"1. Landwehr-Division, 2-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+                create_unit = { division = "name = \"1. Landwehr-Division, 3-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+                create_unit = { division = "name = \"1. Landwehr-Division, 4-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
 			}
 		}
 	}

@@ -377,19 +377,19 @@ set_country_flag = nd_rus_warsaw_lost
 nd_rus_raise_national_units = {{
 if = {{
 limit = {{ controls_state = 12 }}
-{unit(12,'Strelkovaya Brigada',2)}
+{unit(12,'Strelkovyi Polk',4)}
 }}
 else = {{
-{unit(18,'Strelkovaya Brigada',2)}
+{unit(18,'Strelkovyi Polk',4)}
 }}
 }}
 
 nd_rus_raise_garrison = {{
-{unit(18,'Pekhotnaya Diviziya',2,.5)}
+{unit(18,'Pekhotnyi Polk',8,.5)}
 }}
 
 nd_rus_raise_shock_battalions = {{
-{unit(18,'Strelkovaya Brigada',2,.5)}
+{unit(18,'Strelkovyi Polk',4,.5)}
 }}
 
 nd_rus_february = {{

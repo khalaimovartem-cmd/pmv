@@ -93,19 +93,19 @@ nd_rus_monthly = {
 nd_rus_raise_national_units = {
 	if = {
 		limit = { controls_state = 12 }
-		12 = { create_unit = { division = "division_template = \"Strelkovaya Brigada\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = SOV count = 2 } }
+		12 = { create_unit = { division = "division_template = \"Strelkovyi Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = SOV count = 4 } }
 	}
 	else = {
-		18 = { create_unit = { division = "division_template = \"Strelkovaya Brigada\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = SOV count = 2 } }
+		18 = { create_unit = { division = "division_template = \"Strelkovyi Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = SOV count = 4 } }
 	}
 }
 
 nd_rus_raise_garrison = {
-	18 = { create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = SOV count = 2 } }
+	18 = { create_unit = { division = "division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = SOV count = 8 } }
 }
 
 nd_rus_raise_shock_battalions = {
-	18 = { create_unit = { division = "division_template = \"Strelkovaya Brigada\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = SOV count = 2 } }
+	18 = { create_unit = { division = "division_template = \"Strelkovyi Polk\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = SOV count = 4 } }
 }
 
 nd_rus_february = {

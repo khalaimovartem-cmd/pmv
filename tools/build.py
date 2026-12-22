@@ -1,12 +1,20 @@
-import os, math, shutil
+import os, math, shutil, textwrap
 from PIL import Image, ImageDraw
 from build_map import build, CAPITALS
+from oob import SPLIT, TEMPLATES, units
 # output goes to build/, the working copy in november_dawn/ is not touched; run gen.py first
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT=ROOT+'/build/out'; shutil.rmtree(OUT,ignore_errors=True); M=OUT+'/november_dawn'
 def w(p,t,bom=False,base=M):
     p=os.path.join(base,p); os.makedirs(os.path.dirname(p),exist_ok=True)
     open(p,'w',encoding='utf-8-sig' if bom else 'utf-8',newline='\n').write(t.strip('\n')+'\n')
+
+def tpl(name,spec):
+    inf,cav,art,sup=spec
+    cells=[('infantry',x,y) for x,n in enumerate(inf) for y in range(n)]+[('cavalry',x,y) for x,n in enumerate(cav) for y in range(n)]
+    cells+=[('artillery_brigade',len(inf),y) for y in range(art)]
+    r=''.join(f'\t\t{u} = {{ x = {x} y = {y} }}\n' for u,x,y in cells); q=''.join(f'\t\t{u} = {{ x = 0 y = {y} }}\n' for y,u in enumerate(sup))
+    return f'division_template = {{\n\tname = "{name}"\n\tregiments = {{\n{r}\t}}\n'+(f'\tsupport = {{\n{q}\t}}\n' if sup else '')+'}\n'
 
 desc='''version="0.4.0"
 tags={
@@ -37,6 +45,16 @@ NDefines.NGame.HANDS_OFF_START_TAG = "SWE"
 NDefines.NGame.START_DATE = "1914.8.1.12"
 NDefines.NGame.END_DATE = "1922.1.1.1"
 NDefines.NDiplomacy.TENSION_TIME_SCALE_START_DATE = "1914.8.1.12"
+''')
+
+# Units are regiments, four to a division. Stacking and command limits are
+# counted in units, so they grow with the scale.
+w('common/defines/nd_army_scale.lua','''
+-- November Dawn: one unit = one infantry regiment or cavalry brigade.
+NDefines.NMilitary.CORPS_COMMANDER_DIVISIONS_CAP = 96
+NDefines.NMilitary.FIELD_MARSHAL_DIVISIONS_CAP = 96
+NDefines.NMilitary.COMBAT_STACKING_START = 24
+NDefines.NMilitary.COMBAT_STACKING_EXTRA = 12
 ''')
 
 w('common/bookmarks/nd_1914_august.txt','''
@@ -106,28 +124,7 @@ nd_minor_army_setup = {
 		basic_train = 1
 	}
 	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 3000 }
-	division_template = {
-		name = "Pesadijska Divizija"
-		regiments = {
-			infantry = { x = 0 y = 0 }
-			infantry = { x = 0 y = 1 }
-			infantry = { x = 0 y = 2 }
-			infantry = { x = 1 y = 0 }
-			infantry = { x = 1 y = 1 }
-			infantry = { x = 1 y = 2 }
-			infantry = { x = 2 y = 0 }
-			infantry = { x = 2 y = 1 }
-			infantry = { x = 2 y = 2 }
-			infantry = { x = 3 y = 0 }
-			infantry = { x = 3 y = 1 }
-			infantry = { x = 3 y = 2 }
-			artillery_brigade = { x = 4 y = 0 }
-		}
-		support = {
-			artillery = { x = 0 y = 0 }
-		}
-	}
-}
+'''+textwrap.indent(tpl(*next(iter(TEMPLATES['SER'].items()))),'\t')+'''}
 
 # Vanilla national trees are replaced: SOV has its own tree, the others get the generic one.
 # When a custom tree is ready, change the id for its country here.
@@ -156,48 +153,33 @@ for a,b in [('AUS','SER'),('GER','SOV'),('AUS','SOV'),('AUS','MNT')]:
 t+='}\n'
 w('common/scripted_effects/nd_1914_effects.txt',t)
 
-# ---- units: eastern front from the order-of-battle table, other fronts estimated, all 1:1
+# ---- units: eastern front from the order-of-battle table, other fronts estimated, all by regiments
 import csv, datetime, collections
 START=datetime.date(1914,8,6)
-rows=[r for r in csv.DictReader(open(ROOT+'/data/nd_1914_oob_by_state.csv',encoding='utf-8-sig'))]
-TPL={ # tag: name -> (infantry columns, cavalry columns, artillery battalions, support)
-'SOV':{'Pekhotnaya Diviziya':([4]*4,[],2,['engineer']),'Strelkovaya Brigada':([4,4],[],1,[]),'Kavaleriyskaya Diviziya':([],[2,2],0,['artillery']),'Kavaleriyskaya Brigada':([],[2],0,[])},
-'GER':{'Infanterie-Division':([3]*4,[],3,['engineer']),'Reserve-Division':([3]*4,[],1,['artillery','engineer']),'Landwehr-Division':([3]*4,[],0,['artillery']),'Landwehr-Brigade':([3,3],[],0,[]),'Kavallerie-Division':([],[2,2],0,['artillery'])},
-'AUS':{'Infanterietruppendivision':([4,4,3,3],[],2,['engineer']),'Landwehr-Honved-Division':([3]*4,[],1,['artillery']),'Kavallerietruppendivision':([],[2,2],0,['artillery']),'Landsturm-Brigade':([3,3],[],0,[])},
-'TUR':{'Piyade Firkasi':([3]*3,[],1,['engineer']),'Suvari Firkasi':([],[2,2],0,[])},
-'ROM':{'Divizie de Infanterie':([3]*4,[],2,['engineer']),'Divizie de Cavalerie':([],[2,2],0,['artillery'])}}
-def tpl(name,spec):
-    inf,cav,art,sup=spec
-    cells=[('infantry',x,y) for x,n in enumerate(inf) for y in range(n)]+[('cavalry',x,y) for x,n in enumerate(cav) for y in range(n)]
-    cells+=[('artillery_brigade',len(inf),y) for y in range(art)]
-    r=''.join(f'\t\t{u} = {{ x = {x} y = {y} }}\n' for u,x,y in cells); q=''.join(f'\t\t{u} = {{ x = 0 y = {y} }}\n' for y,u in enumerate(sup))
-    return f'division_template = {{\n\tname = "{name}"\n\tregiments = {{\n{r}\t}}\n'+(f'\tsupport = {{\n{q}\t}}\n' if sup else '')+'}\n'
-# Map the original mobilisation districts to the new city IDs. The two
-# Caucasus divisions arrive directly at their table destination, Lublin.
-districts = {
-    45:175, 88:151, 89:162, 91:158, 764:176,
-    5:5, 67:139, 86:130, 188:115, 763:118, 807:128,
-    10:10, 11:11, 90:80, 92:82, 93:87, 94:68, 95:56, 97:69, 98:73,
-    111:22, 195:18, 199:93, 814:55, 78:112, 189:50, 192:108, 231:82, 808:12,
-}
 EST=[
 ('AUS',192,'Infanterietruppendivision',.15,8),('AUS',192,'Landwehr-Honved-Division',.15,2),('AUS',175,'Infanterietruppendivision',.15,2),
 ('ROM',3,'Divizie de Infanterie',.1,5),('ROM',3,'Divizie de Cavalerie',.1,1),('ROM',210,'Divizie de Infanterie',.1,5),('ROM',210,'Divizie de Cavalerie',.1,1),('ROM',214,'Divizie de Infanterie',.1,3),('ROM',206,'Divizie de Infanterie',.1,2),
 ('SER',4,'Pesadijska Divizija',.4,6),('SER',197,'Pesadijska Divizija',.4,3),('SER',200,'Pesadijska Divizija',.4,2),('MNT',6,'Pesadijska Divizija',.3,3)]
-def cu(ind,tag,name,xp,n): return f'{ind}create_unit = {{ division = "division_template = \\"{name}\\" start_experience_factor = {xp} start_equipment_factor = 1" owner = {tag} count = {n} }}\n'
+def cu(ind,tag,name,template,xp,n=1):
+    title=f'name = \\"{name}\\" ' if name else ''
+    return f'{ind}create_unit = {{ division = "{title}division_template = \\"{template}\\" start_experience_factor = {xp} start_equipment_factor = 1" owner = {tag} count = {n} }}\n'
 def block(items,ind='\t'):
     by=collections.OrderedDict()
-    for tag,st,name,xp,n in items: by.setdefault((tag,st),[]).append((name,xp,n))
+    for tag,st,*u in items: by.setdefault((tag,st),[]).append(u)
     return ''.join(f'{ind}{st} = {{\n'+''.join(cu(ind+'\t',tag,*u) for u in us)+f'{ind}}}\n' for (tag,st),us in by.items())
-w1=[(r['tag'],districts[int(r['state_id'])],r['template'],float(r['start_experience']),int(r['count'])) for r in rows if r['wave']=='1' and r['state_id']!='909']
+def item(r): return (r['tag'],r['state_id'],r['unit'],r['template'],float(r['start_experience']))
+rows=units()
+SCHLESWIG='1. Landwehr-Division' # arrives by event nd_1914.3
+w1=[item(r) for r in rows if r['wave']=='1' and r['division']!=SCHLESWIG]
+late=[item(r) for r in rows if r['division']==SCHLESWIG]
+# estimated fronts have no named divisions, equal regiments are grouped
+est=[(tag,st,'',template,xp,n*k) for tag,st,name,xp,n in EST for template,k in collections.Counter(SPLIT[name]).items()]
 w2=collections.OrderedDict()
 for r in sorted((r for r in rows if r['wave']=='2'),key=lambda r:r['arrival']):
     assert r['tag']=='SOV'
-    w2.setdefault((datetime.date.fromisoformat(r['arrival'])-START).days,[]).append(('SOV',districts[int(r['state_id'])],r['template'],float(r['start_experience']),int(r['count'])))
-for tag,_,name,_,_ in w1+EST+sum(w2.values(),[]):
-    assert tag in('SER','MNT') or name in TPL[tag],name
-t="""# Scale 1:1, one historical division = one division in game.
-# EAST: generated from order-of-battle/nd_1914_oob_by_state.csv (wave 1).
+    w2.setdefault((datetime.date.fromisoformat(r['arrival'])-START).days,[]).append(item(r))
+t="""# One infantry regiment or cavalry brigade = one unit in game.
+# EAST: generated by tools/oob.py from data/nd_1914_oob_divisions.csv (wave 1).
 # Units are created by state, so no province ids are needed.
 
 nd_1914_units = {
@@ -211,7 +193,7 @@ nd_1914_units_east = {
 
 # ESTIMATES by the author of the skeleton: Serbia, Montenegro, Romania and Austrian Balkan forces.
 nd_1914_units_other_fronts = {
-"""+block(EST)+"""}
+"""+block(est)+"""}
 
 # Dated events: Russian second wave, then the entry of the neutrals.
 nd_1914_schedule = {
@@ -226,15 +208,15 @@ nd_1914_schedule = {
 for i,(d,items) in enumerate(w2.items()):
     t+=f'# Reserve arriving {START+datetime.timedelta(d)}; a lost state is replaced by the Russian capital\nnd_1914_reinforcements_{i+1} = {{\n'
     by=collections.OrderedDict()
-    for tag,st,name,xp,n in items: by.setdefault(st,[]).append((name,xp,n))
+    for _,st,*u in items: by.setdefault(st,[]).append(u)
     for st,us in by.items():
         b=''.join(cu('\t\t\t','SOV',*u) for u in us)
         t+=f'\tif = {{\n\t\tlimit = {{ {st} = {{ is_owned_by = SOV is_controlled_by = SOV }} }}\n\t\t{st} = {{\n{b}\t\t}}\n\t}}\n\telse = {{\n\t\tcapital_scope = {{\n{b}\t\t}}\n\t}}\n'
     t+='}\n\n'
 w('common/scripted_effects/nd_1914_units.txt',t)
 tot=collections.Counter()
-for tag,_,name,_,n in w1+EST: tot[tag]+=n
-print('start',dict(tot),'wave2',sum(x[4] for v in w2.values() for x in v),{d:sum(x[4] for x in v) for d,v in w2.items()})
+for u in w1+est: tot[u[0]]+=u[5] if len(u)>5 else 1
+print('start',dict(tot),'wave2',{d:len(v) for d,v in w2.items()})
 
 def join(leader,enemy): return f"""		{leader} = {{ add_to_faction = ROOT }}
 		if = {{
@@ -269,11 +251,11 @@ country_event = {{
 		if = {{
 			limit = {{ 5 = {{ is_owned_by = GER is_controlled_by = GER }} }}
 			5 = {{
-{cu('                ','GER','Landwehr-Division',.1,1)}			}}
+{''.join(cu('                ',u[0],*u[2:]) for u in late)}			}}
 		}}
 		else = {{
 			capital_scope = {{
-{cu('                ','GER','Landwehr-Division',.1,1)}			}}
+{''.join(cu('                ',u[0],*u[2:]) for u in late)}			}}
 		}}
 	}}
 }}
@@ -299,7 +281,7 @@ for tag,(fi,fa) in F.items():
 	}}
 """ for e,n in(('infantry_equipment_0',fi),('artillery_equipment_1',fa)))
     w(f'history/units/ND_{tag}_1914.txt','# Templates and production. Divisions are placed in common/scripted_effects/nd_1914_units.txt\n\n'
-      +'\n'.join(tpl(n,sp) for n,sp in TPL[tag].items())+'\nunits = {\n}\n\ninstant_effect = {\n'+prod+'}\n')
+      +'\n'.join(tpl(n,sp) for n,sp in TEMPLATES[tag].items())+'\nunits = {\n}\n\ninstant_effect = {\n'+prod+'}\n')
 
 # ---- countries
 L={ # key: (ru name, tag, role, skill a d p l)
