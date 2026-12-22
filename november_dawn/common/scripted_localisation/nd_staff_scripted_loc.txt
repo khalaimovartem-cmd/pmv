@@ -11,7 +11,7 @@ defined_text = {
 	}
 	text = {
 		trigger = { has_idea = ND_staff_supreme_kuropatkin }
-		localization_key = GFX_nd_portrait_placeholder
+		localization_key = GFX_nd_staff_photo_kuropatkin
 	}
 	text = {
 		trigger = { has_idea = ND_staff_supreme_mikhail }
@@ -205,7 +205,7 @@ defined_text = {
 	}
 	text = {
 		trigger = { has_idea = ND_staff_general_averyanov }
-		localization_key = GFX_nd_portrait_placeholder
+		localization_key = GFX_nd_staff_photo_averyanov
 	}
 	text = {
 		trigger = { has_idea = ND_staff_general_mikhnevich }
@@ -267,11 +267,11 @@ defined_text = {
 	name = get_staff_post_5_photo
 	text = {
 		trigger = { has_idea = ND_staff_minister_sukhomlinov }
-		localization_key = GFX_nd_portrait_placeholder
+		localization_key = GFX_nd_staff_photo_sukhomlinov
 	}
 	text = {
 		trigger = { has_idea = ND_staff_minister_polivanov }
-		localization_key = GFX_nd_portrait_placeholder
+		localization_key = GFX_nd_staff_photo_polivanov
 	}
 	text = {
 		trigger = { has_idea = ND_staff_minister_shuvaev }
@@ -481,7 +481,7 @@ defined_text = {
 	}
 	text = {
 		trigger = { check_variable = { nd_staff_chosen = 5 } }
-		localization_key = GFX_nd_portrait_placeholder
+		localization_key = GFX_nd_staff_photo_sukhomlinov
 	}
 	text = {
 		trigger = { check_variable = { nd_staff_chosen = 6 } }
@@ -567,11 +567,11 @@ defined_text = {
 	}
 	text = {
 		trigger = { check_variable = { nd_staff_chosen = 4 } }
-		localization_key = GFX_nd_portrait_placeholder
+		localization_key = GFX_nd_staff_photo_averyanov
 	}
 	text = {
 		trigger = { check_variable = { nd_staff_chosen = 5 } }
-		localization_key = GFX_nd_portrait_placeholder
+		localization_key = GFX_nd_staff_photo_polivanov
 	}
 	text = {
 		trigger = { check_variable = { nd_staff_chosen = 6 } }
@@ -645,7 +645,7 @@ defined_text = {
 	name = get_staff_officer_3_photo
 	text = {
 		trigger = { check_variable = { nd_staff_chosen = 1 } }
-		localization_key = GFX_nd_portrait_placeholder
+		localization_key = GFX_nd_staff_photo_kuropatkin
 	}
 	text = {
 		trigger = { check_variable = { nd_staff_chosen = 2 } }
