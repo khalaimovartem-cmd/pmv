@@ -5,7 +5,8 @@ python tools/game_base.py "A:\\SteamLibrary\\steamapps\\common\\Hearts of Iron I
 import os, re, shutil, sys
 
 DST = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'game')
-FILES = ['interface/countrytechtreeview.gui', 'common/technology_tags/00_technology.txt'] + [
+FILES = ['interface/countrytechtreeview.gui', 'common/technology_tags/00_technology.txt',
+         'common/countries/colors.txt', 'common/countries/cosmetic.txt'] + [
     f'common/units/equipment/{name}.txt' for name in ('infantry', 'artillery', 'support', 'motorized', 'railway_gun', 'trains')]
 
 

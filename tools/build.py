@@ -1,4 +1,4 @@
-import os, math, shutil, textwrap
+import os, re, math, shutil, textwrap
 from PIL import Image, ImageDraw
 from build_map import build, CAPITALS
 from oob import SPLIT, TEMPLATES, units
@@ -395,6 +395,16 @@ set_stability = 0.6
 set_war_support = 0.4
 
 {tech.start(tag)}""")
+
+# ---- colours: the game reads only these two file names, so both are full copies with Russia in green
+GREEN='color = rgb { 58 110 62 }\n\tcolor_ui = rgb { 78 143 82 }'
+game=lambda n: open(f'{ROOT}/data/game/{n}',encoding='utf-8-sig').read()
+colours,n=re.subn(r'(?m)^SOV = \{[^{}]*\{[^{}]*\}[^{}]*\{[^{}]*\}\s*\}',lambda m:f'SOV = {{\n\t{GREEN}\n}}',game('colors.txt'))
+assert n==1
+w('common/countries/colors.txt',colours)
+w('common/countries/cosmetic.txt',game('cosmetic.txt').rstrip()+'\n\n'
+  +''.join(f'ND_RUS_{k} = {{\n\t{GREEN}\n}}\n' for k in ('EMPIRE','PROVISIONAL','REPUBLIC'))
+  +'ND_RUS_SOVIET = {\n\tcolor = rgb { 125 13 24 }\n\tcolor_ui = rgb { 163 17 31 }\n}\n')
 
 # ---- factions
 w('common/factions/templates/nd_faction_templates.txt',''.join(f'''faction_template_nd_{k} = {{
