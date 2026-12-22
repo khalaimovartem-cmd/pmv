@@ -1,4 +1,12 @@
 capital = 8
+
+recruit_character = ND_gustaf_v
+recruit_character = ND_bildt
+recruit_character = ND_tingsten
+recruit_character = ND_matern
+recruit_character = ND_platen
+recruit_character = ND_malm
+
 set_politics = { ruling_party = neutrality elections_allowed = no }
 set_popularities = { neutrality = 100 }
 set_stability = 0.6

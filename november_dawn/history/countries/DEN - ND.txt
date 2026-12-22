@@ -1,4 +1,10 @@
 capital = 9
+
+recruit_character = ND_christian_x
+recruit_character = ND_gortz
+recruit_character = ND_tuxen
+recruit_character = ND_wolff
+
 set_politics = { ruling_party = neutrality elections_allowed = no }
 set_popularities = { neutrality = 100 }
 set_stability = 0.6
