@@ -1,11 +1,11 @@
 strategic_region = {
     id = 84
     name = "ND_SECTOR_84"
-    provinces = { 8642 8663 8685 8693 8698 8721 8727 8737 8740 8755 8758 8759 8773 8787 8790 8791 8793 8794 8797 8805 8812 8838 8851 8852 8856 8865 8867 8875 8892 8945 }
+    provinces = { 17214 17250 17282 17392 17399 17419 17466 17482 17515 17537 17553 17567 17635 17642 17654 17674 17691 17692 17749 17757 17779 17794 17803 17807 17819 17820 17846 17856 17864 17882 17890 17893 17916 17917 17918 17922 17932 17935 17943 17944 17948 17969 17976 17999 18004 18006 18023 18043 18047 18048 18067 18074 18087 18088 18098 18125 18132 18138 18142 18150 18159 18164 18165 18180 18208 18213 18214 18227 18236 18250 18261 18268 18285 18301 18309 18310 18316 18341 18343 18347 18359 18367 18368 18378 18388 18401 18412 18419 18433 18450 18451 18463 18464 18466 18470 18475 18476 18479 18481 18500 18534 18535 18541 18548 18551 18557 18562 18566 18599 18600 18611 18632 18644 18645 18646 18672 }
     weather = {
         period = {
             between = { 0.0 30.0 }
-            temperature = { -3 11 }
+            temperature = { -4 10 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08
@@ -18,7 +18,7 @@ strategic_region = {
         }
         period = {
             between = { 0.1 27.1 }
-            temperature = { -1 13 }
+            temperature = { -3 11 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08
@@ -31,7 +31,7 @@ strategic_region = {
         }
         period = {
             between = { 0.2 30.2 }
-            temperature = { 2 16 }
+            temperature = { 1 15 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08
@@ -44,7 +44,7 @@ strategic_region = {
         }
         period = {
             between = { 0.3 29.3 }
-            temperature = { 8 22 }
+            temperature = { 7 21 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08
@@ -57,7 +57,7 @@ strategic_region = {
         }
         period = {
             between = { 0.4 30.4 }
-            temperature = { 13 27 }
+            temperature = { 12 26 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08
@@ -83,7 +83,7 @@ strategic_region = {
         }
         period = {
             between = { 0.6 30.6 }
-            temperature = { 18 32 }
+            temperature = { 17 31 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08
@@ -109,7 +109,7 @@ strategic_region = {
         }
         period = {
             between = { 0.8 29.8 }
-            temperature = { 13 27 }
+            temperature = { 12 26 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08
@@ -122,7 +122,7 @@ strategic_region = {
         }
         period = {
             between = { 0.9 30.9 }
-            temperature = { 8 22 }
+            temperature = { 7 21 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08
@@ -135,7 +135,7 @@ strategic_region = {
         }
         period = {
             between = { 0.10 29.10 }
-            temperature = { 2 16 }
+            temperature = { 1 15 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08
@@ -148,7 +148,7 @@ strategic_region = {
         }
         period = {
             between = { 0.11 30.11 }
-            temperature = { -1 13 }
+            temperature = { -3 11 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08

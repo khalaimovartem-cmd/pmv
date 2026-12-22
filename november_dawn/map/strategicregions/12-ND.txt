@@ -1,12 +1,12 @@
 strategic_region = {
     id = 12
     name = "ND_SECTOR_12"
-    provinces = { 551 596 713 721 761 766 772 774 816 825 834 867 908 917 931 933 936 954 960 966 992 999 1013 1019 1021 1057 1095 1124 1125 1155 1225 1235 1241 1252 1300 1341 1379 1383 1430 }
+    provinces = { 771 860 994 1057 1066 1085 1108 1129 1133 1147 1148 1149 1155 1256 1363 1368 1374 1375 1392 1436 1469 1510 1540 1586 1661 1670 1693 1721 1722 1751 1803 1815 1841 1861 1865 1898 1931 1969 1990 2010 2011 2028 2036 2048 2083 2097 2114 2191 2228 2287 2328 2329 2369 2378 2402 2425 2446 2447 2556 2609 2701 2935 2953 3014 3054 3152 3234 3452 3459 3523 3624 3689 3864 3992 4072 4103 4305 4528 4639 }
     naval_terrain = water_shallow_sea
     weather = {
         period = {
             between = { 0.0 30.0 }
-            temperature = { -18 -4 }
+            temperature = { -17 -3 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08
@@ -19,7 +19,7 @@ strategic_region = {
         }
         period = {
             between = { 0.1 27.1 }
-            temperature = { -16 -2 }
+            temperature = { -15 -1 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08
@@ -149,7 +149,7 @@ strategic_region = {
         }
         period = {
             between = { 0.11 30.11 }
-            temperature = { -16 -2 }
+            temperature = { -15 -1 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08

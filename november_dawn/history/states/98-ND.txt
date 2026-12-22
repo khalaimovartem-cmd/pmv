@@ -1,14 +1,14 @@
 state = {
     id = 98
     name = "ND_DISTRICT_98"
-    manpower = 550000
+    manpower = 476800
     state_category = city
-    provinces = { 4025 4106 4148 4149 4176 4234 4237 4238 4240 4258 4358 4364 4382 4392 4398 4422 4453 4513 4515 4553 4554 4565 4631 4699 4719 }
+    provinces = { 9359 9433 9434 9575 9610 9677 9686 9687 9691 9737 9787 9816 9825 9844 9845 9970 9980 10004 10005 10006 10033 10118 10127 10203 10204 10228 10294 10313 10318 10331 10377 10398 10425 10513 10522 10523 10612 10641 10642 10722 10835 10937 11153 }
     history = {
         owner = SOV
         add_core_of = SOV
 		add_core_of = UKR
-        victory_points = { 4358 10 }
+        victory_points = { 10005 10 }
         buildings = {
             infrastructure = 3
             arms_factory = 1

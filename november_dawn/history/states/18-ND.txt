@@ -1,18 +1,32 @@
 state = {
     id = 18
     name = "ND_DISTRICT_18"
-    manpower = 1874400
+    manpower = 1892000
     state_category = metropolis
-    provinces = { 92 138 153 167 170 231 246 247 250 276 298 316 346 351 377 383 387 389 400 421 438 441 446 447 468 471 506 515 516 522 527 }
+    provinces = { 93 99 164 179 180 194 220 240 290 306 312 314 325 332 336 377 392 426 444 446 447 457 464 480 482 495 496 497 538 550 552 553 555 559 560 565 567 569 573 578 579 584 587 593 594 595 599 621 622 623 624 628 637 640 647 648 653 663 664 665 668 669 673 674 679 683 709 721 731 739 740 741 744 745 748 751 762 773 779 780 792 796 802 803 820 866 868 869 878 879 888 889 941 966 971 }
     history = {
         owner = SOV
         add_core_of = SOV
-        victory_points = { 346 50 }
+        victory_points = { 559 50 }
+        victory_points = { 555 5 }
+        victory_points = { 495 5 }
+        victory_points = { 482 5 }
+        victory_points = { 594 5 }
+        victory_points = { 578 5 }
+        victory_points = { 538 8 }
+        victory_points = { 550 1 }
+        victory_points = { 553 1 }
+        victory_points = { 647 3 }
+        victory_points = { 740 1 }
         buildings = {
             infrastructure = 5
             arms_factory = 3
             industrial_complex = 3
-            346 = { naval_base = 8 }
+            555 = { naval_base = 8 }
+            538 = { bunker = 2 coastal_bunker = 8 }
+            550 = { bunker = 1 coastal_bunker = 6 }
+            553 = { bunker = 1 }
+            495 = { coastal_bunker = 1 }
         }
     }
 }

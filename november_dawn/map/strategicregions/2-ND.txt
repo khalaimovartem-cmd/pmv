@@ -1,7 +1,7 @@
 strategic_region = {
     id = 2
     name = "ND_SECTOR_2"
-    provinces = { 4 76 87 133 140 227 236 248 332 395 }
+    provinces = { 4 7 89 137 148 224 231 258 279 299 372 413 492 516 654 }
     weather = {
         period = {
             between = { 0.0 30.0 }

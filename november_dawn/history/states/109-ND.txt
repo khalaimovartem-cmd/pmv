@@ -1,18 +1,25 @@
 state = {
     id = 109
     name = "ND_DISTRICT_109"
-    manpower = 547200
+    manpower = 543200
     state_category = city
-    provinces = { 8136 8255 8258 }
+    provinces = { 17698 17788 17841 17862 17930 17931 17933 }
     history = {
         owner = SOV
         add_core_of = SOV
-        victory_points = { 8258 15 }
+        victory_points = { 17862 15 }
+        victory_points = { 17841 3 }
+        victory_points = { 17698 1 }
+        victory_points = { 17933 1 }
+        victory_points = { 17931 1 }
         buildings = {
             infrastructure = 3
             arms_factory = 1
             industrial_complex = 1
-            8258 = { naval_base = 2 bunker = 2 }
+            17862 = { naval_base = 2 bunker = 2 coastal_bunker = 6 }
+            17841 = { bunker = 1 }
+            17698 = { bunker = 1 coastal_bunker = 5 }
+            17933 = { coastal_bunker = 3 }
         }
     }
 }

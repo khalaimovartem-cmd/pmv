@@ -1,17 +1,18 @@
 state = {
     id = 209
     name = "ND_DISTRICT_209"
-    manpower = 550000
+    manpower = 453400
     state_category = city
-    provinces = { 7558 7609 7718 7731 7751 7775 7817 7842 7843 7844 7883 7898 7924 7931 7988 7996 7997 8015 8038 8044 8050 8072 8093 8094 8172 }
+    provinces = { 16789 16840 16917 16918 16986 17031 17066 17080 17147 17177 17231 17238 17287 17307 17321 17326 17350 17389 17425 17432 17433 17463 17480 17512 17533 17539 17574 17581 17588 17611 17632 17641 17670 17681 }
     history = {
         owner = ROM
         add_core_of = ROM
-        victory_points = { 7843 10 }
+        victory_points = { 17238 10 }
         buildings = {
             infrastructure = 3
             arms_factory = 1
             industrial_complex = 1
+            17238 = { bunker = 3 }
         }
     }
 }
