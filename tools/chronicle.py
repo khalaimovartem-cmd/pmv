@@ -292,6 +292,8 @@ def illustrate(mod):
         def add(match):
             left.discard(match[2])
             return f'{match[1]}\tpicture = GFX_nd_report_{EXISTING[match[2]]}\n' if match[2] in EXISTING else match[0]
+        # The focus trees name some pictures themselves once the sprites exist. This table decides.
+        text = re.sub(r'\tpicture = GFX_nd_report_\w+\n', '', text)
         text = re.sub(r'(\tdesc = (nd_\w+\.\d+)\.d\n)', add, text)
         with open(path, 'w', encoding='utf-8', newline='\n') as f:
             f.write(text)
