@@ -3,7 +3,7 @@ characters = {
 	ND_adv_goremykin = {
 		name = ND_adv_goremykin
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_goremykin }
 		}
 		advisor = {
 			slot = political_advisor
@@ -138,7 +138,7 @@ characters = {
 	ND_adv_bethmann = {
 		name = ND_adv_bethmann
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_bethmann }
 		}
 		advisor = {
 			slot = political_advisor
@@ -153,7 +153,7 @@ characters = {
 	ND_adv_jagow = {
 		name = ND_adv_jagow
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_jagow }
 		}
 		advisor = {
 			slot = political_advisor
@@ -168,7 +168,7 @@ characters = {
 	ND_adv_delbrueck = {
 		name = ND_adv_delbrueck
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_delbrueck }
 		}
 		advisor = {
 			slot = political_advisor
@@ -183,7 +183,7 @@ characters = {
 	ND_adv_rathenau = {
 		name = ND_adv_rathenau
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_rathenau }
 		}
 		advisor = {
 			slot = political_advisor
@@ -198,7 +198,7 @@ characters = {
 	ND_adv_helfferich = {
 		name = ND_adv_helfferich
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_helfferich }
 		}
 		advisor = {
 			slot = political_advisor
@@ -213,7 +213,7 @@ characters = {
 	ND_adv_krupp = {
 		name = ND_adv_krupp
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_krupp }
 		}
 		advisor = {
 			slot = political_advisor
@@ -228,7 +228,7 @@ characters = {
 	ND_adv_tirpitz = {
 		name = ND_adv_tirpitz
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_tirpitz }
 		}
 		advisor = {
 			slot = political_advisor
@@ -243,7 +243,7 @@ characters = {
 	ND_adv_erzberger = {
 		name = ND_adv_erzberger
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_erzberger }
 		}
 		advisor = {
 			slot = political_advisor
@@ -258,7 +258,7 @@ characters = {
 	ND_adv_berchtold = {
 		name = ND_adv_berchtold
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_berchtold }
 		}
 		advisor = {
 			slot = political_advisor
@@ -303,7 +303,7 @@ characters = {
 	ND_adv_burian = {
 		name = ND_adv_burian
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_burian }
 		}
 		advisor = {
 			slot = political_advisor
@@ -347,7 +347,7 @@ characters = {
 	ND_adv_said_halim = {
 		name = ND_adv_said_halim
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_said_halim }
 		}
 		advisor = {
 			slot = political_advisor
@@ -362,7 +362,7 @@ characters = {
 	ND_adv_talaat = {
 		name = ND_adv_talaat
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_talaat }
 		}
 		advisor = {
 			slot = political_advisor
@@ -391,7 +391,7 @@ characters = {
 	ND_adv_halil = {
 		name = ND_adv_halil
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_halil }
 		}
 		advisor = {
 			slot = political_advisor
@@ -405,7 +405,7 @@ characters = {
 	ND_adv_hayri = {
 		name = ND_adv_hayri
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_hayri }
 		}
 		advisor = {
 			slot = political_advisor
@@ -435,7 +435,7 @@ characters = {
 	ND_adv_pasic = {
 		name = ND_adv_pasic
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_pasic }
 		}
 		advisor = {
 			slot = political_advisor
@@ -603,7 +603,7 @@ characters = {
 	ND_adv_malinov = {
 		name = ND_adv_malinov
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_malinov }
 		}
 		advisor = {
 			slot = political_advisor
@@ -631,7 +631,7 @@ characters = {
 	ND_adv_salandra = {
 		name = ND_adv_salandra
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_salandra }
 		}
 		advisor = {
 			slot = political_advisor
@@ -645,7 +645,7 @@ characters = {
 	ND_adv_sonnino = {
 		name = ND_adv_sonnino
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_sonnino }
 		}
 		advisor = {
 			slot = political_advisor
@@ -659,7 +659,7 @@ characters = {
 	ND_adv_giolitti = {
 		name = ND_adv_giolitti
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_giolitti }
 		}
 		advisor = {
 			slot = political_advisor
@@ -813,7 +813,7 @@ characters = {
 	ND_adv_knudsen = {
 		name = ND_adv_knudsen
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_knudsen }
 		}
 		advisor = {
 			slot = political_advisor
@@ -827,7 +827,7 @@ characters = {
 	ND_adv_ihlen = {
 		name = ND_adv_ihlen
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_ihlen }
 		}
 		advisor = {
 			slot = political_advisor
