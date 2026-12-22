@@ -24,7 +24,22 @@ add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 150 produce
 
 recruit_character = ND_mehmed_v
 recruit_character = ND_enver
+recruit_character = ND_djemal
+recruit_character = ND_ahmed_izzet
+recruit_character = ND_goltz_pasha
 recruit_character = ND_liman
+recruit_character = ND_kemal
+recruit_character = ND_esat
+recruit_character = ND_vehip
+recruit_character = ND_cevat
+recruit_character = ND_yakup_sevki
+recruit_character = ND_hilmi
+recruit_character = ND_fevzi
+recruit_character = ND_hasan_izzet
+recruit_character = ND_hafiz_hakki
+recruit_character = ND_abdulkerim
+recruit_character = ND_mahmud_kamil
+recruit_character = ND_halil
 
 set_popularities = {
 	democratic = 15

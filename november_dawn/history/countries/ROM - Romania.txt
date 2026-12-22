@@ -25,6 +25,21 @@ add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 120 produce
 recruit_character = ND_carol_i
 recruit_character = ND_averescu
 recruit_character = ND_prezan
+recruit_character = ND_culcer
+recruit_character = ND_aslan
+recruit_character = ND_crainiceanu
+recruit_character = ND_christescu
+recruit_character = ND_grigorescu
+recruit_character = ND_dragalina
+recruit_character = ND_vaitoianu
+recruit_character = ND_mosoiu
+recruit_character = ND_popovici
+recruit_character = ND_cotescu
+recruit_character = ND_tanasescu
+recruit_character = ND_valeanu
+recruit_character = ND_petala
+recruit_character = ND_patrascu
+recruit_character = ND_cihoski
 
 set_popularities = {
 	democratic = 40

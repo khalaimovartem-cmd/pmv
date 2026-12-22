@@ -2,7 +2,7 @@ import os, math, shutil, textwrap
 from PIL import Image, ImageDraw
 from build_map import build, CAPITALS
 from oob import SPLIT, TEMPLATES, units
-import neutrals
+import neutrals, generals
 TEMPLATES.update(neutrals.TEMPLATES)
 # output goes to build/, the working copy in november_dawn/ is not touched; run gen.py first
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -288,22 +288,16 @@ for tag,(fi,fa) in F.items():
       +'\n'.join(tpl(n,sp) for n,sp in TEMPLATES[tag].items())+'\nunits = {\n}\n\ninstant_effect = {\n'+prod+'}\n')
 
 # ---- countries
-L={ # key: (ru name, tag, role, skill a d p l)
-'SOV':[('ND_nicholas_ii','Николай II','lead'),('ND_grand_duke_nicholas','Великий князь Николай Николаевич','fm',3,(2,3,2,3)),('ND_ivanov','Николай Иванов','fm',3,(2,3,2,3)),('ND_brusilov','Алексей Брусилов','gen',5,(5,3,5,3)),('ND_rennenkampf','Павел фон Ренненкампф','gen',2,(3,1,2,1)),('ND_samsonov','Александр Самсонов','gen',2,(2,2,1,1))],
-'GER':[('ND_wilhelm_ii','Вильгельм II','lead'),('ND_moltke','Гельмут фон Мольтке Младший','fm',3,(3,2,3,2)),('ND_hindenburg','Пауль фон Гинденбург','fm',4,(3,4,4,3)),('ND_ludendorff','Эрих Людендорф','gen',5,(5,3,5,4)),('ND_prittwitz','Максимилиан фон Притвиц','gen',2,(1,3,1,2)),('ND_mackensen','Август фон Макензен','gen',4,(4,3,4,3))],
-'AUS':[('ND_franz_joseph','Франц Иосиф I','lead'),('ND_conrad','Франц Конрад фон Гётцендорф','fm',3,(4,1,4,1)),('ND_potiorek','Оскар Потиорек','gen',2,(2,1,2,1)),('ND_dankl','Виктор Данкль','gen',3,(3,2,3,2)),('ND_auffenberg','Мориц фон Ауффенберг','gen',3,(3,2,3,2))],
-'TUR':[('ND_mehmed_v','Мехмед V','lead'),('ND_enver','Энвер-паша','fm',2,(3,1,2,1)),('ND_liman','Отто Лиман фон Сандерс','gen',4,(2,5,3,3))],
-'ROM':[('ND_carol_i','Кароль I','lead'),('ND_averescu','Александру Авереску','gen',4,(3,4,3,3)),('ND_prezan','Константин Презан','gen',3,(2,4,3,2))]}|neutrals.LEADERS
 t='# Leaders and generals of the 1914 scenario. Portraits are placeholders.\ncharacters = {\n'
-for tag,cs in L.items():
-    for c in cs:
-        k=c[0]; t+=f'\t{k} = {{\n\t\tname = {k}\n\t\tportraits = {{\n'
-        if c[2]=='lead':
-            t+='\t\t\tcivilian = { large = GFX_nd_portrait_placeholder }\n\t\t}\n\t\tcountry_leader = {\n\t\t\tideology = despotism\n\t\t\ttraits = { }\n\t\t\texpire = "1965.1.1.1"\n\t\t\tid = -1\n\t\t}\n'
-        else:
-            a,d,p,l=c[4]; r='field_marshal' if c[2]=='fm' else 'corps_commander'
-            t+=f'\t\t\tarmy = {{ large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }}\n\t\t}}\n\t\t{r} = {{\n\t\t\ttraits = {{ }}\n\t\t\tskill = {c[3]}\n\t\t\tattack_skill = {a}\n\t\t\tdefense_skill = {d}\n\t\t\tplanning_skill = {p}\n\t\t\tlogistics_skill = {l}\n\t\t\tlegacy_id = -1\n\t\t}}\n'
-        t+='\t}\n'
+for c in generals.PEOPLE:
+    k=c['key']
+    if k in generals.SHARED: continue
+    t+=f'\t{k} = {{\n\t\tname = {k}\n\t\tportraits = {{\n'
+    if c['role']=='lead':
+        t+='\t\t\tcivilian = { large = GFX_nd_portrait_placeholder }\n\t\t}\n\t\tcountry_leader = {\n\t\t\tideology = despotism\n\t\t\ttraits = { }\n\t\t\texpire = "1965.1.1.1"\n\t\t\tid = -1\n\t\t}\n'
+    else:
+        t+='\t\t\t'+generals.ARMY_PORTRAIT+'\t\t}\n'+textwrap.indent(generals.military_role(c),'\t\t')
+    t+='\t}\n'
 w('common/characters/nd_1914_characters.txt',t+'}\n')
 
 C={ # file, capital, cosmetic, slots, stab, ws, pops(d,f,c,n), ideas, rifles, guns, election, name, def, adj
@@ -313,9 +307,9 @@ C={ # file, capital, cosmetic, slots, stab, ws, pops(d,f,c,n), ideas, rifles, gu
 'TUR':('TUR - Turkey',16,'ND_OTTOMAN_EMPIRE',2,.4,.5,(15,0,0,85),'limited_conscription partial_economic_mobilisation',6000,150,'1914.4.1','Османская империя','Османская империя','Османский'),
 'ROM':('ROM - Romania',3,'ND_ROM_KINGDOM',2,.6,.4,(40,0,2,58),'limited_conscription',5000,120,'1914.6.1','Королевство Румыния','Румыния','Румынский')}|neutrals.COUNTRIES
 for tag,(f,cap,cos,sl,st,ws,(d,fa,co,ne),ideas,ri,gu,el,*_) in C.items():
-    leaders = [c[0] for c in L[tag]]
+    recruits = generals.recruits(tag)
     if tag == 'SOV':
-        leaders.extend(['ND_lvov','ND_kerensky','ND_kornilov','ND_lenin'])
+        recruits += ''.join(f'recruit_character = ND_{k}\n' for k in ('lvov','kerensky','lenin'))
     assert cap == CAPITALS[tag]
     assert d+fa+co+ne==100
     w(f'history/countries/{f}.txt',f'''
@@ -343,7 +337,7 @@ add_ideas = {{ {ideas} }}
 add_equipment_to_stockpile = {{ type = infantry_equipment_0 amount = {ri} producer = {tag} }}
 add_equipment_to_stockpile = {{ type = artillery_equipment_1 amount = {gu} producer = {tag} }}
 
-'''+''.join(f'recruit_character = {leader}\n' for leader in leaders)+f'''
+'''+recruits+f'''
 set_popularities = {{
 	democratic = {d}
 	fascism = {fa}
@@ -364,6 +358,8 @@ for tag, capital in CAPITALS.items():
     if tag not in C:
         w(f'history/countries/{tag} - ND.txt',f"""
 capital = {capital}
+
+{generals.recruits(tag)}
 set_politics = {{ ruling_party = neutrality elections_allowed = no }}
 set_popularities = {{ neutrality = 100 }}
 set_stability = 0.6
@@ -425,8 +421,8 @@ for tag,v in C.items():
     cos=v[2]; n,df,ad=v[-3:]
     for k in (cos,): D[k]=n; D[k+'_DEF']=df; D[k+'_ADJ']=ad
     k=tag+'_neutrality'; R[k]=n; R[k+'_DEF']=df; R[k+'_ADJ']=ad
-for cs in L.values():
-    for c in cs: D[c[0]]=c[1]
+for c in generals.PEOPLE:
+    if c['key'] not in generals.SHARED: D[c['key']]=c['name']
 loc('localisation/russian/nd_1914_l_russian.yml',D)
 loc('localisation/russian/replace/nd_replace_l_russian.yml',R)
 

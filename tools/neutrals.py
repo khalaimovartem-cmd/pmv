@@ -43,16 +43,6 @@ SCHEDULE = {  # event -> (tag, date, comment)
     5: ('BUL', datetime.date(1915, 10, 14), 'Bulgaria chooses'),
 }
 
-LEADERS = {
-    'ITA': [('ND_vittorio_emanuele_iii', 'Виктор Эммануил III', 'lead'),
-            ('ND_cadorna', 'Луиджи Кадорна', 'fm', 2, (3, 2, 1, 2)),
-            ('ND_aosta', 'Эммануил Филиберт, герцог Аостский', 'gen', 3, (3, 3, 3, 2)),
-            ('ND_frugoni', 'Пьетро Фругони', 'gen', 2, (2, 2, 1, 2))],
-    'BUL': [('ND_ferdinand_i', 'Фердинанд I', 'lead'),
-            ('ND_zhekov', 'Никола Жеков', 'fm', 3, (3, 3, 3, 2)),
-            ('ND_boyadzhiev', 'Климент Бояджиев', 'gen', 3, (3, 3, 2, 2)),
-            ('ND_todorov', 'Георги Тодоров', 'gen', 4, (4, 3, 3, 3))],
-}
 COUNTRIES = {  # same columns as C in build.py
     'ITA': ('ITA - Italy', 13, 'ND_ITA_KINGDOM', 2, .5, .4, (45, 0, 15, 40), 'limited_conscription',
             5000, 120, '1913.10.26', 'Королевство Италия', 'Италия', 'Итальянский'),

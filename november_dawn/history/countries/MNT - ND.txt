@@ -1,4 +1,15 @@
 capital = 6
+
+recruit_character = ND_nikola_i
+recruit_character = ND_vukotic
+recruit_character = ND_martinovic
+recruit_character = ND_petrovic_djuro
+recruit_character = ND_vesovic
+recruit_character = ND_gojnic
+recruit_character = ND_vucinic
+recruit_character = ND_bozovic
+recruit_character = ND_becir
+
 set_politics = { ruling_party = neutrality elections_allowed = no }
 set_popularities = { neutrality = 100 }
 set_stability = 0.6

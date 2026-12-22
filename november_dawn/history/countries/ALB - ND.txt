@@ -1,4 +1,10 @@
 capital = 14
+
+recruit_character = ND_wilhelm_wied
+recruit_character = ND_essad
+recruit_character = ND_prenk_bib_doda
+recruit_character = ND_boletini
+
 set_politics = { ruling_party = neutrality elections_allowed = no }
 set_popularities = { neutrality = 100 }
 set_stability = 0.6

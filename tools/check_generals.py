@@ -1,0 +1,68 @@
+"""Checks data/nd_1914_generals.csv and that the mod contains exactly these people."""
+import collections
+import os
+import re
+import sys
+
+import generals
+from build_map import CAPITALS
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MOD = sys.argv[1] if len(sys.argv) > 1 else ROOT + '/november_dawn'
+# Vanilla trait ids, https://hoi4commands.com/trait
+TRAITS = set('''brave brilliant_strategist career_officer cavalry_leader cavalry_officer engineer_officer
+fortress_buster harsh_leader hill_fighter inflexible_strategist infantry_leader infantry_officer
+irregulars_officer old_guard organizer politically_connected ranger swamp_fox trait_cautious
+trait_engineer trait_mountaineer trait_reckless trickster war_hero winter_specialist'''.split())
+OPPOSITE = [{'trait_cautious', 'trait_reckless'}, {'brilliant_strategist', 'inflexible_strategist'}]
+
+errors = []
+keys = collections.Counter(person['key'] for person in generals.PEOPLE)
+errors += [f'{key} twice' for key, count in keys.items() if count > 1]
+errors += [f'unknown country {person["tag"]}' for person in generals.PEOPLE if person['tag'] not in CAPITALS]
+for tag in CAPITALS:
+    roles = collections.Counter(person['role'] for person in generals.of(tag))
+    if roles['lead'] != 1 or not roles['gen']:
+        errors.append(f'{tag} {dict(roles)}')
+for person in generals.PEOPLE:
+    key, traits = person['key'], person['traits'].split()
+    if person['role'] == 'lead':
+        continue
+    if person['role'] not in generals.ROLES:
+        errors.append(f'{key} role')
+        continue
+    skill, values = int(person['skill']), [int(person[name]) for name in generals.SKILLS]
+    # A commander of level n has about 3n + 1 points, as in the base game.
+    if not 1 <= skill <= 5 or min(values) < 1 or abs(sum(values) - 3 * skill - 1) > 1:
+        errors.append(f'{key} skill {skill} {values}')
+    if set(traits) - TRAITS or len(traits) != len(set(traits)) or any(pair <= set(traits) for pair in OPPOSITE):
+        errors.append(f'{key} traits {traits}')
+
+
+def read(path):
+    with open(f'{MOD}/{path}', encoding='utf-8-sig') as file:
+        return file.read()
+
+
+characters = read('common/characters/nd_1914_characters.txt') + read('common/characters/nd_rus_characters.txt')
+blocks = dict(re.findall(r'^\t(ND_\w+) = \{\n(.*?)^\t\}', characters, re.M | re.S))
+names = dict(re.findall(r'^ (ND_\w+): "([^"]*)"', read('localisation/russian/nd_1914_l_russian.yml')
+                        + read('localisation/russian/nd_rus_focus_l_russian.yml'), re.M))
+histories = {name[:3]: read('history/countries/' + name) for name in os.listdir(MOD + '/history/countries')}
+for person in generals.PEOPLE:
+    key, block = person['key'], blocks.get(person['key'], '')
+    if names.get(key) != person['name']:
+        errors.append(f'{key} name')
+    if histories[person['tag']].split().count(key) != 1:
+        errors.append(f'{key} not recruited once')
+    if person['role'] == 'lead':
+        good = 'country_leader = {' in block
+    else:
+        role = generals.military_role(person)
+        good = re.sub(r'\s+', ' ', role) in re.sub(r'\s+', ' ', block) and 'army = {' in block
+    if not good:
+        errors.append(f'{key} character')
+
+print(', '.join(f'{tag} {sum(p["role"] != "lead" for p in generals.of(tag))}' for tag in CAPITALS))
+print(sum(p['role'] != 'lead' for p in generals.PEOPLE), 'commanders; errors:', errors)
+sys.exit(bool(errors))
