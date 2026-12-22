@@ -318,7 +318,7 @@ ev+=neutrals.events(opt,join,lead)
 w('events/nd_1914_events.txt',ev)
 
 # ---- OOB: templates and production only
-F={'SOV':(8,3),'GER':(20,8),'AUS':(5,2),'TUR':(2,1),'ROM':(2,1)}|neutrals.PRODUCTION
+F={'SOV':(8,3),'GER':(17,13),'AUS':(5,2),'TUR':(2,1),'ROM':(2,1)}|neutrals.PRODUCTION
 for tag,(fi,fa) in F.items():
     prod=''.join(f"""	add_equipment_production = {{
 		equipment = {{ type = {e} creator = "{tag}" }}
@@ -348,7 +348,7 @@ w('common/characters/nd_1914_characters.txt',t+'}\n')
 
 C={ # file, capital, cosmetic, slots, stab, ws, pops(d,f,c,n), ideas, rifles, guns, election, name, def, adj
 'SOV':('SOV - ND Russia',18,'ND_RUS_EMPIRE',3,.5,.7,(20,0,10,70),'extensive_conscription war_economy',25000,600,'1912.11.28','Российская империя','Российская империя','Российский'),
-'GER':('GER - Germany',1,'ND_GER_EMPIRE',4,.8,.9,(30,0,15,55),'extensive_conscription war_economy',25000,900,'1912.1.12','Германская империя','Германская империя','Германский'),
+'GER':('GER - Germany',1,'ND_GER_EMPIRE',4,.8,.9,(30,0,15,55),'extensive_conscription war_economy',30000,1800,'1912.1.12','Германская империя','Германская империя','Германский'),
 'AUS':('AUS - Austria',2,'ND_AUS_HUNGARY',3,.45,.7,(20,0,10,70),'extensive_conscription war_economy',12000,350,'1911.6.13','Австро-Венгрия','Австро-Венгрия','Австро-венгерский'),
 'TUR':('TUR - Turkey',16,'ND_OTTOMAN_EMPIRE',2,.4,.5,(15,0,0,85),'limited_conscription partial_economic_mobilisation',6000,150,'1914.4.1','Османская империя','Османская империя','Османский'),
 'ROM':('ROM - Romania',3,'ND_ROM_KINGDOM',2,.6,.4,(40,0,2,58),'limited_conscription',5000,120,'1914.6.1','Королевство Румыния','Румыния','Румынский')}|neutrals.COUNTRIES

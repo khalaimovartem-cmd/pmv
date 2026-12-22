@@ -64,7 +64,7 @@ SECTORS_CENTRAL = {
 
 # ---------------------------------------------------------------- formations
 SPLIT = SPLIT_1914 | {'Strelkovaya Diviziya': ['Strelkovyi Polk 1916'] * 4, 'Latyshskaya Brigada': ['Strelkovyi Polk 1916'] * 2,
-                      'Infanterie-Division zu 3 Regimentern': ['Infanterie-Regiment', 'Infanterie-Regiment mit Artillerie', 'Infanterie-Regiment'],
+                      'Infanterie-Division zu 3 Regimentern': ['Infanterie-Regiment'] * 3,
                       'Landwehr-Division zu 3 Regimentern': ['Landwehr-Regiment'] * 3, 'Legion': ['Landwehr-Honved-Regiment']}
 NEW_TEMPLATES = {'SOV': {'Strelkovyi Polk 1916': ([3], [], 0, ['artillery', 'engineer'])}}
 # code pattern -> (name, kind)
@@ -76,7 +76,7 @@ FORMATIONS = {
             (r'(\d)з', '{}-я Заамурская пограничная дивизия', 'Strelkovaya Diviziya'), (r'(\d)лат', '{}-я Латышская стрелковая бригада', 'Latyshskaya Brigada'),
             (r'(\d+)к', '{}-я кавалерийская дивизия', 'Kavaleriyskaya Diviziya'), (r'(\d)кк', '{}-я Кубанская и Терская казачья дивизия', 'Kavaleriyskaya Diviziya'),
             (r'(\d)дк', '{}-я Донская казачья дивизия', 'Kavaleriyskaya Diviziya'), (r'дик', 'Кавказская туземная конная дивизия', 'Kavaleriyskaya Diviziya')],
-    'GER': [(r'(\d+)', '{}. Infanterie-Division', None), (r'(\d+)G', '{}. Garde-Infanterie-Division', None),
+    'GER': [(r'(\d+)', '{}. Infanterie-Division', None), (r'(\d)B', '{}. Bayerische Infanterie-Division', 'Infanterie-Division'), (r'(\d+)G', '{}. Garde-Infanterie-Division', None),
             (r'(\d+)R', '{}. Reserve-Division', 'Reserve-Division'), (r'(\d+)L', '{}. Landwehr-Division', 'Landwehr-Division zu 3 Regimentern'),
             (r'(\d)K', '{}. Kavallerie-Division', 'Kavallerie-Division')],
     'AUS': [(r'(\d+)', '{}. Infanterietruppendivision', 'Infanterietruppendivision'), (r'(\d+)H', '{}. Honvéd-Infanteriedivision', 'Landwehr-Honved-Division'),
@@ -99,7 +99,7 @@ EQUIPMENT = {'SOV': .85, 'AUS': .95, 'SER': .35, 'MNT': .5}  # share of the weap
 # stability, war support, laws, rifles, guns, trains, factories on rifles and guns
 C = {
     'SOV': (.40, .55, 'extensive_conscription war_economy', 6000, 300, 450, (14, 8)),
-    'GER': (.70, .75, 'extensive_conscription war_economy', 40000, 1500, 750, (26, 16)),
+    'GER': (.70, .75, 'extensive_conscription war_economy', 45000, 2500, 750, (26, 16)),
     'AUS': (.42, .55, 'extensive_conscription war_economy', 15000, 500, 420, (10, 7)),
     'ITA': (.50, .55, 'extensive_conscription war_economy', 8000, 200, 150, (4, 3)),
     'TUR': (.40, .55, 'extensive_conscription war_economy', 5000, 100, 60, (2, 1)),

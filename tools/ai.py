@@ -304,16 +304,18 @@ def templates():
         for tag in tags:
             n = f'nd_{tag}'
             gas = ' nd_gas_company = 1' if tag == 'GER' else ''
+            # German regiments have their own guns, as in TEMPLATES of tools/oob.py.
+            line = f'infantry = {size}' + (' artillery_brigade = 1' if tag == 'GER' else '')
             out += (f'nd_infantry_{tag} = {{\n\tavailable_for = {{ {tag} }}\n\trole = infantry\n\tupgrade_prio = {{ base = 5 }}\n\n'
-                    + target(f'{n}_infantry_1914', when(2), f'infantry = {size}', 'artillery = 1 engineer = 1',
+                    + target(f'{n}_infantry_1914', when(2), line, 'artillery = 1 engineer = 1',
                              upgrade=rich, following=f'{n}_infantry_1915')
                     + target(f'{n}_infantry_1915', when(3, 'date > 1915.6.1', 'has_equipment = { support_equipment > 1000 }'),
-                             f'infantry = {size}', 'artillery = 1 engineer = 1', mg, rich, f'{n}_infantry_1916')
+                             line, 'artillery = 1 engineer = 1', mg, rich, f'{n}_infantry_1916')
                     + target(f'{n}_infantry_1916', when(4, 'has_tech = nd_trench_mortars_1916', 'has_equipment = { support_equipment > 1500 }'),
-                             f'infantry = {size}', 'artillery = 1 engineer = 1 nd_mortar_company = 1', mg, rich, f'{n}_infantry_1917')
+                             line, 'artillery = 1 engineer = 1 nd_mortar_company = 1', mg, rich, f'{n}_infantry_1917')
                     + target(f'{n}_infantry_1917', when(5, 'has_tech = nd_assault_troops_1916', 'has_equipment = { nd_assault_equipment > 500 }',
                                                         *(['has_equipment = { nd_gas_equipment > 500 }'] if gas else [])),
-                             f'infantry = {size}', f'artillery = 1 engineer = 1 nd_mortar_company = 1 nd_assault_company = 1{gas}', mg,
+                             line, f'artillery = 1 engineer = 1 nd_mortar_company = 1 nd_assault_company = 1{gas}', mg,
                              extra='\t\treinforce_prio = 2\n')
                     + '}\n\n')
     everyone = ' '.join(t for tags in REGIMENTS.values() for t in tags)
