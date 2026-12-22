@@ -8,6 +8,7 @@ country effects, which the game sends to all players.
 The people here do not command armies: nobody from data/nd_1914_generals.csv
 except the Emperor and Grand Duke Nicholas, who have no troops of their own.
 """
+import csv
 import os
 
 from PIL import Image, ImageDraw
@@ -83,6 +84,10 @@ POSTS = [
 ]
 # Portraits that the generals already have.
 PHOTO = {'nikolai': 'ND_grand_duke_nicholas', 'emperor': 'ND_nicholas_ii'}
+# Photographs of the staff officers, <key>.jpg; sources.csv is laid out as in data/portraits.
+FOLDER = os.path.join(os.path.dirname(portraits.FOLDER), 'staff')
+with open(FOLDER + '/sources.csv', encoding='utf-8-sig', newline='') as table:
+    SOURCES = {row['key']: row for row in csv.DictReader(table)}
 W, H = 1000, 712
 CARD_W, STEP, LEFT = 130, 138, 18
 ROW, LOWER = 78, 428
@@ -90,6 +95,8 @@ OFFICER_W, OFFICER_STEP = 235, 242
 
 
 def photo(key):
+    if key in SOURCES:
+        return 'GFX_nd_staff_photo_' + key
     return portraits.sprite(PHOTO.get(key, 'ND_staff_' + key))
 
 
@@ -328,7 +335,7 @@ def write(w, loc, mod):
     w('interface/nd_staff.gui', layout())
     w('interface/nd_staff.gfx', 'spriteTypes = {\n' + ''.join(
         f'\tspriteType = {{\n\t\tname = "GFX_nd_staff_{n}"\n\t\ttexturefile = "gfx/interface/nd_staff/{n}.dds"\n'
-        + ('\t\tnoOfFrames = 1\n\t\teffectFile = "gfx/FX/buttonstate.lua"\n' if n in ('button', 'card') else '') + '\t}\n' for n in SPRITES) + '}\n')
+        + ('\t\tnoOfFrames = 1\n\t\teffectFile = "gfx/FX/buttonstate.lua"\n' if n in ('button', 'card') else '') + '\t}\n' for n in [*SPRITES, *('photo_' + k for k in SOURCES)]) + '}\n')
     # The second way to open the window, in case another interface mod covers the button.
     w('common/decisions/categories/nd_staff_categories.txt', f'''nd_staff_category = {{
 	icon = generic_political_actions
@@ -350,3 +357,6 @@ def write(w, loc, mod):
     os.makedirs(f'{mod}/gfx/interface/nd_staff', exist_ok=True)
     for name in SPRITES:
         picture(name).save(f'{mod}/gfx/interface/nd_staff/{name}.dds')
+    for key in SOURCES:
+        with Image.open(f'{FOLDER}/{key}.jpg') as source:
+            source.convert('L').convert('RGBA').resize(portraits.LARGE, Image.LANCZOS).save(f'{mod}/gfx/interface/nd_staff/photo_{key}.dds')

@@ -23,4 +23,20 @@ spriteTypes = {
 		name = "GFX_nd_staff_officer"
 		texturefile = "gfx/interface/nd_staff/officer.dds"
 	}
+	spriteType = {
+		name = "GFX_nd_staff_photo_sukhomlinov"
+		texturefile = "gfx/interface/nd_staff/photo_sukhomlinov.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_staff_photo_kuropatkin"
+		texturefile = "gfx/interface/nd_staff/photo_kuropatkin.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_staff_photo_polivanov"
+		texturefile = "gfx/interface/nd_staff/photo_polivanov.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_staff_photo_averyanov"
+		texturefile = "gfx/interface/nd_staff/photo_averyanov.dds"
+	}
 }
