@@ -14,7 +14,7 @@ R = (args[0] if args else os.path.dirname(os.path.dirname(os.path.abspath(__file
 TAGS = ('GER', 'AUS', 'SER')
 COUNTRIES = {'GER', 'AUS', 'SER', 'SOV', 'TUR', 'BUL', 'ROM', 'ITA', 'MNT'}
 D, DAY = datetime.date, datetime.timedelta(1)
-START = D(1914, 8, 6)
+START, START_1916 = D(1914, 8, 6), D(1916, 1, 1)
 
 
 def parse(text):
@@ -60,6 +60,8 @@ EFFECT = {k: v for k, _, v in load('common/scripted_effects/*.txt')}
 EVENT = {get(e, 'id'): e for k, _, e in load('events/*.txt') if k == 'country_event'}
 OWNER = {get(s, 'id'): get(get(s, 'history'), 'owner') for k, _, s in load('history/states/*.txt') if k == 'state'}
 
+HOLDER = {get(s, 'id'): get(get(get(s, 'history'), '1915.12.31', []), 'controller', OWNER[get(s, 'id')]) for k, _, s in load('history/states/*.txt') if k == 'state'}
+
 # Effects without influence on the course of the tree. Anything outside this list is a typo or needs a look.
 INERT = set('''add_political_power add_stability add_war_support add_command_power army_experience air_experience add_manpower add_popularity
 add_equipment_to_stockpile add_tech_bonus add_opinion_modifier custom_effect_tooltip recruit_character promote_character set_politics set_cosmetic_tag
@@ -68,9 +70,9 @@ STATE_EFFECTS = {'add_extra_state_shared_building_slots', 'add_building_construc
 
 
 class World:
-    def __init__(self, course, plans=None, peace=False):
+    def __init__(self, course, plans=None, peace=False, start=START):
         self.course, self.plans, self.peace = course, plans or {}, peace
-        self.day = START
+        self.day = start
         self.control = dict(OWNER)
         self.flags = {t: set() for t in COUNTRIES}
         self.ideas = {t: {} for t in COUNTRIES}  # idea -> last day
@@ -82,7 +84,13 @@ class World:
         self.capitulated = set()
         self.side = {'SOV': 'E', 'SER': 'E', 'MNT': 'E', 'GER': 'C', 'AUS': 'C'}
         self.wars = {frozenset(p) for p in (('AUS', 'SER'), ('GER', 'SOV'), ('AUS', 'SOV'), ('AUS', 'MNT'), ('GER', 'SER'))}
-        for t in TAGS: self.run([(f'nd_{t.lower()}_setup', '=', 'yes')], t)
+        if start == START:
+            for t in TAGS: self.run([(f'nd_{t.lower()}_setup', '=', 'yes')], t)
+        else:  # the second scenario
+            self.control = dict(HOLDER)
+            self.side |= {'ITA': 'E', 'TUR': 'C', 'BUL': 'C'}
+            self.wars = {frozenset((a, b)) for a, x in self.side.items() for b, y in self.side.items() if x < y}
+            for t in TAGS: self.run([(f'nd_scenario_1916_{t.lower()}', '=', 'yes')], t)
 
     def at_war(self, a, b=None):
         return frozenset((a, b)) in self.wars if b else any(a in w for w in self.wars)
@@ -123,6 +131,7 @@ class World:
                     chain = True
                     self.run([x for x in v if x[0] != 'limit'], tag, frm)
             elif k == 'hidden_effect': self.run(v, tag, frm)
+            elif k == 'unlock_national_focus': self.done[tag][v] = self.day
             elif k == 'set_country_flag': self.flags[tag].add(v)
             elif k == 'add_ideas':
                 for i in [v] if isinstance(v, str) else [x for x, _, _ in v]: self.ideas[tag][i] = D.max
@@ -285,5 +294,22 @@ for t, (fall, goal, relief) in SAVE.items():
     plan = sorted(set(route + relief), key=lambda k: int(get(FOCUS[t][k], 'y')))
     if fall in World(HISTORY, {t: plan}).play().flags[t]: err.append(f'{t} cannot be saved')
     if fall not in World(HISTORY, {t: []}).play().flags[t]: err.append(f'{t} survives without any effort')
+# The scenario of 1916 begins where the historical course arrives, and goes on without a halt.
+LATE = {'GER': {'ND_GER_gas_regiments'}}  # one day short of its end
+told, made = World(HISTORY).play(START_1916), World([], start=START_1916)
+for t in TAGS:
+    kept = {k for k, d in told.ideas[t].items() if d == D.max}
+    for what, old, new, known in (('focuses', set(told.done[t]), set(made.done[t]), LATE.get(t, set())), ('flags', told.flags[t], made.flags[t], set()),
+                                  ('ideas', kept, set(made.ideas[t]), {'ND_SER_scutari', 'ND_GER_gas_regiments_idea'})):
+        if (old ^ new) - known: err.append(f'1916: {t} {what} {(old ^ new) - known}')
+for name in ('nd_ger_exhaustion', 'nd_aus_discord'):
+    if abs(told.vars[name] - made.vars[name]) > 5: err.append(f'1916: {name} {made.vars[name]}, history {told.vars[name]}')
+w = World([x for x in HISTORY if x[0] > START_1916], start=START_1916).play()
+print('\n1916: events', ', '.join(f'{e[3:]} {d:%m.%Y}' for d, e in w.log))
+for t in TAGS:
+    later = [d for d in w.done[t].values() if START_1916 < d < D(1918, 1, 1)]
+    print(f'  {t}: {len(later)} more focuses before 1918, idle {w.idle[t]} days')
+    if len(later) < 5: err.append(f'1916: {t} stops')
+if any(d < D(1916, 1, 10) for d, _ in w.log): err.append('1916: events of the past fire again')
 print('\nerrors:', err)
 sys.exit(bool(err))

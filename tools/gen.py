@@ -287,23 +287,22 @@ for k,(m,t,p) in I.items():
     s+='}\n'
 w('common/ideas/nd_rus_ideas.txt',pretty(s+'}\n}'))
 w('common/opinion_modifiers/nd_rus_opinion_modifiers.txt',pretty('opinion_modifiers = {\n'+'\n'.join(f'{k} = {{ value = {v} }}' for k,v in ops.items())+'\n}'))
-days=lambda y,m,d:(date(y,m,d)-date(1914,8,6)).days
+days=lambda y,m,d,start=date(1914,8,6):(date(y,m,d)-start).days
 sched=[(5,1917,3,8),(6,1917,11,7)] # the two revolution checks; other events follow the course of the war
 LVOV=city('Львов')
 MONTHS=lambda n:f'check_variable = {{ nd_rus_war_months > {n} }}'
 def either(*c): return 'OR = {\n'+'\n'.join(('AND = {\n'+x[0]+'\n}') if x[0].count('=')>2 and not x[0].startswith('OR') else x[0] for x in c)+'\n}'
 def once(flag,n,*limit): return f'if = {{\nlimit = {{\nNOT = {{ has_country_flag = nd_rus_{flag} }}\n'+'\n'.join(limit)+f'\n}}\nset_country_flag = nd_rus_{flag}\n{ev(n)}\n}}'
 eff=f'''# Crisis of the Russian Empire: variables, monthly change, revolutions.
-# nd_rus_setup is called once from nd_setup_1914 (scope: SOV).
+# nd_rus_setup and one of the schedules are called once at the start (scope: SOV).
 
 nd_rus_setup = {{
 set_variable = {{ nd_rus_tension = 20 }}
 set_variable = {{ nd_rus_army_trust = 65 }}
 set_variable = {{ nd_rus_war_months = 0 }}
 add_ideas = {{ {P}autocracy {P}slow_mobilization {P}shell_hunger_1 {P}rail_crisis_1 }}
-# days are counted from 6 August 1914
-{chr(10).join(f"{ev(n,days(y,m,d))} # {d}.{m}.{y}" for n,y,m,d in sched)}
 }}
+{chr(10).join(f"# days are counted from {start}{chr(10)}nd_rus_schedule_{start.year} = {{{chr(10)}" + chr(10).join(f"{ev(n,days(y,m,d,start))} # {d}.{m}.{y}" for n,y,m,d in sched) + chr(10)+"}" for start in (date(1914,8,6),date(1916,1,1)))}
 
 # Input: temp variables nd_tension_change and nd_trust_change
 nd_rus_change_crisis = {{

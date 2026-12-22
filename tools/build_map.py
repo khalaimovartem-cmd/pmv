@@ -3,6 +3,7 @@ import calendar
 import math
 from collections import defaultdict
 from pathlib import Path
+from types import SimpleNamespace
 
 import networkx as nx
 import numpy as np
@@ -151,7 +152,7 @@ def nearest_shore(p, graph, coast, state):
                key=lambda q: (ring[q], q))
 
 
-def state_history(mod, towns, hubs, spots, graph, state, coast, centres, loc):
+def state_history(mod, towns, hubs, spots, graph, state, coast, centres, loc, later):
     deposits = resource_table()
     named = defaultdict(list)
     for p, spot in spots.items():
@@ -207,7 +208,7 @@ def state_history(mod, towns, hubs, spots, graph, state, coast, centres, loc):
             arms_factory = {industry}
             industrial_complex = {industry}
 {extra}        }}
-    }}
+{later.get(sid, '')}    }}
 }}
 """
         write(mod / f'history/states/{sid}-ND.txt', text)
@@ -383,7 +384,8 @@ def definitions(directory, grid, country, types, land, coast):
         write(directory / (name+'.txt'), '')
 
 
-def build(mod):
+def build(mod, scenario):
+    """scenario(world) returns dated blocks for the state files: state id -> text."""
     mod = Path(mod)
     directory = mod / 'map'
     directory.mkdir(exist_ok=True, parents=True)
@@ -403,9 +405,17 @@ def build(mod):
     coast = coastline(grid, country, land)
     loc = {}
     definitions(directory, grid, country, types, land, coast)
-    state_history(mod, towns, hubs, named, graph, state, coast, points, loc)
+    neighbours = defaultdict(set)
+    for a, b in borders(grid):
+        for key in np.unique(a.astype('int64')*len(country) + b):
+            p, q = divmod(int(key), len(country))
+            neighbours[p].add(q)
+            neighbours[q].add(p)
+    world = SimpleNamespace(towns=towns, hubs=hubs, state=state, points=points, neighbours=neighbours)
+    state_history(mod, towns, hubs, named, graph, state, coast, points, loc, scenario(world))
     region_files(directory, towns, state, country, points, loc, grid)
     logistics(directory, graph, hubs, types)
     buildings(directory, grid, state, points, heights, coast, hubs, country)
     write(mod / 'localisation/russian/replace/nd_map_l_russian.yml',
           'l_russian:\n'+''.join(f' {k}: "{v}"\n' for k,v in loc.items()), bom=True)
+    return world
