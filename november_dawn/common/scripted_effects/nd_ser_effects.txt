@@ -1,0 +1,107 @@
+# Стойкость: monthly change and the events that open focuses.
+# nd_ser_setup is called once from nd_1914_focus_trees (scope: SER).
+nd_ser_setup = {
+	set_variable = { nd_ser_spirit = 75 }
+	set_variable = { nd_ser_war_months = 0 }
+	add_ideas = { ND_SER_veterans ND_SER_empty_arsenals }
+}
+
+# Input: temp variable nd_ser_change
+nd_ser_change_crisis = {
+	add_to_variable = { nd_ser_spirit = nd_ser_change }
+	clamp_variable = { var = nd_ser_spirit min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { nd_ser_spirit < 20 } }
+		if = { limit = { has_idea = ND_SER_weary } remove_ideas = ND_SER_weary }
+		if = { limit = { NOT = { has_idea = ND_SER_broken } } add_ideas = ND_SER_broken }
+	}
+	else_if = {
+		limit = { check_variable = { nd_ser_spirit < 40 } }
+		if = { limit = { has_idea = ND_SER_broken } remove_ideas = ND_SER_broken }
+		if = { limit = { NOT = { has_idea = ND_SER_weary } } add_ideas = ND_SER_weary }
+	}
+	else = {
+		if = { limit = { has_idea = ND_SER_weary } remove_ideas = ND_SER_weary }
+		if = { limit = { has_idea = ND_SER_broken } remove_ideas = ND_SER_broken }
+	}
+}
+
+nd_ser_monthly = {
+	if = {
+		limit = { has_war = yes }
+		add_to_variable = { nd_ser_war_months = 1 }
+		set_temp_variable = { nd_ser_change = -1 }
+		if = {
+			limit = {
+				NOT = { controls_state = 4 }
+			}
+			add_to_temp_variable = { nd_ser_change = -1 }
+		}
+		if = {
+			limit = {
+				has_idea = ND_SER_typhus
+			}
+			add_to_temp_variable = { nd_ser_change = -1 }
+		}
+		nd_ser_change_crisis = yes
+	}
+	nd_ser_check_events = yes
+}
+
+# Called every month and when a state changes hands on this country's fronts.
+nd_ser_check_events = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_ser_kolubara }
+			OR = {
+				NOT = { controls_state = 4 }
+				NOT = { controls_state = 199 }
+				check_variable = { nd_ser_war_months > 2 }
+			}
+		}
+		set_country_flag = nd_ser_kolubara
+		country_event = { id = nd_ser.1 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_ser_typhus }
+			check_variable = { nd_ser_war_months > 4 }
+		}
+		set_country_flag = nd_ser_typhus
+		country_event = { id = nd_ser.2 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_ser_sofia }
+			check_variable = { nd_ser_war_months > 11 }
+			NOT = { has_war_with = BUL }
+		}
+		set_country_flag = nd_ser_sofia
+		country_event = { id = nd_ser.3 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_ser_retreat }
+			OR = {
+				has_capitulated = yes
+				AND = {
+					NOT = { controls_state = 4 }
+					NOT = { controls_state = 197 }
+					NOT = { controls_state = 198 }
+				}
+			}
+		}
+		set_country_flag = nd_ser_retreat
+		country_event = { id = nd_ser.4 }
+	}
+}
+
+nd_ser_raise_volunteers = {
+	if = {
+		limit = { SOV = { controls_state = 108 } }
+		108 = {
+			create_unit = { division = "name = \"Srpska Dobrovoljacka Divizija\" division_template = \"Pesadijski Puk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = SER count = 4 }
+		}
+	}
+}
+

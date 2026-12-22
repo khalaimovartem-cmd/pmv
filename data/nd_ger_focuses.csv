@@ -1,0 +1,62 @@
+﻿id,title,x,y,cost,days,prerequisite_and_groups,mutually_exclusive,start_condition,variable_change,historical_ai
+ND_GER_mobilisation,Развёртывание по плану Шлифена,5,0,2,14,,,,0,1
+ND_GER_defend_prussia,Отстоять Восточную Пруссию,4,1,3,21,(ND_GER_mobilisation),ND_GER_behind_vistula,"Под контролем хотя бы один город: Кёнигсберг, Инстербург, Гумбиннен, Танненберг, Алленштейн, Лётцен",0,1
+ND_GER_behind_vistula,Отойти за Вислу,6,1,3,21,(ND_GER_mobilisation),ND_GER_defend_prussia,,0,0
+ND_GER_ninth_army,9-я армия у Кракова,5,2,3,21,(ND_GER_defend_prussia OR ND_GER_behind_vistula),,"война: Россия; Россия держит Львов, Тарнов или Краков либо идёт четвёртый месяц войны",0,1
+ND_GER_east_first,Решение на Востоке,4,3,4,28,(ND_GER_ninth_army),ND_GER_west_first,война: Россия; Произошло событие «Спор о главном фронте»,3,1
+ND_GER_west_first,Решение на Западе,6,3,4,28,(ND_GER_ninth_army),ND_GER_east_first,Произошло событие «Спор о главном фронте»,-3,0
+ND_GER_gorlice,Прорыв у Горлице,5,4,3,21,(ND_GER_east_first OR ND_GER_west_first),,война: Россия; Произошло событие «Запасы пороха на исходе»,0,1
+ND_GER_vilna_pincers,Клещи на Вильно,4,5,3,21,(ND_GER_gorlice),ND_GER_bug_line,"война: Россия; Россия потеряла хотя бы один город: Варшава, Ковно, Либава",3,1
+ND_GER_bug_line,Остановиться на Буге,6,5,3,21,(ND_GER_gorlice),ND_GER_vilna_pincers,"Россия потеряла Варшаву, Ковно или Либаву либо идёт второй год войны",-2,0
+ND_GER_ober_ost,Обер-Ост,2,6,5,35,(ND_GER_vilna_pincers OR ND_GER_bug_line),,"Россия потеряла хотя бы один город: Ковно, Либава, Вильно",-4,1
+ND_GER_constantinople,Дорога на Константинополь,0,5,3,21,(ND_GER_gorlice),,война: Сербия; Османская империя или Болгария воюет на нашей стороне,-2,1
+ND_GER_kingdom_of_poland,Акт 5 ноября,4,7,5,35,(ND_GER_vilna_pincers OR ND_GER_bug_line),ND_GER_peace_with_tsar,Россия не удерживает город Варшава; Россия не удерживает город Люблин,0,1
+ND_GER_peace_with_tsar,Мир с царём,6,7,5,35,(ND_GER_vilna_pincers OR ND_GER_bug_line),ND_GER_kingdom_of_poland,война: Россия; Россия не удерживает город Варшава; В России правит царь,0,0
+ND_GER_third_ohl,Третье Верховное командование,9,6,3,21,(ND_GER_gorlice),ND_GER_keep_falkenhayn,Произошло событие «Кризис Верховного командования»,0,1
+ND_GER_keep_falkenhayn,Сохранить Фалькенхайна,11,6,3,21,(ND_GER_gorlice),ND_GER_third_ohl,Произошло событие «Кризис Верховного командования»,0,0
+ND_GER_mackensen_romania,Поход на Румынию,2,8,3,21,(ND_GER_third_ohl OR ND_GER_keep_falkenhayn),,война: Румыния,0,1
+ND_GER_ploesti_oil,Нефть Плоешти,2,9,5,35,(ND_GER_mackensen_romania),,Румыния не удерживает Плоешти,-6,1
+ND_GER_stormtroops,Штурмовые батальоны,8,8,5,35,(ND_GER_third_ohl OR ND_GER_keep_falkenhayn),,,0,1
+ND_GER_albion,Рига и Моонзунд,5,9,3,21,(ND_GER_stormtroops),,"война: Россия; Россия потеряла хотя бы один город: Митава, Либава",0,1
+ND_GER_faustschlag,Операция «Удар кулаком»,7,9,3,21,(ND_GER_stormtroops),,война: Россия; В России победил Октябрьский переворот,0,1
+ND_GER_bread_peace,Хлебный мир,6,10,5,35,(ND_GER_albion OR ND_GER_faustschlag),,В России победил Октябрьский переворот; Германия не воюет с Россией,-12,1
+ND_GER_raw_materials,Отдел военного сырья,18,0,5,35,,,,-3,1
+ND_GER_haber_bosch,Азот из воздуха,16,1,7,49,(ND_GER_raw_materials),,Произошло событие «Запасы пороха на исходе»,-2,1
+ND_GER_silesian_mines,Шахты Верхней Силезии,18,1,5,35,(ND_GER_raw_materials),,Катовиц под контролем,0,1
+ND_GER_eastern_railways,Дороги на Восток,14,1,5,35,(ND_GER_raw_materials),,,0,1
+ND_GER_bread_cards,Хлебные карточки,20,2,5,35,(ND_GER_raw_materials),ND_GER_market_grain,,-5,1
+ND_GER_market_grain,Свободная торговля хлебом,22,2,5,35,(ND_GER_raw_materials),ND_GER_bread_cards,,2,0
+ND_GER_krupp_artillery,Тяжёлая артиллерия Круппа,18,2,5,35,(ND_GER_silesian_mines),,,0,1
+ND_GER_gas_regiments,Химические войска,16,2,5,35,(ND_GER_haber_bosch),,,0,1
+ND_GER_flying_corps,Авиационные отряды,14,2,5,35,(ND_GER_eastern_railways),,,0,1
+ND_GER_unrestricted_uboats,Неограниченная подводная война,20,4,5,35,(ND_GER_bread_cards OR ND_GER_market_grain),ND_GER_cruiser_rules,Произошло событие «Спор о подводной войне»,-8,1
+ND_GER_cruiser_rules,Война по призовому праву,22,4,5,35,(ND_GER_bread_cards OR ND_GER_market_grain),ND_GER_unrestricted_uboats,Произошло событие «Спор о подводной войне»,-2,0
+ND_GER_hindenburg_programme,Программа Гинденбурга,16,7,7,49,(ND_GER_krupp_artillery) AND (ND_GER_third_ohl OR ND_GER_keep_falkenhayn),ND_GER_steady_production,,6,1
+ND_GER_steady_production,Беречь силы страны,18,7,7,49,(ND_GER_krupp_artillery) AND (ND_GER_third_ohl OR ND_GER_keep_falkenhayn),ND_GER_hindenburg_programme,,-3,0
+ND_GER_auxiliary_service,Закон о вспомогательной службе,16,8,5,35,(ND_GER_hindenburg_programme),,,2,1
+ND_GER_ersatz,Эрзацы,20,6,5,35,(ND_GER_unrestricted_uboats OR ND_GER_cruiser_rules),,Произошло событие «Брюквенная зима»,-5,1
+ND_GER_burgfrieden,Гражданский мир,29,0,3,21,,,,0,1
+ND_GER_war_loans,Военные займы,28,1,5,35,(ND_GER_burgfrieden),ND_GER_war_taxes,,0,1
+ND_GER_war_taxes,Налог на военную прибыль,30,1,5,35,(ND_GER_burgfrieden),ND_GER_war_loans,,-3,0
+ND_GER_siege_law,Осадное положение,27,2,5,35,(ND_GER_war_loans OR ND_GER_war_taxes),ND_GER_union_talks,,0,1
+ND_GER_union_talks,Профсоюзы за столом,31,2,5,35,(ND_GER_war_loans OR ND_GER_war_taxes),ND_GER_siege_law,,-3,0
+ND_GER_easter_message,Пасхальное послание,29,4,5,35,(ND_GER_siege_law OR ND_GER_union_talks),,Произошло событие «Брюквенная зима»,-3,1
+ND_GER_fatherland_party,Отечественная партия,27,5,5,35,(ND_GER_easter_message),ND_GER_peace_resolution,Произошло событие «Рейхстаг требует мира»,0,1
+ND_GER_peace_resolution,Мирная резолюция,31,5,5,35,(ND_GER_easter_message),ND_GER_fatherland_party,Произошло событие «Рейхстаг требует мира»,-4,0
+ND_GER_military_dictatorship,Тихая диктатура,26,7,5,35,(ND_GER_fatherland_party) AND (ND_GER_third_ohl),,,3,1
+ND_GER_war_aims,Программа аннексий,28,7,5,35,(ND_GER_fatherland_party),,,0,1
+ND_GER_spring_offensive,Последняя ставка,27,8,5,35,(ND_GER_war_aims),,Идёт четвёртый год войны,6,1
+ND_GER_suffrage_reform,Равное право голоса,30,6,5,35,(ND_GER_peace_resolution),,,-4,0
+ND_GER_erzberger_mission,Миссия Эрцбергера,32,6,5,35,(ND_GER_peace_resolution),,,-3,0
+ND_GER_october_reforms,Парламентская монархия,31,7,7,49,(ND_GER_suffrage_reform),,,-12,0
+ND_GER_peoples_kaiser,Трон устоял,31,8,5,35,(ND_GER_october_reforms),,Идёт четвёртый год войны,-10,0
+ND_GER_council_of_deputies,Совет народных уполномоченных,38,0,3,21,,,,-10,1
+ND_GER_groener_pact,Пакт Эберта и Грёнера,37,1,3,21,(ND_GER_council_of_deputies),ND_GER_all_power_to_councils,,0,1
+ND_GER_all_power_to_councils,Вся власть советам,41,1,3,21,(ND_GER_council_of_deputies),ND_GER_groener_pact,,0,0
+ND_GER_freikorps,Фрайкоры,36,2,5,35,(ND_GER_groener_pact),,,0,1
+ND_GER_eastern_border_guard,Охрана восточной границы,36,3,5,35,(ND_GER_freikorps),,,0,1
+ND_GER_national_assembly,Национальное собрание,38,2,5,35,(ND_GER_groener_pact),,,-15,1
+ND_GER_eight_hour_day,Восьмичасовой день,38,3,5,35,(ND_GER_national_assembly),,,-5,1
+ND_GER_red_guards,Красная гвардия,40,2,5,35,(ND_GER_all_power_to_councils),,,0,0
+ND_GER_socialisation,Социализация шахт,42,2,5,35,(ND_GER_all_power_to_councils),,,-8,0
+ND_GER_hands_to_moscow,Руку Москве,41,3,5,35,(ND_GER_red_guards OR ND_GER_socialisation),,В России победил Октябрьский переворот,0,0

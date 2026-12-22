@@ -1,0 +1,474 @@
+ideas = {
+	country = {
+		ND_AUS_ten_languages = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -0.05
+				planning_speed = -0.10
+			}
+		}
+		ND_AUS_dual_monarchy = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.15
+				production_speed_buildings_factor = -0.05
+			}
+		}
+		ND_AUS_discord_1 = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = -0.05
+				stability_factor = -0.05
+			}
+		}
+		ND_AUS_discord_2 = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = -0.12
+				army_org_factor = -0.08
+				stability_factor = -0.15
+				conscription_factor = -0.05
+			}
+		}
+		ND_AUS_federation = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.15
+				army_morale_factor = 0.05
+				political_power_factor = 0.10
+			}
+		}
+		ND_AUS_dissolution = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.25
+				army_org_factor = -0.30
+				army_morale_factor = -0.30
+			}
+		}
+		ND_AUS_second_army_galicia_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.15
+			}
+			targeted_modifier = { tag = SOV attack_bonus_against = 0.10 }
+		}
+		ND_AUS_second_army_serbia_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.15
+			}
+			targeted_modifier = { tag = SER attack_bonus_against = 0.15 }
+		}
+		ND_AUS_krasnik_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+			}
+			targeted_modifier = { tag = SOV attack_bonus_against = 0.10 }
+		}
+		ND_AUS_hold_przemysl_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.10
+				max_dig_in_factor = 0.10
+			}
+		}
+		ND_AUS_leave_przemysl_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 0.10
+				army_org_factor = 0.05
+			}
+		}
+		ND_AUS_carpathian_winter_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				attrition = 0.10
+			}
+			targeted_modifier = { tag = SOV attack_bonus_against = 0.15 }
+		}
+		ND_AUS_pass_defence_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.10
+				winter_attrition_factor = -0.20
+			}
+		}
+		ND_AUS_may_offensive_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_artillery_attack_factor = 0.10
+				planning_speed = 0.10
+			}
+			targeted_modifier = { tag = SOV attack_bonus_against = 0.15 }
+		}
+		ND_AUS_black_yellow_offensive_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.15
+				army_org_factor = -0.03
+			}
+			targeted_modifier = { tag = SOV attack_bonus_against = 0.15 }
+		}
+		ND_AUS_joint_command_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.10
+				political_power_factor = -0.10
+			}
+		}
+		ND_AUS_volhynia_line_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.05
+				max_dig_in_factor = 0.15
+			}
+		}
+		ND_AUS_punitive_expedition_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				attrition = 0.05
+			}
+			targeted_modifier = { tag = SER attack_bonus_against = 0.15 }
+		}
+		ND_AUS_fourth_invasion_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.20
+			}
+			targeted_modifier = { tag = SER attack_bonus_against = 0.20 }
+		}
+		ND_AUS_serbian_government_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.02
+				supply_consumption_factor = -0.03
+			}
+		}
+		ND_AUS_isonzo_line_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.05
+			}
+		}
+		ND_AUS_spring_offensive_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.15
+				attrition = 0.05
+			}
+			targeted_modifier = { tag = ITA attack_bonus_against = 0.15 }
+		}
+		ND_AUS_mountain_wall_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.10
+				supply_consumption_factor = -0.05
+			}
+		}
+		ND_AUS_transylvania_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.10
+			}
+			targeted_modifier = { tag = ROM attack_bonus_against = 0.15 }
+		}
+		ND_AUS_caporetto_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				breakthrough_factor = 0.10
+				army_speed_factor = 0.10
+			}
+			targeted_modifier = { tag = ITA attack_bonus_against = 0.20 }
+		}
+		ND_AUS_war_service_law_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				stability_factor = -0.02
+			}
+		}
+		ND_AUS_skoda_mortars_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_artillery_attack_factor = 0.05
+			}
+		}
+		ND_AUS_drohobych_oil_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.03
+				supply_consumption_factor = -0.03
+			}
+		}
+		ND_AUS_food_office_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.03
+				political_power_factor = -0.05
+			}
+		}
+		ND_AUS_hungarian_grain_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.02
+				army_org_factor = -0.02
+			}
+		}
+		ND_AUS_galician_railways_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_rail_way_factor = 0.15
+				supply_consumption_factor = -0.05
+			}
+		}
+		ND_AUS_german_credit_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				political_power_factor = -0.05
+			}
+		}
+		ND_AUS_standard_battalion_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.03
+				training_time_army_factor = -0.10
+			}
+		}
+		ND_AUS_rule_by_decree_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				drift_defence_factor = 0.20
+				stability_factor = -0.03
+			}
+		}
+		ND_AUS_recall_reichsrat_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				democratic_drift = 0.02
+			}
+		}
+		ND_AUS_tisza_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.02
+			}
+		}
+		ND_AUS_landsturm_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.03
+				stability_factor = -0.02
+			}
+		}
+		ND_AUS_suspect_regiments_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.04
+				stability_factor = -0.04
+			}
+		}
+		ND_AUS_national_regiments_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.05
+			}
+		}
+		ND_AUS_emperor_karl_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.04
+				political_power_factor = 0.05
+			}
+		}
+		ND_AUS_amnesty_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -0.02
+			}
+		}
+		ND_AUS_loyal_ally_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.04
+				political_power_factor = -0.05
+			}
+		}
+		ND_AUS_sixtus_mission_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+			}
+		}
+		ND_AUS_trialism_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.03
+				stability_factor = 0.05
+			}
+		}
+		ND_AUS_centralism_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.15
+				army_org_factor = 0.03
+				stability_factor = -0.05
+			}
+		}
+		ND_AUS_volkswehr_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.10
+			}
+		}
+		ND_AUS_red_vienna_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.10
+			}
+		}
+	}
+}

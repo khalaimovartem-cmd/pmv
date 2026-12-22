@@ -1,0 +1,60 @@
+on_actions = {
+	on_monthly_GER = {
+		effect = {
+			if = {
+				limit = { has_global_flag = nd_scenario_1914 }
+				nd_ger_monthly = yes
+			}
+		}
+	}
+	on_monthly_AUS = {
+		effect = {
+			if = {
+				limit = { has_global_flag = nd_scenario_1914 }
+				nd_aus_monthly = yes
+			}
+		}
+	}
+	on_monthly_SER = {
+		effect = {
+			if = {
+				limit = { has_global_flag = nd_scenario_1914 }
+				nd_ser_monthly = yes
+			}
+		}
+	}
+	on_state_control_changed = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = nd_scenario_1914
+					OR = {
+						tag = GER
+						FROM = { tag = GER }
+					}
+				}
+				GER = { nd_ger_check_events = yes }
+			}
+			if = {
+				limit = {
+					has_global_flag = nd_scenario_1914
+					OR = {
+						tag = AUS
+						FROM = { tag = AUS }
+					}
+				}
+				AUS = { nd_aus_check_events = yes }
+			}
+			if = {
+				limit = {
+					has_global_flag = nd_scenario_1914
+					OR = {
+						tag = SER
+						FROM = { tag = SER }
+					}
+				}
+				SER = { nd_ser_check_events = yes }
+			}
+		}
+	}
+}

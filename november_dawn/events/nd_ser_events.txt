@@ -1,0 +1,51 @@
+add_namespace = nd_ser
+
+country_event = {
+	id = nd_ser.1
+	title = nd_ser.1.t
+	desc = nd_ser.1.d
+	is_triggered_only = yes
+	option = {
+		name = nd_ser.1.a
+		ai_chance = { base = 1 }
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = nd_ser.2
+	title = nd_ser.2.t
+	desc = nd_ser.2.d
+	is_triggered_only = yes
+	option = {
+		name = nd_ser.2.a
+		ai_chance = { base = 1 }
+		add_ideas = ND_SER_typhus
+		add_manpower = -30000
+	}
+}
+
+country_event = {
+	id = nd_ser.3
+	title = nd_ser.3.t
+	desc = nd_ser.3.d
+	is_triggered_only = yes
+	option = {
+		name = nd_ser.3.a
+		ai_chance = { base = 1 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = nd_ser.4
+	title = nd_ser.4.t
+	desc = nd_ser.4.d
+	is_triggered_only = yes
+	option = {
+		name = nd_ser.4.a
+		ai_chance = { base = 1 }
+		set_country_flag = nd_ser_army_lives
+		add_manpower = -40000
+	}
+}

@@ -119,7 +119,8 @@ def events(opt, join, lead):
                    '\t\t\tAUS = { nd_1914_austrian_frontier_guard = yes }\n\t\t}\n', lead('SOV', 'AUS'))
              + opt('nd_1914.4.b', 12, peace)
              + opt('nd_1914.4.c', 3, join('GER', 'SOV'), lead('GER', 'SOV')))
-    bulgaria = (opt('nd_1914.5.a', f'85 modifier = {{ factor = 0.25 SOV = {{ {russia_wins} }} }}',
+    bulgaria = (opt('nd_1914.5.a', f'85 modifier = {{ factor = 0.25 SOV = {{ {russia_wins} }} }}'
+                    ' modifier = { factor = 0.4 SER = { has_completed_focus = ND_SER_cede_macedonia } }',
                     join('GER', 'SER'), lead('GER', 'SER'))
                 + opt('nd_1914.5.b', 12, peace)
                 + opt('nd_1914.5.c', f'3 modifier = {{ factor = 8 SOV = {{ {russia_wins} }} }}',

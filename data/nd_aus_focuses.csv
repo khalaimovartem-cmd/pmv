@@ -1,0 +1,53 @@
+﻿id,title,x,y,cost,days,prerequisite_and_groups,mutually_exclusive,start_condition,variable_change,historical_ai
+ND_AUS_general_mobilisation,Всеобщая мобилизация,6,0,2,14,,,,0,1
+ND_AUS_second_army_galicia,2-ю армию в Галицию,4,1,3,21,(ND_AUS_general_mobilisation),ND_AUS_second_army_serbia,война: Россия,0,1
+ND_AUS_second_army_serbia,2-ю армию против Сербии,8,1,3,21,(ND_AUS_general_mobilisation),ND_AUS_second_army_galicia,война: Сербия,0,0
+ND_AUS_krasnik,Между Вислой и Бугом,3,2,3,21,(ND_AUS_second_army_galicia OR ND_AUS_second_army_serbia),,"война: Россия; Под контролем хотя бы один город: Краков, Перемышль, Ярослав",0,1
+ND_AUS_polish_legions,Легионы,1,2,3,21,(ND_AUS_second_army_galicia OR ND_AUS_second_army_serbia),,Краков под контролем,-2,1
+ND_AUS_hold_przemysl,Держать Перемышль,3,3,3,21,(ND_AUS_krasnik),ND_AUS_leave_przemysl,Перемышль под контролем,-2,1
+ND_AUS_leave_przemysl,Вывести гарнизон,5,3,3,21,(ND_AUS_krasnik),ND_AUS_hold_przemysl,,2,0
+ND_AUS_carpathian_winter,Карпатская зима,3,4,3,21,(ND_AUS_hold_przemysl OR ND_AUS_leave_przemysl),ND_AUS_pass_defence,война: Россия; Произошло событие «Львов потерян»,3,1
+ND_AUS_pass_defence,Оборона перевалов,5,4,3,21,(ND_AUS_hold_przemysl OR ND_AUS_leave_przemysl),ND_AUS_carpathian_winter,"Идёт четвёртый месяц войны; Под контролем хотя бы один город: Дукла, Горлице, Унгвар, Мукачево",0,0
+ND_AUS_may_offensive,Вместе с Макензеном,4,5,3,21,(ND_AUS_carpathian_winter OR ND_AUS_pass_defence),,война: Россия,0,1
+ND_AUS_black_yellow_offensive,Чёрно-жёлтое наступление,3,6,3,21,(ND_AUS_may_offensive),ND_AUS_joint_command,война: Россия; Львов под контролем,2,1
+ND_AUS_joint_command,Единое командование,5,6,3,21,(ND_AUS_may_offensive),ND_AUS_black_yellow_offensive,Германия наш союзник,2,0
+ND_AUS_volhynia_line,Позиции на Волыни,4,7,5,35,(ND_AUS_black_yellow_offensive OR ND_AUS_joint_command),,,0,1
+ND_AUS_punitive_expedition,Карательный поход,9,2,3,21,(ND_AUS_second_army_galicia OR ND_AUS_second_army_serbia),,война: Сербия,1,1
+ND_AUS_fourth_invasion,Покончить с Сербией,8,4,3,21,(ND_AUS_punitive_expedition),,война: Сербия; Болгария воюет с Сербией или идёт второй год войны,0,1
+ND_AUS_serbian_government,Генерал-губернаторство в Белграде,8,5,5,35,(ND_AUS_fourth_invasion),,Сербия не удерживает Белград,-3,1
+ND_AUS_isonzo_line,Линия Изонцо,11,3,3,21,(ND_AUS_second_army_galicia OR ND_AUS_second_army_serbia),,"война: Италия; Под контролем хотя бы один город: Триест, Лайбах",-4,1
+ND_AUS_alpine_troops,Горные войска,11,4,5,35,(ND_AUS_isonzo_line),,,0,1
+ND_AUS_spring_offensive,Наказать Италию,10,5,3,21,(ND_AUS_alpine_troops),ND_AUS_mountain_wall,война: Италия; Идёт второй год войны,0,1
+ND_AUS_mountain_wall,Горная стена,12,5,3,21,(ND_AUS_alpine_troops),ND_AUS_spring_offensive,война: Италия; Идёт второй год войны,0,0
+ND_AUS_transylvania,Защита Трансильвании,8,7,3,21,(ND_AUS_black_yellow_offensive OR ND_AUS_joint_command),,война: Румыния,0,1
+ND_AUS_caporetto,Удар у Капоретто,11,7,3,21,(ND_AUS_spring_offensive OR ND_AUS_mountain_wall),,"война: Италия; Идёт третий год войны, союз с Германией цел",-5,1
+ND_AUS_war_service_law,Закон о военных повинностях,18,0,5,35,,,,0,1
+ND_AUS_skoda_works,Заводы «Шкода»,16,1,5,35,(ND_AUS_war_service_law),,Пльзень под контролем,0,1
+ND_AUS_skoda_mortars,Мортиры калибра 305 мм,16,2,5,35,(ND_AUS_skoda_works),,,0,1
+ND_AUS_steyr_rifles,Оружейный завод в Штейре,18,1,5,35,(ND_AUS_war_service_law),,,0,1
+ND_AUS_csepel,Чепель,20,1,5,35,(ND_AUS_war_service_law),,,0,1
+ND_AUS_drohobych_oil,Нефть Дрогобыча,14,2,5,35,(ND_AUS_war_service_law),,Стрый под контролем,0,1
+ND_AUS_food_office,Управление продовольствия,18,3,5,35,(ND_AUS_steyr_rifles OR ND_AUS_csepel),ND_AUS_hungarian_grain,Произошло событие «Хлеба не хватает»,-3,1
+ND_AUS_hungarian_grain,Хлеб за уступки,20,3,5,35,(ND_AUS_steyr_rifles OR ND_AUS_csepel),ND_AUS_food_office,Произошло событие «Хлеба не хватает»,-1,0
+ND_AUS_galician_railways,Карпатские дороги,16,3,5,35,(ND_AUS_drohobych_oil OR ND_AUS_skoda_mortars),,,0,1
+ND_AUS_german_credit,Германский кредит,18,4,5,35,(ND_AUS_food_office OR ND_AUS_hungarian_grain),,Германия наш союзник,0,1
+ND_AUS_standard_battalion,Новая организация полка,16,5,5,35,(ND_AUS_galician_railways),,,0,1
+ND_AUS_emperors_manifesto,«Моим народам»,29,0,3,21,,,,-3,1
+ND_AUS_rule_by_decree,Править указами,27,1,5,35,(ND_AUS_emperors_manifesto),ND_AUS_recall_reichsrat,,3,1
+ND_AUS_recall_reichsrat,Созвать рейхсрат,31,1,5,35,(ND_AUS_emperors_manifesto),ND_AUS_rule_by_decree,,-6,0
+ND_AUS_tisza,Соглашение с Тисой,25,2,5,35,(ND_AUS_rule_by_decree OR ND_AUS_recall_reichsrat),,,1,1
+ND_AUS_landsturm,Призыв ландштурма,27,2,5,35,(ND_AUS_rule_by_decree OR ND_AUS_recall_reichsrat),,,2,1
+ND_AUS_suspect_regiments,Трибуналы,29,2,5,35,(ND_AUS_rule_by_decree OR ND_AUS_recall_reichsrat),ND_AUS_national_regiments,,4,1
+ND_AUS_national_regiments,Полки со своим языком,31,2,5,35,(ND_AUS_rule_by_decree OR ND_AUS_recall_reichsrat),ND_AUS_suspect_regiments,,-3,0
+ND_AUS_emperor_karl,Император Карл,29,4,3,21,(ND_AUS_suspect_regiments OR ND_AUS_national_regiments),,Произошло событие «Смерть Франца Иосифа»,-3,1
+ND_AUS_amnesty,Амнистия,27,5,5,35,(ND_AUS_emperor_karl),,,-5,1
+ND_AUS_loyal_ally,Верность союзу,29,5,5,35,(ND_AUS_emperor_karl),ND_AUS_sixtus_mission,Произошло событие «Голоса за мир»,3,1
+ND_AUS_sixtus_mission,Миссия Сикста,31,5,5,35,(ND_AUS_emperor_karl),ND_AUS_loyal_ally,Произошло событие «Голоса за мир»,-3,0
+ND_AUS_separate_peace,Мир без Берлина,32,6,5,35,(ND_AUS_sixtus_mission),,война: Россия,0,0
+ND_AUS_peoples_manifesto,Федерация народов,28,7,7,49,(ND_AUS_amnesty),ND_AUS_centralism ND_AUS_trialism,Национальный раздор ниже 80,-20,0
+ND_AUS_trialism,Третья корона,30,7,7,49,(ND_AUS_loyal_ally OR ND_AUS_sixtus_mission),ND_AUS_centralism ND_AUS_peoples_manifesto,Загреб под контролем; Сараево под контролем,-12,0
+ND_AUS_centralism,Немецкий курс,26,7,7,49,(ND_AUS_amnesty),ND_AUS_peoples_manifesto ND_AUS_trialism,,8,0
+ND_AUS_monarchy_endures,Австрия будет стоять вечно,29,8,5,35,(ND_AUS_peoples_manifesto OR ND_AUS_trialism OR ND_AUS_centralism),,Идёт четвёртый год войны,-10,0
+ND_AUS_german_austria,Немецкая Австрия,37,0,3,21,,,,-20,1
+ND_AUS_volkswehr,Народная оборона,36,1,5,35,(ND_AUS_german_austria),,,0,1
+ND_AUS_red_vienna,Красная Вена,38,1,5,35,(ND_AUS_german_austria),,,0,1

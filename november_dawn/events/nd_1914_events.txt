@@ -192,7 +192,7 @@ country_event = {
 			GER = { is_faction_leader = yes }
 			country_exists = SER
 		}
-		ai_chance = { base = 85 modifier = { factor = 0.25 SOV = { controls_state = 158 controls_state = 10 } } }
+		ai_chance = { base = 85 modifier = { factor = 0.25 SOV = { controls_state = 158 controls_state = 10 } } modifier = { factor = 0.4 SER = { has_completed_focus = ND_SER_cede_macedonia } } }
 		GER = { add_to_faction = ROOT }
 		if = {
 			limit = { NOT = { has_war_with = SER } }
