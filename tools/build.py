@@ -55,10 +55,12 @@ NDefines.NDiplomacy.TENSION_TIME_SCALE_START_DATE = "1914.8.1.12"
 
 # Units are regiments, four to a division. Stacking and command limits are
 # counted in units, so they grow with the scale.
+# A commander leads 36 regiments, an army of four or five corps. Every country keeps
+# room for growth with its own generals: tools/check_generals.py.
 w('common/defines/nd_army_scale.lua','''
 -- November Dawn: one unit = one infantry regiment or cavalry brigade.
-NDefines.NMilitary.CORPS_COMMANDER_DIVISIONS_CAP = 96
-NDefines.NMilitary.FIELD_MARSHAL_DIVISIONS_CAP = 96
+NDefines.NMilitary.CORPS_COMMANDER_DIVISIONS_CAP = 36
+NDefines.NMilitary.FIELD_MARSHAL_DIVISIONS_CAP = 36
 NDefines.NMilitary.COMBAT_STACKING_START = 24
 NDefines.NMilitary.COMBAT_STACKING_EXTRA = 12
 ''')

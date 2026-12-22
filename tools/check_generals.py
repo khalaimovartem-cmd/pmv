@@ -81,6 +81,24 @@ for key, source in portraits.SOURCES.items():
         if f'"{texture}"' not in sprites or Image.open(f'{MOD}/{texture}').size != shape:
             errors.append(f'{key} {texture}')
 
+# Commanders must cover every regiment of both scenarios with half of the places left for growth.
+cap = int(re.search(r'CORPS_COMMANDER_DIVISIONS_CAP = (\d+)', read('common/defines/nd_army_scale.lua'))[1])
+units = {}
+for year in (1914, 1916):
+    count = units[year] = collections.Counter()
+    for block in re.split(r'^(?=nd_\w+ = \{)', read(f'common/scripted_effects/nd_{year}_units.txt'), flags=re.M):
+        # Reinforcements are written twice: for their state and for the fallback capital.
+        copies = 2 if 'else = {' in block else 1
+        for tag, number in re.findall(r'create_unit = \{.*?owner = (\w+).*?count = (\d+)', block):
+            count[tag] += int(number) / copies
+for tag in CAPITALS:
+    corps = sum(person['role'] == 'gen' for person in generals.of(tag))
+    peak = max(count[tag] for count in units.values())
+    if peak:
+        print(f'{tag} {peak:.0f} units, {-(-peak // cap):.0f} armies of {cap}, {corps} generals')
+    if peak > corps * cap / 2:
+        errors.append(f'{tag} too few generals for {peak:.0f} units')
+
 print(len(portraits.SOURCES), 'portraits')
 print(', '.join(f'{tag} {sum(p["role"] != "lead" for p in generals.of(tag))}' for tag in CAPITALS))
 print(sum(p['role'] != 'lead' for p in generals.PEOPLE), 'commanders; errors:', errors)
