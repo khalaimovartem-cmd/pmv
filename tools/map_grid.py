@@ -243,7 +243,7 @@ def settle(point, owner, seeds, gap):
 
 
 def zone(lon, lat):
-    """Spacing of province centres: about 9 km at the front, 17 km in the rear."""
+    """Spacing of province centres: about 8 km at the front, 24 km in the rear."""
     if (17.8 < lon < 27.2 and 48.3 <= lat < 55.6 or
             20.8 < lon < 27.2 and 55.6 <= lat < 57.3):
         return 'front'
@@ -277,7 +277,7 @@ def generate(towns, spots):
     anchors = seeds > 0
     # Jittered hexagonal sampling with higher density in the manoeuvre zone.
     lats, lons = (axis.ravel() for axis in degrees())
-    for step, name in [(13, 'front'), (19, 'theatre'), (29, 'rear'), (86, 'sea')]:
+    for step, name in [(11, 'front'), (19, 'theatre'), (32, 'rear'), (86, 'sea')]:
         for row, y0 in enumerate(range(step//2, HEIGHT, round(step*.87))):
             for x0 in range(LEFT + (step//2 if row%2 else step), RIGHT, step):
                 x, y = np.array([x0, y0]) + rng.integers(-step//4, step//4+1, 2)

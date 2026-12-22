@@ -32,7 +32,7 @@ ND_RUS_shell_program,16,3,7,49,(ND_RUS_special_council) AND (ND_RUS_foreign_orde
 ND_RUS_evacuate_industry,18,3,5,35,(ND_RUS_special_council),,"Произошло событие «Прорыв в Польше»; под контролем хотя бы один город: Рига, Варшава",0,0,1
 ND_RUS_rolling_stock,21,3,7,49,(ND_RUS_rail_order) AND (ND_RUS_foreign_orders),,,-5,0,0
 ND_RUS_heavy_artillery,15,4,7,49,(ND_RUS_shell_program),,Санкт-Петербург под контролем,0,5,0
-ND_RUS_motor_plants,17,4,7,49,(ND_RUS_shell_program),,Смоленск под контролем,0,0,0
+ND_RUS_motor_plants,17,4,7,49,(ND_RUS_shell_program),,Москва под контролем,0,0,0
 ND_RUS_grain_levy,20,4,5,35,(ND_RUS_rolling_stock OR ND_RUS_zemgor),ND_RUS_free_grain,Действует национальный дух «Продовольственный кризис»,-5,0,1
 ND_RUS_free_grain,22,4,5,35,(ND_RUS_rolling_stock OR ND_RUS_zemgor),ND_RUS_grain_levy,Действует национальный дух «Продовольственный кризис»,-3,-5,0
 ND_RUS_sacred_union,28,0,3,21,,,,-10,5,1

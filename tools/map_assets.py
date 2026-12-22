@@ -20,7 +20,7 @@ GROUPS = ['plains', 'forest', 'hills', 'mountain', 'marsh', 'urban', 'lakes', 'o
 WETLANDS = [
     (25.3, 51.95, 1.7, .55, 1.0), (27.6, 52.05, 2.0, .6, 1.0),  # Pripyat basin
     (25.6, 51.35, 1.2, .45, .8), (29.6, 52.1, 1.1, .45, .7),    # Stokhod, Styr, Mozyr
-    (22.7, 53.55, .55, .28, 1.0), (22.5, 53.1, .8, .2, .8),     # Biebrza, Narew
+    (22.7, 53.55, .6, .3, 1.4), (22.5, 53.1, .8, .2, 1.1),      # Biebrza, Narew
     (23.7, 56.8, .5, .16, .9), (26.7, 56.8, .6, .25, .8),       # Tirelis, Lubana
     (24.6, 58.5, .8, .35, .6), (27.4, 59.1, .8, .25, .6),       # Estonia
     (31.4, 58.3, .6, .4, .8), (32.4, 59.9, 1.1, .3, .7),        # Ilmen, Ladoga
@@ -58,9 +58,9 @@ def wetlands(cover, altitude, relief, rivers, lon, lat, texture):
     for x, y, a, b, strength in WETLANDS:
         d = ((lon-x)/a)**2 + ((lat-y)/b)**2
         np.maximum(region, strength*np.exp(-.5*d), out=region)
-    base = smooth(ndi.minimum_filter(altitude, 41), 12)
-    low = np.clip(1 - (smooth(altitude, 2)-base) / 20, 0, 1)
-    flat = np.clip(1 - relief / 48, 0, 1)
+    base = smooth(ndi.minimum_filter(altitude, 25), 8)
+    low = np.clip(1 - (smooth(altitude, 2)-base) / 30, 0, 1)
+    flat = np.clip(1 - relief / 80, 0, 1)
     stream = ndi.distance_transform_edt(rivers >= 254)
     near = np.exp(-stream / 16).astype('f')
     # Mapped modern wetland counts everywhere; drained land needs the prior.
@@ -96,7 +96,7 @@ def colour_map(terrain, cover, h, water, distance, rivers, texture, urban):
     colors = np.zeros((18, 3), 'f')
     for index, rgb in {0: (134, 142, 84), 1: (52, 84, 50), 2: (122, 126, 78),
                        4: (84, 110, 62), 5: (148, 145, 90), 6: (142, 132, 116),
-                       9: (74, 104, 86), 10: (76, 92, 66), 13: (128, 112, 96),
+                       9: (98, 106, 72), 10: (76, 92, 66), 13: (128, 112, 96),
                        14: (72, 108, 122), 15: (72, 108, 122), 16: (226, 230, 234),
                        17: (134, 128, 84)}.items():
         colors[index] = rgb
@@ -159,7 +159,9 @@ def textures(path, grid, country, towns, places, rivers):
     terrain = np.where(crops > .5, 5, 0).astype('uint8')
     terrain[trees > .40] = 4
     terrain[trees > .60] = 1
-    terrain[wetlands(cover, altitude, relief, rivers, lon, lat, texture)] = 9
+    bog = wetlands(cover, altitude, relief, rivers, lon, lat, texture)
+    # Wooded islands stand above the open mire.
+    terrain[bog & ~((trees > .66) & (texture > .12))] = 9
     hills = (relief > 125) | (altitude > 480)
     terrain[hills & (trees <= .5)] = 17
     terrain[hills & (trees <= .5) & (crops > .3)] = 2

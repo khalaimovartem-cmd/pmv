@@ -296,8 +296,8 @@ def region_files(directory, towns, state, country, centres, loc, grid):
           f'NDefines.NGame.MAP_SCALE_PIXEL_TO_KM = {KM_PER_PIXEL}\n'
           # Supply fades with every province passed. Ours are several times
           # smaller than vanilla ones, so the penalty is smaller as well.
-          'NDefines.NSupply.NODE_STARTING_PENALTY_PER_PROVINCE = 0.14\n'
-          'NDefines.NSupply.NODE_ADDED_PENALTY_PER_PROVINCE = 0.07\n'
+          'NDefines.NSupply.NODE_STARTING_PENALTY_PER_PROVINCE = 0.12\n'
+          'NDefines.NSupply.NODE_ADDED_PENALTY_PER_PROVINCE = 0.05\n'
           'NDefines.NSupply.CAPITAL_STARTING_PENALTY_PER_PROVINCE = 0.14\n'
           'NDefines.NSupply.CAPITAL_ADDED_PENALTY_PER_PROVINCE = 0.12\n')
     playable = [rid for rid, name in enumerate(regions, 1) if name not in OUTSIDE]
