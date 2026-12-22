@@ -34,6 +34,7 @@ add_ideas = { extensive_conscription war_economy }
 
 add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 25000 producer = GER }
 add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 900 producer = GER }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 800 producer = GER }
 
 recruit_character = ND_wilhelm_ii
 recruit_character = ND_moltke

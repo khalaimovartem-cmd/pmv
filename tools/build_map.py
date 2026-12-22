@@ -13,6 +13,7 @@ from geography import KM_PER_PIXEL, LEFT, RIGHT
 from map_grid import (DATA, HEIGHT, WIDTH, LAKE, borders, cities, generate, pixel,
                       places)
 from map_assets import textures
+from buildings import resources as resource_table
 
 CAPITALS = {'SOV':18, 'GER':1, 'AUS':2, 'ROM':3, 'SER':4, 'MNT':6, 'BUL':7,
             'SWE':8, 'DEN':9, 'ITA':13, 'ALB':14, 'NOR':15, 'TUR':16}
@@ -151,6 +152,7 @@ def nearest_shore(p, graph, coast, state):
 
 
 def state_history(mod, towns, hubs, spots, graph, state, coast, centres, loc):
+    deposits = resource_table()
     named = defaultdict(list)
     for p, spot in spots.items():
         named[int(state[p])].append((p, spot))
@@ -186,11 +188,9 @@ def state_history(mod, towns, hubs, spots, graph, state, coast, centres, loc):
         extra = ''.join(f'            {p} = {{ {" ".join(items)} }}\n'
                         for p, items in province_buildings.items())
         cores = f'\t\tadd_core_of = {city.core}\n' if city.core else ''
-        resources = ''
-        if sid in {21, 104, 138, 139, 140, 145, 150, 136, 137, 228}:
-            resources = '    resources = { steel = 24 coal = 30 }\n'
-        if sid in {161, 213, 103}:
-            resources = '    resources = { oil = 18 }\n'
+        # The game writes one resource per line, so do we.
+        resources = ''.join(f'        {kind} = {amount}\n' for kind, amount in deposits.pop(sid, {}).items())
+        resources = f'    resources = {{\n{resources}    }}\n' if resources else ''
         points = ''.join(f'\n        victory_points = {{ {p} {spot.vp} }}' for p, spot in named[sid])
         text = f"""state = {{
     id = {sid}
@@ -211,6 +211,7 @@ def state_history(mod, towns, hubs, spots, graph, state, coast, centres, loc):
 }}
 """
         write(mod / f'history/states/{sid}-ND.txt', text)
+    assert not deposits, f'resources.csv names missing districts: {sorted(deposits)}'
 
 
 def naval_sectors(grid, country, centres):

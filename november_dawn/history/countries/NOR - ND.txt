@@ -20,3 +20,4 @@ set_technology = {
 	nd_machine_guns_1914 = 1
 	nd_fortresses_1914 = 1
 }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 40 producer = NOR }

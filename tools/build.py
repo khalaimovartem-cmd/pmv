@@ -2,7 +2,7 @@ import os, re, math, shutil, textwrap
 from PIL import Image, ImageDraw
 from build_map import build, CAPITALS
 from oob import SPLIT, TEMPLATES, units
-import neutrals, generals, tech, chronicle, portraits
+import neutrals, generals, tech, chronicle, portraits, buildings
 # own focus trees; when a tree is ready, add its country here. SOV: gen.py, the others: gen_trees.py
 TREES={'SOV':'nd_rus_focus_tree','GER':'nd_ger_focus_tree','AUS':'nd_aus_focus_tree','SER':'nd_ser_focus_tree'}
 TEMPLATES.update(neutrals.TEMPLATES)
@@ -365,7 +365,7 @@ add_ideas = {{ {ideas} }}
 
 add_equipment_to_stockpile = {{ type = infantry_equipment_0 amount = {ri} producer = {tag} }}
 add_equipment_to_stockpile = {{ type = artillery_equipment_1 amount = {gu} producer = {tag} }}
-
+{buildings.trains(tag)}
 '''+recruits+f'''
 set_popularities = {{
 	democratic = {d}
@@ -394,7 +394,7 @@ set_popularities = {{ neutrality = 100 }}
 set_stability = 0.6
 set_war_support = 0.4
 
-{tech.start(tag)}""")
+{tech.start(tag)}{buildings.trains(tag)}""")
 
 # ---- colours: the game reads only these two file names, so both are full copies with Russia in green
 GREEN='color = rgb { 58 110 62 }\n\tcolor_ui = rgb { 78 143 82 }'
@@ -470,6 +470,7 @@ loc('localisation/russian/replace/nd_replace_l_russian.yml',R)
 
 # ---- technologies, equipment and their window
 tech.write(w, loc, M)
+buildings.write(w, loc, M)
 
 # ---- flags
 S=8; W,H=82*S,52*S

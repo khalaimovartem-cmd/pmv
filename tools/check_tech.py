@@ -232,6 +232,8 @@ for path in glob.glob(MOD + '/**/*.txt', recursive=True):
         for kind, name in re.findall(r'(category|technology) = (\w+)', bonus):
             if name not in (covered if kind == 'category' else own):
                 errors.append(f'{os.path.basename(path)}: bonus for {name}, nothing to research')
+    if os.path.basename(path) in ('nuclear_projects.txt', 'raid_categories.txt'):
+        continue  # base game files, they may ask for technologies that are locked here
     for name in re.findall(r'has_tech = (\w+)', text):
         if name not in own:
             errors.append(f'{os.path.basename(path)}: has_tech {name}')

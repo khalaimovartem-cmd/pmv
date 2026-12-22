@@ -26,3 +26,4 @@ set_technology = {
 	nd_mining_1914 = 1
 	nd_machine_tools_1914 = 1
 }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 120 producer = SWE }

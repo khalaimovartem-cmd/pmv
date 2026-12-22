@@ -30,6 +30,7 @@ add_ideas = { limited_conscription }
 
 add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 5000 producer = ITA }
 add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 120 producer = ITA }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 150 producer = ITA }
 
 recruit_character = ND_vittorio_emanuele_iii
 recruit_character = ND_cadorna

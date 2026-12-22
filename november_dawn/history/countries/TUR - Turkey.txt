@@ -23,6 +23,7 @@ add_ideas = { limited_conscription partial_economic_mobilisation }
 
 add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 6000 producer = TUR }
 add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 150 producer = TUR }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 80 producer = TUR }
 
 recruit_character = ND_mehmed_v
 recruit_character = ND_enver
