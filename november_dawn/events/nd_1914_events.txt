@@ -73,36 +73,55 @@ country_event = {
 }
 
 country_event = {
+	id = nd_1914.3
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { 5 = { is_owned_by = GER is_controlled_by = GER } }
+			5 = {
+                create_unit = { division = "division_template = \"Landwehr-Division\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			}
+		}
+		else = {
+			capital_scope = {
+                create_unit = { division = "division_template = \"Landwehr-Division\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			}
+		}
+	}
+}
+
+country_event = {
 	id = nd_1914.10
-	hide_window = yes
+	hidden = yes
 	is_triggered_only = yes
 	immediate = { nd_1914_reinforcements_1 = yes }
 }
 
 country_event = {
 	id = nd_1914.11
-	hide_window = yes
+	hidden = yes
 	is_triggered_only = yes
 	immediate = { nd_1914_reinforcements_2 = yes }
 }
 
 country_event = {
 	id = nd_1914.12
-	hide_window = yes
+	hidden = yes
 	is_triggered_only = yes
 	immediate = { nd_1914_reinforcements_3 = yes }
 }
 
 country_event = {
 	id = nd_1914.13
-	hide_window = yes
+	hidden = yes
 	is_triggered_only = yes
 	immediate = { nd_1914_reinforcements_4 = yes }
 }
 
 country_event = {
 	id = nd_1914.14
-	hide_window = yes
+	hidden = yes
 	is_triggered_only = yes
 	immediate = { nd_1914_reinforcements_5 = yes }
 }

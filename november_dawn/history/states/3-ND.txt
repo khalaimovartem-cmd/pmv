@@ -1,0 +1,17 @@
+state = {
+    id = 3
+    name = "ND_DISTRICT_3"
+    manpower = 1338000
+    state_category = metropolis
+    provinces = { 8082 8099 8102 8119 8129 8135 8136 8137 8155 8162 8163 8173 8181 8192 8193 8200 8203 8211 8216 8217 8227 8228 8233 8239 8266 8267 8269 8277 8281 8282 8284 8285 8321 8331 8332 8340 8345 8346 8352 8373 8396 8403 8414 8459 8464 }
+    history = {
+        owner = ROM
+        add_core_of = ROM
+        victory_points = { 8200 30 }
+        buildings = {
+            infrastructure = 5
+            arms_factory = 3
+            industrial_complex = 3
+        }
+    }
+}

@@ -9,29 +9,29 @@ nd_1914_units = {
 }
 
 nd_1914_units_east = {
-	45 = {
+	175 = {
 		create_unit = { division = "division_template = \"Kavallerietruppendivision\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
 		create_unit = { division = "division_template = \"Landwehr-Honved-Division\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 1 }
 		create_unit = { division = "division_template = \"Infanterietruppendivision\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 2 }
 	}
-	88 = {
+	151 = {
 		create_unit = { division = "division_template = \"Kavallerietruppendivision\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 3 }
 		create_unit = { division = "division_template = \"Landsturm-Brigade\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 8 }
 		create_unit = { division = "division_template = \"Infanterietruppendivision\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 4 }
 		create_unit = { division = "division_template = \"Landwehr-Honved-Division\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 2 }
 	}
-	89 = {
+	162 = {
 		create_unit = { division = "division_template = \"Infanterietruppendivision\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 5 }
 		create_unit = { division = "division_template = \"Landwehr-Honved-Division\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 4 }
 		create_unit = { division = "division_template = \"Kavallerietruppendivision\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 3 }
 	}
-	91 = {
+	158 = {
 		create_unit = { division = "division_template = \"Infanterietruppendivision\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 11 }
 		create_unit = { division = "division_template = \"Landwehr-Honved-Division\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 6 }
 		create_unit = { division = "division_template = \"Kavallerietruppendivision\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 4 }
 		create_unit = { division = "division_template = \"Landsturm-Brigade\" start_experience_factor = 0.0 start_equipment_factor = 1" owner = AUS count = 4 }
 	}
-	764 = {
+	176 = {
 		create_unit = { division = "division_template = \"Infanterietruppendivision\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 2 }
 	}
 	5 = {
@@ -39,27 +39,24 @@ nd_1914_units_east = {
 		create_unit = { division = "division_template = \"Reserve-Division\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = GER count = 2 }
 		create_unit = { division = "division_template = \"Landwehr-Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 2 }
 	}
-	67 = {
+	139 = {
 		create_unit = { division = "division_template = \"Landwehr-Division\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 2 }
 	}
-	86 = {
+	130 = {
 		create_unit = { division = "division_template = \"Reserve-Division\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = GER count = 1 }
 		create_unit = { division = "division_template = \"Landwehr-Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
 	}
-	188 = {
+	115 = {
 		create_unit = { division = "division_template = \"Landwehr-Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
 	}
-	763 = {
+	118 = {
 		create_unit = { division = "division_template = \"Infanterie-Division\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 2 }
 		create_unit = { division = "division_template = \"Kavallerie-Division\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 1 }
 		create_unit = { division = "division_template = \"Landwehr-Division\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
 	}
-	807 = {
+	128 = {
 		create_unit = { division = "division_template = \"Landwehr-Division\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
 		create_unit = { division = "division_template = \"Landwehr-Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
-	}
-	909 = {
-		create_unit = { division = "division_template = \"Landwehr-Division\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
 	}
 	10 = {
 		create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 4 }
@@ -69,122 +66,79 @@ nd_1914_units_east = {
 		create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 2 }
 		create_unit = { division = "division_template = \"Kavaleriyskaya Brigada\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 1 }
 	}
-	90 = {
+	80 = {
 		create_unit = { division = "division_template = \"Kavaleriyskaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 1 }
 	}
-	92 = {
+	82 = {
 		create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 10 }
 		create_unit = { division = "division_template = \"Strelkovaya Brigada\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = SOV count = 1 }
 		create_unit = { division = "division_template = \"Kavaleriyskaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 1 }
 		create_unit = { division = "division_template = \"Kavaleriyskaya Brigada\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 1 }
 	}
-	93 = {
+	87 = {
 		create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 12 }
 		create_unit = { division = "division_template = \"Kavaleriyskaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 5 }
 		create_unit = { division = "division_template = \"Kavaleriyskaya Brigada\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 2 }
 	}
-	97 = {
+	69 = {
 		create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 6 }
 		create_unit = { division = "division_template = \"Kavaleriyskaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 1 }
 	}
-	98 = {
+	73 = {
 		create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 2 }
 		create_unit = { division = "division_template = \"Kavaleriyskaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 2 }
 	}
-	111 = {
+	22 = {
 		create_unit = { division = "division_template = \"Strelkovaya Brigada\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = SOV count = 4 }
 	}
-	195 = {
+	18 = {
 		create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 3 }
 	}
-	199 = {
+	93 = {
 		create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 6 }
 		create_unit = { division = "division_template = \"Strelkovaya Brigada\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = SOV count = 2 }
 		create_unit = { division = "division_template = \"Kavaleriyskaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 2 }
 	}
-	814 = {
+	55 = {
 		create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 4 }
 		create_unit = { division = "division_template = \"Strelkovaya Brigada\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = SOV count = 1 }
 		create_unit = { division = "division_template = \"Kavaleriyskaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 5 }
 	}
 }
 
-# ESTIMATES by the author of the skeleton: western front, Serbia, Caucasus, Ottomans, Romania.
+# ESTIMATES by the author of the skeleton: Serbia, Montenegro, Romania and Austrian Balkan forces.
 nd_1914_units_other_fronts = {
-	51 = {
-		create_unit = { division = "division_template = \"Infanterie-Division\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 18 }
-		create_unit = { division = "division_template = \"Reserve-Division\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = GER count = 10 }
-		create_unit = { division = "division_template = \"Kavallerie-Division\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 4 }
-	}
-	42 = {
-		create_unit = { division = "division_template = \"Infanterie-Division\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 17 }
-		create_unit = { division = "division_template = \"Reserve-Division\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = GER count = 9 }
-		create_unit = { division = "division_template = \"Kavallerie-Division\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 4 }
-	}
-	28 = {
-		create_unit = { division = "division_template = \"Infanterie-Division\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 10 }
-		create_unit = { division = "division_template = \"Reserve-Division\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = GER count = 5 }
-		create_unit = { division = "division_template = \"Kavallerie-Division\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = GER count = 2 }
-	}
-	104 = {
+	192 = {
 		create_unit = { division = "division_template = \"Infanterietruppendivision\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 8 }
 		create_unit = { division = "division_template = \"Landwehr-Honved-Division\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 2 }
 	}
-	45 = {
+	175 = {
 		create_unit = { division = "division_template = \"Infanterietruppendivision\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = AUS count = 2 }
 	}
-	230 = {
-		create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 2 }
-		create_unit = { division = "division_template = \"Kavaleriyskaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 1 }
-	}
-	231 = {
-		create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 1 }
-		create_unit = { division = "division_template = \"Kavaleriyskaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 2 }
-		create_unit = { division = "division_template = \"Strelkovaya Brigada\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = SOV count = 1 }
-	}
-	797 = {
-		create_unit = { division = "division_template = \"Piyade Firkasi\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = TUR count = 10 }
-	}
-	341 = {
-		create_unit = { division = "division_template = \"Piyade Firkasi\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = TUR count = 4 }
-	}
-	339 = {
-		create_unit = { division = "division_template = \"Piyade Firkasi\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = TUR count = 3 }
-	}
-	354 = {
-		create_unit = { division = "division_template = \"Piyade Firkasi\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = TUR count = 9 }
-		create_unit = { division = "division_template = \"Suvari Firkasi\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = TUR count = 2 }
-	}
-	554 = {
-		create_unit = { division = "division_template = \"Piyade Firkasi\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = TUR count = 4 }
-	}
-	291 = {
-		create_unit = { division = "division_template = \"Piyade Firkasi\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = TUR count = 2 }
-	}
-	46 = {
+	3 = {
 		create_unit = { division = "division_template = \"Divizie de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 5 }
 		create_unit = { division = "division_template = \"Divizie de Cavalerie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 }
 	}
-	79 = {
+	210 = {
 		create_unit = { division = "division_template = \"Divizie de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 5 }
 		create_unit = { division = "division_template = \"Divizie de Cavalerie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 }
 	}
-	81 = {
+	214 = {
 		create_unit = { division = "division_template = \"Divizie de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 3 }
 	}
-	77 = {
+	206 = {
 		create_unit = { division = "division_template = \"Divizie de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 2 }
 	}
-	107 = {
+	4 = {
 		create_unit = { division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = SER count = 6 }
 	}
-	108 = {
+	197 = {
 		create_unit = { division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = SER count = 3 }
 	}
-	106 = {
+	200 = {
 		create_unit = { division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = SER count = 2 }
 	}
-	105 = {
+	6 = {
 		create_unit = { division = "division_template = \"Pesadijska Divizija\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = MNT count = 3 }
 	}
 }
@@ -198,6 +152,7 @@ nd_1914_schedule = {
 		country_event = { id = nd_1914.13 days = 23 } # 1914-08-29
 		country_event = { id = nd_1914.14 days = 24 } # 1914-08-30
 	}
+	GER = { country_event = { id = nd_1914.3 days = 16 } } # Schleswig Landwehr
 	TUR = { country_event = { id = nd_1914.1 days = 84 } } # 29 October 1914
 	ROM = { country_event = { id = nd_1914.2 days = 752 } } # 27 August 1916
 }
@@ -222,8 +177,8 @@ nd_1914_reinforcements_1 = {
 # Reserve arriving 1914-08-20; a lost state is replaced by the Russian capital
 nd_1914_reinforcements_2 = {
 	if = {
-		limit = { 78 = { is_owned_by = SOV is_controlled_by = SOV } }
-		78 = {
+		limit = { 112 = { is_owned_by = SOV is_controlled_by = SOV } }
+		112 = {
 			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 1 }
 		}
 	}
@@ -233,8 +188,8 @@ nd_1914_reinforcements_2 = {
 		}
 	}
 	if = {
-		limit = { 92 = { is_owned_by = SOV is_controlled_by = SOV } }
-		92 = {
+		limit = { 82 = { is_owned_by = SOV is_controlled_by = SOV } }
+		82 = {
 			create_unit = { division = "division_template = \"Kavaleriyskaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 2 }
 		}
 	}
@@ -244,8 +199,8 @@ nd_1914_reinforcements_2 = {
 		}
 	}
 	if = {
-		limit = { 192 = { is_owned_by = SOV is_controlled_by = SOV } }
-		192 = {
+		limit = { 108 = { is_owned_by = SOV is_controlled_by = SOV } }
+		108 = {
 			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 3 }
 		}
 	}
@@ -255,8 +210,8 @@ nd_1914_reinforcements_2 = {
 		}
 	}
 	if = {
-		limit = { 199 = { is_owned_by = SOV is_controlled_by = SOV } }
-		199 = {
+		limit = { 93 = { is_owned_by = SOV is_controlled_by = SOV } }
+		93 = {
 			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 2 }
 			create_unit = { division = "division_template = \"Kavaleriyskaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 3 }
 		}
@@ -283,8 +238,8 @@ nd_1914_reinforcements_3 = {
 		}
 	}
 	if = {
-		limit = { 92 = { is_owned_by = SOV is_controlled_by = SOV } }
-		92 = {
+		limit = { 82 = { is_owned_by = SOV is_controlled_by = SOV } }
+		82 = {
 			create_unit = { division = "division_template = \"Kavaleriyskaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 2 }
 			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 1 }
 		}
@@ -292,25 +247,69 @@ nd_1914_reinforcements_3 = {
 	else = {
 		capital_scope = {
 			create_unit = { division = "division_template = \"Kavaleriyskaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 2 }
+			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 87 = { is_owned_by = SOV is_controlled_by = SOV } }
+		87 = {
+			create_unit = { division = "division_template = \"Kavaleriyskaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 3 }
+			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 5 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "division_template = \"Kavaleriyskaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 3 }
+			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 5 }
+		}
+	}
+	if = {
+		limit = { 68 = { is_owned_by = SOV is_controlled_by = SOV } }
+		68 = {
+			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 56 = { is_owned_by = SOV is_controlled_by = SOV } }
+		56 = {
+			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 69 = { is_owned_by = SOV is_controlled_by = SOV } }
+		69 = {
+			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 50 = { is_owned_by = SOV is_controlled_by = SOV } }
+		50 = {
+			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
 			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 1 }
 		}
 	}
 	if = {
 		limit = { 93 = { is_owned_by = SOV is_controlled_by = SOV } }
 		93 = {
-			create_unit = { division = "division_template = \"Kavaleriyskaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 3 }
-			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 5 }
-		}
-	}
-	else = {
-		capital_scope = {
-			create_unit = { division = "division_template = \"Kavaleriyskaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 3 }
-			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 5 }
-		}
-	}
-	if = {
-		limit = { 94 = { is_owned_by = SOV is_controlled_by = SOV } }
-		94 = {
 			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 1 }
 		}
 	}
@@ -320,52 +319,8 @@ nd_1914_reinforcements_3 = {
 		}
 	}
 	if = {
-		limit = { 95 = { is_owned_by = SOV is_controlled_by = SOV } }
-		95 = {
-			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 1 }
-		}
-	}
-	else = {
-		capital_scope = {
-			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 1 }
-		}
-	}
-	if = {
-		limit = { 97 = { is_owned_by = SOV is_controlled_by = SOV } }
-		97 = {
-			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 1 }
-		}
-	}
-	else = {
-		capital_scope = {
-			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 1 }
-		}
-	}
-	if = {
-		limit = { 189 = { is_owned_by = SOV is_controlled_by = SOV } }
-		189 = {
-			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 1 }
-		}
-	}
-	else = {
-		capital_scope = {
-			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 1 }
-		}
-	}
-	if = {
-		limit = { 199 = { is_owned_by = SOV is_controlled_by = SOV } }
-		199 = {
-			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 1 }
-		}
-	}
-	else = {
-		capital_scope = {
-			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 1 }
-		}
-	}
-	if = {
-		limit = { 808 = { is_owned_by = SOV is_controlled_by = SOV } }
-		808 = {
+		limit = { 12 = { is_owned_by = SOV is_controlled_by = SOV } }
+		12 = {
 			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 1 }
 		}
 	}
@@ -390,8 +345,8 @@ nd_1914_reinforcements_4 = {
 		}
 	}
 	if = {
-		limit = { 92 = { is_owned_by = SOV is_controlled_by = SOV } }
-		92 = {
+		limit = { 82 = { is_owned_by = SOV is_controlled_by = SOV } }
+		82 = {
 			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 4 }
 		}
 	}
@@ -401,8 +356,8 @@ nd_1914_reinforcements_4 = {
 		}
 	}
 	if = {
-		limit = { 195 = { is_owned_by = SOV is_controlled_by = SOV } }
-		195 = {
+		limit = { 18 = { is_owned_by = SOV is_controlled_by = SOV } }
+		18 = {
 			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = SOV count = 4 }
 			create_unit = { division = "division_template = \"Kavaleriyskaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 1 }
 		}
@@ -418,8 +373,8 @@ nd_1914_reinforcements_4 = {
 # Reserve arriving 1914-08-30; a lost state is replaced by the Russian capital
 nd_1914_reinforcements_5 = {
 	if = {
-		limit = { 231 = { is_owned_by = SOV is_controlled_by = SOV } }
-		231 = {
+		limit = { 82 = { is_owned_by = SOV is_controlled_by = SOV } }
+		82 = {
 			create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 2 }
 		}
 	}

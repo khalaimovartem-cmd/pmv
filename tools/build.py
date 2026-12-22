@@ -1,5 +1,6 @@
 import os, math, shutil
 from PIL import Image, ImageDraw
+from build_map import build, CAPITALS
 # output goes to build/, the working copy in november_dawn/ is not touched; run gen.py first
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT=ROOT+'/build/out'; shutil.rmtree(OUT,ignore_errors=True); M=OUT+'/november_dawn'
@@ -7,23 +8,32 @@ def w(p,t,bom=False,base=M):
     p=os.path.join(base,p); os.makedirs(os.path.dirname(p),exist_ok=True)
     open(p,'w',encoding='utf-8-sig' if bom else 'utf-8',newline='\n').write(t.strip('\n')+'\n')
 
-desc='''version="0.3.0"
+desc='''version="0.4.0"
 tags={
-	"Alternative History"
 	"Historical"
 	"Map"
 }
 name="November Dawn"
 supported_version="1.20.*"
 replace_path="common/bookmarks"
+replace_path="common/on_actions"
+replace_path="common/decisions"
+replace_path="history/states"
+replace_path="history/countries"
+replace_path="history/units"
+replace_path="map/strategicregions"
+replace_path="map/supplyareas"
+replace_path="common/ai_strategy"
+replace_path="common/ai_strategy_plans"
 '''
-desc=desc.replace('\t"Alternative History"\n','').replace('\t"Map"\n','')
 w('descriptor.mod',desc)
 w('november_dawn.mod',desc+'path="mod/november_dawn"\n',base=OUT)
 
 w('common/defines/nd_defines.lua','''
 -- November Dawn: allow start dates before 1936.
 -- A future bookmark EARLIER than START_DATE needs this value moved back.
+NDefines.NGame.MAP_SCALE_PIXEL_TO_KM = 0.55
+NDefines.NGame.HANDS_OFF_START_TAG = "SWE"
 NDefines.NGame.START_DATE = "1914.8.1.12"
 NDefines.NGame.END_DATE = "1922.1.1.1"
 NDefines.NDiplomacy.TENSION_TIME_SCALE_START_DATE = "1914.8.1.12"
@@ -60,87 +70,29 @@ on_actions = {
 		effect = {
 			if = {
 				limit = { has_start_date < 1914.12.31 }
-				nd_setup_1914 = yes
+				SOV = { nd_setup_1914 = yes }
 			}
 		}
 	}
 }
 ''')
 
-# ---- state tables (ids: HOI4 wiki List of states + hoi4database.com, game 1.20.x)
-def xfer(tag,ids): 
-    return ''.join(f'\t{i} = {{ transfer_state_to = {tag} add_core_of = {tag} }} # {n}\n' for i,n in ids)
-def absorb(victim,new):
-    return f'''	if = {{
-		limit = {{ country_exists = {victim} }}
-		{victim} = {{ every_owned_state = {{ add_core_of = {new} }} }}
-		{new} = {{ annex_country = {{ target = {victim} transfer_troops = no }} }}
-	}}
-'''
-GER=[(85,'Danzig'),(807,'Gdynia'),(86,'Poznan'),(762,'Katowice'),(188,'Memel'),(28,'Alsace-Lorraine')]
-AUSp=[(88,'Krakow'),(91,'Lwow'),(89,'Stanislawow')]
-AUSy=[(45,'Vojvodina'),(764,'West Banat'),(102,'North Slovenia'),(853,'Ljubljana'),(109,'Croatia'),(103,'Dalmatia'),(104,'Bosnia'),(804,'Herzegovina')]
-AUSi=[(39,'South Tyrol'),(850,'Trentino'),(736,'Litorale / Trieste'),(852,'Istria'),(163,'Zadar')]
-AUSr=[(76,'North Transylvania'),(84,'Transylvania'),(83,'Crisana'),(82,'Banat'),(80,'Bucovina')]
-SER=[(107,'Serbia'),(108,'Morava'),(803,'Southern Serbia'),(802,'Kosovo'),(106,'Macedonia'),(970,'Debar')]
-SOVr=[(78,'Bessarabia'),(766,'Southern Bessarabia')]
-TUR=[(554,'Damascus'),(677,'Aleppo'),(680,'Deir-az-Zur'),(799,'Hatay'),(553,'Lebanon'),(454,'Palestine'),(455,'Jordan'),
-     (291,'Baghdad'),(676,'Mosul'),(1011,'Al Basrah'),(675,'Al Hajara'),(1010,'Al Anbar'),(679,'Madinah'),(856,'Asir-Makkah'),(855,'Tabuk')]
-t='''# November Dawn, 6 August 1914. Called from common/on_actions/nd_on_actions.txt
-# Order matters: borders, then factions, then wars, then units.
-
+# ---- Ownership and cores are defined in the 1914 state histories.
+t='''# November Dawn, 6 August 1914
 nd_setup_1914 = {
-	nd_1914_borders = yes
-	nd_1914_new_countries = yes
-	nd_1914_focus_trees = yes
-	nd_1914_factions = yes
-	nd_1914_wars = yes
-	nd_1914_units = yes
-	SOV = { nd_rus_setup = yes }
-	set_global_flag = nd_scenario_1914
-}
-
-nd_1914_borders = {
-	# --- German Empire
-'''+xfer('GER',GER)+'''
-	# --- Austrian Galicia
-'''+xfer('AUS',AUSp)+'''
-	# --- Rest of Poland, the Baltic states and Finland go to the Russian Empire
-'''+''.join(absorb(v,'SOV') for v in('POL','LIT','LAT','EST','FIN'))+xfer('SOV',SOVr)+'''
-	# --- Austria-Hungary
-'''+xfer('AUS',AUSy+AUSi+AUSr)+''.join(absorb(v,'AUS') for v in('CZE','HUN'))+'''
-	# --- Montenegro and Serbia (1913 borders); Serbia takes whatever is left of Yugoslavia
-'''+xfer('MNT',[(105,'Montenegro')])+xfer('SER',SER)+absorb('YUG','SER')+'''
-	# --- Bulgaria keeps Western Thrace until 1919
-'''+xfer('BUL',[(184,'Thrace')])+'''
-	# --- Ottoman Empire
-'''+xfer('TUR',TUR)+''.join(absorb(v,'TUR') for v in('SYR','LEB','PAL','JOR','IRQ'))+'''
-	# --- Vanilla 1936 war between Italy and Ethiopia must not exist in 1914
 	if = {
-		limit = { ITA = { has_war_with = ETH } }
-		ITA = { white_peace = ETH }
-	}
-
-	# --- Names of 1914 (the capital became Petrograd only on 31 August 1914)
-	195 = { set_state_name = ND_STATE_195 }
-	217 = { set_state_name = ND_STATE_217 }
-	226 = { set_state_name = ND_STATE_226 }
-	227 = { set_state_name = ND_STATE_227 }
-	228 = { set_state_name = ND_STATE_228 }
-}
-
-nd_1914_new_countries = {
-	SER = {
-		set_capital = { state = 107 remember_old_capital = no }
-		nd_minor_army_setup = yes
-	}
-	MNT = {
-		set_capital = { state = 105 remember_old_capital = no }
-		nd_minor_army_setup = yes
+		limit = { NOT = { has_global_flag = nd_scenario_1914 } }
+		set_global_flag = nd_scenario_1914
+		SER = { nd_minor_army_setup = yes }
+		MNT = { nd_minor_army_setup = yes }
+		nd_1914_focus_trees = yes
+		nd_1914_factions = yes
+		nd_1914_wars = yes
+		nd_1914_units = yes
+		SOV = { nd_rus_setup = yes }
 	}
 }
 
-# Serbia and Montenegro appear at start, so their basics are set here, not in history files.
 nd_minor_army_setup = {
 	set_politics = { ruling_party = neutrality last_election = "1912.4.14" election_frequency = 48 elections_allowed = no }
 	set_popularities = { democratic = 30 fascism = 0 communism = 0 neutrality = 70 }
@@ -183,15 +135,9 @@ nd_1914_focus_trees = {
 '''+''.join(f'\t{c} = {{ load_focus_tree = {"nd_rus_focus_tree" if c=="SOV" else "generic_focus"} }}\n' for c in('SOV','GER','AUS','TUR','ROM'))+'''}
 
 nd_1914_factions = {
-	# Vanilla puts the United Kingdom at the head of the Allies: dissolve that first.
-	if = {
-		limit = { ENG = { is_faction_leader = yes } }
-		ENG = { dismantle_faction = yes }
-	}
 	SOV = {
 		create_faction_from_template = faction_template_nd_entente
-'''+''.join(f'\t\tadd_to_faction = {c}\n' for c in('FRA','ENG','BEL','SER','MNT'))+'''	}
-	ENG = { every_subject_country = { SOV = { add_to_faction = PREV } } }
+'''+''.join(f'\t\tadd_to_faction = {c}\n' for c in('SER','MNT'))+'''	}
 	GER = {
 		create_faction_from_template = faction_template_nd_central_powers
 		add_to_faction = AUS
@@ -201,7 +147,7 @@ nd_1914_factions = {
 
 nd_1914_wars = {
 '''
-for a,b in [('AUS','SER'),('GER','SOV'),('GER','FRA'),('GER','BEL'),('GER','ENG'),('AUS','SOV'),('AUS','MNT')]:
+for a,b in [('AUS','SER'),('GER','SOV'),('AUS','SOV'),('AUS','MNT')]:
     t+=f'''	if = {{
 		limit = {{ {a} = {{ NOT = {{ has_war_with = {b} }} }} }}
 		{a} = {{ declare_war_on = {{ target = {b} type = annex_everything }} }}
@@ -214,8 +160,6 @@ w('common/scripted_effects/nd_1914_effects.txt',t)
 import csv, datetime, collections
 START=datetime.date(1914,8,6)
 rows=[r for r in csv.DictReader(open(ROOT+'/data/nd_1914_oob_by_state.csv',encoding='utf-8-sig'))]
-def g(st,x,a=0): # infantry in columns of x (one regiment per column), artillery in the next column
-    return st,x,a
 TPL={ # tag: name -> (infantry columns, cavalry columns, artillery battalions, support)
 'SOV':{'Pekhotnaya Diviziya':([4]*4,[],2,['engineer']),'Strelkovaya Brigada':([4,4],[],1,[]),'Kavaleriyskaya Diviziya':([],[2,2],0,['artillery']),'Kavaleriyskaya Brigada':([],[2],0,[])},
 'GER':{'Infanterie-Division':([3]*4,[],3,['engineer']),'Reserve-Division':([3]*4,[],1,['artillery','engineer']),'Landwehr-Division':([3]*4,[],0,['artillery']),'Landwehr-Brigade':([3,3],[],0,[]),'Kavallerie-Division':([],[2,2],0,['artillery'])},
@@ -228,24 +172,28 @@ def tpl(name,spec):
     cells+=[('artillery_brigade',len(inf),y) for y in range(art)]
     r=''.join(f'\t\t{u} = {{ x = {x} y = {y} }}\n' for u,x,y in cells); q=''.join(f'\t\t{u} = {{ x = 0 y = {y} }}\n' for y,u in enumerate(sup))
     return f'division_template = {{\n\tname = "{name}"\n\tregiments = {{\n{r}\t}}\n'+(f'\tsupport = {{\n{q}\t}}\n' if sup else '')+'}\n'
-ID,RD,KD='Infanterie-Division','Reserve-Division','Kavallerie-Division'
-EST=[ # outside the table: rough 1:1 estimates
-('GER',51,ID,.3,18),('GER',51,RD,.2,10),('GER',51,KD,.3,4),('GER',42,ID,.3,17),('GER',42,RD,.2,9),('GER',42,KD,.3,4),('GER',28,ID,.3,10),('GER',28,RD,.2,5),('GER',28,KD,.3,2),
-('AUS',104,'Infanterietruppendivision',.15,8),('AUS',104,'Landwehr-Honved-Division',.15,2),('AUS',45,'Infanterietruppendivision',.15,2),
-('SOV',230,'Pekhotnaya Diviziya',.2,2),('SOV',230,'Kavaleriyskaya Diviziya',.2,1),('SOV',231,'Pekhotnaya Diviziya',.2,1),('SOV',231,'Kavaleriyskaya Diviziya',.2,2),('SOV',231,'Strelkovaya Brigada',.25,1),
-('TUR',797,'Piyade Firkasi',.1,10),('TUR',341,'Piyade Firkasi',.1,4),('TUR',339,'Piyade Firkasi',.1,3),('TUR',354,'Piyade Firkasi',.1,9),('TUR',354,'Suvari Firkasi',.1,2),('TUR',554,'Piyade Firkasi',.1,4),('TUR',291,'Piyade Firkasi',.1,2),
-('ROM',46,'Divizie de Infanterie',.1,5),('ROM',46,'Divizie de Cavalerie',.1,1),('ROM',79,'Divizie de Infanterie',.1,5),('ROM',79,'Divizie de Cavalerie',.1,1),('ROM',81,'Divizie de Infanterie',.1,3),('ROM',77,'Divizie de Infanterie',.1,2),
-('SER',107,'Pesadijska Divizija',.4,6),('SER',108,'Pesadijska Divizija',.4,3),('SER',106,'Pesadijska Divizija',.4,2),('MNT',105,'Pesadijska Divizija',.3,3)]
+# Map the original mobilisation districts to the new city IDs. The two
+# Caucasus divisions arrive directly at their table destination, Lublin.
+districts = {
+    45:175, 88:151, 89:162, 91:158, 764:176,
+    5:5, 67:139, 86:130, 188:115, 763:118, 807:128,
+    10:10, 11:11, 90:80, 92:82, 93:87, 94:68, 95:56, 97:69, 98:73,
+    111:22, 195:18, 199:93, 814:55, 78:112, 189:50, 192:108, 231:82, 808:12,
+}
+EST=[
+('AUS',192,'Infanterietruppendivision',.15,8),('AUS',192,'Landwehr-Honved-Division',.15,2),('AUS',175,'Infanterietruppendivision',.15,2),
+('ROM',3,'Divizie de Infanterie',.1,5),('ROM',3,'Divizie de Cavalerie',.1,1),('ROM',210,'Divizie de Infanterie',.1,5),('ROM',210,'Divizie de Cavalerie',.1,1),('ROM',214,'Divizie de Infanterie',.1,3),('ROM',206,'Divizie de Infanterie',.1,2),
+('SER',4,'Pesadijska Divizija',.4,6),('SER',197,'Pesadijska Divizija',.4,3),('SER',200,'Pesadijska Divizija',.4,2),('MNT',6,'Pesadijska Divizija',.3,3)]
 def cu(ind,tag,name,xp,n): return f'{ind}create_unit = {{ division = "division_template = \\"{name}\\" start_experience_factor = {xp} start_equipment_factor = 1" owner = {tag} count = {n} }}\n'
 def block(items,ind='\t'):
     by=collections.OrderedDict()
     for tag,st,name,xp,n in items: by.setdefault((tag,st),[]).append((name,xp,n))
     return ''.join(f'{ind}{st} = {{\n'+''.join(cu(ind+'\t',tag,*u) for u in us)+f'{ind}}}\n' for (tag,st),us in by.items())
-w1=[(r['tag'],int(r['state_id']),r['template'],float(r['start_experience']),int(r['count'])) for r in rows if r['wave']=='1']
+w1=[(r['tag'],districts[int(r['state_id'])],r['template'],float(r['start_experience']),int(r['count'])) for r in rows if r['wave']=='1' and r['state_id']!='909']
 w2=collections.OrderedDict()
 for r in sorted((r for r in rows if r['wave']=='2'),key=lambda r:r['arrival']):
     assert r['tag']=='SOV'
-    w2.setdefault((datetime.date.fromisoformat(r['arrival'])-START).days,[]).append(('SOV',int(r['state_id']),r['template'],float(r['start_experience']),int(r['count'])))
+    w2.setdefault((datetime.date.fromisoformat(r['arrival'])-START).days,[]).append(('SOV',districts[int(r['state_id'])],r['template'],float(r['start_experience']),int(r['count'])))
 for tag,_,name,_,_ in w1+EST+sum(w2.values(),[]):
     assert tag in('SER','MNT') or name in TPL[tag],name
 t="""# Scale 1:1, one historical division = one division in game.
@@ -261,7 +209,7 @@ nd_1914_units = {
 nd_1914_units_east = {
 """+block(w1)+"""}
 
-# ESTIMATES by the author of the skeleton: western front, Serbia, Caucasus, Ottomans, Romania.
+# ESTIMATES by the author of the skeleton: Serbia, Montenegro, Romania and Austrian Balkan forces.
 nd_1914_units_other_fronts = {
 """+block(EST)+"""}
 
@@ -269,6 +217,7 @@ nd_1914_units_other_fronts = {
 nd_1914_schedule = {
 	SOV = {
 """+''.join(f'\t\tcountry_event = {{ id = nd_1914.{10+i} days = {d} }} # {START+datetime.timedelta(d)}\n' for i,d in enumerate(w2))+f"""	}}
+	GER = {{ country_event = {{ id = nd_1914.3 days = 16 }} }} # Schleswig Landwehr
 	TUR = {{ country_event = {{ id = nd_1914.1 days = {(datetime.date(1914,10,29)-START).days} }} }} # 29 October 1914
 	ROM = {{ country_event = {{ id = nd_1914.2 days = {(datetime.date(1916,8,27)-START).days} }} }} # 27 August 1916
 }}
@@ -311,10 +260,28 @@ country_event = {{
 	is_triggered_only = yes
 {opts}}}
 """
+ev+=f"""
+country_event = {{
+	id = nd_1914.3
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {{
+		if = {{
+			limit = {{ 5 = {{ is_owned_by = GER is_controlled_by = GER }} }}
+			5 = {{
+{cu('                ','GER','Landwehr-Division',.1,1)}			}}
+		}}
+		else = {{
+			capital_scope = {{
+{cu('                ','GER','Landwehr-Division',.1,1)}			}}
+		}}
+	}}
+}}
+"""
 for i in range(len(w2)): ev+=f"""
 country_event = {{
 	id = nd_1914.{10+i}
-	hide_window = yes
+	hidden = yes
 	is_triggered_only = yes
 	immediate = {{ nd_1914_reinforcements_{i+1} = yes }}
 }}
@@ -354,12 +321,16 @@ for tag,cs in L.items():
 w('common/characters/nd_1914_characters.txt',t+'}\n')
 
 C={ # file, capital, cosmetic, slots, stab, ws, pops(d,f,c,n), ideas, rifles, guns, election, name, def, adj
-'SOV':('SOV - Soviet Union',195,'ND_RUS_EMPIRE',3,.5,.7,(20,0,10,70),'extensive_conscription war_economy',25000,600,'1912.11.28','Российская империя','Российская империя','Российский'),
-'GER':('GER - Germany',64,'ND_GER_EMPIRE',4,.8,.9,(30,0,15,55),'extensive_conscription war_economy',25000,900,'1912.1.12','Германская империя','Германская империя','Германский'),
-'AUS':('AUS - Austria',4,'ND_AUS_HUNGARY',3,.45,.7,(20,0,10,70),'extensive_conscription war_economy',12000,350,'1911.6.13','Австро-Венгрия','Австро-Венгрия','Австро-венгерский'),
-'TUR':('TUR - Turkey',797,'ND_OTTOMAN_EMPIRE',2,.4,.5,(15,0,0,85),'limited_conscription partial_economic_mobilisation',6000,150,'1914.4.1','Османская империя','Османская империя','Османский'),
-'ROM':('ROM - Romania',46,'ND_ROM_KINGDOM',2,.6,.4,(40,0,2,58),'limited_conscription',5000,120,'1914.6.1','Королевство Румыния','Румыния','Румынский')}
+'SOV':('SOV - ND Russia',18,'ND_RUS_EMPIRE',3,.5,.7,(20,0,10,70),'extensive_conscription war_economy',25000,600,'1912.11.28','Российская империя','Российская империя','Российский'),
+'GER':('GER - Germany',1,'ND_GER_EMPIRE',4,.8,.9,(30,0,15,55),'extensive_conscription war_economy',25000,900,'1912.1.12','Германская империя','Германская империя','Германский'),
+'AUS':('AUS - Austria',2,'ND_AUS_HUNGARY',3,.45,.7,(20,0,10,70),'extensive_conscription war_economy',12000,350,'1911.6.13','Австро-Венгрия','Австро-Венгрия','Австро-венгерский'),
+'TUR':('TUR - Turkey',16,'ND_OTTOMAN_EMPIRE',2,.4,.5,(15,0,0,85),'limited_conscription partial_economic_mobilisation',6000,150,'1914.4.1','Османская империя','Османская империя','Османский'),
+'ROM':('ROM - Romania',3,'ND_ROM_KINGDOM',2,.6,.4,(40,0,2,58),'limited_conscription',5000,120,'1914.6.1','Королевство Румыния','Румыния','Румынский')}
 for tag,(f,cap,cos,sl,st,ws,(d,fa,co,ne),ideas,ri,gu,el,*_) in C.items():
+    leaders = [c[0] for c in L[tag]]
+    if tag == 'SOV':
+        leaders.extend(['ND_lvov','ND_kerensky','ND_kornilov','ND_lenin'])
+    assert cap == CAPITALS[tag]
     assert d+fa+co+ne==100
     w(f'history/countries/{f}.txt',f'''
 # November Dawn. Replaces the vanilla file with the same name.
@@ -386,7 +357,7 @@ add_ideas = {{ {ideas} }}
 add_equipment_to_stockpile = {{ type = infantry_equipment_0 amount = {ri} producer = {tag} }}
 add_equipment_to_stockpile = {{ type = artillery_equipment_1 amount = {gu} producer = {tag} }}
 
-'''+''.join(f'recruit_character = {c[0]}\n' for c in L[tag])+f'''
+'''+''.join(f'recruit_character = {leader}\n' for leader in leaders)+f'''
 set_popularities = {{
 	democratic = {d}
 	fascism = {fa}
@@ -402,6 +373,16 @@ set_politics = {{
 
 set_cosmetic_tag = {cos}
 ''')
+
+for tag, capital in CAPITALS.items():
+    if tag not in C:
+        w(f'history/countries/{tag} - ND.txt',f"""
+capital = {capital}
+set_politics = {{ ruling_party = neutrality elections_allowed = no }}
+set_popularities = {{ neutrality = 100 }}
+set_stability = 0.6
+set_war_support = 0.4
+""")
 
 # ---- factions
 w('common/factions/templates/nd_faction_templates.txt',''.join(f'''faction_template_nd_{k} = {{
@@ -444,14 +425,16 @@ D={'ND_BOOKMARK_1914_NAME':'Август 1914','ND_BOOKMARK_1914_DESC':'Авст
 'ND_1914_AUS_DESC':'Двуединая монархия воюет сразу с Сербией и Россией. Галиция открыта для удара, а армия говорит на десятке языков.',
 'ND_1914_TUR_DESC':'Тайный союз с Германией уже подписан, но Порта пока нейтральна. Впереди выбор: Кавказ, проливы или мир.',
 'ND_1914_ROM_DESC':'Король связан договором с Центральными державами, а общество смотрит на Трансильванию. Бухарест выжидает.',
-'ND_1914_OTHER_DESC':'Другие страны мира. В этой версии они сохраняют состояние 1936 года, кроме границ в Восточной Европе и на Ближнем Востоке.',
+'ND_1914_OTHER_DESC':'Другие страны на карте Восточного фронта. Сценарий охватывает территорию от Балтики до Чёрного моря.',
 'ND_FACTION_ENTENTE':'Антанта','ND_FACTION_CENTRAL_POWERS':'Центральные державы',
 'ND_MANIFEST_ENTENTE':'Сдержать Центральные державы','ND_MANIFEST_ENTENTE_DESC':'Союзники сражаются до общей победы и не заключают сепаратного мира.',
 'ND_MANIFEST_CENTRAL_POWERS':'Прорвать окружение','ND_MANIFEST_CENTRAL_POWERS_DESC':'Разбить противников по очереди, прежде чем скажется их перевес.',
 'nd_1914.1.t':'Порта перед выбором','nd_1914.1.d':'Флот под османским флагом готов выйти в Чёрное море. Берлин напоминает о тайном союзе, а казна и армия истощены Балканскими войнами.','nd_1914.1.a':'Выступить на стороне Германии','nd_1914.1.b':'Сохранить нейтралитет',
 'nd_1914.2.t':'Час Румынии','nd_1914.2.d':'Союзники обещают Трансильванию, если Бухарест выступит сейчас. Центральные державы предлагают Бессарабию.','nd_1914.2.a':'За Трансильванию, с Антантой','nd_1914.2.b':'Сохранить нейтралитет','nd_1914.2.c':'Вернуть Бессарабию с Центральными державами',
-'ND_STATE_195':'Санкт-Петербург','ND_STATE_217':'Царицын','ND_STATE_226':'Екатеринослав','ND_STATE_227':'Юзовка','ND_STATE_228':'Луганск'}
-R={}
+}
+R={'SWE_neutrality':'Швеция', 'DEN_neutrality':'Дания', 'ITA_neutrality':'Италия',
+   'MNT_neutrality':'Черногория', 'SER_neutrality':'Сербия', 'BUL_neutrality':'Болгария',
+   'ALB_neutrality':'Албания', 'NOR_neutrality':'Норвегия'}
 for tag,v in C.items():
     cos=v[2]; n,df,ad=v[-3:]
     for k in (cos,): D[k]=n; D[k+'_DEF']=df; D[k+'_ADJ']=ad
@@ -495,3 +478,5 @@ for d_,_,fs in os.walk(FT):
         src=os.path.join(d_,n); dst=os.path.join(M,os.path.relpath(src,FT))
         assert not os.path.exists(dst),dst
         os.makedirs(os.path.dirname(dst),exist_ok=True); shutil.copyfile(src,dst)
+
+build(M)

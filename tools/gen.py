@@ -19,8 +19,8 @@ idea('autocracy','Самодержавие','Вся власть сходитс�
 idea('slow_mobilization','Неполная мобилизация','Запасные едут в полки через полстраны, планы запаздывают.','conscription_factor = -0.10; planning_speed = -0.15',pic='generic_manpower_bonus')
 for n,(a,b,d) in enumerate([(-.05,-.10,'Запасы мирного времени тают быстрее, чем ожидал штаб.'),(-.10,-.20,'Снарядов всё ещё мало, но заводы уже получили заказы.'),(-.18,-.35,'Батареи молчат: на орудие остаётся несколько выстрелов в день.')],1):
     idea(f'shell_hunger_{n}','Снарядный голод '+'I'*n,d,f'army_attack_factor = {a:.2f}; army_artillery_attack_factor = {b:.2f}',pic='generic_production_bonus')
-idea('rail_crisis_1','Расстройство транспорта I','Железные дороги не справляются с военными и гражданскими перевозками.','supply_factor = -0.05; production_speed_buildings_factor = -0.05',pic='generic_production_bonus')
-idea('rail_crisis_2','Расстройство транспорта II','Узлы забиты, паровозы стоят без ремонта, составы теряются в пути.','supply_factor = -0.12; production_speed_buildings_factor = -0.10',pic='generic_production_bonus')
+idea('rail_crisis_1','Расстройство транспорта I','Железные дороги не справляются с военными и гражданскими перевозками.','supply_consumption_factor = 0.05; production_speed_buildings_factor = -0.05',pic='generic_production_bonus')
+idea('rail_crisis_2','Расстройство транспорта II','Узлы забиты, паровозы стоят без ремонта, составы теряются в пути.','supply_consumption_factor = 0.12; production_speed_buildings_factor = -0.10',pic='generic_production_bonus')
 idea('food_crisis','Продовольственный кризис','Хлеб в стране есть, но до городов он не доезжает.','stability_weekly = -0.002; war_support_weekly = -0.002; consumer_goods_factor = 0.05',pic='generic_production_bonus')
 idea('dual_power','Двоевластие','Правительство отвечает за страну, а солдаты и рабочие слушают Совет.','political_power_factor = -0.25; stability_factor = -0.15')
 idea('army_decay_1','Разложение армии I','Приказы обсуждают, дезертиров всё больше.','army_org_factor = -0.10; army_morale_factor = -0.10; army_attack_factor = -0.05')
@@ -36,7 +36,6 @@ I['ND_GER_armistice']=('',('SOV',-0.25),'generic_morale_bonus'); loc['ND_GER_arm
 def fac(st,t,n=1):
     return f'{st} = {{ add_extra_state_shared_building_slots = {n} add_building_construction = {{ type = {t} level = {n} instant_build = yes }} }}'
 def fort(st,n): return f'{st} = {{ add_building_construction = {{ type = bunker level = {n} instant_build = yes province = {{ all_provinces = yes limit_to_border = yes }} }} }}'
-def port(st,n): return f'{st} = {{ add_building_construction = {{ type = naval_base level = {n} instant_build = yes province = {{ all_provinces = yes limit_to_naval_base = yes }} }} }}'
 def eq(t,n,p='SOV'): return f'add_equipment_to_stockpile = {{ type = {t} amount = {n} producer = {p} }}'
 def tech(name,cat,uses=1):
     cats=' '.join('category = '+c for c in cat.split())
@@ -150,7 +149,7 @@ R={
 'warsaw_ivangorod':([xp(15),tidea('warsaw_ivangorod',120,'army_defence_factor = 0.10'),fort(10,1)],'controls_state = 10','fortify_city','ARMY_XP'),
 'carpathian_battle':([tidea('carpathian_battle',120,'attrition = 0.10',('AUS',.15)),mp(-80000)],'','major_war','WAR_SUPPORT'),
 'strategic_defence':([tidea('strategic_defence',240,'army_defence_factor = 0.10; max_dig_in_factor = 0.15; army_attack_factor = -0.10')],'','fortify_city','WAR_SUPPORT'),
-'straits':(['797 = { add_claim_by = SOV }',ws(.05)],'has_war_with = TUR','demand_territory','WAR_SUPPORT'),
+'straits':([pp(30),ws(.05)],'has_war_with = TUR','demand_territory','WAR_SUPPORT'),
 'erzurum':([tidea('erzurum',120,'winter_attrition_factor = -0.25',('TUR',.15))],'has_war_with = TUR','territory_or_war','WAR_SUPPORT'),
 'great_retreat':([tidea('great_retreat',150,'army_speed_factor = 0.10; army_org_factor = 0.05; army_attack_factor = -0.10'),st(-.05)],'','position_armies','STABILITY'),
 'hold_fortresses':([f'if = {{ limit = {{ controls_state = 10 }} {fort(10,2)} }}',tidea('hold_fortresses',150,'army_core_defence_factor = 0.15; army_speed_factor = -0.10')],'','fortify_city','WAR_SUPPORT'),
@@ -162,21 +161,21 @@ R={
 'western_front_strike':([tidea('western_front_strike',120,'attrition = 0.10',('GER',.15))],f'NOT = {{ has_idea = {P}shell_hunger_3 }}','major_war','WAR_SUPPORT'),
 'romanian_front':([tidea('romanian_front',365,'army_defence_factor = 0.05'),opin('ROM',50),cp(20)],'ROM = { has_war_with = AUS }','position_armies','POLITICAL'),
 'campaign_1917':([tidea('campaign_1917',180,'army_attack_factor = 0.10; max_planning = 0.10'),cp(30)],'has_war = yes','major_war','WAR_SUPPORT'),
-'war_economy':([pp(50),fac(195,'arms_factory')],'','construct_mil_factory','INDUSTRY'),
+'war_economy':([pp(50),fac(18,'arms_factory')],'','construct_mil_factory','INDUSTRY'),
 'foreign_orders':([pp(-50),eq('infantry_equipment_0',10000),eq('artillery_equipment_1',300),'custom_effect_tooltip = nd_rus_foreign_orders_tt','hidden_effect = { '+' '.join(ev(10,d) for d in(90,180,270,360))+' }'],'','trade','INDUSTRY'),
-'state_arsenals':([fac(223,'arms_factory',2),fac(195,'arms_factory'),pidea('state_arsenals','production_factory_max_efficiency_factor = 0.05; political_power_factor = -0.05',Q)],'','construct_mil_factory','INDUSTRY'),
-'private_industry':([fac(219,'arms_factory'),fac(219,'industrial_complex'),pidea('private_industry','industrial_capacity_factory = 0.05; democratic_drift = 0.02',Q)],'','construct_civ_factory','INDUSTRY'),
+'state_arsenals':([fac(21,'arms_factory',2),fac(18,'arms_factory'),pidea('state_arsenals','production_factory_max_efficiency_factor = 0.05; political_power_factor = -0.05',Q)],'','construct_mil_factory','INDUSTRY'),
+'private_industry':([fac(20,'arms_factory'),fac(20,'industrial_complex'),pidea('private_industry','industrial_capacity_factory = 0.05; democratic_drift = 0.02',Q)],'','construct_civ_factory','INDUSTRY'),
 'rail_order':([swap('rail_crisis_2','rail_crisis_1'),'set_country_flag = nd_rus_rail_order',pidea('rail_order','production_speed_rail_way_factor = 0.15',Q)],'','construct_infrastructure','INDUSTRY'),
 'aviation':([lambda:tech('aviation','light_air',2),'air_experience = 15'],'','build_airforce','RESEARCH'),
-'arkhangelsk_port':([port(214,2),'214 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }',eq('infantry_equipment_0',3000)],'controls_state = 214','construct_naval_dockyard','INDUSTRY'),
+'arkhangelsk_port':([eq('infantry_equipment_0',3000)],'controls_state = 18','construct_naval_dockyard','INDUSTRY'),
 'special_council':([swap('shell_hunger_3','shell_hunger_2'),f'add_ideas = {P}shell_council'],'','production2','INDUSTRY'),
 'zemgor':([pidea('zemgor','attrition = -0.05; supply_consumption_factor = -0.05; democratic_drift = 0.02')],'','national_unity','INDUSTRY'),
-'murman_railway':(['build_railway = { level = 1 build_only_on_allied = yes start_state = 195 target_state = 213 }',port(213,3),eq('infantry_equipment_0',8000),eq('artillery_equipment_1',400)],'controls_state = 213','construct_infrastructure','INDUSTRY'),
-'shell_program':([swap('shell_hunger_2','shell_hunger_1'),fac(221,'arms_factory',2)],'','production','INDUSTRY'),
-'evacuate_industry':(['\n'.join(f'if = {{ limit = {{ controls_state = {s} {s} = {{ arms_factory > 0 }} }} {s} = {{ remove_building = {{ type = arms_factory level = 1 }} }} }}' for s in(10,12)),fac(219,'arms_factory',2),pp(-25)],f'OR = {{ has_completed_focus = {P}great_retreat has_completed_focus = {P}hold_fortresses }}','construct_mil_factory','INDUSTRY'),
+'murman_railway':([eq('infantry_equipment_0',8000),eq('artillery_equipment_1',400)],'controls_state = 18','construct_infrastructure','INDUSTRY'),
+'shell_program':([swap('shell_hunger_2','shell_hunger_1'),fac(91,'arms_factory',2)],'','production','INDUSTRY'),
+'evacuate_industry':(['\n'.join(f'if = {{ limit = {{ controls_state = {s} {s} = {{ arms_factory > 0 }} }} {s} = {{ remove_building = {{ type = arms_factory level = 1 }} }} }}' for s in(10,12)),fac(20,'arms_factory',2),pp(-25)],f'OR = {{ has_completed_focus = {P}great_retreat has_completed_focus = {P}hold_fortresses }}','construct_mil_factory','INDUSTRY'),
 'rolling_stock':([rem('rail_crisis_1','rail_crisis_2'),eq('train_equipment_1',50)],'','construct_infrastructure','INDUSTRY'),
 'heavy_artillery':([rem('shell_hunger_1','shell_hunger_2','shell_hunger_3'),lambda:tech('heavy_artillery','artillery',2),pidea('heavy_artillery','army_artillery_attack_factor = 0.05',Q)],'','army_artillery','RESEARCH'),
-'motor_plants':([fac(219,'industrial_complex'),lambda:tech('motor_plants','motorized_equipment')],'','army_motorized','INDUSTRY'),
+'motor_plants':([fac(20,'industrial_complex'),lambda:tech('motor_plants','motorized_equipment')],'','army_motorized','INDUSTRY'),
 'grain_levy':([rem('food_crisis'),st(-.03),pidea('grain_levy','consumer_goods_factor = -0.03',Q)],f'has_idea = {P}food_crisis','consumer_goods','STABILITY'),
 'free_grain':([rem('food_crisis'),pp(-50),pidea('free_grain','consumer_goods_factor = 0.03',Q)],f'has_idea = {P}food_crisis','trade','STABILITY'),
 'sacred_union':([st(.05),ws(.10)],'','national_unity','STABILITY'),
@@ -184,10 +183,10 @@ R={
 'keep_vodka':([pidea('keep_vodka','consumer_goods_factor = -0.03; stability_factor = -0.03'),pp(50)],'','consumer_goods','POLITICAL'),
 'polish_appeal':([mp(30000),st(.02),'set_country_flag = nd_rus_polish_autonomy'],'controls_state = 10','propaganda','MANPOWER'),
 'national_units':(['nd_rus_raise_national_units = yes',pidea('national_units','conscription_factor = 0.03',M)],'','allies_build_infantry','MANPOWER'),
-'progressive_bloc':([pop('democratic',.10),pp(75)],'','support_democracy','POLITICAL'),
+'progressive_bloc':([pop('democratic',.10),pp(75)],'','national_unity','POLITICAL'),
 'prorogue_duma':([pp(100),st(-.05)],'','political_pressure','POLITICAL'),
 'ministry_of_trust':([st(.05),pidea('ministry_of_trust','political_power_factor = 0.10')],'','national_unity','POLITICAL'),
-'responsible_ministry':([rem('autocracy'),f'add_ideas = {P}constitutional_monarchy',pop('democratic',.10)],'','support_democracy','POLITICAL'),
+'responsible_ministry':([rem('autocracy'),f'add_ideas = {P}constitutional_monarchy',pop('democratic',.10)],'','national_unity','POLITICAL'),
 'land_for_soldiers':([ws(.05),pidea('land_for_soldiers','army_morale_factor = 0.05',M),pp(-75)],'','propaganda','WAR_SUPPORT'),
 'sturmer_cabinet':([pp(120),ws(-.05)],'','political_pressure','POLITICAL'),
 'okhrana':([pop('communism',-.05),pidea('okhrana','drift_defence_factor = 0.15')],'','political_pressure','STABILITY'),
@@ -196,24 +195,24 @@ R={
 'petrograd_garrison':(['nd_rus_raise_garrison = yes',cp(-20)],'check_variable = { nd_rus_army_trust > 29 }','military_sphere','STABILITY'),
 'separate_peace':([ws(-.15),'GER = { country_event = { id = nd_rus.30 } }'],'has_war_with = GER','dangerous_deal','POLITICAL'),
 'empire_endured':([st(.10),ws(.05),pp(150)],'','national_unity','STABILITY'),
-'provisional_government':([pp(100),pop('democratic',.15)],'','support_democracy','POLITICAL'),
+'provisional_government':([pp(100),pop('democratic',.15)],'','national_unity','POLITICAL'),
 'order_no1':([st(.05),pidea('order_no1','army_org_factor = -0.10')],'','propaganda','STABILITY'),
 'restore_discipline':([st(-.05),cp(25)],'','military_sphere','POLITICAL'),
 'war_to_victory':([ws(.05),opin('ENG FRA',25),ev(13,7)],'','major_war','WAR_SUPPORT'),
 'democratic_peace':([st(.05),opin('ENG FRA',-25),pidea('democratic_peace','army_core_defence_factor = 0.05')],'','neutrality_focus','STABILITY'),
-'coalition_government':([pp(75)],'','support_democracy','POLITICAL'),
+'coalition_government':([pp(75)],'','national_unity','POLITICAL'),
 'shock_battalions':(['nd_rus_raise_shock_battalions = yes',xp(10)],'','special_forces','ARMY_XP'),
 'june_offensive':([tidea('june_offensive',45,'army_attack_factor = 0.15'),'custom_effect_tooltip = nd_rus_june_tt','hidden_effect = { '+ev(11,45)+' }'],'','major_war','WAR_SUPPORT'),
 'hold_the_front':([tidea('hold_the_front',180,'army_defence_factor = 0.10; army_attack_factor = -0.15')],'','fortify_city','STABILITY'),
 'july_days':([pop('communism',-.10),pp(50),'nd_rus_kerensky_premier = yes'],'','political_pressure','STABILITY'),
 'kornilov':(['nd_rus_kornilov_coup = yes'],'','military_sphere','POLITICAL'),
-'militarized_rear':([pidea('militarized_rear','industrial_capacity_factory = 0.10; stability_factor = -0.05; supply_factor = 0.05',Q)],'','production2','INDUSTRY'),
+'militarized_rear':([pidea('militarized_rear','industrial_capacity_factory = 0.10; stability_factor = -0.05; supply_consumption_factor = -0.05',Q)],'','production2','INDUSTRY'),
 'last_offensive':([tidea('last_offensive',120,'army_attack_factor = 0.10; planning_speed = 0.20'),cp(30)],'has_war = yes','major_war','WAR_SUPPORT'),
-'proclaim_republic':(['set_cosmetic_tag = ND_RUS_REPUBLIC',pp(75)],'','support_democracy','POLITICAL'),
+'proclaim_republic':(['set_cosmetic_tag = ND_RUS_REPUBLIC',pp(75)],'','national_unity','POLITICAL'),
 'land_committees':([st(.05),mp(-50000)],'','consumer_goods','STABILITY'),
-'constituent_assembly':([rem('dual_power'),f'add_ideas = {P}democratic_republic',pop('democratic',.20)],'','support_democracy','POLITICAL'),
-'october':([pp(100),pop('communism',.20)],'','support_communism','POLITICAL'),
-'decree_on_land':([st(.10),pidea('decree_on_land','conscription_factor = 0.05',M)],'','support_communism','STABILITY'),
+'constituent_assembly':([rem('dual_power'),f'add_ideas = {P}democratic_republic',pop('democratic',.20)],'','national_unity','POLITICAL'),
+'october':([pp(100),pop('communism',.20)],'','political_pressure','POLITICAL'),
+'decree_on_land':([st(.10),pidea('decree_on_land','conscription_factor = 0.05',M)],'','political_pressure','STABILITY'),
 'decree_on_peace':([ws(-.10),opin('ENG FRA',-50),'custom_effect_tooltip = nd_rus_armistice_tt'],'','neutrality_focus','POLITICAL'),
 'brest_peace':([st(-.05),'GER = { country_event = { id = nd_rus.31 } }'],'has_war_with = GER','dangerous_deal','POLITICAL'),
 'revolutionary_war':([pidea('revolutionary_war','army_core_defence_factor = 0.15; army_org_factor = -0.10'),'GER = { '+pop('communism',.05)+' }'],'','major_war','WAR_SUPPORT'),
@@ -381,23 +380,23 @@ limit = {{ controls_state = 12 }}
 {unit(12,'Strelkovaya Brigada',2)}
 }}
 else = {{
-{unit(195,'Strelkovaya Brigada',2)}
+{unit(18,'Strelkovaya Brigada',2)}
 }}
 }}
 
 nd_rus_raise_garrison = {{
-{unit(195,'Pekhotnaya Diviziya',2,.5)}
+{unit(18,'Pekhotnaya Diviziya',2,.5)}
 }}
 
 nd_rus_raise_shock_battalions = {{
-{unit(195,'Strelkovaya Brigada',2,.5)}
+{unit(18,'Strelkovaya Brigada',2,.5)}
 }}
 
 nd_rus_february = {{
 set_country_flag = nd_rus_february_happened
 {rem('autocracy','constitutional_monarchy','tsar_stavka_idea','grand_duke_stavka_idea','okhrana_idea')}
 add_ideas = {P}dual_power
-recruit_character = ND_lvov
+promote_character = ND_lvov
 set_politics = {{ ruling_party = democratic elections_allowed = no }}
 set_cosmetic_tag = ND_RUS_PROVISIONAL
 set_variable = {{ nd_rus_tension = 50 }}
@@ -407,7 +406,6 @@ nd_rus_change_crisis = yes
 }}
 
 nd_rus_kerensky_premier = {{
-recruit_character = ND_kerensky
 promote_character = ND_kerensky
 }}
 
@@ -415,7 +413,7 @@ promote_character = ND_kerensky
 nd_rus_kornilov_coup = {{
 set_country_flag = nd_rus_kornilov_victory
 {rem('dual_power')}
-recruit_character = ND_kornilov
+promote_character = ND_kornilov
 set_party_name = {{ ideology = fascism long_name = ND_KORNILOV_PARTY name = ND_KORNILOV_PARTY }}
 add_popularity = {{ ideology = fascism popularity = 0.30 }}
 set_politics = {{ ruling_party = fascism elections_allowed = no }}
@@ -435,7 +433,7 @@ start_civil_war = {{ ideology = communism size = 0.5 }}
 nd_rus_october = {{
 set_country_flag = nd_rus_october_happened
 {rem('dual_power')}
-recruit_character = ND_lenin
+promote_character = ND_lenin
 add_popularity = {{ ideology = communism popularity = 0.20 }}
 set_politics = {{ ruling_party = communism elections_allowed = no }}
 set_cosmetic_tag = ND_RUS_SOVIET
@@ -444,7 +442,7 @@ set_cosmetic_tag = ND_RUS_SOVIET
 nd_rus_leave_war = {{
 if = {{
 limit = {{ is_faction_leader = yes }}
-ENG = {{ set_faction_leader = yes }}
+if = {{ limit = {{ SER = {{ is_in_faction_with = SOV }} }} SER = {{ set_faction_leader = yes }} }}
 }}
 if = {{
 limit = {{ is_in_faction = yes }}
@@ -477,7 +475,7 @@ nd_rus_monthly = yes
 E=[]
 def cev(n,title=None,desc=None,opts=(),imm='',hidden=False):
     s=f'country_event = {{\nid = nd_rus.{n}\n'
-    if hidden: s+='hide_window = yes\nis_triggered_only = yes\nimmediate = {\n'+imm+'\n}\n}'
+    if hidden: s+='hidden = yes\nis_triggered_only = yes\nimmediate = {\n'+imm+'\n}\n}'
     else:
         s+=f'title = nd_rus.{n}.t\ndesc = nd_rus.{n}.d\nis_triggered_only = yes\n'
         loc[f'nd_rus.{n}.t']=title; loc[f'nd_rus.{n}.d']=desc

@@ -1,0 +1,17 @@
+state = {
+    id = 231
+    name = "ND_DISTRICT_231"
+    manpower = 434400
+    state_category = town
+    provinces = { 6 7 8 10 11 13 14 15 80 85 91 97 100 119 120 158 179 185 186 187 188 215 219 226 242 243 269 301 302 318 342 }
+    history = {
+        owner = SWE
+        add_core_of = SWE
+        victory_points = { 120 5 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+        }
+    }
+}

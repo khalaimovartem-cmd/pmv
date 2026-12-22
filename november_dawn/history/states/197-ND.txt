@@ -1,0 +1,17 @@
+state = {
+    id = 197
+    name = "ND_DISTRICT_197"
+    manpower = 535200
+    state_category = city
+    provinces = { 8226 8271 8289 8320 8328 8344 8364 8408 8424 8425 8445 8452 8474 8486 8518 8523 8526 8548 8568 8573 8582 8629 8632 }
+    history = {
+        owner = SER
+        add_core_of = SER
+        victory_points = { 8523 10 }
+        buildings = {
+            infrastructure = 3
+            arms_factory = 1
+            industrial_complex = 1
+        }
+    }
+}

@@ -1,3 +1,2 @@
-* -text
-*.tga binary
-*.dds binary
+november_dawn/map/*.csv text eol=crlf
+november_dawn/map/*.txt text eol=crlf
