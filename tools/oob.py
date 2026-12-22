@@ -2,12 +2,13 @@
 
 Infantry fights as regiments, cavalry as brigades. Russian and German divisions
 are split evenly; Austro-Hungarian ones follow data/nd_1914_ah_regiments.csv.
+Later German arrivals (wave 3) come from data/nd_1914_ger_arrivals.csv.
 Reads data/nd_1914_oob_divisions.csv, build.py uses units(); running this file
 refreshes data/nd_1914_oob_units.csv.
 """
 import csv
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / 'data'
@@ -214,6 +215,24 @@ def units():
             result.append({
                 **{k: row[k] for k in ('tag', 'army', 'corps', 'division', 'wave', 'arrival', 'start_experience')},
                 'unit': name, 'template': template, 'state_id': state, 'city': towns[state],
+                'infantry': sum(infantry), 'cavalry': sum(cavalry)})
+    return result + arrivals(towns)
+
+
+def arrivals(towns):
+    """German divisions moved from the Western Front, listed by regiment."""
+    result = []
+    position = Counter()
+    with open(DATA / 'nd_1914_ger_arrivals.csv', encoding='utf-8-sig') as file:
+        for r in csv.DictReader(file):
+            pattern = SPLIT[r['template']]
+            template = pattern[position[r['division']] % len(pattern)]
+            position[r['division']] += 1
+            infantry, cavalry, *_ = TEMPLATES['GER'][template]
+            result.append({
+                **{k: r[k] for k in ('corps', 'division', 'unit', 'arrival', 'start_experience')},
+                'tag': 'GER', 'army': 'С Западного фронта', 'wave': '3', 'template': template,
+                'state_id': int(r['state_id']), 'city': towns[int(r['state_id'])],
                 'infantry': sum(infantry), 'cavalry': sum(cavalry)})
     return result
 

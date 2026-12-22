@@ -25,6 +25,9 @@ def check(mod):
         source = {(r['tag'], r['division']): r['template'] for r in csv.DictReader(file)}
     totals = defaultdict(lambda: [0, 0])
     for r in table:
+        if r['wave'] == '3':
+            assert r['infantry'] == 3 or r['cavalry'] == 2, r
+            continue
         totals[r['tag'], r['division']][0] += r['infantry']
         totals[r['tag'], r['division']][1] += r['cavalry']
     assert totals.keys() == source.keys()
@@ -47,8 +50,8 @@ def check(mod):
                      ('common/scripted_effects/nd_1914_units.txt', 'events/nd_1914_events.txt'))
     placed = Counter(re.findall(r'name = \\"([^"\\]+)\\" division_template = \\"([^"\\]+)', script))
     # Reinforcements are written twice: for their state and for the fallback capital.
-    late = {r['unit'] for r in table if r['wave'] == '2' or r['division'] == '1. Landwehr-Division'}
-    assert placed == Counter({(r['unit'], r['template']): 1 + (r['unit'] in late) for r in table})
+    late = {(r['tag'], r['unit']) for r in table if r['wave'] != '1' or r['division'] == '1. Landwehr-Division'}
+    assert placed == Counter({(r['unit'], r['template']): 1 + ((r['tag'], r['unit']) in late) for r in table})
     print(f'OK: {len(source)} formations, {len(table)} units, Austro-Hungarian battalions {actual} of {listed}')
 
 
