@@ -1,11 +1,13 @@
 """Split the divisional order of battle of August 1914 into regiments.
 
-Infantry fights as regiments, cavalry as brigades. Battalion totals stay equal
-to the source division. Reads data/nd_1914_oob_divisions.csv, build.py uses
-units(); running this file refreshes data/nd_1914_oob_units.csv.
+Infantry fights as regiments, cavalry as brigades. Russian and German divisions
+are split evenly; Austro-Hungarian ones follow data/nd_1914_ah_regiments.csv.
+Reads data/nd_1914_oob_divisions.csv, build.py uses units(); running this file
+refreshes data/nd_1914_oob_units.csv.
 """
 import csv
 import re
+from collections import defaultdict
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / 'data'
@@ -26,6 +28,7 @@ TEMPLATES = {
             'Infanterieregiment zu 3 Bataillonen': ([3], [], 0, ['artillery']),
             'Landwehr-Honved-Regiment': ([3], [], 0, ['artillery']),
             'Landsturm-Regiment': ([3], [], 0, []),
+            'Landsturm-Regiment zu 4 Bataillonen': ([4], [], 0, []),
             'Kavalleriebrigade': ([], [2], 0, ['artillery'])},
     'TUR': {'Piyade Alayi': ([3], [], 0, ['artillery']),
             'Suvari Tugayi': ([], [2], 0, [])},
@@ -72,7 +75,7 @@ CORPS = {
     ('GER', 5, 'XVII'): 123, ('GER', 5, 'I резервный'): 120,
     ('AUS', 88, 'I'): 152, ('AUS', 88, 'V'): 154, ('AUS', 88, 'Конница'): 154,
     ('AUS', 91, 'X'): 155, ('AUS', 91, 'XVII'): 155, ('AUS', 91, 'II'): 156, ('AUS', 91, 'IX'): 156,
-    ('AUS', 91, 'VI'): 157, ('AUS', 91, 'XIV'): 161, ('AUS', 89, 'Конница'): 160,
+    ('AUS', 89, 'Ландштурм'): 164, ('AUS', 91, 'VI'): 157, ('AUS', 91, 'XIV'): 161, ('AUS', 89, 'Конница'): 160,
 }
 # Single formations whose place differs from the rest of their corps.
 PLACES = {
@@ -135,6 +138,55 @@ def names(division, count):
     return [f'{division}, {i}-{"я" if kind == "бригада" else "й"} {kind}' for i in range(1, count+1)]
 
 
+def austrian():
+    """Division -> [(unit, template)] from the regimental table.
+
+    Single battalions join the weakest regiment of their brigade, three or more
+    form their own unit. Units keep 3 or 4 battalions, larger regiments are halved.
+    """
+    brigades = defaultdict(list)
+    with open(DATA / 'nd_1914_ah_regiments.csv', encoding='utf-8-sig') as file:
+        for r in csv.DictReader(file):
+            division = r['division']
+            # The two Landsturm divisions are listed by brigades in the main table.
+            if division.endswith('Landsturm-Division'):
+                division += f", {r['brigade'].split()[0]} бригада"
+            brigades[division, r['brigade']].append((r['unit'], int(r['strength']), r['strength_unit']))
+    result = defaultdict(list)
+    for (division, brigade), parts in brigades.items():
+        if parts[0][2] == 'эскадроны':
+            result[division].append((f'{brigade}. Kavalleriebrigade', 'Kavalleriebrigade'))
+            continue
+        regiments = [[name, n] for name, n, _ in parts if n > 1]
+        singles = [name for name, n, _ in parts if n == 1]
+        if len(singles) > 2:
+            for i in range(0, len(singles), 3):
+                group = singles[i:i+3]
+                numbers = ', '.join(name.split('Nr. ')[1] for name in group)
+                regiments.append([f'k.u.k. Feldjägerbataillone Nr. {numbers}', len(group)])
+        else:
+            for _ in singles:
+                min(regiments, key=lambda r: r[1])[1] += 1
+        listed = {name: n for name, n, _ in parts}
+        for name, n in regiments:
+            if listed.get(name, 0) > 4:
+                halves = [(f'{name}, I–III батальоны', 3), (f'{name}, с IV батальона', n-3)]
+            else:
+                halves = [(name, n)]
+            for unit, size in halves:
+                four = size > 3
+                if 'Landsturm' in unit:
+                    template = 'Landsturm-Regiment zu 4 Bataillonen' if four else 'Landsturm-Regiment'
+                elif four:
+                    template = 'Infanterieregiment'
+                elif 'Landwehr' in unit or 'Honvéd' in unit:
+                    template = 'Landwehr-Honved-Regiment'
+                else:
+                    template = 'Infanterieregiment zu 3 Bataillonen'
+                result[division].append((unit, template))
+    return result
+
+
 def place(row):
     district = int(row['state_id'])
     return PLACES.get(row['division'],
@@ -146,12 +198,18 @@ def units():
         towns = {int(r['id']): r['city'] for r in csv.DictReader(file, delimiter=';')}
     with open(DATA / 'nd_1914_oob_divisions.csv', encoding='utf-8-sig') as file:
         divisions = list(csv.DictReader(file))
+    regiments = austrian()
     result = []
     for row in divisions:
 
         state = place(row)
-        parts = SPLIT[row['template']]
-        for name, template in zip(names(row['division'], len(parts)), parts, strict=True):
+        if row['tag'] == 'AUS':
+            parts = regiments[row['division']]
+        else:
+            templates = SPLIT[row['template']]
+            parts = list(zip(names(row['division'], len(templates)), templates, strict=True))
+        assert parts, row['division']
+        for name, template in parts:
             infantry, cavalry, *_ = TEMPLATES[row['tag']][template]
             result.append({
                 **{k: row[k] for k in ('tag', 'army', 'corps', 'division', 'wave', 'arrival', 'start_experience')},
