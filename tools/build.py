@@ -2,7 +2,7 @@ import os, math, shutil, textwrap
 from PIL import Image, ImageDraw
 from build_map import build, CAPITALS
 from oob import SPLIT, TEMPLATES, units
-import neutrals, generals, tech, chronicle
+import neutrals, generals, tech, chronicle, portraits
 # own focus trees; when a tree is ready, add its country here. SOV: gen.py, the others: gen_trees.py
 TREES={'SOV':'nd_rus_focus_tree','GER':'nd_ger_focus_tree','AUS':'nd_aus_focus_tree','SER':'nd_ser_focus_tree'}
 TEMPLATES.update(neutrals.TEMPLATES)
@@ -327,9 +327,9 @@ for c in generals.PEOPLE:
     if k in generals.SHARED: continue
     t+=f'\t{k} = {{\n\t\tname = {k}\n\t\tportraits = {{\n'
     if c['role']=='lead':
-        t+='\t\t\tcivilian = { large = GFX_nd_portrait_placeholder }\n\t\t}\n\t\tcountry_leader = {\n\t\t\tideology = despotism\n\t\t\ttraits = { }\n\t\t\texpire = "1965.1.1.1"\n\t\t\tid = -1\n\t\t}\n'
+        t+='\t\t\t'+generals.civilian_portrait(k)+'\t\t}\n\t\tcountry_leader = {\n\t\t\tideology = despotism\n\t\t\ttraits = { }\n\t\t\texpire = "1965.1.1.1"\n\t\t\tid = -1\n\t\t}\n'
     else:
-        t+='\t\t\t'+generals.ARMY_PORTRAIT+'\t\t}\n'+textwrap.indent(generals.military_role(c),'\t\t')
+        t+='\t\t\t'+generals.army_portrait(k)+'\t\t}\n'+textwrap.indent(generals.military_role(c),'\t\t')
     t+='\t}\n'
 w('common/characters/nd_1914_characters.txt',t+'}\n')
 
@@ -424,7 +424,7 @@ w('common/factions/goals/nd_faction_manifests.txt',''.join(f'''nd_manifest_{k} =
 
 w('interface/nd_sprites.gfx','spriteTypes = {\n'+''.join(f'\tspriteType = {{\n\t\tname = "{n}"\n\t\ttexturefile = "{p}"\n\t}}\n' for n,p in(
  ('GFX_nd_portrait_placeholder','gfx/leaders/ND/nd_placeholder.dds'),('GFX_nd_portrait_placeholder_small','gfx/leaders/ND/nd_placeholder_small.dds'),
- ('GFX_faction_logo_nd_entente','gfx/interface/faction_logos/nd_entente.dds'),('GFX_faction_logo_nd_central_powers','gfx/interface/faction_logos/nd_central_powers.dds')))+'}\n')
+ ('GFX_faction_logo_nd_entente','gfx/interface/faction_logos/nd_entente.dds'),('GFX_faction_logo_nd_central_powers','gfx/interface/faction_logos/nd_central_powers.dds'),*portraits.sprites()))+'}\n')
 
 # ---- localisation
 def loc(p,d): w(p,'l_russian:\n'+''.join(f' {k}: "{v}"\n' for k,v in d.items()),bom=True)
@@ -483,6 +483,7 @@ for tag,im in fl.items():
 def dds(im,p): os.makedirs(os.path.dirname(M+'/'+p),exist_ok=True); im.convert('RGBA').save(M+'/'+p)
 P=Image.new('RGBA',(624,840),'#4b4a45'); d=ImageDraw.Draw(P); d.ellipse((202,190,422,470),fill='#8d897d'); d.pieslice((82,500,542,1180),180,360,fill='#8d897d')
 dds(P.resize((156,210),Image.LANCZOS),'gfx/leaders/ND/nd_placeholder.dds'); dds(P.crop((62,120,562,790)).resize((38,51),Image.LANCZOS),'gfx/leaders/ND/nd_placeholder_small.dds')
+portraits.write(M)
 for k,c in(('entente','#3c64be'),('central_powers','#6e6e6e')):
     im=Image.new('RGBA',(400,400),(0,0,0,0)); d=ImageDraw.Draw(im); d.ellipse((20,20,380,380),fill=c,outline='#d8c27a',width=24); dds(im.resize((100,100),Image.LANCZOS),f'gfx/interface/faction_logos/nd_{k}.dds')
 sheet=Image.new('RGB',(92*len(C)+10,72),'#888')

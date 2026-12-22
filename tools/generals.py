@@ -7,13 +7,14 @@ traits are balance estimates.
 import csv
 import os
 
+import portraits
+
 TABLE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                      'data', 'nd_1914_generals.csv')
 SKILLS = ('attack', 'defense', 'planning', 'logistics')
 ROLES = {'fm': 'field_marshal', 'gen': 'corps_commander'}
 # These people are politicians too. gen.py writes the whole character.
 SHARED = {'ND_kornilov'}
-ARMY_PORTRAIT = 'army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }\n'
 
 with open(TABLE, encoding='utf-8-sig', newline='') as table:
     PEOPLE = list(csv.DictReader(table))
@@ -25,6 +26,15 @@ def of(tag):
 
 def recruits(tag):
     return ''.join(f'recruit_character = {person["key"]}\n' for person in of(tag))
+
+
+def army_portrait(key):
+    name = portraits.sprite(key)
+    return f'army = {{ large = {name} small = {name}_small }}\n'
+
+
+def civilian_portrait(key):
+    return f'civilian = {{ large = {portraits.sprite(key)} }}\n'
 
 
 def military_role(person):

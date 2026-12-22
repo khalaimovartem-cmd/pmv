@@ -3,7 +3,7 @@ characters = {
 	ND_nicholas_ii = {
 		name = ND_nicholas_ii
 		portraits = {
-			civilian = { large = GFX_nd_portrait_placeholder }
+			civilian = { large = GFX_nd_portrait_nicholas_ii }
 		}
 		country_leader = {
 			ideology = despotism
@@ -15,7 +15,7 @@ characters = {
 	ND_grand_duke_nicholas = {
 		name = ND_grand_duke_nicholas
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_grand_duke_nicholas small = GFX_nd_portrait_grand_duke_nicholas_small }
 		}
 		field_marshal = {
 			traits = { politically_connected cavalry_officer }
@@ -75,7 +75,7 @@ characters = {
 	ND_ruzsky = {
 		name = ND_ruzsky
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_ruzsky small = GFX_nd_portrait_ruzsky_small }
 		}
 		field_marshal = {
 			traits = { trait_cautious politically_connected }
@@ -120,7 +120,7 @@ characters = {
 	ND_rennenkampf = {
 		name = ND_rennenkampf
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_rennenkampf small = GFX_nd_portrait_rennenkampf_small }
 		}
 		corps_commander = {
 			traits = { cavalry_officer politically_connected }
@@ -600,7 +600,7 @@ characters = {
 	ND_radko_dmitriev = {
 		name = ND_radko_dmitriev
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_radko_dmitriev small = GFX_nd_portrait_radko_dmitriev_small }
 		}
 		corps_commander = {
 			traits = { trait_reckless war_hero }
@@ -690,7 +690,7 @@ characters = {
 	ND_kaledin = {
 		name = ND_kaledin
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_kaledin small = GFX_nd_portrait_kaledin_small }
 		}
 		corps_commander = {
 			traits = { cavalry_officer cavalry_leader }
@@ -705,7 +705,7 @@ characters = {
 	ND_denikin = {
 		name = ND_denikin
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_denikin small = GFX_nd_portrait_denikin_small }
 		}
 		corps_commander = {
 			traits = { infantry_officer infantry_leader }
@@ -735,7 +735,7 @@ characters = {
 	ND_yudenich = {
 		name = ND_yudenich
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_yudenich small = GFX_nd_portrait_yudenich_small }
 		}
 		corps_commander = {
 			traits = { brilliant_strategist trait_mountaineer }
@@ -750,7 +750,7 @@ characters = {
 	ND_wilhelm_ii = {
 		name = ND_wilhelm_ii
 		portraits = {
-			civilian = { large = GFX_nd_portrait_placeholder }
+			civilian = { large = GFX_nd_portrait_wilhelm_ii }
 		}
 		country_leader = {
 			ideology = despotism
@@ -762,7 +762,7 @@ characters = {
 	ND_moltke = {
 		name = ND_moltke
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_moltke small = GFX_nd_portrait_moltke_small }
 		}
 		field_marshal = {
 			traits = { politically_connected }
@@ -777,7 +777,7 @@ characters = {
 	ND_hindenburg = {
 		name = ND_hindenburg
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_hindenburg small = GFX_nd_portrait_hindenburg_small }
 		}
 		field_marshal = {
 			traits = { old_guard war_hero }
@@ -807,7 +807,7 @@ characters = {
 	ND_leopold_bayern = {
 		name = ND_leopold_bayern
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_leopold_bayern small = GFX_nd_portrait_leopold_bayern_small }
 		}
 		field_marshal = {
 			traits = { old_guard }
@@ -822,7 +822,7 @@ characters = {
 	ND_eichhorn = {
 		name = ND_eichhorn
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_eichhorn small = GFX_nd_portrait_eichhorn_small }
 		}
 		field_marshal = {
 			traits = { career_officer }
@@ -837,7 +837,7 @@ characters = {
 	ND_ludendorff = {
 		name = ND_ludendorff
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_ludendorff small = GFX_nd_portrait_ludendorff_small }
 		}
 		corps_commander = {
 			traits = { brilliant_strategist war_hero }
@@ -867,7 +867,7 @@ characters = {
 	ND_mackensen = {
 		name = ND_mackensen
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_mackensen small = GFX_nd_portrait_mackensen_small }
 		}
 		corps_commander = {
 			traits = { cavalry_officer }
@@ -897,7 +897,7 @@ characters = {
 	ND_below_otto = {
 		name = ND_below_otto
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_below_otto small = GFX_nd_portrait_below_otto_small }
 		}
 		corps_commander = {
 			traits = { infantry_officer }
@@ -912,7 +912,7 @@ characters = {
 	ND_scholtz = {
 		name = ND_scholtz
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_scholtz small = GFX_nd_portrait_scholtz_small }
 		}
 		corps_commander = {
 			traits = { trait_cautious }
@@ -957,7 +957,7 @@ characters = {
 	ND_morgen = {
 		name = ND_morgen
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_morgen small = GFX_nd_portrait_morgen_small }
 		}
 		corps_commander = {
 			traits = { infantry_officer }
@@ -987,7 +987,7 @@ characters = {
 	ND_seeckt = {
 		name = ND_seeckt
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_seeckt small = GFX_nd_portrait_seeckt_small }
 		}
 		corps_commander = {
 			traits = { organizer }
@@ -1002,7 +1002,7 @@ characters = {
 	ND_linsingen = {
 		name = ND_linsingen
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_linsingen small = GFX_nd_portrait_linsingen_small }
 		}
 		corps_commander = {
 			traits = { infantry_officer }
@@ -1017,7 +1017,7 @@ characters = {
 	ND_gallwitz = {
 		name = ND_gallwitz
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_gallwitz small = GFX_nd_portrait_gallwitz_small }
 		}
 		corps_commander = {
 			traits = { career_officer }
@@ -1032,7 +1032,7 @@ characters = {
 	ND_litzmann = {
 		name = ND_litzmann
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_litzmann small = GFX_nd_portrait_litzmann_small }
 		}
 		corps_commander = {
 			traits = { infantry_officer war_hero }
@@ -1062,7 +1062,7 @@ characters = {
 	ND_emmich = {
 		name = ND_emmich
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_emmich small = GFX_nd_portrait_emmich_small }
 		}
 		corps_commander = {
 			traits = { infantry_officer war_hero }
@@ -1122,7 +1122,7 @@ characters = {
 	ND_bothmer = {
 		name = ND_bothmer
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_bothmer small = GFX_nd_portrait_bothmer_small }
 		}
 		corps_commander = {
 			traits = { hill_fighter }
@@ -1212,7 +1212,7 @@ characters = {
 	ND_franz_joseph = {
 		name = ND_franz_joseph
 		portraits = {
-			civilian = { large = GFX_nd_portrait_placeholder }
+			civilian = { large = GFX_nd_portrait_franz_joseph }
 		}
 		country_leader = {
 			ideology = despotism
@@ -1239,7 +1239,7 @@ characters = {
 	ND_friedrich = {
 		name = ND_friedrich
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_friedrich small = GFX_nd_portrait_friedrich_small }
 		}
 		field_marshal = {
 			traits = { politically_connected old_guard }
@@ -1254,7 +1254,7 @@ characters = {
 	ND_eugen = {
 		name = ND_eugen
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_eugen small = GFX_nd_portrait_eugen_small }
 		}
 		field_marshal = {
 			traits = { politically_connected }
@@ -1269,7 +1269,7 @@ characters = {
 	ND_boehm_ermolli = {
 		name = ND_boehm_ermolli
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_boehm_ermolli small = GFX_nd_portrait_boehm_ermolli_small }
 		}
 		field_marshal = {
 			traits = { cavalry_officer }
@@ -1284,7 +1284,7 @@ characters = {
 	ND_potiorek = {
 		name = ND_potiorek
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_potiorek small = GFX_nd_portrait_potiorek_small }
 		}
 		corps_commander = {
 			traits = { politically_connected inflexible_strategist }
@@ -1299,7 +1299,7 @@ characters = {
 	ND_dankl = {
 		name = ND_dankl
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_dankl small = GFX_nd_portrait_dankl_small }
 		}
 		corps_commander = {
 			traits = { cavalry_officer war_hero }
@@ -1314,7 +1314,7 @@ characters = {
 	ND_auffenberg = {
 		name = ND_auffenberg
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_auffenberg small = GFX_nd_portrait_auffenberg_small }
 		}
 		corps_commander = {
 			traits = { politically_connected }
@@ -1344,7 +1344,7 @@ characters = {
 	ND_boroevic = {
 		name = ND_boroevic
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_boroevic small = GFX_nd_portrait_boroevic_small }
 		}
 		corps_commander = {
 			traits = { harsh_leader inflexible_strategist }
@@ -1779,7 +1779,7 @@ characters = {
 	ND_mehmed_v = {
 		name = ND_mehmed_v
 		portraits = {
-			civilian = { large = GFX_nd_portrait_placeholder }
+			civilian = { large = GFX_nd_portrait_mehmed_v }
 		}
 		country_leader = {
 			ideology = despotism
@@ -1806,7 +1806,7 @@ characters = {
 	ND_djemal = {
 		name = ND_djemal
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_djemal small = GFX_nd_portrait_djemal_small }
 		}
 		field_marshal = {
 			traits = { politically_connected harsh_leader }
@@ -1836,7 +1836,7 @@ characters = {
 	ND_goltz_pasha = {
 		name = ND_goltz_pasha
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_goltz_pasha small = GFX_nd_portrait_goltz_pasha_small }
 		}
 		field_marshal = {
 			traits = { old_guard organizer }
@@ -1851,7 +1851,7 @@ characters = {
 	ND_liman = {
 		name = ND_liman
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_liman small = GFX_nd_portrait_liman_small }
 		}
 		corps_commander = {
 			traits = { career_officer }
@@ -2046,7 +2046,7 @@ characters = {
 	ND_carol_i = {
 		name = ND_carol_i
 		portraits = {
-			civilian = { large = GFX_nd_portrait_placeholder }
+			civilian = { large = GFX_nd_portrait_carol_i }
 		}
 		country_leader = {
 			ideology = despotism
@@ -2313,7 +2313,7 @@ characters = {
 	ND_petar_i = {
 		name = ND_petar_i
 		portraits = {
-			civilian = { large = GFX_nd_portrait_placeholder }
+			civilian = { large = GFX_nd_portrait_petar_i }
 		}
 		country_leader = {
 			ideology = despotism
@@ -2325,7 +2325,7 @@ characters = {
 	ND_putnik = {
 		name = ND_putnik
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_putnik small = GFX_nd_portrait_putnik_small }
 		}
 		field_marshal = {
 			traits = { brilliant_strategist war_hero }
@@ -2340,7 +2340,7 @@ characters = {
 	ND_aleksandar = {
 		name = ND_aleksandar
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_aleksandar small = GFX_nd_portrait_aleksandar_small }
 		}
 		field_marshal = {
 			traits = { politically_connected }
@@ -2550,7 +2550,7 @@ characters = {
 	ND_nikola_i = {
 		name = ND_nikola_i
 		portraits = {
-			civilian = { large = GFX_nd_portrait_placeholder }
+			civilian = { large = GFX_nd_portrait_nikola_i }
 		}
 		country_leader = {
 			ideology = despotism
@@ -2682,7 +2682,7 @@ characters = {
 	ND_vittorio_emanuele_iii = {
 		name = ND_vittorio_emanuele_iii
 		portraits = {
-			civilian = { large = GFX_nd_portrait_placeholder }
+			civilian = { large = GFX_nd_portrait_vittorio_emanuele_iii }
 		}
 		country_leader = {
 			ideology = despotism
@@ -2694,7 +2694,7 @@ characters = {
 	ND_cadorna = {
 		name = ND_cadorna
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_cadorna small = GFX_nd_portrait_cadorna_small }
 		}
 		field_marshal = {
 			traits = { harsh_leader inflexible_strategist }
@@ -2919,7 +2919,7 @@ characters = {
 	ND_diaz = {
 		name = ND_diaz
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_diaz small = GFX_nd_portrait_diaz_small }
 		}
 		corps_commander = {
 			traits = { trait_cautious career_officer }
@@ -2934,7 +2934,7 @@ characters = {
 	ND_badoglio = {
 		name = ND_badoglio
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_badoglio small = GFX_nd_portrait_badoglio_small }
 		}
 		corps_commander = {
 			traits = { politically_connected }
@@ -2994,7 +2994,7 @@ characters = {
 	ND_ferdinand_i = {
 		name = ND_ferdinand_i
 		portraits = {
-			civilian = { large = GFX_nd_portrait_placeholder }
+			civilian = { large = GFX_nd_portrait_ferdinand_i }
 		}
 		country_leader = {
 			ideology = despotism
@@ -3021,7 +3021,7 @@ characters = {
 	ND_boyadzhiev = {
 		name = ND_boyadzhiev
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_boyadzhiev small = GFX_nd_portrait_boyadzhiev_small }
 		}
 		corps_commander = {
 			traits = { career_officer }
@@ -3036,7 +3036,7 @@ characters = {
 	ND_todorov = {
 		name = ND_todorov
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_todorov small = GFX_nd_portrait_todorov_small }
 		}
 		corps_commander = {
 			traits = { infantry_officer }
@@ -3363,7 +3363,7 @@ characters = {
 	ND_christian_x = {
 		name = ND_christian_x
 		portraits = {
-			civilian = { large = GFX_nd_portrait_placeholder }
+			civilian = { large = GFX_nd_portrait_christian_x }
 		}
 		country_leader = {
 			ideology = despotism
@@ -3420,7 +3420,7 @@ characters = {
 	ND_haakon_vii = {
 		name = ND_haakon_vii
 		portraits = {
-			civilian = { large = GFX_nd_portrait_placeholder }
+			civilian = { large = GFX_nd_portrait_haakon_vii }
 		}
 		country_leader = {
 			ideology = despotism
@@ -3477,7 +3477,7 @@ characters = {
 	ND_wilhelm_wied = {
 		name = ND_wilhelm_wied
 		portraits = {
-			civilian = { large = GFX_nd_portrait_placeholder }
+			civilian = { large = GFX_nd_portrait_wilhelm_wied }
 		}
 		country_leader = {
 			ideology = despotism
@@ -3489,7 +3489,7 @@ characters = {
 	ND_essad = {
 		name = ND_essad
 		portraits = {
-			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+			army = { large = GFX_nd_portrait_essad small = GFX_nd_portrait_essad_small }
 		}
 		corps_commander = {
 			traits = { politically_connected }
