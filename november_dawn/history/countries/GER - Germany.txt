@@ -66,6 +66,8 @@ recruit_character = ND_beseler
 recruit_character = ND_fabeck
 recruit_character = ND_hutier
 recruit_character = ND_kirchbach_g
+recruit_character = ND_ebert
+promote_character = ND_wilhelm_ii
 
 set_popularities = {
 	democratic = 30

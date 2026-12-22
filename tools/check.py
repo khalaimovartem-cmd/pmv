@@ -46,7 +46,7 @@ for d,_,fs in os.walk(R):
 allt=[x for t in txt.values() for x in t]
 for k in {x for x in allt if x.startswith(('ND_','nd_')) }:
     pass
-chars=set(re.findall(r'^\t(ND_\w+) = \{','\n'.join(open(R+'/common/characters/'+name,encoding='utf8').read() for name in ('nd_1914_characters.txt','nd_rus_characters.txt')),re.M))
+chars=set(re.findall(r'^\t(ND_\w+) = \{','\n'.join(open(R+'/common/characters/'+name,encoding='utf8').read() for name in sorted(os.listdir(R+'/common/characters'))),re.M))
 rec=[]
 for r,t in txt.items():
     if r.startswith('history/countries'): rec+=[t[i+2] for i,x in enumerate(t) if x=='recruit_character']

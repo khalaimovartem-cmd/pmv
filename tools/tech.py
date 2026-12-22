@@ -140,7 +140,9 @@ def equipment(w):
             steel = 3
         lines += re.findall(r'\w+ = [\d.]+', stats) + body.split('\n') * bool(body) + [f'resources = {{\n\tsteel = {steel}\n}}']
         out += f'\n\t{key} = {{\n' + indent('\n'.join(lines), 2) + '\n\t}\n'
-    w('common/units/equipment/nd_equipment_1914_1922.txt', out + '}')
+    # The game reads these files by name and looks an archetype up at once, so ours has to come after
+    # x_plane_airframes.txt and x_tank_chassis.txt. Read earlier, it left the planes empty and the game crashed.
+    w('common/units/equipment/y_nd_equipment_1914_1922.txt', out + '}')
     for name in ('infantry', 'artillery', 'support', 'motorized', 'railway_gun', 'trains'):
         text = re.sub(r'\n[ \t]*(?:tungsten|aluminium|rubber|chromium) = \d+[^\n]*', '', base(name + '.txt'))
         for key, year in BASE_YEARS.items():

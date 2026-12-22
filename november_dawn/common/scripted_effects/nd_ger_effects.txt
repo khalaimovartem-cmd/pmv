@@ -140,7 +140,6 @@ nd_ger_start_republic = {
 	if = { limit = { has_idea = ND_GER_spring_offensive_idea } remove_ideas = ND_GER_spring_offensive_idea }
 	if = { limit = { has_idea = ND_GER_siege_law_idea } remove_ideas = ND_GER_siege_law_idea }
 	if = { limit = { NOT = { has_idea = ND_GER_revolution } } add_ideas = ND_GER_revolution }
-	recruit_character = ND_ebert
 	promote_character = ND_ebert
 	set_politics = { ruling_party = democratic elections_allowed = no }
 	add_popularity = { ideology = democratic popularity = 0.25 }

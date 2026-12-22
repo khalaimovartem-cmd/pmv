@@ -20,7 +20,7 @@ def tpl(name,spec):
     r=''.join(f'\t\t{u} = {{ x = {x} y = {y} }}\n' for u,x,y in cells); q=''.join(f'\t\t{u} = {{ x = 0 y = {y} }}\n' for y,u in enumerate(sup))
     return f'division_template = {{\n\tname = "{name}"\n\tregiments = {{\n{r}\t}}\n'+(f'\tsupport = {{\n{q}\t}}\n' if sup else '')+'}\n'
 
-desc='''version="0.6.0"
+desc='''version="0.6.1"
 tags={
 	"Historical"
 	"Map"
@@ -343,6 +343,9 @@ for tag,(f,cap,cos,sl,st,ws,(d,fa,co,ne),ideas,ri,gu,el,*_) in C.items():
     recruits = generals.recruits(tag)
     if tag == 'SOV':
         recruits += ''.join(f'recruit_character = ND_{k}\n' for k in ('lvov','kerensky','lenin'))
+    # Later leaders join here: the game lets a character be recruited only by the history files.
+    recruits += {'GER': 'recruit_character = ND_ebert\npromote_character = ND_wilhelm_ii\n',
+                 'AUS': 'recruit_character = ND_emperor_karl\npromote_character = ND_franz_joseph\n'}.get(tag, '')
     assert cap == CAPITALS[tag]
     assert d+fa+co+ne==100
     w(f'history/countries/{f}.txt',f'''

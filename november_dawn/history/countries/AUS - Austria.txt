@@ -71,6 +71,8 @@ recruit_character = ND_csanady
 recruit_character = ND_kestranek
 recruit_character = ND_zaremba
 recruit_character = ND_hauer
+recruit_character = ND_emperor_karl
+promote_character = ND_franz_joseph
 
 set_popularities = {
 	democratic = 20

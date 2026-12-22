@@ -55,7 +55,7 @@ for person in generals.PEOPLE:
     key, block = person['key'], blocks.get(person['key'], '')
     if names.get(key) != person['name']:
         errors.append(f'{key} name')
-    if histories[person['tag']].split().count(key) != 1:
+    if histories[person['tag']].count(f'recruit_character = {key}\n') != 1:
         errors.append(f'{key} not recruited once')
     if person['role'] == 'lead':
         good = 'country_leader = {' in block

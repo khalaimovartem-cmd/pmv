@@ -85,6 +85,17 @@ for path in glob.glob(MOD + '/common/units/equipment/*.txt'):
             if item[0] not in ('steel', 'oil'):
                 errors.append(f'{key} needs {item[0]}, the map has none')
 
+# The game resolves an archetype and a parent while it reads: they must stand in an earlier file or above.
+defined = {k: (f, 0) for k, f in (line.split() for line in open(GAME + '/equipment_archetypes.txt'))}
+for path in glob.glob(MOD + '/common/units/equipment/*.txt'):
+    for number, (key, _) in enumerate(first(parse(path), 'equipments')):
+        defined[key] = (os.path.basename(path), number)
+for key, body in equipment.items():
+    for link in ('archetype', 'parent'):
+        name = first(body, link)
+        if name and name != 'gw_armored_car_equipment' and (name not in defined or defined[name] >= defined[key]):
+            errors.append(f'{key}: {link} {name} is read later or missing')
+
 categories = {w for w in words(first(parse(MOD + '/common/technology_tags/00_technology.txt'), 'technology_categories'))}
 unlocked_equipment, unlocked_units = collections.defaultdict(list), collections.defaultdict(list)
 parents = collections.defaultdict(set)

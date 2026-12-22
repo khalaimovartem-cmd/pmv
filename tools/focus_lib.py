@@ -206,10 +206,11 @@ class Tree:
         return self.happened(flag, title)
 
     def leader(self, id, name, ideology):
+        """A later leader. build.py recruits them in the history file of the country."""
         self.loc[id] = name
         self.characters += f'''{id} = {{\nname = {id}\nportraits = {{\ncivilian = {{ large = GFX_nd_portrait_placeholder }}\n}}
 country_leader = {{\nideology = {ideology}\ntraits = {{ }}\nexpire = "1965.1.1.1"\nid = -1\n}}\n}}\n'''
-        return f'recruit_character = {id}\npromote_character = {id}'
+        return f'promote_character = {id}'
 
     def decision(self, id, title, desc, cost, effect, cooldown, available='has_war = yes'):
         key = f'{self.low}_{id}'
