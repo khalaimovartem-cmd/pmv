@@ -2,7 +2,7 @@ import os, re, math, shutil, textwrap
 from PIL import Image, ImageDraw
 from build_map import build, CAPITALS
 from oob import SPLIT, TEMPLATES, units
-import neutrals, generals, tech, chronicle, portraits
+import neutrals, generals, tech, chronicle, portraits, staff
 # own focus trees; when a tree is ready, add its country here. SOV: gen.py, the others: gen_trees.py
 TREES={'SOV':'nd_rus_focus_tree','GER':'nd_ger_focus_tree','AUS':'nd_aus_focus_tree','SER':'nd_ser_focus_tree'}
 TEMPLATES.update(neutrals.TEMPLATES)
@@ -113,7 +113,7 @@ nd_setup_1914 = {
 		nd_1914_wars = yes
 		nd_1914_units = yes
 		nd_1914_aviation = yes
-		SOV = { nd_rus_setup = yes }
+		SOV = { nd_rus_setup = yes nd_staff_setup = yes }
 	}
 }
 
@@ -470,6 +470,9 @@ loc('localisation/russian/replace/nd_replace_l_russian.yml',R)
 
 # ---- technologies, equipment and their window
 tech.write(w, loc, M)
+
+# ---- General Staff window of the Russian Empire
+staff.write(w, loc, M)
 
 # ---- flags
 S=8; W,H=82*S,52*S

@@ -10,7 +10,7 @@ nd_setup_1914 = {
 		nd_1914_wars = yes
 		nd_1914_units = yes
 		nd_1914_aviation = yes
-		SOV = { nd_rus_setup = yes }
+		SOV = { nd_rus_setup = yes nd_staff_setup = yes }
 	}
 }
 
