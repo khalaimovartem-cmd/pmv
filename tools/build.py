@@ -2,7 +2,7 @@ import os, re, math, shutil, textwrap
 from PIL import Image, ImageDraw
 from build_map import build, CAPITALS
 from oob import SPLIT, TEMPLATES, units
-import neutrals, generals, tech, chronicle, portraits, buildings, advisors, staff
+import neutrals, generals, tech, chronicle, portraits, buildings, advisors, staff, off_map
 # own focus trees; when a tree is ready, add its country here. SOV: gen.py, the others: gen_trees.py
 TREES={'SOV':'nd_rus_focus_tree','GER':'nd_ger_focus_tree','AUS':'nd_aus_focus_tree','SER':'nd_ser_focus_tree'}
 TEMPLATES.update(neutrals.TEMPLATES)
@@ -113,6 +113,7 @@ nd_setup_1914 = {
 		nd_1914_wars = yes
 		nd_1914_units = yes
 		nd_1914_aviation = yes
+		nd_off_map_setup = yes
 		SOV = { nd_rus_setup = yes nd_staff_setup = yes }
 	}
 }
@@ -308,7 +309,7 @@ ev+=neutrals.events(opt,join,lead)
 w('events/nd_1914_events.txt',ev)
 
 # ---- OOB: templates and production only
-F={'SOV':(8,3),'GER':(10,4),'AUS':(5,2),'TUR':(2,1),'ROM':(2,1)}|neutrals.PRODUCTION
+F={'SOV':(8,3),'GER':(20,8),'AUS':(5,2),'TUR':(2,1),'ROM':(2,1)}|neutrals.PRODUCTION
 for tag,(fi,fa) in F.items():
     prod=''.join(f"""	add_equipment_production = {{
 		equipment = {{ type = {e} creator = "{tag}" }}
@@ -471,6 +472,7 @@ loc('localisation/russian/replace/nd_replace_l_russian.yml',R)
 # ---- technologies, equipment and their window
 tech.write(w, loc, M)
 buildings.write(w, loc, M)
+off_map.write(w, loc)
 
 # ---- political advisors
 advisors.write(w, loc, M)

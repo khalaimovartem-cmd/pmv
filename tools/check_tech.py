@@ -82,7 +82,7 @@ for path in glob.glob(MOD + '/common/units/equipment/*.txt'):
             errors.append(f'equipment twice: {key}')
         equipment[key] = body
         for item in first(body, 'resources', []):
-            if item[0] not in ('steel', 'oil'):
+            if item[0] not in ('steel', 'oil', 'rubber'):
                 errors.append(f'{key} needs {item[0]}, the map has none')
 
 # The game resolves an archetype and a parent while it reads: they must stand in an earlier file or above.

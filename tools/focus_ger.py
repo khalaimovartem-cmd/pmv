@@ -9,6 +9,7 @@ REV = T.closed_by
 
 # ---- national spirits
 T.idea('general_staff', 'Большой генеральный штаб', 'Лучшая штабная школа Европы готовит операции заранее и до мелочей.', 'planning_speed = 0.15; max_planning = 0.05', start=True)
+T.idea('army_school', 'Выучка германской армии', 'Крепкие кадры унтер-офицеров, уставы, которые знает каждый взвод, и тяжёлые гаубицы в каждом корпусе.', 'army_org_factor = 0.10; army_attack_factor = 0.10; army_defence_factor = 0.10; army_artillery_attack_factor = 0.10', MEN, start=True)
 T.idea('blockade', 'Морская блокада', 'Британский флот закрыл Северное море. Селитра, каучук и зерно больше не приходят.', 'consumer_goods_factor = 0.05; stability_weekly = -0.0005', WORK, start=True)
 T.idea('hunger_1', 'Лишения', 'Очереди растут, хлеб пекут с картофелем.', 'stability_factor = -0.05; industrial_capacity_factory = -0.05', WORK)
 T.idea('hunger_2', 'Голод в тылу', 'Рабочие падают у станков, солдаты читают письма о голодных детях.', 'stability_factor = -0.12; war_support_factor = -0.10; industrial_capacity_factory = -0.10; army_morale_factor = -0.05', WORK)
@@ -54,7 +55,7 @@ T.event(31, 'Мир на Востоке', 'Петроград согласилс
 T.event(32, 'Петроград отказал', 'Царь ответил, что не заключит мира отдельно от союзников.', [('Значит, решит оружие', pp(50), 1)])
 
 T.effects = f'''nd_ger_start_republic = {{
-{T.remove('general_staff', 'parliamentary', 'military_dictatorship_idea', 'spring_offensive_idea', 'siege_law_idea')}
+{T.remove('general_staff', 'army_school', 'parliamentary', 'military_dictatorship_idea', 'spring_offensive_idea', 'siege_law_idea')}
 {T.add('revolution')}
 {T.leader('ND_ebert', 'Фридрих Эберт', 'socialism')}
 set_politics = {{ ruling_party = democratic elections_allowed = no }}

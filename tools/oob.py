@@ -20,8 +20,9 @@ TEMPLATES = {
     'SOV': {'Pekhotnyi Polk': ([4], [], 0, ['artillery']),
             'Strelkovyi Polk': ([2, 2], [], 0, ['artillery']),
             'Kavaleriyskaya Brigada': ([], [2], 0, ['artillery'])},
-    'GER': {'Infanterie-Regiment': ([3], [], 0, []),
-            'Infanterie-Regiment mit Artillerie': ([3], [], 1, []),
+    # Every active division had pioneers of its own.
+    'GER': {'Infanterie-Regiment': ([3], [], 0, ['engineer']),
+            'Infanterie-Regiment mit Artillerie': ([3], [], 1, ['engineer']),
             'Reserve-Regiment': ([3], [], 0, ['artillery']),
             'Landwehr-Regiment': ([3], [], 0, []),
             'Kavallerie-Brigade': ([], [2], 0, ['artillery'])},
