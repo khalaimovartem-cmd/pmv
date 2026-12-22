@@ -3,6 +3,8 @@ from PIL import Image, ImageDraw
 from build_map import build, CAPITALS
 from oob import SPLIT, TEMPLATES, units
 import neutrals
+# own focus trees; when a tree is ready, add its country here. SOV: gen.py, the others: gen_trees.py
+TREES={'SOV':'nd_rus_focus_tree','GER':'nd_ger_focus_tree','AUS':'nd_aus_focus_tree','SER':'nd_ser_focus_tree'}
 TEMPLATES.update(neutrals.TEMPLATES)
 # output goes to build/, the working copy in november_dawn/ is not touched; run gen.py first
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -127,10 +129,9 @@ nd_minor_army_setup = {
 	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 3000 }
 '''+textwrap.indent(tpl(*next(iter(TEMPLATES['SER'].items()))),'\t')+'''}
 
-# Vanilla national trees are replaced: SOV has its own tree, the others get the generic one.
-# When a custom tree is ready, change the id for its country here.
+# Vanilla national trees are replaced: countries in TREES have their own tree, the others get the generic one.
 nd_1914_focus_trees = {
-'''+''.join(f'\t{c} = {{ load_focus_tree = {"nd_rus_focus_tree" if c=="SOV" else "generic_focus"} }}\n' for c in CAPITALS)+'''}
+'''+''.join(f'\t{c} = {{ load_focus_tree = {TREES.get(c,"generic_focus")} }}\n' for c in CAPITALS)+''.join(f'\t{c} = {{ nd_{c.lower()}_setup = yes }}\n' for c in TREES if c!='SOV')+'''}
 
 nd_1914_factions = {
 	SOV = {
@@ -461,9 +462,9 @@ sheet=Image.new('RGB',(92*len(C)+10,72),'#888')
 for i,t_ in enumerate(C): sheet.paste(Image.open(f'{M}/gfx/flags/{t_}_neutrality.tga').convert('RGB'),(10+i*92,10))
 sheet.resize((sheet.width*2,144)).save(ROOT+'/build/flags_preview.png')
 
-# ---- SOV focus tree, maintained separately
+# ---- focus trees, maintained separately
 FT=ROOT+'/build/focus/november_dawn'
-assert os.path.isdir(FT),'run tools/gen.py first'
+assert os.path.isdir(FT),'run tools/gen.py and tools/gen_trees.py first'
 for d_,_,fs in os.walk(FT):
     for n in fs:
         src=os.path.join(d_,n); dst=os.path.join(M,os.path.relpath(src,FT))

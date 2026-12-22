@@ -1,0 +1,164 @@
+# Истощение тыла: monthly change and the events that open focuses.
+# nd_ger_setup is called once from nd_1914_focus_trees (scope: GER).
+nd_ger_setup = {
+	set_variable = { nd_ger_exhaustion = 5 }
+	set_variable = { nd_ger_war_months = 0 }
+	add_ideas = { ND_GER_general_staff ND_GER_blockade }
+}
+
+# Input: temp variable nd_ger_change
+nd_ger_change_crisis = {
+	add_to_variable = { nd_ger_exhaustion = nd_ger_change }
+	clamp_variable = { var = nd_ger_exhaustion min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { nd_ger_exhaustion > 64 } }
+		if = { limit = { has_idea = ND_GER_hunger_1 } remove_ideas = ND_GER_hunger_1 }
+		if = { limit = { NOT = { has_idea = ND_GER_hunger_2 } } add_ideas = ND_GER_hunger_2 }
+	}
+	else_if = {
+		limit = { check_variable = { nd_ger_exhaustion > 39 } }
+		if = { limit = { has_idea = ND_GER_hunger_2 } remove_ideas = ND_GER_hunger_2 }
+		if = { limit = { NOT = { has_idea = ND_GER_hunger_1 } } add_ideas = ND_GER_hunger_1 }
+	}
+	else = {
+		if = { limit = { has_idea = ND_GER_hunger_1 } remove_ideas = ND_GER_hunger_1 }
+		if = { limit = { has_idea = ND_GER_hunger_2 } remove_ideas = ND_GER_hunger_2 }
+	}
+}
+
+nd_ger_monthly = {
+	if = {
+		limit = { has_war = yes }
+		add_to_variable = { nd_ger_war_months = 1 }
+		set_temp_variable = { nd_ger_change = 1 }
+		if = {
+			limit = {
+				check_variable = { nd_ger_war_months > 12 }
+			}
+			add_to_temp_variable = { nd_ger_change = 1 }
+		}
+		if = {
+			limit = {
+				check_variable = { nd_ger_war_months > 42 }
+			}
+			add_to_temp_variable = { nd_ger_change = 1 }
+		}
+		nd_ger_change_crisis = yes
+	}
+	nd_ger_check_events = yes
+}
+
+# Called every month and when a state changes hands on this country's fronts.
+nd_ger_check_events = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_ger_front_dispute }
+			NOT = { has_country_flag = nd_ger_revolution }
+			check_variable = { nd_ger_war_months > 4 }
+		}
+		set_country_flag = nd_ger_front_dispute
+		country_event = { id = nd_ger.1 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_ger_shell_crisis }
+			NOT = { has_country_flag = nd_ger_revolution }
+			check_variable = { nd_ger_war_months > 2 }
+		}
+		set_country_flag = nd_ger_shell_crisis
+		country_event = { id = nd_ger.2 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_ger_command_crisis }
+			NOT = { has_country_flag = nd_ger_revolution }
+			OR = {
+				check_variable = { nd_ger_war_months > 23 }
+				AND = {
+					has_war_with = ROM
+					check_variable = { nd_ger_war_months > 11 }
+				}
+			}
+		}
+		set_country_flag = nd_ger_command_crisis
+		country_event = { id = nd_ger.3 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_ger_uboat_dispute }
+			NOT = { has_country_flag = nd_ger_revolution }
+			check_variable = { nd_ger_war_months > 17 }
+		}
+		set_country_flag = nd_ger_uboat_dispute
+		country_event = { id = nd_ger.4 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_ger_turnip_winter }
+			NOT = { has_country_flag = nd_ger_revolution }
+			OR = {
+				check_variable = { nd_ger_war_months > 28 }
+				AND = {
+					check_variable = { nd_ger_war_months > 17 }
+					check_variable = { nd_ger_exhaustion > 49 }
+				}
+			}
+		}
+		set_country_flag = nd_ger_turnip_winter
+		country_event = { id = nd_ger.5 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_ger_peace_resolution }
+			NOT = { has_country_flag = nd_ger_revolution }
+			OR = {
+				check_variable = { nd_ger_war_months > 34 }
+				AND = {
+					check_variable = { nd_ger_war_months > 23 }
+					check_variable = { nd_ger_exhaustion > 64 }
+				}
+			}
+		}
+		set_country_flag = nd_ger_peace_resolution
+		country_event = { id = nd_ger.6 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_ger_revolution }
+			check_variable = { nd_ger_war_months > 36 }
+			check_variable = { nd_ger_exhaustion > 84 }
+		}
+		set_country_flag = nd_ger_revolution
+		country_event = { id = nd_ger.7 }
+	}
+}
+
+nd_ger_start_republic = {
+	if = { limit = { has_idea = ND_GER_general_staff } remove_ideas = ND_GER_general_staff }
+	if = { limit = { has_idea = ND_GER_parliamentary } remove_ideas = ND_GER_parliamentary }
+	if = { limit = { has_idea = ND_GER_military_dictatorship_idea } remove_ideas = ND_GER_military_dictatorship_idea }
+	if = { limit = { has_idea = ND_GER_spring_offensive_idea } remove_ideas = ND_GER_spring_offensive_idea }
+	if = { limit = { has_idea = ND_GER_siege_law_idea } remove_ideas = ND_GER_siege_law_idea }
+	if = { limit = { NOT = { has_idea = ND_GER_revolution } } add_ideas = ND_GER_revolution }
+	recruit_character = ND_ebert
+	promote_character = ND_ebert
+	set_politics = { ruling_party = democratic elections_allowed = no }
+	add_popularity = { ideology = democratic popularity = 0.25 }
+	add_popularity = { ideology = communism popularity = 0.1 }
+	set_cosmetic_tag = ND_GER_REPUBLIC
+	set_variable = { nd_ger_exhaustion = 60 }
+}
+
+nd_ger_leave_war = {
+	if = {
+		limit = { is_faction_leader = yes AUS = { is_in_faction_with = GER } }
+		AUS = { set_faction_leader = yes }
+	}
+	if = { limit = { is_in_faction = yes } leave_faction = yes }
+	if = { limit = { has_war_with = SOV } white_peace = SOV }
+	if = { limit = { has_war_with = SER } white_peace = SER }
+	if = { limit = { has_war_with = MNT } white_peace = MNT }
+	if = { limit = { has_war_with = ROM } white_peace = ROM }
+	if = { limit = { has_war_with = ITA } white_peace = ITA }
+}
+

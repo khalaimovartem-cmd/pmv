@@ -39,14 +39,13 @@ nd_minor_army_setup = {
 	}
 }
 
-# Vanilla national trees are replaced: SOV has its own tree, the others get the generic one.
-# When a custom tree is ready, change the id for its country here.
+# Vanilla national trees are replaced: countries in TREES have their own tree, the others get the generic one.
 nd_1914_focus_trees = {
 	SOV = { load_focus_tree = nd_rus_focus_tree }
-	GER = { load_focus_tree = generic_focus }
-	AUS = { load_focus_tree = generic_focus }
+	GER = { load_focus_tree = nd_ger_focus_tree }
+	AUS = { load_focus_tree = nd_aus_focus_tree }
 	ROM = { load_focus_tree = generic_focus }
-	SER = { load_focus_tree = generic_focus }
+	SER = { load_focus_tree = nd_ser_focus_tree }
 	MNT = { load_focus_tree = generic_focus }
 	BUL = { load_focus_tree = generic_focus }
 	SWE = { load_focus_tree = generic_focus }
@@ -55,6 +54,9 @@ nd_1914_focus_trees = {
 	ALB = { load_focus_tree = generic_focus }
 	NOR = { load_focus_tree = generic_focus }
 	TUR = { load_focus_tree = generic_focus }
+	GER = { nd_ger_setup = yes }
+	AUS = { nd_aus_setup = yes }
+	SER = { nd_ser_setup = yes }
 }
 
 nd_1914_factions = {

@@ -1,0 +1,38 @@
+nd_ser_historical_plan = {
+	name = nd_ser_historical_plan
+	desc = nd_ser_historical_plan_desc
+	enable = {
+		original_tag = SER
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+	}
+	ai_national_focuses = {
+		ND_SER_third_call
+		ND_SER_cer
+		ND_SER_government_in_nish
+		ND_SER_kragujevac
+		ND_SER_raid_srem
+		ND_SER_french_shells
+		ND_SER_abandon_belgrade
+		ND_SER_nish_declaration
+		ND_SER_foreign_hospitals
+		ND_SER_danube_convoys
+		ND_SER_coalition_cabinet
+		ND_SER_yugoslav_committee
+		ND_SER_trust_allies
+		ND_SER_danube_line
+		ND_SER_albanian_golgotha
+		ND_SER_ox_carts
+		ND_SER_corfu
+		ND_SER_salonika_front
+		ND_SER_odessa_volunteers
+		ND_SER_kajmakcalan
+		ND_SER_black_hand_trial
+		ND_SER_corfu_declaration
+		ND_SER_way_home
+		ND_SER_kingdom_shs
+	}
+	weight = {
+		factor = 1.0
+	}
+}

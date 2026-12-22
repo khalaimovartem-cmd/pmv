@@ -1,0 +1,52 @@
+nd_aus_historical_plan = {
+	name = nd_aus_historical_plan
+	desc = nd_aus_historical_plan_desc
+	enable = {
+		original_tag = AUS
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+	}
+	ai_national_focuses = {
+		ND_AUS_general_mobilisation
+		ND_AUS_second_army_galicia
+		ND_AUS_krasnik
+		ND_AUS_hold_przemysl
+		ND_AUS_polish_legions
+		ND_AUS_punitive_expedition
+		ND_AUS_carpathian_winter
+		ND_AUS_emperors_manifesto
+		ND_AUS_may_offensive
+		ND_AUS_war_service_law
+		ND_AUS_isonzo_line
+		ND_AUS_black_yellow_offensive
+		ND_AUS_fourth_invasion
+		ND_AUS_serbian_government
+		ND_AUS_rule_by_decree
+		ND_AUS_skoda_works
+		ND_AUS_landsturm
+		ND_AUS_steyr_rifles
+		ND_AUS_alpine_troops
+		ND_AUS_spring_offensive
+		ND_AUS_transylvania
+		ND_AUS_volhynia_line
+		ND_AUS_csepel
+		ND_AUS_suspect_regiments
+		ND_AUS_skoda_mortars
+		ND_AUS_food_office
+		ND_AUS_tisza
+		ND_AUS_galician_railways
+		ND_AUS_emperor_karl
+		ND_AUS_amnesty
+		ND_AUS_loyal_ally
+		ND_AUS_caporetto
+		ND_AUS_german_credit
+		ND_AUS_drohobych_oil
+		ND_AUS_standard_battalion
+		ND_AUS_german_austria
+		ND_AUS_volkswehr
+		ND_AUS_red_vienna
+	}
+	weight = {
+		factor = 1.0
+	}
+}

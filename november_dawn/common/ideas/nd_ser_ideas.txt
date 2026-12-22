@@ -1,0 +1,265 @@
+ideas = {
+	country = {
+		ND_SER_veterans = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.10
+				army_attack_factor = 0.03
+			}
+		}
+		ND_SER_empty_arsenals = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_artillery_attack_factor = -0.20
+				industrial_capacity_factory = -0.05
+			}
+		}
+		ND_SER_weary = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = -0.08
+				stability_factor = -0.05
+			}
+		}
+		ND_SER_broken = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = -0.20
+				army_org_factor = -0.15
+				stability_factor = -0.10
+			}
+		}
+		ND_SER_typhus = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = -0.10
+				training_time_army_factor = 0.25
+				army_morale_factor = -0.10
+				attrition = 0.05
+			}
+		}
+		ND_SER_cer_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.10
+				army_speed_factor = 0.10
+			}
+			targeted_modifier = { tag = AUS attack_bonus_against = 0.10 }
+		}
+		ND_SER_raid_srem_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.15
+			}
+			targeted_modifier = { tag = AUS attack_bonus_against = 0.15 }
+		}
+		ND_SER_dig_in_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.10
+				max_dig_in_factor = 0.15
+			}
+		}
+		ND_SER_abandon_belgrade_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.10
+				planning_speed = 0.20
+			}
+			targeted_modifier = { tag = AUS attack_bonus_against = 0.20 }
+		}
+		ND_SER_defend_belgrade_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.15
+				army_speed_factor = -0.10
+			}
+		}
+		ND_SER_strike_bulgaria_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.25
+			}
+			targeted_modifier = { tag = BUL attack_bonus_against = 0.20 }
+		}
+		ND_SER_trust_allies_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.08
+			}
+		}
+		ND_SER_danube_line_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.10
+			}
+		}
+		ND_SER_across_the_drina_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.15
+				supply_consumption_factor = -0.10
+			}
+			targeted_modifier = { tag = AUS attack_bonus_against = 0.15 }
+		}
+		ND_SER_albanian_golgotha_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.10
+			}
+		}
+		ND_SER_last_stand_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.25
+				army_attack_factor = 0.10
+			}
+		}
+		ND_SER_salonika_front_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+			}
+			targeted_modifier = { tag = BUL attack_bonus_against = 0.15 }
+		}
+		ND_SER_kajmakcalan_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+			}
+		}
+		ND_SER_way_home_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 0.20
+				planning_speed = 0.25
+				supply_consumption_factor = -0.20
+			}
+			targeted_modifier = { tag = AUS attack_bonus_against = 0.20 }
+		}
+		ND_SER_danube_convoys_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.05
+			}
+		}
+		ND_SER_ox_carts_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				attrition = -0.05
+				supply_consumption_factor = -0.05
+			}
+		}
+		ND_SER_nish_declaration_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.03
+			}
+		}
+		ND_SER_serbian_lands_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.05
+			}
+		}
+		ND_SER_chetniks_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.03
+				army_attack_factor = 0.02
+			}
+		}
+		ND_SER_black_hand_trial_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.10
+				army_org_factor = -0.03
+			}
+		}
+		ND_SER_keep_apis_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.05
+				political_power_factor = -0.10
+			}
+		}
+	}
+}

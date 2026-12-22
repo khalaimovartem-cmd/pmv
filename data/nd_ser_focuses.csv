@@ -1,0 +1,37 @@
+﻿id,title,x,y,cost,days,prerequisite_and_groups,mutually_exclusive,start_condition,variable_change,historical_ai
+ND_SER_third_call,Третий призыв,5,0,2,14,,,,0,1
+ND_SER_cer,Удержать Дрину,5,1,3,21,(ND_SER_third_call),,война: Австро-Венгрия; Страна не капитулировала,3,1
+ND_SER_raid_srem,Поход в Срем,3,2,4,28,(ND_SER_cer),ND_SER_dig_in,война: Австро-Венгрия; Белград под контролем,0,1
+ND_SER_dig_in,Окопаться на Дрине,7,2,4,28,(ND_SER_cer),ND_SER_raid_srem,Страна не капитулировала,0,0
+ND_SER_abandon_belgrade,Сократить фронт,3,3,4,28,(ND_SER_raid_srem OR ND_SER_dig_in),ND_SER_defend_belgrade,Произошло событие «Кризис на Колубаре»; война: Австро-Венгрия; Страна не капитулировала,4,1
+ND_SER_defend_belgrade,Столицу не сдавать,7,3,4,28,(ND_SER_raid_srem OR ND_SER_dig_in),ND_SER_abandon_belgrade,Произошло событие «Кризис на Колубаре»; Белград под контролем,0,0
+ND_SER_strike_bulgaria,Ударить первыми,3,5,3,21,(ND_SER_abandon_belgrade OR ND_SER_defend_belgrade),ND_SER_cede_macedonia ND_SER_trust_allies,Произошло событие «Мобилизация в Софии»; Болгария ещё не напала; Страна не капитулировала,0,0
+ND_SER_trust_allies,Довериться союзникам,5,5,3,21,(ND_SER_abandon_belgrade OR ND_SER_defend_belgrade),ND_SER_cede_macedonia ND_SER_strike_bulgaria,Произошло событие «Мобилизация в Софии»; Страна не капитулировала,0,1
+ND_SER_cede_macedonia,Уступить Македонию,7,5,3,21,(ND_SER_abandon_belgrade OR ND_SER_defend_belgrade),ND_SER_strike_bulgaria ND_SER_trust_allies,Произошло событие «Мобилизация в Софии»; Болгария ещё не напала; Страна не капитулировала,-10,0
+ND_SER_danube_line,Дунай и Морава,5,6,3,21,(ND_SER_strike_bulgaria OR ND_SER_trust_allies OR ND_SER_cede_macedonia),,Страна не капитулировала,0,1
+ND_SER_across_the_drina,За Дрину,7,7,3,21,(ND_SER_danube_line),,война: Австро-Венгрия; Страна не капитулировала; Идёт второй год войны,5,0
+ND_SER_albanian_golgotha,Албанская Голгофа,28,0,4,28,,ND_SER_last_stand,Произошло событие «Дорога через Албанию»,10,1
+ND_SER_last_stand,Последний бой на Косовом поле,30,0,4,28,,ND_SER_albanian_golgotha,Произошло событие «Дорога через Албанию»,5,0
+ND_SER_corfu,Остров Корфу,28,1,5,35,(ND_SER_albanian_golgotha),,Произошло событие «Дорога через Албанию»,15,1
+ND_SER_odessa_volunteers,Добровольцы в Одессе,30,1,5,35,(ND_SER_albanian_golgotha OR ND_SER_last_stand),,Произошло событие «Дорога через Албанию»; Россия воюет и держит Одессу,5,1
+ND_SER_salonika_front,Салоникский фронт,28,2,5,35,(ND_SER_corfu),,Произошло событие «Дорога через Албанию»,5,1
+ND_SER_kajmakcalan,Каймакчалан,28,3,5,35,(ND_SER_salonika_front),,Произошло событие «Дорога через Албанию»; Идёт третий год войны,10,1
+ND_SER_way_home,Дорога домой,28,4,5,35,(ND_SER_kajmakcalan),,Произошло событие «Дорога через Албанию»; Идёт четвёртый год войны,10,1
+ND_SER_kragujevac,Арсенал в Крагуеваце,12,0,5,35,,,Крагуевац под контролем,0,1
+ND_SER_french_shells,Французские снаряды,11,1,5,35,(ND_SER_kragujevac),,,0,1
+ND_SER_danube_convoys,Русская дунайская экспедиция,13,1,5,35,(ND_SER_kragujevac),,Россия держит Измаил; Страна не капитулировала,3,1
+ND_SER_foreign_hospitals,Заграничные госпитали,11,2,5,35,(ND_SER_french_shells OR ND_SER_danube_convoys),,Произошло событие «Сыпной тиф»; Страна не капитулировала,5,1
+ND_SER_ox_carts,Воловьи обозы,13,2,5,35,(ND_SER_french_shells OR ND_SER_danube_convoys),,,0,1
+ND_SER_nish_railway,Нишский узел,13,3,5,35,(ND_SER_ox_carts),,Ниш под контролем,0,0
+ND_SER_air_mission,Французская эскадрилья,11,3,5,35,(ND_SER_foreign_hospitals),,,0,0
+ND_SER_government_in_nish,Правительство в Нише,20,0,3,21,,,,0,1
+ND_SER_nish_declaration,Нишская декларация,18,1,5,35,(ND_SER_government_in_nish),ND_SER_serbian_lands,Идёт четвёртый месяц войны,5,1
+ND_SER_serbian_lands,Сначала сербские земли,22,1,5,35,(ND_SER_government_in_nish),ND_SER_nish_declaration,Идёт четвёртый месяц войны,3,0
+ND_SER_yugoslav_committee,Югославянский комитет,18,2,5,35,(ND_SER_nish_declaration),,,0,1
+ND_SER_coalition_cabinet,Коалиционный кабинет,20,2,5,35,(ND_SER_nish_declaration OR ND_SER_serbian_lands),,,0,1
+ND_SER_chetniks,Отряды четников,22,2,5,35,(ND_SER_serbian_lands),,,0,0
+ND_SER_black_hand_trial,Салоникский процесс,19,3,5,35,(ND_SER_coalition_cabinet),ND_SER_keep_apis,Идёт третий год войны,-3,1
+ND_SER_keep_apis,Не трогать Аписа,21,3,5,35,(ND_SER_coalition_cabinet),ND_SER_black_hand_trial,Идёт третий год войны,0,0
+ND_SER_corfu_declaration,Корфская декларация,18,4,5,35,(ND_SER_yugoslav_committee) AND (ND_SER_black_hand_trial OR ND_SER_keep_apis),,Идёт третий год войны,8,1
+ND_SER_greater_serbia,Великая Сербия,22,4,5,35,(ND_SER_chetniks) AND (ND_SER_black_hand_trial OR ND_SER_keep_apis),,"Под контролем хотя бы один город: Сараево, Баня-Лука, Мостар, Рагуза, Нови-Сад, Панчево",10,0
+ND_SER_kingdom_shs,"Королевство сербов, хорватов и словенцев",18,5,7,49,(ND_SER_corfu_declaration),,Белград под контролем; Под контролем Сараево или Загреб либо Австро-Венгрия распалась,15,1

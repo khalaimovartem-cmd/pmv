@@ -1,0 +1,41 @@
+"""Writes the focus trees of Germany, Austria-Hungary and Serbia to build/focus. Run after gen.py, before build.py."""
+import os, struct
+from focus_lib import OUT, pretty, write
+import focus_ger, focus_aus, focus_ser
+
+TREES = [m.T for m in (focus_ger, focus_aus, focus_ser)]
+
+
+def flag(name, bands):  # uncompressed 32-bit TGA, bottom-up, BGRA
+    for sub, w, h in (('', 82, 52), ('medium/', 41, 26), ('small/', 10, 7)):
+        rows = b''.join(bytes((*bands[(h - 1 - r) * len(bands) // h][::-1], 255)) * w for r in range(h))
+        path = f'{OUT}/gfx/flags/{sub}{name}.tga'
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'wb') as f:
+            f.write(bytes([0, 0, 2, 0, 0, 0, 0, 0]) + struct.pack('<HHHH', 0, 0, w, h) + bytes([32, 8]) + rows)
+
+
+if __name__ == '__main__':
+    for t in TREES:
+        t.write()
+        for name, bands in t.flags.items(): flag(name, bands)
+    monthly = '\n'.join(f'''on_monthly_{t.tag} = {{
+effect = {{
+if = {{
+limit = {{ has_global_flag = nd_scenario_1914 }}
+{t.low}_monthly = yes
+}}
+}}
+}}''' for t in TREES)
+    # ROOT is the new controller, FROM the old one
+    front = '\n'.join(f'''if = {{
+limit = {{
+has_global_flag = nd_scenario_1914
+OR = {{
+tag = {t.tag}
+FROM = {{ tag = {t.tag} }}
+}}
+}}
+{t.tag} = {{ {t.low}_check_events = yes }}
+}}''' for t in TREES)
+    write('common/on_actions/nd_trees_on_actions.txt', pretty(f'on_actions = {{\n{monthly}\non_state_control_changed = {{\neffect = {{\n{front}\n}}\n}}\n}}'))
