@@ -1,0 +1,3 @@
+opinion_modifiers = {
+	nd_ger_opinion_minus_25 = { value = -25 }
+}

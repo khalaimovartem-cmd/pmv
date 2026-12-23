@@ -1,0 +1,32 @@
+# Written by tools/west_ai.py. AI countries dig in: a queued order, their own factories build it.
+on_actions = {
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = yes
+					has_war = yes
+					has_global_flag = nd_scenario_1914
+					date > 1914.9.20
+					num_of_civilian_factories > 4
+				}
+				random_controlled_state = {
+					limit = {
+						any_neighbor_state = {
+							CONTROLLER = { has_war_with = ROOT }
+						}
+					}
+					add_building_construction = {
+						type = nd_trench
+						level = 1
+						instant_build = no
+						province = {
+							all_provinces = yes
+							limit_to_border = yes
+						}
+					}
+				}
+			}
+		}
+	}
+}

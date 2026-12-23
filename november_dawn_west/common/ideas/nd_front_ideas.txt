@@ -1,0 +1,215 @@
+# Written by tools/front_events.py and city_events.py. All of them are temporary.
+ideas = {
+	country = {
+		ND_FRONT_counterattack = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+				supply_consumption_factor = 0.05
+			}
+		}
+		ND_FRONT_new_line = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.05
+				planning_speed = -0.10
+			}
+		}
+		ND_FRONT_tribunals = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.04
+				army_morale_factor = -0.05
+			}
+		}
+		ND_FRONT_home_leave = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -0.04
+				army_morale_factor = 0.06
+			}
+		}
+		ND_FRONT_dry_feet = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				attrition = -0.05
+				army_morale_factor = 0.03
+			}
+		}
+		ND_FRONT_trench_foot = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -0.05
+				attrition = 0.05
+			}
+		}
+		ND_FRONT_live_and_let_live = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.05
+				army_attack_factor = -0.08
+			}
+		}
+		ND_FRONT_raids = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+				army_morale_factor = -0.04
+			}
+		}
+		ND_FRONT_masks = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.04
+			}
+		}
+		ND_FRONT_blue_coat = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.04
+			}
+		}
+		ND_FRONT_blue_covers = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.02
+			}
+		}
+		ND_FRONT_pinard = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.05
+				planning_speed = -0.03
+			}
+		}
+		ND_FRONT_godmothers = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.04
+			}
+		}
+		ND_FRONT_hostages = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.05
+				war_support_factor = -0.02
+			}
+		}
+		ND_FRONT_deep_dugouts = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				max_dig_in_factor = 0.10
+				army_defence_factor = 0.03
+			}
+		}
+		ND_FRONT_restless = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.04
+			}
+		}
+		ND_FRONT_plain_dugouts = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				max_dig_in_factor = 0.05
+			}
+		}
+		ND_FRONT_ph_helmet = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.02
+			}
+		}
+		ND_FRONT_massed_tanks = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_armor_attack_factor = 0.10
+				planning_speed = 0.05
+			}
+		}
+		ND_FRONT_dog_carts = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.03
+			}
+		}
+		ND_FRONT_lime = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				attrition = -0.04
+			}
+		}
+		ND_FRONT_mines = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				breakthrough_factor = 0.08
+			}
+		}
+	}
+}

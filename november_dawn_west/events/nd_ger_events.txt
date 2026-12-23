@@ -1,0 +1,155 @@
+add_namespace = nd_ger
+
+country_event = {
+	id = nd_ger.1
+	title = nd_ger.1.t
+	desc = nd_ger.1.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_marne
+	option = {
+		name = nd_ger.1.a
+		ai_chance = { base = 1 }
+		add_political_power = -15
+		custom_effect_tooltip = nd_ger_exhaustion_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = 2 }
+			nd_ger_change_crisis = yes
+		}
+	}
+}
+
+country_event = {
+	id = nd_ger.2
+	title = nd_ger.2.t
+	desc = nd_ger.2.d
+	is_triggered_only = yes
+	option = {
+		name = nd_ger.2.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = nd_ger.3
+	title = nd_ger.3.t
+	desc = nd_ger.3.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_kaiser_front
+	option = {
+		name = nd_ger.3.a
+		ai_chance = { base = 1 }
+		add_political_power = -15
+	}
+}
+
+country_event = {
+	id = nd_ger.4
+	title = nd_ger.4.t
+	desc = nd_ger.4.d
+	is_triggered_only = yes
+	option = {
+		name = nd_ger.4.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = nd_ger.5
+	title = nd_ger.5.t
+	desc = nd_ger.5.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_turnip_winter
+	option = {
+		name = nd_ger.5.a
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = nd_ger_exhaustion_up_4
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = 4 }
+			nd_ger_change_crisis = yes
+		}
+		add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = nd_ger.6
+	title = nd_ger.6.t
+	desc = nd_ger.6.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_reichstag
+	option = {
+		name = nd_ger.6.a
+		ai_chance = { base = 1 }
+		add_political_power = -25
+	}
+}
+
+country_event = {
+	id = nd_ger.7
+	title = nd_ger.7.t
+	desc = nd_ger.7.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_november_1918
+	option = {
+		name = nd_ger.7.a
+		ai_chance = { base = 90 }
+		nd_ger_start_republic = yes
+		nd_west_armistice = yes
+	}
+	option = {
+		name = nd_ger.7.b
+		ai_chance = { base = 10 }
+		nd_ger_start_republic = yes
+	}
+}
+
+country_event = {
+	id = nd_ger.8
+	title = nd_ger.8.t
+	desc = nd_ger.8.d
+	is_triggered_only = yes
+	option = {
+		name = nd_ger.8.a
+		ai_chance = { base = 1 }
+		set_country_flag = nd_ger_america
+		add_ideas = ND_GER_america
+		nd_west_america_enters = yes
+		custom_effect_tooltip = nd_ger_exhaustion_up_8
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = 8 }
+			nd_ger_change_crisis = yes
+		}
+	}
+}
+
+country_event = {
+	id = nd_ger.9
+	title = nd_ger.9.t
+	desc = nd_ger.9.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_brest
+	option = {
+		name = nd_ger.9.a
+		ai_chance = { base = 1 }
+		if = { limit = { has_idea = ND_GER_two_fronts } remove_ideas = ND_GER_two_fronts }
+		add_war_support = 0.05
+		nd_west_from_the_east = yes
+	}
+}
+
+country_event = {
+	id = nd_ger.30
+	title = nd_ger.30.t
+	desc = nd_ger.30.d
+	is_triggered_only = yes
+	option = {
+		name = nd_ger.30.a
+		ai_chance = { base = 70 }
+		FRA = { country_event = { id = nd_fra.30 days = 3 } }
+	}
+	option = {
+		name = nd_ger.30.b
+		ai_chance = { base = 30 }
+		add_war_support = 0.03
+	}
+}

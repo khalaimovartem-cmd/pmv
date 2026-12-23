@@ -1,0 +1,26 @@
+﻿tag,key,name,cost,title,modifiers,available,note
+FRA,viviani,Рене Вивиани,100,Священное единение,stability_factor=0.08 war_support_factor=0.03,,Председатель Совета министров
+FRA,delcasse,Теофиль Делькассе,75,Творец Антанты,trade_opinion_factor=0.15 political_power_factor=0.03,,Министр иностранных дел
+FRA,millerand,Александр Мильеран,125,Доверие ставке,industrial_capacity_factory=0.05 army_org_factor=0.03,,Военный министр
+FRA,thomas,Альбер Тома,150,Министр снарядов,industrial_capacity_factory=0.10 stability_factor=0.02,,"Социалист, организатор военных заводов"
+FRA,ribot,Александр Рибо,100,Военный заём,consumer_goods_factor=-0.05 political_power_factor=0.05,,Министр финансов
+FRA,citroen,Андре Ситроен,150,Завод на набережной Жавель,production_factory_max_efficiency_factor=0.08 production_speed_arms_factory_factor=0.10,,Инженер
+FRA,barres,Морис Баррес,75,Голос Лотарингии,war_support_factor=0.10 stability_factor=-0.02,,Писатель и депутат
+FRA,clementel,Этьен Клемантель,125,Хлеб и уголь союзников,local_resources_factor=0.10 trade_opinion_factor=0.10,,Министр торговли
+ENG,asquith,Герберт Асквит,100,"«Поживём, увидим»",stability_factor=0.08 political_power_factor=0.03,,Премьер-министр
+ENG,grey,Эдвард Грей,75,Клочок бумаги,trade_opinion_factor=0.15 war_support_factor=0.03,,Министр иностранных дел
+ENG,lloyd,Дэвид Ллойд Джордж,150,Министерство боеприпасов,industrial_capacity_factory=0.10 production_speed_arms_factory_factor=0.10,,Канцлер казначейства
+ENG,churchill,Уинстон Черчилль,125,Сухопутные корабли,war_support_factor=0.05 research_speed_factor=0.05 stability_factor=-0.03,,Первый лорд Адмиралтейства
+ENG,derby,Лорд Дерби,100,Вербовка по спискам,conscription_factor=0.05 war_support_factor=0.03,,Организатор набора добровольцев
+ENG,geddes,Эрик Геддес,125,Дороги для армии,production_speed_rail_way_factor=0.25 supply_consumption_factor=-0.05,,Железнодорожник
+ENG,northcliffe,Лорд Нортклифф,75,«Дейли мейл»,war_support_factor=0.10 stability_factor=-0.03,,Газетный магнат
+ENG,henderson,Артур Хендерсон,100,Лейбористы в кабинете,stability_factor=0.05 production_factory_max_efficiency_factor=0.03,,Лидер Лейбористской партии
+BEL,broqueville,Шарль де Броквиль,100,Правительство в Гавре,stability_factor=0.08 political_power_factor=0.05,,Глава правительства и военный министр
+BEL,vandervelde,Эмиль Вандервельде,75,Социалисты за короля,war_support_factor=0.08 trade_opinion_factor=0.10,,Государственный министр
+BEL,francqui,Эмиль Франки,125,Комитет помощи,consumer_goods_factor=-0.08 stability_factor=0.03,,Директор Генерального общества
+BEL,mercier,Кардинал Мерсье,75,Пастырское послание,war_support_factor=0.05 stability_factor=0.05,,Архиепископ Мехелена
+HOL,linden,Питер Корт ван дер Линден,100,Вооружённый нейтралитет,stability_factor=0.10,,Председатель Совета министров
+HOL,treub,Виллем Трейб,100,Мобилизационный заём,consumer_goods_factor=-0.05 production_speed_buildings_factor=0.05,,Министр финансов
+HOL,aalst,Корнелис ван Алст,125,Заморский трест,trade_opinion_factor=0.20 local_resources_factor=0.05,,Основатель Нидерландского заморского треста
+SWI,decoppet,Камиль Декоппе,100,Народ в форме,conscription_factor=0.05 stability_factor=0.05,,Глава военного департамента
+SWI,ador,Гюстав Адор,100,Красный Крест,trade_opinion_factor=0.20 stability_factor=0.03,,Президент Международного комитета Красного Креста

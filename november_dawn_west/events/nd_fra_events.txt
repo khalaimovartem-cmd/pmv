@@ -1,0 +1,139 @@
+add_namespace = nd_fra
+
+country_event = {
+	id = nd_fra.1
+	title = nd_fra.1.t
+	desc = nd_fra.1.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_charleroi
+	option = {
+		name = nd_fra.1.a
+		ai_chance = { base = 1 }
+		add_war_support = -0.03
+	}
+}
+
+country_event = {
+	id = nd_fra.2
+	title = nd_fra.2.t
+	desc = nd_fra.2.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_senlis
+	option = {
+		name = nd_fra.2.a
+		ai_chance = { base = 1 }
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = nd_fra.3
+	title = nd_fra.3.t
+	desc = nd_fra.3.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_marne_shells
+	option = {
+		name = nd_fra.3.a
+		ai_chance = { base = 1 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = nd_fra.4
+	title = nd_fra.4.t
+	desc = nd_fra.4.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_verdun_ruins
+	option = {
+		name = nd_fra.4.a
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = nd_fra_weariness_up_3
+		hidden_effect = {
+			set_temp_variable = { nd_fra_change = 3 }
+			nd_fra_change_crisis = yes
+		}
+	}
+}
+
+country_event = {
+	id = nd_fra.5
+	title = nd_fra.5.t
+	desc = nd_fra.5.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_somme_ruins
+	option = {
+		name = nd_fra.5.a
+		ai_chance = { base = 1 }
+		add_political_power = -15
+	}
+}
+
+country_event = {
+	id = nd_fra.6
+	title = nd_fra.6.t
+	desc = nd_fra.6.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_french_march
+	option = {
+		name = nd_fra.6.a
+		ai_chance = { base = 1 }
+		add_ideas = ND_FRA_mutiny
+		custom_effect_tooltip = nd_fra_weariness_up_4
+		hidden_effect = {
+			set_temp_variable = { nd_fra_change = 4 }
+			nd_fra_change_crisis = yes
+		}
+	}
+}
+
+country_event = {
+	id = nd_fra.7
+	title = nd_fra.7.t
+	desc = nd_fra.7.d
+	is_triggered_only = yes
+	option = {
+		name = nd_fra.7.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = nd_fra.8
+	title = nd_fra.8.t
+	desc = nd_fra.8.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_senlis
+	option = {
+		name = nd_fra.8.a
+		ai_chance = { base = 90 }
+		nd_west_france_peace = yes
+	}
+	option = {
+		name = nd_fra.8.b
+		ai_chance = { base = 10 }
+		custom_effect_tooltip = nd_fra_weariness_down_10
+		hidden_effect = {
+			set_temp_variable = { nd_fra_change = -10 }
+			nd_fra_change_crisis = yes
+		}
+		add_stability = -0.1
+	}
+}
+
+country_event = {
+	id = nd_fra.30
+	title = nd_fra.30.t
+	desc = nd_fra.30.d
+	is_triggered_only = yes
+	option = {
+		name = nd_fra.30.a
+		ai_chance = { base = 60 }
+		nd_west_france_peace = yes
+	}
+	option = {
+		name = nd_fra.30.b
+		ai_chance = { base = 40 }
+		add_war_support = 0.05
+	}
+}

@@ -1,0 +1,534 @@
+# Written by tools/west_build.py. Dates are set in nd_1914_schedule.
+add_namespace = nd_1914
+country_event = {
+	id = nd_1914.1
+	title = nd_1914.1.t
+	desc = nd_1914.1.d
+	picture = GFX_nd_report_berlin_bank
+	is_triggered_only = yes
+	option = {
+		name = nd_1914.1.a
+		ai_chance = { base = 90 modifier = { factor = 100 is_historical_focus_on = yes } }
+		set_country_flag = nd_west_schlieffen
+		if = {
+			limit = { country_exists = LUX NOT = { has_war_with = LUX } }
+			declare_war_on = { target = LUX type = annex_everything }
+			log = "ND West: GER declares war on LUX"
+		}
+		BEL = { country_event = { id = nd_1914.2 hours = 8 } }
+	}
+	option = {
+		name = nd_1914.1.b
+		ai_chance = { base = 10 modifier = { factor = 0 is_historical_focus_on = yes } }
+		set_country_flag = nd_west_rhine
+		add_stability = 0.05
+		add_war_support = -0.05
+		ENG = { country_event = { id = nd_1914.6 days = 30 } }
+	}
+}
+country_event = {
+	id = nd_1914.2
+	title = nd_1914.2.t
+	desc = nd_1914.2.d
+	picture = GFX_nd_report_liege_road
+	is_triggered_only = yes
+	option = {
+		name = nd_1914.2.a
+		ai_chance = { base = 97 modifier = { factor = 100 is_historical_focus_on = yes } }
+		add_war_support = 0.10
+		GER = { country_event = { id = nd_1914.4 days = 1 } }
+	}
+	option = {
+		name = nd_1914.2.b
+		ai_chance = { base = 3 modifier = { factor = 0 is_historical_focus_on = yes } }
+		add_stability = -0.20
+		add_war_support = -0.20
+		set_country_flag = nd_west_let_them_pass
+		give_military_access = GER
+		ENG = { country_event = { id = nd_1914.6 days = 7 } }
+		FRA = { country_event = { id = nd_1914.8 days = 1 } }
+	}
+}
+country_event = {
+	id = nd_1914.3
+	title = nd_1914.3.t
+	desc = nd_1914.3.d
+	picture = GFX_nd_report_gare_de_lest
+	is_triggered_only = yes
+	option = {
+		name = nd_1914.3.a
+		ai_chance = { base = 80 modifier = { factor = 100 is_historical_focus_on = yes } }
+		add_war_support = 0.05
+		add_political_power = 25
+	}
+	option = {
+		name = nd_1914.3.b
+		ai_chance = { base = 20 }
+		army_experience = 10
+		add_stability = -0.02
+	}
+}
+country_event = {
+	id = nd_1914.4
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { country_exists = BEL NOT = { has_war_with = BEL } }
+			declare_war_on = { target = BEL type = annex_everything }
+			log = "ND West: GER declares war on BEL"
+		}
+		if = {
+			limit = { BEL = { is_in_faction = no } FRA = { is_faction_leader = yes } }
+			FRA = { add_to_faction = BEL }
+		}
+		ENG = { country_event = { id = nd_1914.5 hours = 12 } }
+	}
+}
+country_event = {
+	id = nd_1914.5
+	title = nd_1914.5.t
+	desc = nd_1914.5.d
+	picture = GFX_nd_report_london_crowd
+	is_triggered_only = yes
+	trigger = {
+		has_war = no
+	}
+	option = {
+		name = nd_1914.5.a
+		ai_chance = { base = 95 modifier = { factor = 100 is_historical_focus_on = yes } }
+		nd_west_britain_enters = yes
+	}
+	option = {
+		name = nd_1914.5.b
+		ai_chance = { base = 5 modifier = { factor = 0 is_historical_focus_on = yes } }
+		add_stability = 0.05
+		add_war_support = -0.15
+		country_event = { id = nd_1914.6 days = 60 }
+	}
+}
+country_event = {
+	id = nd_1914.6
+	title = nd_1914.6.t
+	desc = nd_1914.6.d
+	picture = GFX_nd_report_london_crowd
+	is_triggered_only = yes
+	trigger = {
+		has_war = no
+	}
+	option = {
+		name = nd_1914.6.a
+		ai_chance = { base = 50 }
+		nd_west_britain_enters = yes
+		add_stability = -0.05
+	}
+	option = {
+		name = nd_1914.6.b
+		ai_chance = { base = 50 }
+		add_stability = 0.05
+	}
+}
+country_event = {
+	id = nd_1914.7
+	title = nd_1914.7.t
+	desc = nd_1914.7.d
+	picture = GFX_nd_report_kaiser_front
+	is_triggered_only = yes
+	trigger = {
+		has_war_with = FRA
+	}
+	option = {
+		name = nd_1914.7.a
+		ai_chance = { base = 70 modifier = { factor = 100 is_historical_focus_on = yes } }
+		add_manpower = -45000
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = -2500 producer = GER }
+		add_stability = 0.03
+		add_war_support = 0.03
+	}
+	option = {
+		name = nd_1914.7.b
+		ai_chance = { base = 30 }
+		add_stability = -0.04
+		add_timed_idea = { idea = ND_WEST_right_wing days = 45 }
+	}
+}
+country_event = {
+	id = nd_1914.8
+	title = nd_1914.8.t
+	desc = nd_1914.8.d
+	picture = GFX_nd_report_french_march
+	is_triggered_only = yes
+	option = {
+		name = nd_1914.8.a
+		ai_chance = { base = 1 }
+		add_war_support = 0.05
+	}
+}
+country_event = {
+	id = nd_1914.9
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { country_exists = FRA NOT = { has_war_with = FRA } }
+			declare_war_on = { target = FRA type = annex_everything }
+			log = "ND West: GER declares war on FRA"
+		}
+		if = {
+			limit = { LUX = { has_war_with = GER is_in_faction = no } FRA = { is_faction_leader = yes } }
+			FRA = { add_to_faction = LUX }
+		}
+	}
+}
+country_event = {
+	id = nd_1914.30
+	title = nd_1914.30.t
+	desc = nd_1914.30.d
+	picture = GFX_nd_report_british_train
+	is_triggered_only = yes
+	immediate = { hidden_effect = { nd_west_wave_1 = yes } }
+	option = {
+		name = nd_1914.wave
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = nd_1914.31
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		nd_west_wave_2 = yes
+	}
+}
+country_event = {
+	id = nd_1914.32
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		nd_west_wave_3 = yes
+	}
+}
+country_event = {
+	id = nd_1914.33
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		nd_west_wave_4 = yes
+	}
+}
+country_event = {
+	id = nd_1914.34
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		nd_west_wave_5 = yes
+	}
+}
+country_event = {
+	id = nd_1914.35
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		nd_west_wave_6 = yes
+	}
+}
+country_event = {
+	id = nd_1914.36
+	title = nd_1914.36.t
+	desc = nd_1914.36.d
+	picture = GFX_nd_report_ypres_gun
+	is_triggered_only = yes
+	immediate = { hidden_effect = { nd_west_wave_7 = yes } }
+	option = {
+		name = nd_1914.wave
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = nd_1914.37
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		nd_west_wave_8 = yes
+	}
+}
+country_event = {
+	id = nd_1914.38
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		nd_west_wave_9 = yes
+	}
+}
+country_event = {
+	id = nd_1914.39
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		nd_west_wave_10 = yes
+	}
+}
+country_event = {
+	id = nd_1914.40
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		nd_west_wave_11 = yes
+	}
+}
+country_event = {
+	id = nd_1914.41
+	title = nd_1914.41.t
+	desc = nd_1914.41.d
+	picture = GFX_nd_report_furnes
+	is_triggered_only = yes
+	immediate = { hidden_effect = { nd_west_wave_12 = yes } }
+	option = {
+		name = nd_1914.wave
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = nd_1914.42
+	title = nd_1914.42.t
+	desc = nd_1914.42.d
+	picture = GFX_nd_report_gare_de_lest
+	is_triggered_only = yes
+	immediate = { hidden_effect = { nd_west_wave_13 = yes } }
+	option = {
+		name = nd_1914.wave
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = nd_1914.43
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		nd_west_wave_14 = yes
+	}
+}
+country_event = {
+	id = nd_1914.44
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		nd_west_wave_15 = yes
+	}
+}
+country_event = {
+	id = nd_1914.45
+	title = nd_1914.45.t
+	desc = nd_1914.45.d
+	picture = GFX_nd_report_german_dugout
+	is_triggered_only = yes
+	immediate = { hidden_effect = { nd_west_wave_16 = yes } }
+	option = {
+		name = nd_1914.wave
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = nd_1914.46
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		nd_west_wave_17 = yes
+	}
+}
+country_event = {
+	id = nd_1914.47
+	title = nd_1914.47.t
+	desc = nd_1914.47.d
+	picture = GFX_nd_report_ostend
+	is_triggered_only = yes
+	immediate = { hidden_effect = { nd_west_wave_18 = yes } }
+	option = {
+		name = nd_1914.wave
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = nd_1914.48
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		nd_west_wave_19 = yes
+	}
+}
+country_event = {
+	id = nd_1914.49
+	title = nd_1914.49.t
+	desc = nd_1914.49.d
+	picture = GFX_nd_report_british_train
+	is_triggered_only = yes
+	immediate = { hidden_effect = { nd_west_wave_20 = yes } }
+	option = {
+		name = nd_1914.wave
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = nd_1914.50
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		nd_west_wave_21 = yes
+	}
+}
+country_event = {
+	id = nd_1914.51
+	title = nd_1914.51.t
+	desc = nd_1914.51.d
+	picture = GFX_nd_report_london_crowd
+	is_triggered_only = yes
+	immediate = { hidden_effect = { nd_west_wave_22 = yes } }
+	option = {
+		name = nd_1914.wave
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = nd_1914.52
+	title = nd_1914.52.t
+	desc = nd_1914.52.d
+	picture = GFX_nd_report_london_crowd
+	is_triggered_only = yes
+	immediate = { hidden_effect = { nd_west_wave_23 = yes } }
+	option = {
+		name = nd_1914.wave
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = nd_1914.53
+	title = nd_1914.53.t
+	desc = nd_1914.53.d
+	picture = GFX_nd_report_british_train
+	is_triggered_only = yes
+	immediate = { hidden_effect = { nd_west_wave_24 = yes } }
+	option = {
+		name = nd_1914.wave
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = nd_1914.54
+	title = nd_1914.54.t
+	desc = nd_1914.54.d
+	picture = GFX_nd_report_british_train
+	is_triggered_only = yes
+	immediate = { hidden_effect = { nd_west_wave_25 = yes } }
+	option = {
+		name = nd_1914.wave
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = nd_1914.55
+	title = nd_1914.55.t
+	desc = nd_1914.55.d
+	picture = GFX_nd_report_british_train
+	is_triggered_only = yes
+	immediate = { hidden_effect = { nd_west_wave_26 = yes } }
+	option = {
+		name = nd_1914.wave
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = nd_1914.56
+	title = nd_1914.56.t
+	desc = nd_1914.56.d
+	picture = GFX_nd_report_british_train
+	is_triggered_only = yes
+	immediate = { hidden_effect = { nd_west_wave_27 = yes } }
+	option = {
+		name = nd_1914.wave
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = nd_1914.57
+	title = nd_1914.57.t
+	desc = nd_1914.57.d
+	picture = GFX_nd_report_british_train
+	is_triggered_only = yes
+	immediate = { hidden_effect = { nd_west_wave_28 = yes } }
+	option = {
+		name = nd_1914.wave
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = nd_1914.58
+	title = nd_1914.58.t
+	desc = nd_1914.58.d
+	picture = GFX_nd_report_british_train
+	is_triggered_only = yes
+	immediate = { hidden_effect = { nd_west_wave_29 = yes } }
+	option = {
+		name = nd_1914.wave
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = nd_1914.80
+	title = nd_1914.80.t
+	desc = nd_1914.80.d
+	picture = GFX_nd_report_french_march
+	is_triggered_only = yes
+	immediate = { hidden_effect = { nd_west_america_1 = yes } }
+	option = {
+		name = nd_1914.wave
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = nd_1914.81
+	title = nd_1914.81.t
+	desc = nd_1914.81.d
+	picture = GFX_nd_report_french_march
+	is_triggered_only = yes
+	immediate = { hidden_effect = { nd_west_america_2 = yes } }
+	option = {
+		name = nd_1914.wave
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = nd_1914.82
+	title = nd_1914.82.t
+	desc = nd_1914.82.d
+	picture = GFX_nd_report_french_march
+	is_triggered_only = yes
+	immediate = { hidden_effect = { nd_west_america_3 = yes } }
+	option = {
+		name = nd_1914.wave
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = nd_1914.83
+	title = nd_1914.83.t
+	desc = nd_1914.83.d
+	picture = GFX_nd_report_french_march
+	is_triggered_only = yes
+	immediate = { hidden_effect = { nd_west_america_4 = yes } }
+	option = {
+		name = nd_1914.wave
+		ai_chance = { base = 1 }
+	}
+}
+country_event = {
+	id = nd_1914.84
+	title = nd_1914.84.t
+	desc = nd_1914.84.d
+	picture = GFX_nd_report_french_march
+	is_triggered_only = yes
+	immediate = { hidden_effect = { nd_west_america_5 = yes } }
+	option = {
+		name = nd_1914.wave
+		ai_chance = { base = 1 }
+	}
+}

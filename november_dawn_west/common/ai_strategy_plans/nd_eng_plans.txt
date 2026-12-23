@@ -1,0 +1,54 @@
+nd_eng_historical_plan = {
+	name = nd_eng_historical_plan
+	desc = nd_eng_historical_plan_desc
+	enable = {
+		original_tag = ENG
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+	}
+	ai_national_focuses = {
+		ND_ENG_war_book
+		ND_ENG_kitchener
+		ND_ENG_to_maubeuge
+		ND_ENG_scrap_of_paper
+		ND_ENG_pals
+		ND_ENG_business_as_usual
+		ND_ENG_indian_corps
+		ND_ENG_naval_division
+		ND_ENG_ypres_salient
+		ND_ENG_defence_of_the_realm
+		ND_ENG_dominions
+		ND_ENG_war_loan
+		ND_ENG_westerners
+		ND_ENG_trench_school
+		ND_ENG_ministry_of_munitions
+		ND_ENG_coalition
+		ND_ENG_gretna
+		ND_ENG_dilution
+		ND_ENG_conscription
+		ND_ENG_big_push
+		ND_ENG_landships
+		ND_ENG_stokes_mortar
+		ND_ENG_heavy_artillery
+		ND_ENG_martial_law
+		ND_ENG_royal_flying_corps
+		ND_ENG_womens_corps
+		ND_ENG_lloyd_george
+		ND_ENG_convoys
+		ND_ENG_flanders
+		ND_ENG_allotments
+		ND_ENG_balfour_and_house
+		ND_ENG_cambrai
+		ND_ENG_knock_out_blow
+		ND_ENG_ration_books
+		ND_ENG_raise_the_age
+		ND_ENG_backs_to_the_wall
+		ND_ENG_zeebrugge
+		ND_ENG_votes_for_women
+		ND_ENG_amiens
+		ND_ENG_homes_for_heroes
+	}
+	weight = {
+		factor = 1.0
+	}
+}

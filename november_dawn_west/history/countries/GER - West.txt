@@ -1,6 +1,96 @@
+# Written by tools/west_build.py
 capital = 17
-set_politics = {
-    ruling_party = neutrality
-    elections_allowed = no
+oob = "ND_GER_1914"
+
+set_research_slots = 4
+set_stability = 0.8
+set_war_support = 0.85
+
+set_technology = {
+	nd_rifles_1914 = 1
+	nd_support_1914 = 1
+	nd_field_guns_1914 = 1
+	nd_cavalry_1914 = 1
+	nd_trains_1914 = 1
+	nd_telegraph_1914 = 1
+	nd_machine_guns_1914 = 1
+	nd_engineers_1914 = 1
+	nd_recon_1914 = 1
+	nd_hospital_1914 = 1
+	nd_heavy_howitzers_1914 = 1
+	nd_fortresses_1914 = 1
+	nd_recon_plane_1914 = 1
+	nd_trucks_1914 = 1
+	nd_war_science_1914 = 1
+	nd_machine_tools_1914 = 1
+	nd_construction_1914 = 1
+	nd_mining_1914 = 1
 }
-set_popularities = { neutrality = 100 }
+
+add_ideas = { extensive_conscription war_economy }
+
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 30000 producer = GER }
+add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 1500 producer = GER }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 800 producer = GER }
+recruit_character = ND_wilhelm_ii
+recruit_character = ND_moltke
+recruit_character = ND_falkenhayn
+recruit_character = ND_kluck
+recruit_character = ND_buelow_karl
+recruit_character = ND_rupprecht
+recruit_character = ND_crown_prince
+recruit_character = ND_albrecht
+recruit_character = ND_hausen
+recruit_character = ND_heeringen
+recruit_character = ND_ludendorff
+recruit_character = ND_emmich
+recruit_character = ND_beseler
+recruit_character = ND_linsingen
+recruit_character = ND_marwitz
+recruit_character = ND_gallwitz
+recruit_character = ND_plettenberg
+recruit_character = ND_fabeck
+recruit_character = ND_hutier
+recruit_character = ND_krafft
+recruit_character = ND_lochow
+recruit_character = ND_quast
+recruit_character = ND_sixt_armin
+recruit_character = ND_gronau
+recruit_character = ND_boehn
+recruit_character = ND_einem
+recruit_character = ND_zwehl
+recruit_character = ND_elsa
+recruit_character = ND_mudra
+recruit_character = ND_strantz
+recruit_character = ND_below_fritz
+recruit_character = ND_xylander
+recruit_character = ND_gebsattel
+recruit_character = ND_fasbender
+recruit_character = ND_deimling
+recruit_character = ND_huene
+recruit_character = ND_tappen
+recruit_character = ND_adv_bethmann
+recruit_character = ND_adv_jagow
+recruit_character = ND_adv_delbrueck
+recruit_character = ND_adv_rathenau
+recruit_character = ND_adv_helfferich
+recruit_character = ND_adv_krupp
+recruit_character = ND_adv_tirpitz
+recruit_character = ND_adv_erzberger
+recruit_character = ND_ebert
+promote_character = ND_wilhelm_ii
+
+set_popularities = {
+	democratic = 30
+	fascism = 0
+	communism = 12
+	neutrality = 58
+}
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1912.1.12"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_cosmetic_tag = ND_GER_1914

@@ -1,0 +1,498 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_nd_portrait_placeholder"
+		texturefile = "gfx/leaders/ND/nd_placeholder.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_placeholder_small"
+		texturefile = "gfx/leaders/ND/nd_placeholder_small.dds"
+	}
+	spriteType = {
+		name = "GFX_faction_logo_nd_entente"
+		texturefile = "gfx/interface/faction_logos/nd_entente.dds"
+	}
+	spriteType = {
+		name = "GFX_faction_logo_nd_central_powers"
+		texturefile = "gfx/interface/faction_logos/nd_central_powers.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_beseler"
+		texturefile = "gfx/leaders/ND/nd_beseler.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_beseler_small"
+		texturefile = "gfx/leaders/ND/nd_beseler_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_ebert"
+		texturefile = "gfx/leaders/ND/nd_ebert.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_ebert_small"
+		texturefile = "gfx/leaders/ND/nd_ebert_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_emmich"
+		texturefile = "gfx/leaders/ND/nd_emmich.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_emmich_small"
+		texturefile = "gfx/leaders/ND/nd_emmich_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_fabeck"
+		texturefile = "gfx/leaders/ND/nd_fabeck.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_fabeck_small"
+		texturefile = "gfx/leaders/ND/nd_fabeck_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_falkenhayn"
+		texturefile = "gfx/leaders/ND/nd_falkenhayn.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_falkenhayn_small"
+		texturefile = "gfx/leaders/ND/nd_falkenhayn_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_gallwitz"
+		texturefile = "gfx/leaders/ND/nd_gallwitz.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_gallwitz_small"
+		texturefile = "gfx/leaders/ND/nd_gallwitz_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_hutier"
+		texturefile = "gfx/leaders/ND/nd_hutier.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_hutier_small"
+		texturefile = "gfx/leaders/ND/nd_hutier_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_krafft"
+		texturefile = "gfx/leaders/ND/nd_krafft.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_krafft_small"
+		texturefile = "gfx/leaders/ND/nd_krafft_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_linsingen"
+		texturefile = "gfx/leaders/ND/nd_linsingen.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_linsingen_small"
+		texturefile = "gfx/leaders/ND/nd_linsingen_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_ludendorff"
+		texturefile = "gfx/leaders/ND/nd_ludendorff.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_ludendorff_small"
+		texturefile = "gfx/leaders/ND/nd_ludendorff_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_marwitz"
+		texturefile = "gfx/leaders/ND/nd_marwitz.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_marwitz_small"
+		texturefile = "gfx/leaders/ND/nd_marwitz_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_moltke"
+		texturefile = "gfx/leaders/ND/nd_moltke.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_moltke_small"
+		texturefile = "gfx/leaders/ND/nd_moltke_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_plettenberg"
+		texturefile = "gfx/leaders/ND/nd_plettenberg.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_plettenberg_small"
+		texturefile = "gfx/leaders/ND/nd_plettenberg_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_wilhelm_ii"
+		texturefile = "gfx/leaders/ND/nd_wilhelm_ii.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_wilhelm_ii_small"
+		texturefile = "gfx/leaders/ND/nd_wilhelm_ii_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_albert_i"
+		texturefile = "gfx/leaders/ND/nd_albert_i.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_albert_i_small"
+		texturefile = "gfx/leaders/ND/nd_albert_i_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_allenby"
+		texturefile = "gfx/leaders/ND/nd_allenby.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_allenby_small"
+		texturefile = "gfx/leaders/ND/nd_allenby_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_amade"
+		texturefile = "gfx/leaders/ND/nd_amade.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_amade_small"
+		texturefile = "gfx/leaders/ND/nd_amade_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_buelow_karl"
+		texturefile = "gfx/leaders/ND/nd_buelow_karl.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_buelow_karl_small"
+		texturefile = "gfx/leaders/ND/nd_buelow_karl_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_byng"
+		texturefile = "gfx/leaders/ND/nd_byng.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_byng_small"
+		texturefile = "gfx/leaders/ND/nd_byng_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_castelnau"
+		texturefile = "gfx/leaders/ND/nd_castelnau.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_castelnau_small"
+		texturefile = "gfx/leaders/ND/nd_castelnau_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_clemenceau"
+		texturefile = "gfx/leaders/ND/nd_clemenceau.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_clemenceau_small"
+		texturefile = "gfx/leaders/ND/nd_clemenceau_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_crown_prince"
+		texturefile = "gfx/leaders/ND/nd_crown_prince.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_crown_prince_small"
+		texturefile = "gfx/leaders/ND/nd_crown_prince_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_currie"
+		texturefile = "gfx/leaders/ND/nd_currie.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_currie_small"
+		texturefile = "gfx/leaders/ND/nd_currie_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_dubail"
+		texturefile = "gfx/leaders/ND/nd_dubail.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_dubail_small"
+		texturefile = "gfx/leaders/ND/nd_dubail_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_dubois"
+		texturefile = "gfx/leaders/ND/nd_dubois.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_dubois_small"
+		texturefile = "gfx/leaders/ND/nd_dubois_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_einem"
+		texturefile = "gfx/leaders/ND/nd_einem.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_einem_small"
+		texturefile = "gfx/leaders/ND/nd_einem_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_eydoux"
+		texturefile = "gfx/leaders/ND/nd_eydoux.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_eydoux_small"
+		texturefile = "gfx/leaders/ND/nd_eydoux_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_fayolle"
+		texturefile = "gfx/leaders/ND/nd_fayolle.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_fayolle_small"
+		texturefile = "gfx/leaders/ND/nd_fayolle_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_foch"
+		texturefile = "gfx/leaders/ND/nd_foch.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_foch_small"
+		texturefile = "gfx/leaders/ND/nd_foch_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_french"
+		texturefile = "gfx/leaders/ND/nd_french.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_french_small"
+		texturefile = "gfx/leaders/ND/nd_french_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_gallieni"
+		texturefile = "gfx/leaders/ND/nd_gallieni.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_gallieni_small"
+		texturefile = "gfx/leaders/ND/nd_gallieni_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_george_v"
+		texturefile = "gfx/leaders/ND/nd_george_v.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_george_v_small"
+		texturefile = "gfx/leaders/ND/nd_george_v_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_gouraud"
+		texturefile = "gfx/leaders/ND/nd_gouraud.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_gouraud_small"
+		texturefile = "gfx/leaders/ND/nd_gouraud_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_haig"
+		texturefile = "gfx/leaders/ND/nd_haig.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_haig_small"
+		texturefile = "gfx/leaders/ND/nd_haig_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_heeringen"
+		texturefile = "gfx/leaders/ND/nd_heeringen.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_heeringen_small"
+		texturefile = "gfx/leaders/ND/nd_heeringen_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_horne"
+		texturefile = "gfx/leaders/ND/nd_horne.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_horne_small"
+		texturefile = "gfx/leaders/ND/nd_horne_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_jacques"
+		texturefile = "gfx/leaders/ND/nd_jacques.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_jacques_small"
+		texturefile = "gfx/leaders/ND/nd_jacques_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_joffre"
+		texturefile = "gfx/leaders/ND/nd_joffre.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_joffre_small"
+		texturefile = "gfx/leaders/ND/nd_joffre_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_kitchener"
+		texturefile = "gfx/leaders/ND/nd_kitchener.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_kitchener_small"
+		texturefile = "gfx/leaders/ND/nd_kitchener_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_kluck"
+		texturefile = "gfx/leaders/ND/nd_kluck.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_kluck_small"
+		texturefile = "gfx/leaders/ND/nd_kluck_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_lloyd_george"
+		texturefile = "gfx/leaders/ND/nd_lloyd_george.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_lloyd_george_small"
+		texturefile = "gfx/leaders/ND/nd_lloyd_george_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_lochow"
+		texturefile = "gfx/leaders/ND/nd_lochow.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_lochow_small"
+		texturefile = "gfx/leaders/ND/nd_lochow_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_mangin"
+		texturefile = "gfx/leaders/ND/nd_mangin.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_mangin_small"
+		texturefile = "gfx/leaders/ND/nd_mangin_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_marie_adelaide"
+		texturefile = "gfx/leaders/ND/nd_marie_adelaide.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_marie_adelaide_small"
+		texturefile = "gfx/leaders/ND/nd_marie_adelaide_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_maudhuy"
+		texturefile = "gfx/leaders/ND/nd_maudhuy.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_maudhuy_small"
+		texturefile = "gfx/leaders/ND/nd_maudhuy_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_maunoury"
+		texturefile = "gfx/leaders/ND/nd_maunoury.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_maunoury_small"
+		texturefile = "gfx/leaders/ND/nd_maunoury_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_monro"
+		texturefile = "gfx/leaders/ND/nd_monro.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_monro_small"
+		texturefile = "gfx/leaders/ND/nd_monro_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_mudra"
+		texturefile = "gfx/leaders/ND/nd_mudra.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_mudra_small"
+		texturefile = "gfx/leaders/ND/nd_mudra_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_pau"
+		texturefile = "gfx/leaders/ND/nd_pau.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_pau_small"
+		texturefile = "gfx/leaders/ND/nd_pau_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_petain"
+		texturefile = "gfx/leaders/ND/nd_petain.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_petain_small"
+		texturefile = "gfx/leaders/ND/nd_petain_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_plumer"
+		texturefile = "gfx/leaders/ND/nd_plumer.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_plumer_small"
+		texturefile = "gfx/leaders/ND/nd_plumer_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_poincare"
+		texturefile = "gfx/leaders/ND/nd_poincare.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_poincare_small"
+		texturefile = "gfx/leaders/ND/nd_poincare_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_rawlinson"
+		texturefile = "gfx/leaders/ND/nd_rawlinson.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_rawlinson_small"
+		texturefile = "gfx/leaders/ND/nd_rawlinson_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_rupprecht"
+		texturefile = "gfx/leaders/ND/nd_rupprecht.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_rupprecht_small"
+		texturefile = "gfx/leaders/ND/nd_rupprecht_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_sarrail"
+		texturefile = "gfx/leaders/ND/nd_sarrail.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_sarrail_small"
+		texturefile = "gfx/leaders/ND/nd_sarrail_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_smith_dorrien"
+		texturefile = "gfx/leaders/ND/nd_smith_dorrien.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_smith_dorrien_small"
+		texturefile = "gfx/leaders/ND/nd_smith_dorrien_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_wilhelmina"
+		texturefile = "gfx/leaders/ND/nd_wilhelmina.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_wilhelmina_small"
+		texturefile = "gfx/leaders/ND/nd_wilhelmina_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_willcocks"
+		texturefile = "gfx/leaders/ND/nd_willcocks.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_willcocks_small"
+		texturefile = "gfx/leaders/ND/nd_willcocks_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_xylander"
+		texturefile = "gfx/leaders/ND/nd_xylander.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_xylander_small"
+		texturefile = "gfx/leaders/ND/nd_xylander_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_zwehl"
+		texturefile = "gfx/leaders/ND/nd_zwehl.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_zwehl_small"
+		texturefile = "gfx/leaders/ND/nd_zwehl_small.dds"
+	}
+}

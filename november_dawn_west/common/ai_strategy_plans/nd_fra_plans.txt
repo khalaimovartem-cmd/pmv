@@ -1,0 +1,55 @@
+nd_fra_historical_plan = {
+	name = nd_fra_historical_plan
+	desc = nd_fra_historical_plan_desc
+	enable = {
+		original_tag = FRA
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+	}
+	ai_national_focuses = {
+		ND_FRA_mobilisation
+		ND_FRA_plan_xvii
+		ND_FRA_sacred_union
+		ND_FRA_alsace
+		ND_FRA_marne
+		ND_FRA_paris_taxis
+		ND_FRA_to_bordeaux
+		ND_FRA_race_to_the_sea
+		ND_FRA_arsenals
+		ND_FRA_ministry_of_shells
+		ND_FRA_african_army
+		ND_FRA_defence_loan
+		ND_FRA_nibbling
+		ND_FRA_recall_workers
+		ND_FRA_citroen
+		ND_FRA_horizon_blue
+		ND_FRA_censorship
+		ND_FRA_black_force
+		ND_FRA_class_of_1916
+		ND_FRA_heavy_guns
+		ND_FRA_flying_circus
+		ND_FRA_munitionnettes
+		ND_FRA_briand
+		ND_FRA_sacred_way
+		ND_FRA_salonika
+		ND_FRA_noria
+		ND_FRA_estienne
+		ND_FRA_somme
+		ND_FRA_national_bread
+		ND_FRA_nivelle
+		ND_FRA_foreign_legion
+		ND_FRA_renault_ft
+		ND_FRA_heal_the_army
+		ND_FRA_allied_wheat
+		ND_FRA_clemenceau
+		ND_FRA_tiger_in_trenches
+		ND_FRA_foch
+		ND_FRA_traitors_on_trial
+		ND_FRA_bread_for_strikers
+		ND_FRA_hundred_days
+		ND_FRA_return_of_the_provinces
+	}
+	weight = {
+		factor = 1.0
+	}
+}

@@ -1,0 +1,5 @@
+opinion_modifiers = {
+	nd_eng_opinion_plus_25 = { value = 25 }
+	nd_eng_opinion_minus_10 = { value = -10 }
+	nd_eng_opinion_plus_15 = { value = 15 }
+}

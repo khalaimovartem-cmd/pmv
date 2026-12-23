@@ -1,6 +1,94 @@
+# Written by tools/west_build.py
 capital = 11
-set_politics = {
-    ruling_party = democratic
-    elections_allowed = no
+oob = "ND_FRA_1914"
+
+set_research_slots = 4
+set_stability = 0.6
+set_war_support = 0.75
+
+set_technology = {
+	nd_rifles_1914 = 1
+	nd_support_1914 = 1
+	nd_field_guns_1914 = 1
+	nd_cavalry_1914 = 1
+	nd_trains_1914 = 1
+	nd_telegraph_1914 = 1
+	nd_machine_guns_1914 = 1
+	nd_engineers_1914 = 1
+	nd_recon_1914 = 1
+	nd_hospital_1914 = 1
+	nd_mountain_troops_1914 = 1
+	nd_fortresses_1914 = 1
+	nd_recon_plane_1914 = 1
+	nd_trucks_1914 = 1
+	nd_armoured_car_1914 = 1
+	nd_war_science_1914 = 1
 }
-set_popularities = { democratic = 100 }
+
+add_ideas = { extensive_conscription war_economy }
+
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 25000 producer = FRA }
+add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 1200 producer = FRA }
+set_convoys = 60
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 700 producer = FRA }
+recruit_character = ND_poincare
+recruit_character = ND_joffre
+recruit_character = ND_gallieni
+recruit_character = ND_foch
+recruit_character = ND_castelnau
+recruit_character = ND_franchet
+recruit_character = ND_dubail
+recruit_character = ND_ruffey
+recruit_character = ND_langle
+recruit_character = ND_lanrezac
+recruit_character = ND_maunoury
+recruit_character = ND_petain
+recruit_character = ND_sarrail
+recruit_character = ND_maudhuy
+recruit_character = ND_fayolle
+recruit_character = ND_mangin
+recruit_character = ND_nivelle
+recruit_character = ND_gouraud
+recruit_character = ND_humbert
+recruit_character = ND_grossetti
+recruit_character = ND_bonneau
+recruit_character = ND_pau
+recruit_character = ND_dubois
+recruit_character = ND_eydoux
+recruit_character = ND_roques
+recruit_character = ND_gerard
+recruit_character = ND_sordet
+recruit_character = ND_conneau
+recruit_character = ND_amade
+recruit_character = ND_legrand_girarde
+recruit_character = ND_boelle
+recruit_character = ND_debeney
+recruit_character = ND_guillaumat
+recruit_character = ND_degoutte
+recruit_character = ND_maistre
+recruit_character = ND_berthelot
+recruit_character = ND_adv_viviani
+recruit_character = ND_adv_delcasse
+recruit_character = ND_adv_millerand
+recruit_character = ND_adv_thomas
+recruit_character = ND_adv_ribot
+recruit_character = ND_adv_citroen
+recruit_character = ND_adv_barres
+recruit_character = ND_adv_clementel
+recruit_character = ND_clemenceau
+promote_character = ND_poincare
+
+set_popularities = {
+	democratic = 62
+	fascism = 3
+	communism = 5
+	neutrality = 30
+}
+set_politics = {
+	ruling_party = democratic
+	last_election = "1914.5.10"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_cosmetic_tag = ND_FRA_1914

@@ -1,0 +1,215 @@
+# Written by tools/west_build.py
+nd_setup_1914 = {
+	if = {
+		limit = { NOT = { has_global_flag = nd_scenario_1914 } }
+		set_global_flag = nd_scenario_1914
+		log = "ND West: start"
+		FRA = { load_focus_tree = nd_fra_focus_tree }
+		GER = { load_focus_tree = nd_ger_focus_tree }
+		ENG = { load_focus_tree = nd_eng_focus_tree }
+		BEL = { load_focus_tree = nd_bel_focus_tree }
+		HOL = { load_focus_tree = generic_focus }
+		LUX = { load_focus_tree = generic_focus }
+		SWI = { load_focus_tree = generic_focus }
+		log = "ND West: focus trees"
+		FRA = { nd_fra_setup = yes }
+		log = "ND West: FRA setup"
+		GER = { nd_ger_setup = yes }
+		log = "ND West: GER setup"
+		ENG = { nd_eng_setup = yes }
+		log = "ND West: ENG setup"
+		BEL = { nd_bel_setup = yes }
+		log = "ND West: BEL setup"
+		9 = { add_claim_by = FRA }
+		10 = { add_claim_by = FRA }
+		163 = { add_claim_by = FRA }
+		164 = { add_claim_by = FRA }
+		165 = { add_claim_by = FRA }
+		166 = { add_claim_by = FRA }
+		167 = { add_claim_by = FRA }
+		168 = { add_claim_by = FRA }
+		169 = { add_claim_by = FRA }
+		170 = { add_claim_by = FRA }
+		171 = { add_claim_by = FRA }
+		172 = { add_claim_by = FRA }
+		173 = { add_claim_by = FRA }
+		174 = { add_claim_by = FRA }
+		175 = { add_claim_by = FRA }
+		176 = { add_claim_by = FRA }
+		177 = { add_claim_by = FRA }
+		178 = { add_claim_by = FRA }
+		179 = { add_claim_by = FRA }
+		180 = { add_claim_by = FRA }
+		181 = { add_claim_by = FRA }
+		182 = { add_claim_by = FRA }
+		FRA = { create_faction_from_template = faction_template_nd_entente }
+		GER = { create_faction_from_template = faction_template_nd_central_powers }
+		log = "ND West: factions"
+		nd_1914_units = yes
+		log = "ND West: nd_1914_units"
+		nd_west_mines = yes
+		log = "ND West: nd_west_mines"
+		nd_1914_aviation = yes
+		log = "ND West: nd_1914_aviation"
+		nd_off_map_setup = yes
+		log = "ND West: nd_off_map_setup"
+		nd_1914_schedule = yes
+		log = "ND West: nd_1914_schedule"
+		log = "ND West: ready"
+	}
+}
+# Fixed days of August 1914 and the dated reinforcements. Scope: any.
+nd_1914_schedule = {
+	GER = { country_event = { id = nd_1914.1 hours = 12 } country_event = { id = nd_1914.9 days = 2 } country_event = { id = nd_1914.7 days = 25 } }
+	FRA = { country_event = { id = nd_1914.3 hours = 6 } }
+	ENG = { country_event = { id = nd_1914.30 days = 16 } } # 1914-08-17
+	ENG = { country_event = { id = nd_1914.31 days = 21 } } # 1914-08-22
+	ENG = { country_event = { id = nd_1914.32 days = 22 } } # 1914-08-23
+	ENG = { country_event = { id = nd_1914.33 days = 40 } } # 1914-09-10
+	ENG = { country_event = { id = nd_1914.34 days = 67 } } # 1914-10-07
+	ENG = { country_event = { id = nd_1914.35 days = 68 } } # 1914-10-08
+	ENG = { country_event = { id = nd_1914.36 days = 80 } } # 1914-10-20
+	ENG = { country_event = { id = nd_1914.37 days = 89 } } # 1914-10-29
+	ENG = { country_event = { id = nd_1914.38 days = 97 } } # 1914-11-06
+	FRA = { country_event = { id = nd_1914.39 days = 13 } } # 1914-08-14
+	FRA = { country_event = { id = nd_1914.40 days = 14 } } # 1914-08-15
+	FRA = { country_event = { id = nd_1914.41 days = 15 } } # 1914-08-16
+	FRA = { country_event = { id = nd_1914.42 days = 19 } } # 1914-08-20
+	FRA = { country_event = { id = nd_1914.43 days = 33 } } # 1914-09-03
+	GER = { country_event = { id = nd_1914.44 days = 9 } } # 1914-08-10
+	GER = { country_event = { id = nd_1914.45 days = 17 } } # 1914-08-18
+	GER = { country_event = { id = nd_1914.46 days = 21 } } # 1914-08-22
+	GER = { country_event = { id = nd_1914.47 days = 74 } } # 1914-10-14
+	GER = { country_event = { id = nd_1914.48 days = 81 } } # 1914-10-21
+	ENG = { country_event = { id = nd_1914.49 days = 203 } } # 1915-02-20
+	ENG = { country_event = { id = nd_1914.50 days = 262 } } # 1915-04-20
+	ENG = { country_event = { id = nd_1914.51 days = 313 } } # 1915-06-10
+	ENG = { country_event = { id = nd_1914.52 days = 365 } } # 1915-08-01
+	ENG = { country_event = { id = nd_1914.53 days = 415 } } # 1915-09-20
+	ENG = { country_event = { id = nd_1914.54 days = 532 } } # 1916-01-15
+	ENG = { country_event = { id = nd_1914.55 days = 618 } } # 1916-04-10
+	ENG = { country_event = { id = nd_1914.56 days = 679 } } # 1916-06-10
+	ENG = { country_event = { id = nd_1914.57 days = 806 } } # 1916-10-15
+	ENG = { country_event = { id = nd_1914.58 days = 924 } } # 1917-02-10
+}
+nd_west_britain_enters = {
+	ENG = {
+		if = {
+			limit = { ENG = { is_in_faction = no } FRA = { is_faction_leader = yes } }
+			FRA = { add_to_faction = ENG }
+		}
+		if = {
+			limit = { country_exists = GER NOT = { has_war_with = GER } }
+			declare_war_on = { target = GER type = annex_everything }
+			log = "ND West: ENG declares war on GER"
+		}
+	}
+}
+# Called by the German event nd_ger.8.
+nd_west_america_enters = {
+	FRA = { country_event = { id = nd_1914.80 days = 200 } }
+	FRA = { country_event = { id = nd_1914.81 days = 300 } }
+	FRA = { country_event = { id = nd_1914.82 days = 400 } }
+	FRA = { country_event = { id = nd_1914.83 days = 460 } }
+	FRA = { country_event = { id = nd_1914.84 days = 510 } }
+}
+# Scope: GER. The front of November 1918, Alsace and Lorraine go back to France.
+nd_west_armistice = {
+	set_global_flag = nd_west_armistice
+	if = { limit = { has_war_with = FRA } white_peace = FRA }
+	if = { limit = { has_war_with = ENG } white_peace = ENG }
+	if = { limit = { has_war_with = BEL } white_peace = BEL }
+	if = { limit = { has_war_with = HOL } white_peace = HOL }
+	if = { limit = { has_war_with = LUX } white_peace = LUX }
+	if = {
+		limit = { country_exists = FRA }
+		if = { limit = { 9 = { is_owned_by = GER } } FRA = { transfer_state = 9 } }
+		if = { limit = { 10 = { is_owned_by = GER } } FRA = { transfer_state = 10 } }
+		if = { limit = { 163 = { is_owned_by = GER } } FRA = { transfer_state = 163 } }
+		if = { limit = { 164 = { is_owned_by = GER } } FRA = { transfer_state = 164 } }
+		if = { limit = { 165 = { is_owned_by = GER } } FRA = { transfer_state = 165 } }
+		if = { limit = { 166 = { is_owned_by = GER } } FRA = { transfer_state = 166 } }
+		if = { limit = { 167 = { is_owned_by = GER } } FRA = { transfer_state = 167 } }
+		if = { limit = { 168 = { is_owned_by = GER } } FRA = { transfer_state = 168 } }
+		if = { limit = { 169 = { is_owned_by = GER } } FRA = { transfer_state = 169 } }
+		if = { limit = { 170 = { is_owned_by = GER } } FRA = { transfer_state = 170 } }
+		if = { limit = { 171 = { is_owned_by = GER } } FRA = { transfer_state = 171 } }
+		if = { limit = { 172 = { is_owned_by = GER } } FRA = { transfer_state = 172 } }
+		if = { limit = { 173 = { is_owned_by = GER } } FRA = { transfer_state = 173 } }
+		if = { limit = { 174 = { is_owned_by = GER } } FRA = { transfer_state = 174 } }
+		if = { limit = { 175 = { is_owned_by = GER } } FRA = { transfer_state = 175 } }
+		if = { limit = { 176 = { is_owned_by = GER } } FRA = { transfer_state = 176 } }
+		if = { limit = { 177 = { is_owned_by = GER } } FRA = { transfer_state = 177 } }
+		if = { limit = { 178 = { is_owned_by = GER } } FRA = { transfer_state = 178 } }
+		if = { limit = { 179 = { is_owned_by = GER } } FRA = { transfer_state = 179 } }
+		if = { limit = { 180 = { is_owned_by = GER } } FRA = { transfer_state = 180 } }
+		if = { limit = { 181 = { is_owned_by = GER } } FRA = { transfer_state = 181 } }
+		if = { limit = { 182 = { is_owned_by = GER } } FRA = { transfer_state = 182 } }
+	}
+}
+# Scope: FRA. A separate peace on the old border, without claims.
+nd_west_france_peace = {
+	set_country_flag = nd_fra_armistice
+	if = { limit = { has_war_with = GER } white_peace = GER }
+	if = {
+		limit = { is_faction_leader = yes ENG = { is_in_faction_with = FRA } }
+		ENG = { set_faction_leader = yes }
+	}
+	if = { limit = { is_in_faction = yes } leave_faction = yes }
+	add_stability = 0.05
+	add_war_support = -0.20
+}
+# Scope: ENG.
+nd_west_britain_peace = {
+	set_country_flag = nd_eng_peace
+	if = { limit = { has_war_with = GER } white_peace = GER }
+	if = { limit = { is_in_faction = yes is_faction_leader = no } leave_faction = yes }
+	add_war_support = -0.20
+}
+# Coal and iron ore. Whoever holds the district digs.
+nd_west_mines = {
+	GER = { add_resource = { type = coal amount = 40 state = 217 } } # Эссен
+	GER = { add_resource = { type = coal amount = 40 state = 218 } } # Дортмунд
+	GER = { add_resource = { type = coal amount = 16 state = 216 } } # Дуйсбург
+	GER = { add_resource = { type = steel amount = 12 state = 216 } } # Дуйсбург
+	GER = { add_resource = { type = coal amount = 16 state = 183 } } # Саарбрюккен
+	GER = { add_resource = { type = steel amount = 8 state = 183 } } # Саарбрюккен
+	GER = { add_resource = { type = coal amount = 8 state = 190 } } # Ахен
+	GER = { add_resource = { type = steel amount = 40 state = 163 } } # Тионвиль
+	FRA = { add_resource = { type = coal amount = 20 state = 32 } } # Ланс
+	FRA = { add_resource = { type = coal amount = 10 state = 31 } } # Бетюн
+	FRA = { add_resource = { type = coal amount = 14 state = 34 } } # Валансьен
+	FRA = { add_resource = { type = coal amount = 6 state = 33 } } # Дуэ
+	FRA = { add_resource = { type = steel amount = 24 state = 66 } } # Бриэ
+	FRA = { add_resource = { type = steel amount = 12 state = 64 } } # Лонгви
+	FRA = { add_resource = { type = steel amount = 10 state = 23 } } # Нанси
+	BEL = { add_resource = { type = coal amount = 10 state = 147 } } # Монс
+	BEL = { add_resource = { type = coal amount = 14 state = 148 } } # Шарлеруа
+	BEL = { add_resource = { type = steel amount = 6 state = 148 } } # Шарлеруа
+	BEL = { add_resource = { type = coal amount = 8 state = 1 } } # Льеж
+	BEL = { add_resource = { type = steel amount = 8 state = 1 } } # Льеж
+	HOL = { add_resource = { type = coal amount = 6 state = 244 } } # Маастрихт
+	LUX = { add_resource = { type = steel amount = 10 state = 162 } } # Эш-сюр-Альзетт
+}
+# Airfields and the first aeroplanes
+nd_1914_aviation = {
+	11 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	6 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	22 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	39 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	17 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	9 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	185 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	190 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	12 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	253 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	262 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	13 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	3 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	14 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	16 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	FRA = { add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 140 producer = FRA } }
+	GER = { add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 180 producer = GER } }
+	ENG = { add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 60 producer = ENG } }
+	BEL = { add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 16 producer = BEL } }
+}

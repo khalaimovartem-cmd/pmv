@@ -1,0 +1,14 @@
+characters = {
+	ND_clemenceau = {
+		name = ND_clemenceau
+		portraits = {
+			civilian = { large = GFX_nd_portrait_clemenceau }
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

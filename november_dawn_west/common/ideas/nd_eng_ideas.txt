@@ -1,0 +1,471 @@
+ideas = {
+	country = {
+		ND_ENG_old_contemptibles = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.15
+				army_org_factor = 0.10
+				conscription_factor = -0.20
+				training_time_army_factor = 0.20
+			}
+		}
+		ND_ENG_command_of_the_sea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.03
+				war_support_factor = 0.05
+				local_resources_factor = 0.05
+			}
+		}
+		ND_ENG_small_war = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = -0.15
+				stability_factor = 0.05
+			}
+		}
+		ND_ENG_new_armies = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.10
+				army_morale_factor = 0.05
+				army_defence_factor = 0.05
+			}
+		}
+		ND_ENG_grumbling = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.05
+				industrial_capacity_factory = -0.03
+			}
+		}
+		ND_ENG_cracking = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.12
+				war_support_factor = -0.10
+				industrial_capacity_factory = -0.08
+				conscription_factor = -0.10
+			}
+		}
+		ND_ENG_ireland = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = -0.03
+				stability_factor = -0.04
+			}
+		}
+		ND_ENG_uboats = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.05
+				local_resources_factor = -0.10
+				supply_consumption_factor = 0.05
+			}
+		}
+		ND_ENG_to_maubeuge_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.10
+				army_speed_factor = 0.10
+			}
+			targeted_modifier = { tag = GER attack_bonus_against = 0.05 }
+		}
+		ND_ENG_to_antwerp_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.10
+			}
+		}
+		ND_ENG_naval_division_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.05
+			}
+		}
+		ND_ENG_ypres_salient_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.15
+				max_dig_in_factor = 0.15
+			}
+		}
+		ND_ENG_indian_corps_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.05
+			}
+		}
+		ND_ENG_westerners_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.10
+				army_attack_factor = 0.03
+			}
+		}
+		ND_ENG_easterners_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.05
+				local_resources_factor = 0.05
+			}
+		}
+		ND_ENG_trench_school_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				training_time_army_factor = -0.10
+			}
+		}
+		ND_ENG_big_push_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_artillery_attack_factor = 0.15
+				planning_speed = 0.20
+			}
+			targeted_modifier = { tag = GER attack_bonus_against = 0.10 }
+		}
+		ND_ENG_flanders_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.12
+				planning_speed = 0.20
+				attrition = 0.10
+			}
+			targeted_modifier = { tag = GER attack_bonus_against = 0.10 }
+		}
+		ND_ENG_bite_and_hold_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_artillery_attack_factor = 0.08
+				army_defence_factor = 0.05
+				planning_speed = -0.05
+			}
+		}
+		ND_ENG_cambrai_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_armor_attack_factor = 0.15
+				breakthrough_factor = 0.08
+			}
+		}
+		ND_ENG_backs_to_the_wall_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.10
+				army_defence_factor = 0.15
+				army_org_factor = 0.05
+			}
+		}
+		ND_ENG_amiens_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.12
+				breakthrough_factor = 0.12
+				army_speed_factor = 0.10
+				planning_speed = 0.20
+			}
+			targeted_modifier = { tag = GER attack_bonus_against = 0.10 }
+		}
+		ND_ENG_pals_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.05
+				stability_factor = 0.02
+			}
+		}
+		ND_ENG_regular_cadres_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				training_time_army_factor = -0.15
+				army_org_factor = 0.05
+			}
+		}
+		ND_ENG_dominions_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.03
+				army_attack_factor = 0.03
+			}
+		}
+		ND_ENG_conscription_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.15
+				stability_factor = -0.03
+			}
+		}
+		ND_ENG_voluntary_principle_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				conscription_factor = -0.05
+			}
+		}
+		ND_ENG_womens_corps_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.03
+				war_support_factor = 0.02
+			}
+		}
+		ND_ENG_business_as_usual_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.02
+			}
+		}
+		ND_ENG_ministry_of_munitions_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.10
+			}
+		}
+		ND_ENG_gretna_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_artillery_attack_factor = 0.05
+			}
+		}
+		ND_ENG_dilution_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_factory_max_efficiency_factor = 0.08
+				stability_factor = -0.02
+			}
+		}
+		ND_ENG_skilled_unions_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.03
+				democratic_drift = 0.01
+			}
+		}
+		ND_ENG_convoys_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.02
+			}
+		}
+		ND_ENG_shoot_on_sight_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.03
+			}
+		}
+		ND_ENG_allotments_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.03
+			}
+		}
+		ND_ENG_ration_books_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.02
+				stability_factor = 0.02
+			}
+		}
+		ND_ENG_defence_of_the_realm_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.03
+				drift_defence_factor = 0.15
+				stability_factor = -0.01
+			}
+		}
+		ND_ENG_free_press_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				democratic_drift = 0.02
+				war_support_factor = -0.03
+			}
+		}
+		ND_ENG_war_loan_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.03
+				stability_weekly = -0.0002
+			}
+		}
+		ND_ENG_home_rule_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.02
+			}
+		}
+		ND_ENG_martial_law_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				drift_defence_factor = 0.10
+				political_power_factor = 0.03
+				stability_factor = -0.02
+			}
+		}
+		ND_ENG_lloyd_george_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.10
+				industrial_capacity_factory = 0.05
+				war_support_factor = 0.05
+			}
+		}
+		ND_ENG_balfour_and_house_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.03
+				local_resources_factor = 0.05
+			}
+		}
+		ND_ENG_knock_out_blow_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.05
+				army_attack_factor = 0.03
+			}
+		}
+		ND_ENG_votes_for_women_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.04
+			}
+		}
+	}
+}
