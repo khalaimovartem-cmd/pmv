@@ -11,12 +11,16 @@ from map_grid import SIZE, LAKE, noise
 # woodland, 5 farmland, 2 and 17 hills, 6, 10 and 16 bare, wooded and snowy mountains.
 TERRAIN = {0: 'plains', 1: 'forest', 2: 'hills', 4: 'forest', 5: 'plains',
            6: 'mountain', 9: 'marsh', 10: 'mountain', 13: 'urban', 14: 'lakes',
-           15: 'ocean', 16: 'mountain', 17: 'hills'}
+           15: 'ocean', 16: 'mountain', 17: 'hills', 20: 'mountain'}
 PALETTE = {0: '9fbf60', 1: '236d38', 2: '8f9a4c', 4: '5a9a4a', 5: 'cdbf62',
            6: '906642', 9: '59a6b0', 10: '6b5a3a', 13: 'ffe658', 14: '518dc6',
-           15: '193f74', 16: 'e8ecf0', 17: 'b6a36f'}
+           15: '193f74', 16: 'e8ecf0', 17: 'b6a36f', 20: '7d7250'}
 # Fortresses whose quarters are separate forts in the field, not a city.
 CAMPS = {'Осовец', 'Модлин', 'Ивангород'}
+# What the player sees instead: counters are read against this ground, so close
+# shades replace the darkest and busiest textures of the base game. Dense forest is
+# nearly black there, farmland is a mosaic, and mountains are covered with veins.
+LOOK = {1: 4, 5: 0, 6: 20, 10: 20}
 GROUPS = ['plains', 'forest', 'hills', 'mountain', 'marsh', 'urban', 'lakes', 'ocean']
 # Historic wetlands: centre, half-axes in degrees, strength. These only say how
 # wet a region was before drainage; relief and rivers decide where the bog lies.
@@ -53,6 +57,24 @@ def indexed(path, data, palette):
 
 def smooth(data, sigma):
     return ndi.gaussian_filter(data, sigma, truncate=3)
+
+
+def calm(terrain):
+    """The same ground in broad shapes and quiet textures.
+
+    Only for the eye: the combat terrain of a province is counted before this.
+    """
+    look = terrain.copy()
+    for index, other in LOOK.items():
+        look[terrain == index] = other
+    still = np.isin(look, (13, 14, 15))
+    best = np.zeros(SIZE, 'f')
+    shape = look.copy()
+    for index in np.unique(look[~still]):
+        share = smooth((look == index).astype('f'), 2.6)
+        wins = share > best
+        shape[wins], best[wins] = index, share[wins]
+    return np.where(still, look, shape)
 
 
 def wetlands(cover, altitude, relief, rivers, lon, lat, texture):
@@ -117,39 +139,32 @@ def settlements(towns, places, owner):
     return urban, glow
 
 
-def colour_map(terrain, cover, h, water, distance, rivers, texture, urban):
-    """Ground colour with land use, field pattern, relief shading and shores."""
-    colors = np.zeros((18, 3), 'f')
-    for index, rgb in {0: (134, 142, 84), 1: (52, 84, 50), 2: (122, 126, 78),
-                       4: (84, 110, 62), 5: (148, 145, 90), 6: (142, 132, 116),
-                       9: (98, 106, 72), 10: (76, 92, 66), 13: (128, 112, 96),
-                       14: (72, 108, 122), 15: (72, 108, 122), 16: (226, 230, 234),
-                       17: (134, 128, 84)}.items():
+def colour_map(look, cover, h, water, texture, urban):
+    """Quiet ground colour: land use in close shades, soft relief, light shores.
+
+    The game multiplies this by the terrain texture, so a dark texture gets a
+    lighter colour here. Everything on land ends up in a narrow range of
+    brightness, and counters, borders and arrows are the strongest marks.
+    """
+    colors = np.zeros((21, 3), 'f')
+    for index, rgb in {0: (133, 133, 112), 2: (134, 131, 113), 4: (138, 140, 126),
+                       9: (126, 128, 116), 13: (134, 126, 116), 14: (72, 108, 122),
+                       15: (72, 108, 122), 16: (190, 194, 198), 17: (136, 132, 114),
+                       20: (130, 126, 114)}.items():
         colors[index] = rgb
-    tint = colors[terrain]
-    # Blend classes by the real cover shares so that edges are not cut-outs.
-    tint = np.stack([smooth(tint[..., k], 1.4) for k in range(3)], axis=2)
-    trees, crops = smooth(cover[..., 0], 1)[..., None], smooth(cover[..., 1], 1)[..., None]
-    open_land = np.isin(terrain, (0, 2, 5, 17))[..., None]
-    tint += open_land * (trees*np.float32([-34, -18, -20]) + crops*np.float32([8, 3, -2]))
-    # Strip fields: patches a few pixels wide, each with its own shade.
-    rng = np.random.default_rng(7)
-    patch = rng.normal(size=(HEIGHT//4+1, WIDTH//6+1)).astype('f')
-    patch = patch.repeat(4, 0).repeat(6, 1)[:HEIGHT, :WIDTH]
-    tint += (open_land*crops) * patch[..., None] * np.float32([10, 9, 4])
-    tint += texture[..., None] * 6
-    # Blocks of a city, finer and greyer than fields.
-    blocks = rng.normal(size=(HEIGHT//2, WIDTH//2)).astype('f').repeat(2, 0).repeat(2, 1)
-    tint += urban[..., None] * blocks[..., None] * 7
-    # Green valleys along the rivers.
-    valley = np.exp(-ndi.distance_transform_edt(rivers >= 254)/5).astype('f')[..., None]
-    tint += valley * open_land * np.float32([-22, 2, -10])
-    # Light from the north-west, on a slightly smoothed relief.
-    dy, dx = np.gradient(smooth(h, 1.1))
-    shade = np.clip((dx+dy) * 9, -34, 38)
-    tint += shade[..., None] * ~water[..., None]
+    tint = colors[look]
+    tint = np.stack([smooth(tint[..., k], 2) for k in range(3)], axis=2)
+    # A hint of what grows there, without field strips.
+    trees, crops = smooth(cover[..., 0], 4)[..., None], smooth(cover[..., 1], 4)[..., None]
+    tint += trees*np.float32([-10, -4, -8]) + crops*np.float32([5, 3, -4])
+    tint += texture[..., None] * 2
+    # Light from the north-west, on a smoothed relief.
+    dy, dx = np.gradient(smooth(h, 2))
+    tint += np.clip((dx+dy) * 5, -14, 14)[..., None]
     shore = np.exp(-ndi.distance_transform_edt(~water)/1.8).astype('f')[..., None]
-    tint += shore * ~water[..., None] * np.float32([26, 22, 8])
+    tint += shore * np.float32([22, 20, 12])
+    # Cities stay a little warmer and lighter than the land around them.
+    tint += smooth(urban.astype('f'), .8)[..., None] * np.float32([8, 2, -2])
     tint[water] = colors[15]
     return np.clip(tint, 0, 255).astype('uint8')
 
@@ -173,7 +188,8 @@ def textures(path, grid, country, towns, places, rivers):
     h[water] = np.maximum(52, 94-distance[water]*2.1)
     heights = h.round().astype('uint8')
     Image.fromarray(heights).save(path / 'heightmap.bmp')
-    dy, dx = np.gradient(smooth(h, 1.1)[::2, ::2] / 4.4)
+    # Softer light than the relief itself: ridges must not compete with counters.
+    dy, dx = np.gradient(smooth(h, 1.8)[::2, ::2] / 7.5)
     normal = np.stack([-dx, dy, np.ones_like(dx)], axis=2)
     normal /= np.linalg.norm(normal, axis=2, keepdims=True)
     Image.fromarray((127.5 + 127.5*normal).round().astype('uint8')).save(path / 'world_normal.bmp')
@@ -201,24 +217,26 @@ def textures(path, grid, country, towns, places, rivers):
     terrain[urban] = 13
     terrain[owner == 0] = 15
     terrain[owner == LAKE] = 14
-    indexed(path / 'terrain.bmp', terrain, PALETTE)
+    look = calm(terrain)
+    indexed(path / 'terrain.bmp', look, PALETTE)
     indexed(path / 'cities.bmp', np.full(SIZE, 15, 'uint8'), PALETTE)
     # The game samples this layer at 75/256 of the province raster.
     rows = (np.arange(HEIGHT*75//256) + .5) * 256/75
     cols = (np.arange(WIDTH*75//256) + .5) * 256/75
     at = np.ix_(rows.astype(int), cols.astype(int))
-    share, ground = trees[at], terrain[at]
+    share, ground = trees[at], look[at]
     wood = np.zeros(share.shape, 'uint8')
-    wooded = ~np.isin(ground, (13, 14, 15, 16)) & (altitude[at] < 1650)
+    # Sparse trees inside the woods only, so that they do not hide small counters.
+    wooded = np.isin(ground, (2, 4, 17, 20)) & (altitude[at] < 1650)
     chance = rng.random(share.shape)
-    wood[wooded & (share > .28) & (chance < share)] = 5
-    wood[wooded & (share > .60) & (chance < .85)] = 6
+    wood[wooded & (share > .42) & (chance < .45*share)] = 5
+    wood[wooded & (share > .66) & (chance < .30)] = 6
     indexed(path / 'trees.bmp', wood, {0: 'ff0000', 5: '144736', 6: '22552d'})
     indexed(path / 'rivers.bmp', rivers, RIVER)
 
     directory = path / 'terrain'
     directory.mkdir(exist_ok=True)
-    tint = colour_map(terrain, cover, h, water, distance, rivers, texture, urban)
+    tint = colour_map(look, cover, h, water, texture, urban)
     half = Image.fromarray(tint).resize((WIDTH//2, HEIGHT//2), Image.Resampling.BOX)
     light = np.clip(glow[::2, ::2]*190, 0, 255).astype('uint8')
     half.putalpha(Image.fromarray(light))
