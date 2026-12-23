@@ -1,0 +1,17 @@
+state = {
+    id = 195
+    name = "ND_DISTRICT_195"
+    manpower = 279600
+    state_category = town
+    provinces = { 4177 4229 4392 4396 4419 4420 4642 4652 4686 4731 4809 4871 4900 4901 4994 5040 5067 5096 5135 5151 5158 5185 5310 5333 5359 5373 5396 5415 5482 5532 5533 5577 5612 5681 5689 5707 5742 5754 5961 6078 6195 }
+    history = {
+        owner = GER
+        add_core_of = GER
+        victory_points = { 5040 4 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+        }
+    }
+}

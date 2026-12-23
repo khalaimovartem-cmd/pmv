@@ -32,6 +32,13 @@ COASTAL_FORTS = {9: 5, 18: 1, 22: 3, 24: 3, 26: 4, 46: 2, 108: 2, 109: 6, 115: 1
 
 
 OUTSIDE = ['За западным краем карты', 'За восточным краем карты']
+THEATER = ('nd_eastern_front', 'Восточный фронт')
+SEA_POINTS = {
+    "Ботнический залив":(19,60.8), "Финский залив":(26.5,59.9),
+    "Рижский залив":(23.6,57.6), "Центральная Балтика":(20,57.5),
+    "Южная Балтика":(16.5,55.25), "Чёрное море":(31,44),
+    "Адриатическое море":(15,43.5),
+}
 
 
 def write(path, content, bom=False):
@@ -224,14 +231,8 @@ def naval_sectors(grid, country, centres):
         for key in np.unique(left[water]*len(country) + right[water]):
             a, b = divmod(int(key), len(country))
             graph.add_edge(a, b, weight=math.dist(centres[a], centres[b]))
-    sea_points = {
-        "Ботнический залив":(19,60.8), "Финский залив":(26.5,59.9),
-        "Рижский залив":(23.6,57.6), "Центральная Балтика":(20,57.5),
-        "Южная Балтика":(16.5,55.25), "Чёрное море":(31,44),
-        "Адриатическое море":(15,43.5),
-    }
     sources = {}
-    for name, pos in sea_points.items():
+    for name, pos in SEA_POINTS.items():
         anchor = min(graph, key=lambda p: math.dist(centres[p], pixel(*pos)))
         sources[anchor] = name
     paths = nx.multi_source_dijkstra_path(graph, list(sources), weight="weight")
@@ -292,7 +293,7 @@ def region_files(directory, towns, state, country, centres, loc, grid):
         x, y = centres[anchor]
         positions.append(f'{rid};{x:.2f};10.00;{HEIGHT-y:.2f};small\n')
     write(directory / 'weatherpositions.txt', ''.join(positions))
-    med = list(regions).index('Адриатическое море') + 1
+    med = list(regions).index('Адриатическое море') + 1 if 'Адриатическое море' in regions else ''
     write(directory.parent / 'common/defines/nd_geography.lua',
           f'NDefines.NGeography.MEDITERRANEAN_SEA_REGIONS = {{ {med} }}\n'
           f'NDefines.NGame.MAP_SCALE_PIXEL_TO_KM = {KM_PER_PIXEL}\n'
@@ -303,10 +304,11 @@ def region_files(directory, towns, state, country, centres, loc, grid):
           'NDefines.NSupply.CAPITAL_STARTING_PENALTY_PER_PROVINCE = 0.14\n'
           'NDefines.NSupply.CAPITAL_ADDED_PENALTY_PER_PROVINCE = 0.12\n')
     playable = [rid for rid, name in enumerate(regions, 1) if name not in OUTSIDE]
-    loc['ND_EASTERN_FRONT'] = 'Восточный фронт'
+    key, label = THEATER
+    loc[key.upper()] = label
     write(directory.parent / 'common/ai_faction_theaters/ai_faction_theaters.txt',
-          f"""nd_eastern_front = {{
-    name = ND_EASTERN_FRONT
+          f"""{key} = {{
+    name = {key.upper()}
     regions = {{ {' '.join(map(str, playable))} }}
     can_skip_first_region = yes
     cancel = {{ has_war = no }}

@@ -1,0 +1,21 @@
+state = {
+    id = 82
+    name = "ND_DISTRICT_82"
+    manpower = 387000
+    state_category = town
+    provinces = { 9137 9164 9165 9178 9179 9204 9215 9231 9232 9248 9262 9263 9275 9289 9301 9308 9322 9337 9338 9348 9349 9350 9381 9388 9391 9398 9408 9413 9425 9426 9437 9438 9446 9468 9469 9478 9496 9508 9509 9518 9519 9520 9521 9570 9575 9591 9592 9597 9618 9628 9638 9639 9668 9669 9681 9688 9703 9704 9713 9714 9731 9773 9812 9813 9824 9834 9838 9844 9912 9928 }
+    history = {
+        owner = FRA
+        add_core_of = FRA
+        victory_points = { 9639 5 }
+        victory_points = { 9275 2 }
+        victory_points = { 9813 1 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+            9275 = { bunker = 4 }
+            9813 = { bunker = 3 }
+        }
+    }
+}

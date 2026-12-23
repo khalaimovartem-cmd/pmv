@@ -19,6 +19,9 @@ SIZE = (HEIGHT, WIDTH)
 QUARTER = 12
 # Smallest province, pixels. City quarters and named places are exempt.
 SMALLEST = 34
+SPACING = [(11, 'front'), (19, 'theatre'), (32, 'rear'), (66, 'deep'), (86, 'sea')]
+MAJOR_RIVERS = {'Vistula', 'Danube', 'Donau', 'Dnipro', 'Daugava', 'Neman',
+                'Dniester', 'Oder', 'Elbe', 'Neva', 'Pripyat', 'Volga'}
 
 
 @dataclass
@@ -108,8 +111,6 @@ def trace(points):
 
 def waterways(land):
     lines = json.loads((DATA / 'rivers.json').read_text(encoding='utf-8'))
-    major = {'Vistula', 'Danube', 'Donau', 'Dnipro', 'Daugava', 'Neman',
-             'Dniester', 'Oder', 'Elbe', 'Neva', 'Pripyat', 'Volga'}
     raster = np.where(land, 255, 254).astype('uint8')
     occupied = np.zeros(SIZE, bool)
     neighbours = ((0, 1), (0, -1), (-1, 0), (1, 0))
@@ -117,7 +118,7 @@ def waterways(land):
         if rank > 10 and name not in {'San', 'Narew', 'Styr', 'Byarezina', 'Łyna'}:
             continue
         path = trace([pixel(*point) for point in points])
-        width = 9 if name in major else 5 if rank <= 8 else 3
+        width = 9 if name in MAJOR_RIVERS else 5 if rank <= 8 else 3
         run = []
         for y, x in path + [(-1, -1)]:
             if 0 < y < HEIGHT-1 and 0 < x < WIDTH-1 and land[y, x] and not occupied[y, x]:
@@ -288,7 +289,7 @@ def generate(towns, spots):
     anchors = seeds > 0
     # Jittered hexagonal sampling with higher density in the manoeuvre zone.
     lats, lons = (axis.ravel() for axis in degrees())
-    for step, name in [(11, 'front'), (19, 'theatre'), (32, 'rear'), (66, 'deep'), (86, 'sea')]:
+    for step, name in SPACING:
         for row, y0 in enumerate(range(step//2, HEIGHT, round(step*.87))):
             for x0 in range(LEFT + (step//2 if row%2 else step), RIGHT, step):
                 x, y = np.array([x0, y0]) + rng.integers(-step//4, step//4+1, 2)

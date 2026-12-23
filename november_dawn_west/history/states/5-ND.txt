@@ -1,0 +1,34 @@
+state = {
+    id = 5
+    name = "ND_DISTRICT_5"
+    manpower = 712200
+    state_category = city
+    provinces = { 7990 8044 8075 8088 8146 8147 8173 8210 8211 8280 8293 8320 8321 8348 8381 8406 8415 8416 8430 8449 8502 8519 8525 8526 8573 8601 8602 8618 8623 8632 8640 8663 8664 8697 8742 8743 8766 8767 8781 8790 8812 8836 8854 8855 8870 8871 8872 8886 8900 8931 8932 8951 8972 8973 8984 8985 8986 9021 9022 9064 9065 9066 9076 9102 9135 9136 9152 9153 9154 9243 9284 9292 }
+    history = {
+        owner = FRA
+        add_core_of = FRA
+        victory_points = { 8618 15 }
+        victory_points = { 8449 2 }
+        victory_points = { 8526 2 }
+        victory_points = { 8573 2 }
+        victory_points = { 8664 2 }
+        victory_points = { 8519 1 }
+        victory_points = { 8836 2 }
+        victory_points = { 8871 1 }
+        victory_points = { 8406 1 }
+        victory_points = { 7990 1 }
+        buildings = {
+            infrastructure = 3
+            arms_factory = 1
+            industrial_complex = 1
+            8618 = { bunker = 8 }
+            8449 = { bunker = 6 }
+            8526 = { bunker = 5 }
+            8573 = { bunker = 4 }
+            8664 = { bunker = 4 }
+            8519 = { bunker = 3 }
+            8836 = { bunker = 4 }
+            8871 = { bunker = 3 }
+        }
+    }
+}
