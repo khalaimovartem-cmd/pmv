@@ -1,0 +1,27 @@
+state = {
+    id = 9
+    name = "ND_DISTRICT_9"
+    manpower = 893000
+    state_category = metropolis
+    provinces = { 8386 8407 8408 8460 8475 8487 8506 8514 8574 8585 8586 8587 8588 8609 8610 8635 8666 8667 8668 8682 8683 8733 8757 8795 8796 8797 8814 8828 8837 8838 8839 8888 8889 8903 8910 8934 8935 8936 8953 8962 8963 8975 8976 8987 8988 9006 9023 9024 9067 9068 9080 9103 9111 9112 9123 9129 9130 9139 9140 9155 9182 9217 9218 9250 9251 9265 9266 9267 9277 9304 9309 9323 9324 9372 9399 9415 9416 9428 9429 9471 }
+    history = {
+        owner = GER
+        add_core_of = GER
+        victory_points = { 8838 20 }
+        victory_points = { 8828 1 }
+        victory_points = { 9277 2 }
+        victory_points = { 8988 2 }
+        victory_points = { 8666 2 }
+        victory_points = { 9129 2 }
+        buildings = {
+            infrastructure = 4
+            arms_factory = 3
+            industrial_complex = 3
+            8838 = { bunker = 8 }
+            9277 = { bunker = 4 }
+            8988 = { bunker = 5 }
+            8666 = { bunker = 4 }
+            9129 = { bunker = 5 }
+        }
+    }
+}

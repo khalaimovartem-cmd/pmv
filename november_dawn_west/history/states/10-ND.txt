@@ -1,0 +1,26 @@
+state = {
+    id = 10
+    name = "ND_DISTRICT_10"
+    manpower = 726600
+    state_category = metropolis
+    provinces = { 10275 10285 10308 10315 10380 10415 10430 10454 10570 10604 10670 10688 10785 10811 10934 10950 }
+    history = {
+        owner = GER
+        add_core_of = GER
+        victory_points = { 10570 20 }
+        victory_points = { 10430 2 }
+        victory_points = { 10380 2 }
+        victory_points = { 10285 2 }
+        victory_points = { 10785 1 }
+        buildings = {
+            infrastructure = 4
+            arms_factory = 3
+            industrial_complex = 3
+            10570 = { bunker = 7 }
+            10430 = { bunker = 4 }
+            10380 = { bunker = 4 }
+            10285 = { bunker = 4 }
+            10785 = { bunker = 3 }
+        }
+    }
+}

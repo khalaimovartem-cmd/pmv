@@ -1,0 +1,17 @@
+state = {
+    id = 274
+    name = "ND_DISTRICT_274"
+    manpower = 337400
+    state_category = town
+    provinces = { 120 147 152 194 211 238 243 256 258 284 296 320 333 389 }
+    history = {
+        owner = ENG
+        add_core_of = ENG
+        victory_points = { 258 8 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 1
+            industrial_complex = 1
+        }
+    }
+}

@@ -1,0 +1,18 @@
+state = {
+    id = 260
+    name = "ND_DISTRICT_260"
+    manpower = 287200
+    state_category = town
+    provinces = { 2010 2215 2235 2545 2557 2601 2840 }
+    history = {
+        owner = ENG
+        add_core_of = ENG
+        victory_points = { 2601 7 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+            2601 = { naval_base = 1 }
+        }
+    }
+}
