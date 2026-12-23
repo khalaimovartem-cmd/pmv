@@ -35,6 +35,9 @@ nd_setup_1916 = {
 		GER = { nd_scenario_1916_ger = yes }
 		AUS = { nd_scenario_1916_aus = yes }
 		SER = { nd_scenario_1916_ser = yes }
+		ITA = { nd_scenario_1916_ita = yes }
+		BUL = { nd_scenario_1916_bul = yes }
+		ROM = { nd_scenario_1916_rom = yes }
 		nd_1916_units = yes
 		log = "ND 1916: units"
 		nd_1916_trenches = yes
@@ -479,6 +482,244 @@ nd_scenario_1916_ser = {
 	set_variable = { nd_ser_war_months = 16 }
 	set_temp_variable = { nd_ser_change = 0 }
 	nd_ser_change_crisis = yes
+}
+
+# ITA: completed focuses, their lasting effects, events that have happened, national scales
+nd_scenario_1916_ita = {
+	nd_ita_setup = yes
+	unlock_national_focus = ND_ITA_neutrality
+	unlock_national_focus = ND_ITA_sacred_egoism
+	unlock_national_focus = ND_ITA_empty_depots
+	if = {
+		limit = {
+			has_idea = ND_ITA_libyan_war
+		}
+		remove_ideas = ND_ITA_libyan_war
+	}
+	unlock_national_focus = ND_ITA_terni_steel
+	if = {
+		limit = {
+			controls_state = 218
+		}
+		218 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	unlock_national_focus = ND_ITA_talks_with_london
+	unlock_national_focus = ND_ITA_talks_with_vienna
+	unlock_national_focus = ND_ITA_fiat_ansaldo
+	if = {
+		limit = {
+			controls_state = 13
+		}
+		13 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	unlock_national_focus = ND_ITA_radiant_days
+	if = {
+		limit = {
+			has_idea = ND_ITA_divided
+		}
+		remove_ideas = ND_ITA_divided
+	}
+	unlock_national_focus = ND_ITA_national_loan
+	add_ideas = ND_ITA_national_loan_idea
+	unlock_national_focus = ND_ITA_treaty_of_london
+	187 = {
+		add_claim_by = ITA
+	}
+	188 = {
+		add_claim_by = ITA
+	}
+	194 = {
+		add_claim_by = ITA
+	}
+	unlock_national_focus = ND_ITA_war_on_austria
+	unlock_national_focus = ND_ITA_isonzo
+	unlock_national_focus = ND_ITA_industrial_mobilisation
+	add_ideas = ND_ITA_industrial_mobilisation_idea
+	if = {
+		limit = {
+			controls_state = 216
+		}
+		216 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	unlock_national_focus = ND_ITA_cadorna_hammer
+	add_ideas = ND_ITA_cadorna_hammer_idea
+	unlock_national_focus = ND_ITA_censorship
+	add_ideas = ND_ITA_censorship_idea
+	unlock_national_focus = ND_ITA_white_war
+	unlock_national_focus = ND_ITA_english_coal
+	add_ideas = ND_ITA_english_coal_idea
+	unlock_national_focus = ND_ITA_heavy_guns
+	set_country_flag = nd_ita_chosen
+	set_country_flag = nd_ita_mobilised
+	set_variable = { nd_ita_weariness = 39 }
+	set_variable = { nd_ita_europe_months = 16 }
+	set_variable = { nd_ita_war_months = 7 }
+	set_temp_variable = { nd_ita_change = 0 }
+	nd_ita_change_crisis = yes
+}
+
+# BUL: completed focuses, their lasting effects, events that have happened, national scales
+nd_scenario_1916_bul = {
+	nd_bul_setup = yes
+	unlock_national_focus = ND_BUL_strict_neutrality
+	unlock_national_focus = ND_BUL_personal_rule
+	unlock_national_focus = ND_BUL_tobacco
+	add_ideas = ND_BUL_tobacco_idea
+	unlock_national_focus = ND_BUL_berlin_loan
+	if = {
+		limit = {
+			has_idea = ND_BUL_empty_treasury
+		}
+		remove_ideas = ND_BUL_empty_treasury
+	}
+	unlock_national_focus = ND_BUL_sofia_arsenal
+	if = {
+		limit = {
+			controls_state = 7
+		}
+		7 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	unlock_national_focus = ND_BUL_radoslavov_majority
+	add_ideas = ND_BUL_radoslavov_majority_idea
+	unlock_national_focus = ND_BUL_entente_notes
+	unlock_national_focus = ND_BUL_pernik_coal
+	if = {
+		limit = {
+			controls_state = 7
+		}
+		7 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	unlock_national_focus = ND_BUL_two_auctions
+	200 = {
+		add_claim_by = BUL
+	}
+	unlock_national_focus = ND_BUL_macedonian_volunteers
+	add_ideas = ND_BUL_macedonian_volunteers_idea
+	unlock_national_focus = ND_BUL_danube_road
+	add_ideas = ND_BUL_danube_road_idea
+	unlock_national_focus = ND_BUL_secret_convention
+	197 = {
+		add_claim_by = BUL
+	}
+	unlock_national_focus = ND_BUL_strike_serbia
+	unlock_national_focus = ND_BUL_jail_the_tribune
+	add_ideas = ND_BUL_jail_the_tribune_idea
+	unlock_national_focus = ND_BUL_morava
+	unlock_national_focus = ND_BUL_nation_in_greatcoats
+	add_ideas = ND_BUL_nation_in_greatcoats_idea
+	set_country_flag = nd_bul_chosen
+	set_country_flag = nd_bul_mobilised
+	set_variable = { nd_bul_hardship = 34 }
+	set_variable = { nd_bul_europe_months = 16 }
+	set_variable = { nd_bul_war_months = 2 }
+	set_temp_variable = { nd_bul_change = 0 }
+	nd_bul_change_crisis = yes
+}
+
+# ROM: completed focuses, their lasting effects, events that have happened, national scales
+nd_scenario_1916_rom = {
+	nd_rom_setup = yes
+	unlock_national_focus = ND_ROM_crown_council
+	unlock_national_focus = ND_ROM_bratianu_cabinet
+	unlock_national_focus = ND_ROM_russian_accord
+	180 = {
+		add_claim_by = ROM
+	}
+	179 = {
+		add_claim_by = ROM
+	}
+	unlock_national_focus = ND_ROM_prahova_oil
+	if = {
+		limit = {
+			controls_state = 213
+		}
+		213 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	unlock_national_focus = ND_ROM_new_king
+	if = {
+		limit = {
+			has_idea = ND_ROM_treaty_of_1883
+		}
+		remove_ideas = ND_ROM_treaty_of_1883
+	}
+	unlock_national_focus = ND_ROM_watchful_waiting
+	add_ideas = ND_ROM_watchful_waiting_idea
+	unlock_national_focus = ND_ROM_grain_to_berlin
+	add_ideas = ND_ROM_grain_to_berlin_idea
+	unlock_national_focus = ND_ROM_bucharest_arsenal
+	if = {
+		limit = {
+			controls_state = 3
+		}
+		3 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	unlock_national_focus = ND_ROM_latin_sisters
+	unlock_national_focus = ND_ROM_national_action
+	unlock_national_focus = ND_ROM_czernin_offers
+	unlock_national_focus = ND_ROM_new_regiments
+	add_ideas = ND_ROM_new_regiments_idea
+	unlock_national_focus = ND_ROM_cultural_league
+	add_ideas = ND_ROM_cultural_league_idea
+	unlock_national_focus = ND_ROM_landlords_first
+	add_ideas = ND_ROM_landlords_first_idea
+	unlock_national_focus = ND_ROM_moldavian_railways
+	add_ideas = ND_ROM_moldavian_railways_idea
+	set_country_flag = nd_rom_new_king_crowned
+	promote_character = ND_ferdinand_of_romania # King Carol died in October 1914
+	set_variable = { nd_rom_resolve = 65 }
+	set_variable = { nd_rom_europe_months = 16 }
+	set_variable = { nd_rom_war_months = 0 }
+	set_temp_variable = { nd_rom_change = 0 }
+	nd_rom_change_crisis = yes
 }
 
 # Spare way, see nd_setup_1916.

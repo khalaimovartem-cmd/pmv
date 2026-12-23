@@ -36,6 +36,12 @@ EXISTING = {
     'nd_aus.1': 'lvov', 'nd_aus.3': 'emperor_karl', 'nd_aus.4': 'franz_joseph', 'nd_aus.5': 'emperor_karl',
     'nd_aus.30': 'emperor_karl', 'nd_aus.31': 'emperor_karl', 'nd_aus.32': 'emperor_karl',
     'nd_ser.1': 'kolubara', 'nd_ser.2': 'typhus', 'nd_ser.3': 'bulgaria', 'nd_ser.4': 'serbian_retreat',
+    'nd_rom.1': 'king_carol', 'nd_rom.2': 'jassy', 'nd_rom.3': 'marasesti_veterans', 'nd_rom.5': 'june_1917',
+    'nd_rom.30': 'chisinau_guard', 'nd_rom.31': 'chisinau_guard', 'nd_rom.32': 'october',
+    'nd_bul.1': 'bulgarian_women', 'nd_bul.2': 'bulgarian_gunners', 'nd_bul.3': 'bulgarian_prisoners',
+    'nd_bul.30': 'brest', 'nd_bul.31': 'brest', 'nd_bul.32': 'bulgarian_gunners',
+    'nd_ita.1': 'milan_crowd', 'nd_ita.2': 'caporetto', 'nd_ita.3': 'milan_crowd',
+    'nd_ita.30': 'italy', 'nd_ita.31': 'italy', 'nd_ita.32': 'dannunzio',
 }
 
 
@@ -309,7 +315,7 @@ def localisation():
 def illustrate(mod):
     """Add the picture line to the events written by the other scripts."""
     left = set(EXISTING)
-    for name in ('nd_1914', 'nd_rus', 'nd_ger', 'nd_aus', 'nd_ser'):
+    for name in ('nd_1914', 'nd_rus', 'nd_ger', 'nd_aus', 'nd_ser', 'nd_rom', 'nd_bul', 'nd_ita'):
         path = f'{mod}/events/{name}_events.txt'
         with open(path, encoding='utf-8') as f:
             text = f.read()

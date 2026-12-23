@@ -1889,6 +1889,7 @@ nd_1914_neutrals_schedule = {
 	ITA = { country_event = { id = nd_1914.4 days = 290 } } # 1915-05-23 Italy chooses
 	BUL = { country_event = { id = nd_1914.7 days = 418 } } # 1915-09-28 Bulgarian mobilisation completed
 	BUL = { country_event = { id = nd_1914.5 days = 434 } } # 1915-10-14 Bulgaria chooses
+	ROM = { country_event = { id = nd_rom.1 days = 65 } } # 1914-10-10 King Carol I dies
 }
 
 nd_1914_mobilise_italy = {

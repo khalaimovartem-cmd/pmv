@@ -1,10 +1,11 @@
-"""Shared builder of the national focus trees, except the Russian one.
+"""Shared builder of the national focus trees of all countries except Russia.
 
 The trees themselves are in focus_<tag>.py, gen_trees.py writes them.
 States are named by city (data/map/cities.csv). No focus may depend on a calendar date.
 """
 import csv, os, re
 from conditions import city
+import portraits
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = ROOT + '/build/focus/november_dawn'
@@ -82,6 +83,7 @@ class Tree:
         self.effects, self.onces, self.start_ideas, self.monthly, self.plan = '', [], [], '', []
         self.characters, self.decisions, self.flags, self.crisis_text = '', '', {}, ''
         self.months = f'{self.low}_war_months'
+        self.age = None  # a neutral country counts the months of the European war too, see count_from_1914()
         self._tips = {}
         self.name = None  # focus being defined
         self.closed_by = None  # flag that closes the ordinary branches
@@ -98,6 +100,13 @@ class Tree:
 
     def after(self, months):
         return f'check_variable = {{ {self.months} > {months - 1} }}'
+
+    def count_from_1914(self):
+        self.age = f'{self.low}_europe_months'
+
+    def clock(self, months):
+        """The European war has lasted this long, whether or not the country takes part."""
+        return f'check_variable = {{ {self.age} > {months - 1} }}'
 
     def level(self, value):
         return f'check_variable = {{ {self.var} > {value - 1} }}'
@@ -129,6 +138,13 @@ class Tree:
 
     def lasting(self, mods, pic=MORALE):
         return f'add_ideas = {self._own("_idea", mods, None, pic)}'
+
+    def claims(self, *names): return '\n'.join(f'{city(n)} = {{ add_claim_by = {self.tag} }}' for n in names)
+    def cores(self, *names): return '\n'.join(f'{city(n)} = {{ add_core_of = {self.tag} }}' for n in names)
+
+    def annex(self, owners, *names):
+        """Takes the districts that still belong to one of the owners."""
+        return '\n'.join(when(f'{city(n)} = {{ ' + any_of(*(f'is_owned_by = {o}' for o in owners.split())) + ' }', f'transfer_state = {city(n)}') for n in names)
 
     def add(self, id): return f'if = {{ limit = {{ NOT = {{ has_idea = {self.P}{id} }} }} add_ideas = {self.P}{id} }}'
     def remove(self, *ids): return '\n'.join(f'if = {{ limit = {{ has_idea = {self.P}{i} }} remove_ideas = {self.P}{i} }}' for i in ids)
@@ -172,7 +188,8 @@ class Tree:
 
     # ---- definitions
     def focus(self, id, x, y, weeks, pre, excl, title, desc, rewards, icon, filter, cond=(), v=0, branch=None, ai=None, exile=False):
-        """pre: 'a|b;c' means (a or b) and c. rewards: a function that gets the tree. ai: when a historical AI may take a side branch."""
+        """pre: 'a|b;c' means (a or b) and c. rewards: a function that gets the tree. ai: when a historical AI may take a side branch.
+        branch: the flag that opens the focus after the ordinary tree is closed."""
         assert id not in self.focuses, id
         self.name, self.title = id, title
         self.loc[self.P + id], self.loc[self.P + id + '_desc'] = title, desc
@@ -208,7 +225,7 @@ class Tree:
     def leader(self, id, name, ideology):
         """A later leader. build.py recruits them in the history file of the country."""
         self.loc[id] = name
-        self.characters += f'''{id} = {{\nname = {id}\nportraits = {{\ncivilian = {{ large = GFX_nd_portrait_placeholder }}\n}}
+        self.characters += f'''{id} = {{\nname = {id}\nportraits = {{\ncivilian = {{ large = {portraits.sprite(id)} }}\n}}
 country_leader = {{\nideology = {ideology}\ntraits = {{ }}\nexpire = "1965.1.1.1"\nid = -1\n}}\n}}\n'''
         return f'promote_character = {id}'
 
@@ -283,6 +300,7 @@ initial_show_position = {{ x = {self.show_x} y = 0 }}
 {low}_setup = {{
 set_variable = {{ {self.var} = {self.start} }}
 set_variable = {{ {self.months} = 0 }}
+{f'set_variable = {{ {self.age} = 0 }}' if self.age else ''}
 add_ideas = {{ {' '.join(self.start_ideas)} }}
 }}
 # Input: temp variable {low}_change
@@ -292,6 +310,7 @@ clamp_variable = {{ var = {self.var} min = 0 max = 100 }}
 {self.levels}
 }}
 {low}_monthly = {{
+{f'add_to_variable = {{ {self.age} = 1 }}' if self.age else ''}
 if = {{
 limit = {{ has_war = yes }}
 add_to_variable = {{ {self.months} = 1 }}
