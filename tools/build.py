@@ -2,7 +2,7 @@ import os, re, math, shutil, textwrap
 from PIL import Image, ImageDraw
 from build_map import build, CAPITALS
 from oob import SPLIT, TEMPLATES, units
-import neutrals, generals, tech, chronicle, portraits, buildings, advisors, staff, off_map, ai, unit_templates, scenario_1916
+import neutrals, generals, tech, chronicle, portraits, buildings, advisors, staff, off_map, ai, abilities, unit_templates, scenario_1916
 # own focus trees; when a tree is ready, add its country here. SOV: gen.py, the others: gen_trees.py
 TREES={'SOV':'nd_rus_focus_tree','GER':'nd_ger_focus_tree','AUS':'nd_aus_focus_tree','SER':'nd_ser_focus_tree'}
 TEMPLATES.update(neutrals.TEMPLATES)
@@ -20,7 +20,7 @@ def tpl(name,spec):
     r=''.join(f'\t\t{u} = {{ x = {x} y = {y} }}\n' for u,x,y in cells); q=''.join(f'\t\t{u} = {{ x = 0 y = {y} }}\n' for y,u in enumerate(sup))
     return f'division_template = {{\n\tname = "{name}"\n\tregiments = {{\n{r}\t}}\n'+(f'\tsupport = {{\n{q}\t}}\n' if sup else '')+'}\n'
 
-desc='''version="0.9.4"
+desc='''version="0.10.0"
 tags={
 	"Historical"
 	"Map"
@@ -493,6 +493,9 @@ advisors.write(w, loc, M)
 
 # ---- General Staff window of the Russian Empire
 staff.write(w, loc, M)
+
+# ---- active abilities of commanders
+abilities.write(w, loc, M)
 
 # ---- computer players: fronts, production, templates
 ai.write(w)

@@ -455,10 +455,10 @@ nd_1916_units = {
 	93 = { create_unit = { division = "name = \"Л.-гв. Семёновский полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.4 start_equipment_factor = 0.85" owner = SOV prioritize_location = 10851 count = 1 } }
 	93 = { create_unit = { division = "name = \"Л.-гв. Измайловский полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.4 start_equipment_factor = 0.85" owner = SOV prioritize_location = 10851 count = 1 } }
 	93 = { create_unit = { division = "name = \"Л.-гв. Егерский полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.4 start_equipment_factor = 0.85" owner = SOV prioritize_location = 10851 count = 1 } }
-	93 = { create_unit = { division = "name = \"Л.-гв. Московский полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.4 start_equipment_factor = 0.85" owner = SOV prioritize_location = 10851 count = 1 } }
-	93 = { create_unit = { division = "name = \"Л.-гв. Гренадерский полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.4 start_equipment_factor = 0.85" owner = SOV prioritize_location = 10851 count = 1 } }
-	93 = { create_unit = { division = "name = \"Л.-гв. Павловский полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.4 start_equipment_factor = 0.85" owner = SOV prioritize_location = 10851 count = 1 } }
-	93 = { create_unit = { division = "name = \"Л.-гв. Финляндский полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.4 start_equipment_factor = 0.85" owner = SOV prioritize_location = 10851 count = 1 } }
+	93 = { create_unit = { division = "name = \"Л.-гв. Московский полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.4 start_equipment_factor = 0.85" owner = SOV prioritize_location = 10845 count = 1 } }
+	93 = { create_unit = { division = "name = \"Л.-гв. Гренадерский полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.4 start_equipment_factor = 0.85" owner = SOV prioritize_location = 10845 count = 1 } }
+	93 = { create_unit = { division = "name = \"Л.-гв. Павловский полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.4 start_equipment_factor = 0.85" owner = SOV prioritize_location = 10845 count = 1 } }
+	93 = { create_unit = { division = "name = \"Л.-гв. Финляндский полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.4 start_equipment_factor = 0.85" owner = SOV prioritize_location = 10845 count = 1 } }
 	94 = { create_unit = { division = "name = \"Л.-гв. Литовский полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.4 start_equipment_factor = 0.85" owner = SOV prioritize_location = 11844 count = 1 } }
 	94 = { create_unit = { division = "name = \"Л.-гв. Кексгольмский полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.4 start_equipment_factor = 0.85" owner = SOV prioritize_location = 11844 count = 1 } }
 	94 = { create_unit = { division = "name = \"Л.-гв. Санкт-Петербургский полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.4 start_equipment_factor = 0.85" owner = SOV prioritize_location = 11844 count = 1 } }
@@ -467,10 +467,10 @@ nd_1916_units = {
 	24 = { create_unit = { division = "name = \"426-й пехотный полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.15 start_equipment_factor = 0.85" owner = SOV prioritize_location = 35 count = 1 } }
 	24 = { create_unit = { division = "name = \"427-й пехотный полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.15 start_equipment_factor = 0.85" owner = SOV prioritize_location = 35 count = 1 } }
 	24 = { create_unit = { division = "name = \"428-й пехотный полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.15 start_equipment_factor = 0.85" owner = SOV prioritize_location = 35 count = 1 } }
-	24 = { create_unit = { division = "name = \"429-й пехотный полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.15 start_equipment_factor = 0.85" owner = SOV prioritize_location = 35 count = 1 } }
-	24 = { create_unit = { division = "name = \"430-й пехотный полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.15 start_equipment_factor = 0.85" owner = SOV prioritize_location = 35 count = 1 } }
-	24 = { create_unit = { division = "name = \"431-й пехотный полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.15 start_equipment_factor = 0.85" owner = SOV prioritize_location = 35 count = 1 } }
-	24 = { create_unit = { division = "name = \"432-й пехотный полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.15 start_equipment_factor = 0.85" owner = SOV prioritize_location = 35 count = 1 } }
+	24 = { create_unit = { division = "name = \"429-й пехотный полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.15 start_equipment_factor = 0.85" owner = SOV prioritize_location = 100 count = 1 } }
+	24 = { create_unit = { division = "name = \"430-й пехотный полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.15 start_equipment_factor = 0.85" owner = SOV prioritize_location = 100 count = 1 } }
+	24 = { create_unit = { division = "name = \"431-й пехотный полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.15 start_equipment_factor = 0.85" owner = SOV prioritize_location = 100 count = 1 } }
+	24 = { create_unit = { division = "name = \"432-й пехотный полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.15 start_equipment_factor = 0.85" owner = SOV prioritize_location = 100 count = 1 } }
 	108 = { create_unit = { division = "name = \"449-й пехотный полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.15 start_equipment_factor = 0.85" owner = SOV prioritize_location = 13416 count = 1 } }
 	108 = { create_unit = { division = "name = \"450-й пехотный полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.15 start_equipment_factor = 0.85" owner = SOV prioritize_location = 13416 count = 1 } }
 	108 = { create_unit = { division = "name = \"451-й пехотный полк\" division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.15 start_equipment_factor = 0.85" owner = SOV prioritize_location = 13416 count = 1 } }
@@ -1048,16 +1048,16 @@ nd_1916_units = {
 	217 = { create_unit = { division = "division_template = \"Brigata di Cavalleria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA prioritize_location = 13600 count = 1 } }
 	217 = { create_unit = { division = "division_template = \"Brigata di Cavalleria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA prioritize_location = 13600 count = 1 } }
 	217 = { create_unit = { division = "division_template = \"Brigata di Cavalleria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA prioritize_location = 13600 count = 1 } }
-	217 = { create_unit = { division = "division_template = \"Brigata di Cavalleria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA prioritize_location = 13600 count = 1 } }
-	217 = { create_unit = { division = "division_template = \"Brigata di Cavalleria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA prioritize_location = 13600 count = 1 } }
+	217 = { create_unit = { division = "division_template = \"Brigata di Cavalleria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA prioritize_location = 13709 count = 1 } }
+	217 = { create_unit = { division = "division_template = \"Brigata di Cavalleria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA prioritize_location = 13709 count = 1 } }
 	13 = { create_unit = { division = "division_template = \"Reggimento di Fanteria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA prioritize_location = 13794 count = 1 } }
 	13 = { create_unit = { division = "division_template = \"Reggimento di Fanteria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA prioritize_location = 13794 count = 1 } }
 	13 = { create_unit = { division = "division_template = \"Reggimento di Fanteria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA prioritize_location = 13794 count = 1 } }
 	13 = { create_unit = { division = "division_template = \"Reggimento di Fanteria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA prioritize_location = 13794 count = 1 } }
-	13 = { create_unit = { division = "division_template = \"Reggimento di Fanteria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA prioritize_location = 13794 count = 1 } }
-	13 = { create_unit = { division = "division_template = \"Reggimento di Fanteria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA prioritize_location = 13794 count = 1 } }
-	13 = { create_unit = { division = "division_template = \"Reggimento di Fanteria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA prioritize_location = 13794 count = 1 } }
-	13 = { create_unit = { division = "division_template = \"Reggimento di Fanteria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA prioritize_location = 13794 count = 1 } }
+	13 = { create_unit = { division = "division_template = \"Reggimento di Fanteria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA prioritize_location = 13809 count = 1 } }
+	13 = { create_unit = { division = "division_template = \"Reggimento di Fanteria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA prioritize_location = 13809 count = 1 } }
+	13 = { create_unit = { division = "division_template = \"Reggimento di Fanteria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA prioritize_location = 13809 count = 1 } }
+	13 = { create_unit = { division = "division_template = \"Reggimento di Fanteria\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ITA prioritize_location = 13809 count = 1 } }
 	log = "ND 1916: regiments of BUL"
 	200 = { BUL = { nd_template_BUL_1 = yes } create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15541 count = 1 } }
 	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15586 count = 1 } }
@@ -1065,58 +1065,58 @@ nd_1916_units = {
 	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15586 count = 1 } }
 	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15541 count = 1 } }
 	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15586 count = 1 } }
-	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15455 count = 1 } }
-	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15455 count = 1 } }
-	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15455 count = 1 } }
-	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15455 count = 1 } }
-	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15455 count = 1 } }
-	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15455 count = 1 } }
-	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15455 count = 1 } }
-	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15455 count = 1 } }
-	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15455 count = 1 } }
-	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15455 count = 1 } }
+	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15420 count = 1 } }
+	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15420 count = 1 } }
+	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15420 count = 1 } }
+	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15420 count = 1 } }
+	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15497 count = 1 } }
+	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15497 count = 1 } }
+	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15497 count = 1 } }
+	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15497 count = 1 } }
+	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15503 count = 1 } }
+	200 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15503 count = 1 } }
 	197 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15243 count = 1 } }
 	197 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15243 count = 1 } }
 	197 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15243 count = 1 } }
 	197 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15243 count = 1 } }
-	197 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15243 count = 1 } }
-	197 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15243 count = 1 } }
+	197 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15228 count = 1 } }
+	197 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = BUL prioritize_location = 15228 count = 1 } }
 	7 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15470 count = 1 } }
 	7 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15470 count = 1 } }
 	7 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15470 count = 1 } }
 	7 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15470 count = 1 } }
-	7 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15470 count = 1 } }
-	7 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15470 count = 1 } }
-	7 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15470 count = 1 } }
-	7 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15470 count = 1 } }
-	7 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15470 count = 1 } }
-	7 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15470 count = 1 } }
-	7 = { BUL = { nd_template_BUL_2 = yes } create_unit = { division = "division_template = \"Konna Brigada\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15470 count = 1 } }
-	7 = { create_unit = { division = "division_template = \"Konna Brigada\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15470 count = 1 } }
+	7 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15496 count = 1 } }
+	7 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15496 count = 1 } }
+	7 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15496 count = 1 } }
+	7 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15496 count = 1 } }
+	7 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15412 count = 1 } }
+	7 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15412 count = 1 } }
+	7 = { BUL = { nd_template_BUL_2 = yes } create_unit = { division = "division_template = \"Konna Brigada\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15412 count = 1 } }
+	7 = { create_unit = { division = "division_template = \"Konna Brigada\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15412 count = 1 } }
 	203 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15599 count = 1 } }
 	203 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15599 count = 1 } }
 	203 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15599 count = 1 } }
 	203 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15599 count = 1 } }
-	203 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15599 count = 1 } }
-	203 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15599 count = 1 } }
-	203 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15599 count = 1 } }
-	203 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15599 count = 1 } }
-	203 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15599 count = 1 } }
-	203 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15599 count = 1 } }
+	203 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15606 count = 1 } }
+	203 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15606 count = 1 } }
+	203 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15606 count = 1 } }
+	203 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15606 count = 1 } }
+	203 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15565 count = 1 } }
+	203 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15565 count = 1 } }
 	204 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15001 count = 1 } }
 	204 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15001 count = 1 } }
 	204 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15001 count = 1 } }
 	204 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15001 count = 1 } }
-	204 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15001 count = 1 } }
-	204 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15001 count = 1 } }
-	204 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15001 count = 1 } }
-	204 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15001 count = 1 } }
+	204 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15061 count = 1 } }
+	204 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15061 count = 1 } }
+	204 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15061 count = 1 } }
+	204 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15061 count = 1 } }
 	201 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15302 count = 1 } }
 	201 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15302 count = 1 } }
 	201 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15302 count = 1 } }
 	201 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15302 count = 1 } }
-	201 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15302 count = 1 } }
-	201 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15302 count = 1 } }
+	201 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15245 count = 1 } }
+	201 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15245 count = 1 } }
 	205 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 14905 count = 1 } }
 	205 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 14905 count = 1 } }
 	205 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 14905 count = 1 } }
@@ -1157,10 +1157,10 @@ nd_1916_units = {
 	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15591 count = 1 } }
 	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15591 count = 1 } }
 	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15591 count = 1 } }
-	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15591 count = 1 } }
-	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15591 count = 1 } }
-	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15591 count = 1 } }
-	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15591 count = 1 } }
-	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15591 count = 1 } }
-	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15591 count = 1 } }
+	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15535 count = 1 } }
+	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15535 count = 1 } }
+	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15535 count = 1 } }
+	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15535 count = 1 } }
+	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15570 count = 1 } }
+	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15570 count = 1 } }
 }

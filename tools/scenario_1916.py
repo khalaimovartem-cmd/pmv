@@ -372,7 +372,13 @@ def spot(d, world, tag, place):
         p = min(options, key=lambda q: (d.load[q], q))
         d.load[p] += 1
         return p
-    return world.hubs[CITIES[place]]
+    # A city takes four regiments, the others stand around it: the game refused the last three of ten in Scutari.
+    hub, sid = world.hubs[CITIES[place]], CITIES[place]
+    held = [int(p) for p in np.flatnonzero(world.state == sid) if d.holder[int(p)] == tag]
+    x, y = world.points[hub]
+    p = min(held or [hub], key=lambda q: (d.load[q] // 4, np.hypot(world.points[q][0] - x, world.points[q][1] - y)))
+    d.load[p] += 1
+    return p
 
 
 # ================================================================ focus rewards
@@ -493,6 +499,8 @@ def country(tag):
         for kind, amount, before in ((k, a, b) for k, a, b in (('infantry_equipment_0', rifles, STOCK[tag][0]), ('artillery_equipment_1', guns, STOCK[tag][1]),
                                                                ('train_equipment_1', trains, STOCK[tag][2])) if a != b):
             out += f'\tadd_equipment_to_stockpile = {{ type = {kind} amount = {amount - before} producer = {tag} }}\n'
+    if tag == 'GER':  # gas regiments of 1915, enough for several attacks by commanders, see abilities.py
+        out += '\tadd_equipment_to_stockpile = { type = nd_gas_equipment_1 amount = 600 producer = GER }\n'
     if tag == 'SOV':
         out += diplomacy('\t')
     if tag == 'SER':
