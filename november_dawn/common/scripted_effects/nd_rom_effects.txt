@@ -1,0 +1,269 @@
+# Стойкость: monthly change and the events that open focuses.
+# nd_rom_setup is called once from nd_1914_focus_trees (scope: ROM).
+nd_rom_setup = {
+	set_variable = { nd_rom_resolve = 50 }
+	set_variable = { nd_rom_war_months = 0 }
+	set_variable = { nd_rom_europe_months = 0 }
+	add_ideas = { ND_ROM_treaty_of_1883 ND_ROM_untried_army }
+}
+
+# Input: temp variable nd_rom_change
+nd_rom_change_crisis = {
+	add_to_variable = { nd_rom_resolve = nd_rom_change }
+	clamp_variable = { var = nd_rom_resolve min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { nd_rom_resolve < 20 } }
+		if = { limit = { has_idea = ND_ROM_weary } remove_ideas = ND_ROM_weary }
+		if = { limit = { NOT = { has_idea = ND_ROM_broken } } add_ideas = ND_ROM_broken }
+	}
+	else_if = {
+		limit = { check_variable = { nd_rom_resolve < 40 } }
+		if = { limit = { has_idea = ND_ROM_broken } remove_ideas = ND_ROM_broken }
+		if = { limit = { NOT = { has_idea = ND_ROM_weary } } add_ideas = ND_ROM_weary }
+	}
+	else = {
+		if = { limit = { has_idea = ND_ROM_weary } remove_ideas = ND_ROM_weary }
+		if = { limit = { has_idea = ND_ROM_broken } remove_ideas = ND_ROM_broken }
+	}
+}
+
+nd_rom_monthly = {
+	add_to_variable = { nd_rom_europe_months = 1 }
+	if = {
+		limit = { has_war = yes }
+		add_to_variable = { nd_rom_war_months = 1 }
+		set_temp_variable = { nd_rom_change = -2 }
+		if = {
+			limit = {
+				NOT = { controls_state = 3 }
+			}
+			add_to_temp_variable = { nd_rom_change = -2 }
+		}
+		nd_rom_change_crisis = yes
+	}
+	nd_rom_check_events = yes
+}
+
+# Called every month and when a state changes hands on this country's fronts.
+nd_rom_check_events = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_rom_jassy }
+			has_war = yes
+			OR = {
+				NOT = { controls_state = 3 }
+				has_capitulated = yes
+			}
+		}
+		set_country_flag = nd_rom_jassy
+		country_event = { id = nd_rom.2 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_rom_mutiny }
+			has_war = yes
+			check_variable = { nd_rom_war_months > 6 }
+			check_variable = { nd_rom_resolve < 8 }
+		}
+		set_country_flag = nd_rom_mutiny
+		country_event = { id = nd_rom.3 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_rom_abandoned }
+			has_war = yes
+			check_variable = { nd_rom_war_months > 3 }
+			OR = {
+				SOV = { has_country_flag = nd_rus_october_happened }
+				AND = {
+					SOV = { NOT = { has_war_with = GER } }
+					has_war_with = GER
+				}
+			}
+		}
+		set_country_flag = nd_rom_abandoned
+		country_event = { id = nd_rom.5 }
+	}
+}
+
+# Everything the choice of a side needs. Called by the focuses and by nd_1914.2.
+nd_rom_enter_entente = {
+	if = {
+		limit = { NOT = { has_country_flag = nd_rom_chosen } }
+		set_country_flag = nd_rom_chosen
+		SOV = { add_to_faction = ROM }
+		if = {
+			limit = { NOT = { has_war_with = AUS } }
+			declare_war_on = { target = AUS type = annex_everything }
+		}
+		unlock_national_focus = ND_ROM_cross_carpathians
+	}
+}
+
+nd_rom_enter_central = {
+	if = {
+		limit = { NOT = { has_country_flag = nd_rom_chosen } }
+		set_country_flag = nd_rom_chosen
+		GER = { add_to_faction = ROM }
+		if = {
+			limit = { NOT = { has_war_with = SOV } }
+			declare_war_on = { target = SOV type = annex_everything }
+		}
+		unlock_national_focus = ND_ROM_march_on_prut
+	}
+}
+
+# Peace with the Central Powers. Dobruja goes to Bulgaria only if Bulgaria holds it.
+nd_rom_make_peace = {
+	set_country_flag = nd_rom_peace
+	if = {
+		limit = { BUL = { has_war_with = ROM } }
+		if = {
+			limit = {
+				208 = { is_controlled_by = BUL }
+			}
+			BUL = { transfer_state = 208 }
+		}
+		if = {
+			limit = {
+				206 = { is_controlled_by = BUL }
+			}
+			BUL = { transfer_state = 206 }
+		}
+		if = {
+			limit = {
+				207 = { is_controlled_by = BUL }
+			}
+			BUL = { transfer_state = 207 }
+		}
+	}
+	if = { limit = { is_in_faction = yes } leave_faction = yes }
+	if = { limit = { has_war_with = GER } white_peace = GER }
+	if = { limit = { has_war_with = AUS } white_peace = AUS }
+	if = { limit = { has_war_with = BUL } white_peace = BUL }
+	if = { limit = { has_war_with = TUR } white_peace = TUR }
+}
+
+nd_rom_return_dobruja = {
+	if = {
+		limit = { BUL = { has_country_flag = nd_bul_uprising } }
+		if = {
+			limit = {
+				208 = { OR = {
+						is_owned_by = BUL
+					} }
+			}
+			transfer_state = 208
+		}
+		if = {
+			limit = {
+				206 = { OR = {
+						is_owned_by = BUL
+					} }
+			}
+			transfer_state = 206
+		}
+		if = {
+			limit = {
+				207 = { OR = {
+						is_owned_by = BUL
+					} }
+			}
+			transfer_state = 207
+		}
+	}
+}
+
+nd_rom_take_bessarabia = {
+	set_country_flag = nd_rom_bessarabia
+	if = {
+		limit = {
+			112 = { OR = {
+					is_owned_by = SOV
+				} }
+		}
+		transfer_state = 112
+	}
+	if = {
+		limit = {
+			113 = { OR = {
+					is_owned_by = SOV
+				} }
+		}
+		transfer_state = 113
+	}
+	if = {
+		limit = {
+			114 = { OR = {
+					is_owned_by = SOV
+				} }
+		}
+		transfer_state = 114
+	}
+	112 = { add_core_of = ROM }
+	113 = { add_core_of = ROM }
+	114 = { add_core_of = ROM }
+}
+
+nd_rom_take_bukovina = {
+	if = {
+		limit = { AUS = { has_country_flag = nd_aus_collapse } }
+		if = {
+			limit = {
+				164 = { OR = {
+						is_owned_by = AUS
+						is_owned_by = HUN
+					} }
+			}
+			transfer_state = 164
+		}
+	}
+	164 = { add_core_of = ROM }
+}
+
+nd_rom_take_transylvania = {
+	if = {
+		limit = { AUS = { has_country_flag = nd_aus_collapse } }
+		if = {
+			limit = {
+				180 = { OR = {
+						is_owned_by = AUS
+						is_owned_by = HUN
+					} }
+			}
+			transfer_state = 180
+		}
+		if = {
+			limit = {
+				179 = { OR = {
+						is_owned_by = AUS
+						is_owned_by = HUN
+					} }
+			}
+			transfer_state = 179
+		}
+		if = {
+			limit = {
+				181 = { OR = {
+						is_owned_by = AUS
+						is_owned_by = HUN
+					} }
+			}
+			transfer_state = 181
+		}
+		if = {
+			limit = {
+				178 = { OR = {
+						is_owned_by = AUS
+						is_owned_by = HUN
+					} }
+			}
+			transfer_state = 178
+		}
+	}
+	180 = { add_core_of = ROM }
+	179 = { add_core_of = ROM }
+	181 = { add_core_of = ROM }
+	178 = { add_core_of = ROM }
+}
+

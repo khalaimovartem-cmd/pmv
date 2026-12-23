@@ -1,0 +1,383 @@
+ideas = {
+	country = {
+		ND_ITA_libyan_war = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_artillery_attack_factor = -0.10
+				industrial_capacity_factory = -0.05
+			}
+		}
+		ND_ITA_divided = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.10
+				stability_factor = -0.05
+			}
+		}
+		ND_ITA_weary_1 = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = -0.08
+				stability_factor = -0.05
+			}
+		}
+		ND_ITA_weary_2 = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = -0.15
+				army_org_factor = -0.08
+				stability_factor = -0.12
+				industrial_capacity_factory = -0.08
+			}
+		}
+		ND_ITA_red_years = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.20
+				army_org_factor = -0.20
+				industrial_capacity_factory = -0.10
+			}
+		}
+		ND_ITA_armed_neutrality_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				consumer_goods_factor = -0.03
+				industrial_capacity_factory = 0.05
+			}
+		}
+		ND_ITA_isonzo_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.15
+				army_artillery_attack_factor = 0.05
+			}
+			targeted_modifier = { tag = AUS attack_bonus_against = 0.10 }
+		}
+		ND_ITA_cadorna_hammer_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.07
+				army_morale_factor = -0.05
+				training_time_army_factor = -0.05
+			}
+		}
+		ND_ITA_spare_infantry_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.05
+				army_defence_factor = 0.05
+				planning_speed = -0.05
+			}
+		}
+		ND_ITA_white_war_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				winter_attrition_factor = -0.20
+				army_defence_factor = 0.05
+			}
+		}
+		ND_ITA_gorizia_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				breakthrough_factor = 0.10
+				planning_speed = 0.15
+			}
+			targeted_modifier = { tag = AUS attack_bonus_against = 0.15 }
+		}
+		ND_ITA_altipiani_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.15
+				army_speed_factor = 0.05
+			}
+		}
+		ND_ITA_valona_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.03
+			}
+		}
+		ND_ITA_bainsizza_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+				supply_consumption_factor = 0.10
+			}
+			targeted_modifier = { tag = AUS attack_bonus_against = 0.15 }
+		}
+		ND_ITA_arditi_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				breakthrough_factor = 0.05
+				army_attack_factor = 0.03
+			}
+		}
+		ND_ITA_diaz_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.10
+				army_core_defence_factor = 0.05
+			}
+		}
+		ND_ITA_keep_cadorna_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+				planning_speed = 0.10
+				army_morale_factor = -0.05
+			}
+		}
+		ND_ITA_piave_line_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.20
+				max_dig_in_factor = 0.15
+			}
+		}
+		ND_ITA_allied_divisions_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.05
+				army_artillery_attack_factor = 0.05
+			}
+		}
+		ND_ITA_vittorio_veneto_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.10
+				planning_speed = 0.25
+				army_speed_factor = 0.15
+			}
+			targeted_modifier = { tag = AUS attack_bonus_against = 0.15 }
+		}
+		ND_ITA_national_loan_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.03
+				stability_weekly = -0.0002
+			}
+		}
+		ND_ITA_industrial_mobilisation_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.08
+				stability_factor = -0.02
+			}
+		}
+		ND_ITA_english_coal_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				consumer_goods_factor = 0.01
+			}
+		}
+		ND_ITA_women_at_work_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_factory_max_efficiency_factor = 0.03
+			}
+		}
+		ND_ITA_bread_cards_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.03
+				stability_factor = -0.02
+			}
+		}
+		ND_ITA_free_prices_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.05
+				consumer_goods_factor = 0.02
+			}
+		}
+		ND_ITA_mountain_roads_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.05
+				winter_attrition_factor = -0.05
+			}
+		}
+		ND_ITA_censorship_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.10
+				drift_defence_factor = 0.20
+				stability_factor = -0.02
+			}
+		}
+		ND_ITA_catholics_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+			}
+		}
+		ND_ITA_battisti_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.05
+				conscription_factor = 0.02
+			}
+		}
+		ND_ITA_machine_guns_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				drift_defence_factor = 0.15
+				stability_factor = -0.02
+			}
+		}
+		ND_ITA_flour_for_turin_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.01
+				stability_factor = 0.03
+			}
+		}
+		ND_ITA_trench_newspapers_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.05
+				war_support_factor = 0.05
+			}
+		}
+		ND_ITA_land_for_veterans_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.03
+				army_core_defence_factor = 0.05
+			}
+		}
+		ND_ITA_minimum_programme_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.10
+			}
+		}
+		ND_ITA_land_leagues_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.03
+				stability_factor = 0.03
+			}
+		}
+		ND_ITA_red_guards_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+				army_org_factor = -0.03
+			}
+		}
+	}
+}

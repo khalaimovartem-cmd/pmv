@@ -47,7 +47,9 @@ def read(path):
 
 
 characters = read('common/characters/nd_1914_characters.txt') + read('common/characters/nd_rus_characters.txt')
-blocks = dict(re.findall(r'^\t(ND_\w+) = \{\n(.*?)^\t\}', characters, re.M | re.S))
+# leaders who come with the events of a focus tree
+trees = ''.join(read('common/characters/' + name) for name in sorted(os.listdir(MOD + '/common/characters')) if re.fullmatch(r'nd_(ger|aus|rom|bul|ita)_characters\.txt', name))
+blocks = dict(re.findall(r'^\t(ND_\w+) = \{\n(.*?)^\t\}', characters + trees, re.M | re.S))
 names = dict(re.findall(r'^ (ND_\w+): "([^"]*)"', read('localisation/russian/nd_1914_l_russian.yml')
                         + read('localisation/russian/nd_rus_focus_l_russian.yml'), re.M))
 histories = {name[:3]: read('history/countries/' + name) for name in os.listdir(MOD + '/history/countries')}
@@ -70,7 +72,7 @@ if files != set(portraits.SOURCES):
     errors.append(f'portraits without a source or file {files ^ set(portraits.SOURCES)}')
 sprites = read('interface/nd_sprites.gfx')
 for key, source in portraits.SOURCES.items():
-    if key not in keys:
+    if key not in keys and key not in trees:
         errors.append(f'{key} portrait of nobody')
     if not source['page'].startswith('https://') or not source['status']:
         errors.append(f'{key} portrait source')

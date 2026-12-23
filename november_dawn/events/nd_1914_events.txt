@@ -36,6 +36,7 @@ country_event = {
 	desc = nd_1914.2.d
 	picture = GFX_nd_report_romania
 	is_triggered_only = yes
+	trigger = { NOT = { has_country_flag = nd_rom_chosen } }
 
 	option = {
 		name = nd_1914.2.a
@@ -44,17 +45,13 @@ country_event = {
 			SOV = { is_faction_leader = yes }
 			country_exists = AUS
 		}
-		ai_chance = { base = 85 }
-		SOV = { add_to_faction = ROOT }
-		if = {
-			limit = { NOT = { has_war_with = AUS } }
-			declare_war_on = { target = AUS type = annex_everything }
-		}
+		ai_chance = { base = 85 modifier = { factor = 0 OR = { has_completed_focus = ND_ROM_honour_1883 } } modifier = { factor = 0.2 OR = { has_completed_focus = ND_ROM_golden_neutrality } } }
+		nd_rom_enter_entente = yes
 	}
 
 	option = {
 		name = nd_1914.2.b
-		ai_chance = { base = 10 }
+		ai_chance = { base = 10 modifier = { factor = 5 OR = { has_completed_focus = ND_ROM_golden_neutrality } } modifier = { factor = 0.1 OR = { has_completed_focus = ND_ROM_treaty_of_bucharest } } }
 		add_stability = 0.05
 	}
 
@@ -65,12 +62,8 @@ country_event = {
 			GER = { is_faction_leader = yes }
 			country_exists = SOV
 		}
-		ai_chance = { base = 5 }
-		GER = { add_to_faction = ROOT }
-		if = {
-			limit = { NOT = { has_war_with = SOV } }
-			declare_war_on = { target = SOV type = annex_everything }
-		}
+		ai_chance = { base = 5 modifier = { factor = 0 OR = { has_completed_focus = ND_ROM_treaty_of_bucharest } } modifier = { factor = 20 OR = { has_completed_focus = ND_ROM_honour_1883 } } }
+		nd_rom_enter_central = yes
 	}
 }
 
@@ -250,6 +243,7 @@ country_event = {
 	desc = nd_1914.4.d
 	picture = GFX_nd_report_italy
 	is_triggered_only = yes
+	trigger = { NOT = { has_country_flag = nd_ita_chosen } }
 
 	option = {
 		name = nd_1914.4.a
@@ -258,21 +252,13 @@ country_event = {
 			SOV = { is_faction_leader = yes }
 			country_exists = AUS
 		}
-		ai_chance = { base = 85 }
-		SOV = { add_to_faction = ROOT }
-		if = {
-			limit = { NOT = { has_war_with = AUS } }
-			declare_war_on = { target = AUS type = annex_everything }
-		}
-		if = {
-			limit = { has_war_with = AUS }
-			AUS = { nd_1914_austrian_frontier_guard = yes }
-		}
+		ai_chance = { base = 85 modifier = { factor = 0 OR = { has_completed_focus = ND_ITA_triple_alliance } } modifier = { factor = 0.2 OR = { has_completed_focus = ND_ITA_parecchio has_completed_focus = ND_ITA_giolitti_cards } } }
+		nd_ita_enter_entente = yes
 	}
 
 	option = {
 		name = nd_1914.4.b
-		ai_chance = { base = 12 }
+		ai_chance = { base = 12 modifier = { factor = 5 OR = { has_completed_focus = ND_ITA_parecchio has_completed_focus = ND_ITA_giolitti_cards } } modifier = { factor = 0.1 OR = { has_completed_focus = ND_ITA_treaty_of_london } } }
 		add_stability = 0.05
 	}
 
@@ -283,12 +269,8 @@ country_event = {
 			GER = { is_faction_leader = yes }
 			country_exists = SOV
 		}
-		ai_chance = { base = 3 }
-		GER = { add_to_faction = ROOT }
-		if = {
-			limit = { NOT = { has_war_with = SOV } }
-			declare_war_on = { target = SOV type = annex_everything }
-		}
+		ai_chance = { base = 3 modifier = { factor = 0 OR = { has_completed_focus = ND_ITA_treaty_of_london } } modifier = { factor = 30 OR = { has_completed_focus = ND_ITA_triple_alliance } } }
+		nd_ita_enter_central = yes
 	}
 }
 
@@ -298,6 +280,7 @@ country_event = {
 	desc = nd_1914.5.d
 	picture = GFX_nd_report_bulgaria
 	is_triggered_only = yes
+	trigger = { NOT = { has_country_flag = nd_bul_chosen } }
 
 	option = {
 		name = nd_1914.5.a
@@ -306,17 +289,13 @@ country_event = {
 			GER = { is_faction_leader = yes }
 			country_exists = SER
 		}
-		ai_chance = { base = 85 modifier = { factor = 0.25 SOV = { controls_state = 158 controls_state = 10 } } modifier = { factor = 0.4 SER = { has_completed_focus = ND_SER_cede_macedonia } } }
-		GER = { add_to_faction = ROOT }
-		if = {
-			limit = { NOT = { has_war_with = SER } }
-			declare_war_on = { target = SER type = annex_everything }
-		}
+		ai_chance = { base = 85 modifier = { factor = 0 OR = { has_completed_focus = ND_BUL_enos_midia } } modifier = { factor = 0.3 OR = { has_completed_focus = ND_BUL_armed_neutrality } } modifier = { factor = 4 OR = { has_completed_focus = ND_BUL_secret_convention } } modifier = { factor = 0.25 SOV = { controls_state = 158 controls_state = 10 } } modifier = { factor = 0.4 SER = { has_completed_focus = ND_SER_cede_macedonia } } }
+		nd_bul_enter_central = yes
 	}
 
 	option = {
 		name = nd_1914.5.b
-		ai_chance = { base = 12 }
+		ai_chance = { base = 12 modifier = { factor = 5 OR = { has_completed_focus = ND_BUL_armed_neutrality } } }
 		add_stability = 0.05
 	}
 
@@ -328,12 +307,8 @@ country_event = {
 			country_exists = TUR
 			SOV = { has_war_with = TUR }
 		}
-		ai_chance = { base = 3 modifier = { factor = 8 SOV = { controls_state = 158 controls_state = 10 } } }
-		SOV = { add_to_faction = ROOT }
-		if = {
-			limit = { NOT = { has_war_with = TUR } }
-			declare_war_on = { target = TUR type = annex_everything }
-		}
+		ai_chance = { base = 3 modifier = { factor = 0 OR = { has_completed_focus = ND_BUL_secret_convention } } modifier = { factor = 30 OR = { has_completed_focus = ND_BUL_enos_midia } } modifier = { factor = 8 SOV = { controls_state = 158 controls_state = 10 } } }
+		nd_bul_enter_entente = yes
 	}
 }
 
@@ -341,12 +316,12 @@ country_event = {
 	id = nd_1914.6
 	hidden = yes
 	is_triggered_only = yes
-	immediate = { nd_1914_mobilise_italy = yes }
+	immediate = { nd_ita_mobilise = yes }
 }
 
 country_event = {
 	id = nd_1914.7
 	hidden = yes
 	is_triggered_only = yes
-	immediate = { nd_1914_mobilise_bulgaria = yes }
+	immediate = { nd_bul_mobilise = yes }
 }

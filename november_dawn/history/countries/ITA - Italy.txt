@@ -56,6 +56,8 @@ recruit_character = ND_adv_salandra
 recruit_character = ND_adv_sonnino
 recruit_character = ND_adv_giolitti
 recruit_character = ND_adv_nitti
+recruit_character = ND_turati
+promote_character = ND_vittorio_emanuele_iii
 
 set_popularities = {
 	democratic = 45

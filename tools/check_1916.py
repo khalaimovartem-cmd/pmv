@@ -57,7 +57,7 @@ units = re.findall(r'^\t(\d+) = \{.*?create_unit = \{ division = "(?:name = \\"(
 if len(units) != script.count('create_unit = {'):
     errors.append('a regiment that the script cannot read')
 for sid, name, template, tag, p in units:
-    friends = {tag} | {t for t in s.ENEMY if t not in s.ENEMY[tag]}
+    friends = {tag} | {t for t in s.ENEMY if tag in s.ENEMY and t not in s.ENEMY[tag]}  # a neutral stays at home
     if place.get(p) != sid:
         errors.append(f'{tag} {name or template}: province {p} is not in state {sid}')
     if holder.get(p) not in friends:

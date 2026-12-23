@@ -2,7 +2,7 @@ characters = {
 	ND_emperor_karl = {
 		name = ND_emperor_karl
 		portraits = {
-			civilian = { large = GFX_nd_portrait_placeholder }
+			civilian = { large = GFX_nd_portrait_emperor_karl }
 		}
 		country_leader = {
 			ideology = despotism

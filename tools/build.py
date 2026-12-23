@@ -4,7 +4,8 @@ from build_map import build, CAPITALS
 from oob import SPLIT, TEMPLATES, units
 import neutrals, generals, tech, chronicle, portraits, buildings, advisors, staff, off_map, ai, abilities, unit_templates, scenario_1916
 # own focus trees; when a tree is ready, add its country here. SOV: gen.py, the others: gen_trees.py
-TREES={'SOV':'nd_rus_focus_tree','GER':'nd_ger_focus_tree','AUS':'nd_aus_focus_tree','SER':'nd_ser_focus_tree'}
+TREES={'SOV':'nd_rus_focus_tree','GER':'nd_ger_focus_tree','AUS':'nd_aus_focus_tree','SER':'nd_ser_focus_tree',
+       'ROM':'nd_rom_focus_tree','BUL':'nd_bul_focus_tree','ITA':'nd_ita_focus_tree'}
 TEMPLATES.update(neutrals.TEMPLATES)
 # output goes to build/, the working copy in november_dawn/ is not touched; run gen.py first
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -20,7 +21,7 @@ def tpl(name,spec):
     r=''.join(f'\t\t{u} = {{ x = {x} y = {y} }}\n' for u,x,y in cells); q=''.join(f'\t\t{u} = {{ x = 0 y = {y} }}\n' for y,u in enumerate(sup))
     return f'division_template = {{\n\tname = "{name}"\n\tregiments = {{\n{r}\t}}\n'+(f'\tsupport = {{\n{q}\t}}\n' if sup else '')+'}\n'
 
-desc='''version="0.10.1"
+desc='''version="0.11.0"
 tags={
 	"Historical"
 	"Map"
@@ -166,7 +167,7 @@ nd_1914_factions = {
 		create_faction_from_template = faction_template_nd_central_powers
 		add_to_faction = AUS
 	}
-	# Ottoman Empire (joins in autumn 1914) and Romania (1916) start neutral.
+	# Ottoman Empire (joins in autumn 1914), Italy, Bulgaria (1915) and Romania (1916) start neutral.
 }
 
 nd_1914_wars = {
@@ -287,14 +288,16 @@ def opt(k,ai,body,trig=''): return f"""
 lead=lambda c,e:f"\t\ttrigger = {{\n\t\t\tis_in_faction = no\n\t\t\t{c} = {{ is_faction_leader = yes }}\n\t\t\tcountry_exists = {e}\n\t\t}}\n"
 ev='# Dated events of the 1914 scenario. Dates are set in nd_1914_schedule.\nadd_namespace = nd_1914\n'
 for i,k,opts in((1,'TUR',opt('nd_1914.1.a',90,join('GER','SOV'),lead('GER','SOV'))+opt('nd_1914.1.b',10,'\t\tadd_stability = 0.05\n')),
- (2,'ROM',opt('nd_1914.2.a',85,join('SOV','AUS'),lead('SOV','AUS'))+opt('nd_1914.2.b',10,'\t\tadd_stability = 0.05\n')+opt('nd_1914.2.c',5,join('GER','SOV'),lead('GER','SOV')))):
+ (2,'ROM',opt('nd_1914.2.a',neutrals.weight(85,x0='ND_ROM_honour_1883',x0_2='ND_ROM_golden_neutrality'),'\t\tnd_rom_enter_entente = yes\n',lead('SOV','AUS'))
+  +opt('nd_1914.2.b',neutrals.weight(10,x5='ND_ROM_golden_neutrality',x0_1='ND_ROM_treaty_of_bucharest'),'\t\tadd_stability = 0.05\n')
+  +opt('nd_1914.2.c',neutrals.weight(5,x0='ND_ROM_treaty_of_bucharest',x20='ND_ROM_honour_1883'),'\t\tnd_rom_enter_central = yes\n',lead('GER','SOV')))):
     ev+=f"""
 country_event = {{
 	id = nd_1914.{i}
 	title = nd_1914.{i}.t
 	desc = nd_1914.{i}.d
 	is_triggered_only = yes
-{opts}}}
+{neutrals.undecided(k) if k in TREES else ''}{opts}}}
 """
 ev+=f"""
 country_event = {{
@@ -333,7 +336,7 @@ country_event = {{
 	option = {{ name = nd_1914.30.a }}
 }}
 """
-ev+=neutrals.events(opt,join,lead)
+ev+=neutrals.events(opt,lead)
 w('events/nd_1914_events.txt',ev)
 
 # ---- OOB: templates and production only
@@ -378,7 +381,10 @@ for tag,(f,cap,cos,sl,st,ws,(d,fa,co,ne),ideas,ri,gu,el,*_) in C.items():
         recruits += ''.join(f'recruit_character = ND_{k}\n' for k in ('lvov','kerensky','lenin'))
     # Later leaders join here: the game lets a character be recruited only by the history files.
     recruits += {'GER': 'recruit_character = ND_ebert\npromote_character = ND_wilhelm_ii\n',
-                 'AUS': 'recruit_character = ND_emperor_karl\npromote_character = ND_franz_joseph\n'}.get(tag, '')
+                 'AUS': 'recruit_character = ND_emperor_karl\npromote_character = ND_franz_joseph\n',
+                 'ROM': 'recruit_character = ND_ferdinand_of_romania\npromote_character = ND_carol_i\n',
+                 'BUL': 'recruit_character = ND_boris_iii\nrecruit_character = ND_stamboliyski\npromote_character = ND_ferdinand_i\n',
+                 'ITA': 'recruit_character = ND_turati\npromote_character = ND_vittorio_emanuele_iii\n'}.get(tag, '')
     assert cap == CAPITALS[tag]
     assert d+fa+co+ne==100
     w(f'history/countries/{f}.txt',f'''
