@@ -57,3 +57,10 @@ DEN,zahle,Карл Теодор Сале,100,Кабинет мира,stability_f
 DEN,scavenius,Эрик Скавениус,100,Между двух огней,trade_opinion_factor=0.15,,Министр иностранных дел
 NOR,knudsen,Гуннар Кнудсен,100,Судовладелец у власти,production_speed_buildings_factor=0.08 trade_opinion_factor=0.05,,Премьер-министр
 NOR,ihlen,Нильс Клаус Илен,100,Нейтральный союзник,trade_opinion_factor=0.15,,Министр иностранных дел
+SOV,trotsky,Лев Троцкий,150,Бронепоезд наркомвоена,conscription_factor=0.05 war_support_factor=0.08 stability_factor=-0.03,has_country_flag = nd_rus_october_happened,"Народный комиссар по военным делам, с ноября 1917 года"
+SOV,sverdlov,Яков Свердлов,125,Записная книжка партии,political_power_factor=0.15,has_country_flag = nd_rus_october_happened,Председатель ВЦИК
+SOV,stalin,Иосиф Сталин,100,Нарком по делам национальностей,political_power_factor=0.05 stability_factor=0.04 drift_defence_factor=0.10,has_country_flag = nd_rus_october_happened,Народный комиссар по делам национальностей
+SOV,dzerzhinsky,Феликс Дзержинский,125,Железный Феликс,stability_factor=0.08 drift_defence_factor=0.15 political_power_factor=-0.05,has_country_flag = nd_rus_october_happened,Председатель ВЧК
+SOV,chicherin,Георгий Чичерин,75,Дипломат старой школы,trade_opinion_factor=0.15 stability_factor=0.02,has_country_flag = nd_rus_october_happened,"Народный комиссар по иностранным делам, с 1918 года"
+WRS,lukomsky,Александр Лукомский,125,Особое совещание,political_power_factor=0.08 production_speed_buildings_factor=0.05 stability_factor=0.03,,"Генерал, председатель Особого совещания при Деникине"
+UKR,vynnychenko,Владимир Винниченко,100,Писатель во главе правительства,political_power_factor=0.10 war_support_factor=-0.03 stability_factor=0.03,,Глава Генерального секретариата и первый глава Директории

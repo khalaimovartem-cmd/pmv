@@ -14,6 +14,7 @@ factories and spirits for them; Kolchak and Yudenich are events that bind Red fo
 import csv
 import datetime
 
+import advisors
 import generals
 import portraits
 from conditions import CITIES, ROOT, city
@@ -380,7 +381,7 @@ add_equipment_to_stockpile = {{ type = infantry_equipment_0 amount = {rifles} pr
 add_equipment_to_stockpile = {{ type = artillery_equipment_1 amount = {guns} producer = {tag} }}
 add_equipment_to_stockpile = {{ type = train_equipment_1 amount = 40 producer = {tag} }}
 
-{recruits(tag)}
+{recruits(tag)}{advisors.recruits(tag)}
 set_popularities = {{
 	democratic = {d}
 	fascism = {f}
