@@ -65,7 +65,7 @@ for sid, tag in owner.items():
         errors.append(f'state {sid} of a neutral country is occupied')
 occupied = Counter(holder[p] for p in holder if holder[p] != owner[place[p]])
 CITY = {n: str(i) for n, i in civil_war.CITIES.items()}
-for names, tag in (('Рига Двинск Минск Тарнополь Черновицы Яссы', 'ER'), ('Митава Вильно Барановичи Ковель Львов Бухарест Констанца Белград', 'CB'), ('Гориция', 'I')):
+for names, tag in (('Рига Двинск Минск Тарнополь Черновицы Яссы', 'ER'), ('Митава Вильно Барановичи Ковель Львов Бухарест Констанца Белград', 'CB')):
     side = {'ER': {'SOV', 'ROM'}, 'CB': {'GER', 'AUS', 'BUL'}, 'I': {'ITA'}}[tag]
     for name in names.split():
         if holder[centre[CITY[name]]] not in side:

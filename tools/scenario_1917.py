@@ -237,7 +237,7 @@ MONTHS = {'SOV': 30, 'GER': 30, 'AUS': 30, 'ITA': 21, 'BUL': 16, 'ROM': 6}  # fu
 SCALES = {'SOV': {'nd_rus_tension': 94, 'nd_rus_army_trust': 37}, 'GER': {'nd_ger_exhaustion': 36}, 'AUS': {'nd_aus_discord': 60},
           'ITA': {'nd_ita_weariness': 33, 'nd_ita_europe_months': 30}, 'BUL': {'nd_bul_hardship': 40, 'nd_bul_europe_months': 30},
           'ROM': {'nd_rom_resolve': 56, 'nd_rom_europe_months': 30}}
-CHRONICLE_TOLD = (2, 8, 13, 15, 18, 20, 21)  # undated chronicle events of 1914-1916
+CHRONICLE_TOLD = (15, 18, 21)  # undated chronicle events of 1914-1916
 
 LOC = {
     'ND_BOOKMARK_1917_NAME': 'Февраль 1917',
