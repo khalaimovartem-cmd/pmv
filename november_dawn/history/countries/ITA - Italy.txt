@@ -91,3 +91,28 @@ set_cosmetic_tag = ND_ITA_KINGDOM
 	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 3000 producer = ITA }
 	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 80 producer = ITA }
 }
+
+# Third scenario, 1 March 1917: tools/scenario_1917.py
+1917.2.28 = {
+	set_technology = {
+		nd_rifles_1916 = 1
+		nd_machine_guns_1915 = 1
+		nd_trench_mortars_1916 = 1
+		nd_mountain_troops_1916 = 1
+		nd_engineers_1916 = 1
+		nd_heavy_howitzers_1914 = 1
+		nd_siege_mortars_1915 = 1
+		nd_masks_1915 = 1
+		nd_masks_1916 = 1
+		nd_fighter_1916 = 1
+		nd_bomber_1914 = 1
+		nd_bomber_1916 = 1
+		nd_war_industry_1915 = 1
+	}
+	set_oob = "ND_ITA_1917"
+	set_stability = 0.42
+	set_war_support = 0.48
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 4000 producer = ITA }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 300 producer = ITA }
+	add_equipment_to_stockpile = { type = train_equipment_1 amount = 20 producer = ITA }
+}

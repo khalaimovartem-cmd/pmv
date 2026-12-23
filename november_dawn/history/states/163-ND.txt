@@ -21,5 +21,50 @@ state = {
                 set_province_controller = 11734
             }
         }
+        1917.2.28 = {
+            controller = SOV
+            SOV = {
+                set_province_controller = 11640
+                set_province_controller = 11684
+                set_province_controller = 11734
+            }
+            AUS = {
+                set_province_controller = 12146
+                set_province_controller = 12202
+                set_province_controller = 12220
+                set_province_controller = 12221
+                set_province_controller = 12240
+                set_province_controller = 12248
+                set_province_controller = 12316
+                set_province_controller = 12335
+                set_province_controller = 12347
+                set_province_controller = 12348
+                set_province_controller = 12381
+                set_province_controller = 12382
+                set_province_controller = 12392
+                set_province_controller = 12438
+                set_province_controller = 12442
+                set_province_controller = 12462
+                set_province_controller = 12487
+                set_province_controller = 12496
+                set_province_controller = 12505
+                set_province_controller = 12515
+                set_province_controller = 12563
+                set_province_controller = 12564
+                set_province_controller = 12584
+                set_province_controller = 12591
+                set_province_controller = 12595
+                set_province_controller = 12609
+                set_province_controller = 12643
+                set_province_controller = 12644
+                set_province_controller = 12651
+                set_province_controller = 12660
+                set_province_controller = 12683
+                set_province_controller = 12689
+                set_province_controller = 12699
+                set_province_controller = 12718
+                set_province_controller = 12749
+            }
+        }
     }
 }

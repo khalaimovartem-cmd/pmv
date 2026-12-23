@@ -1,0 +1,1509 @@
+# Written by tools/scenario_1917.py. 1 March 1917.
+# nd_scenario_1914 stays the common mark of the mod: the trees, the General Staff window and the AI look at it.
+nd_setup_1917 = {
+	if = {
+		limit = { NOT = { has_global_flag = nd_scenario_1914 } }
+		log = "ND 1917: start"
+		nd_1917_wars = yes # already declared by the history of Russia, this is a spare way
+		log = "ND 1917: wars"
+		if = {
+			limit = { OR = { 53 = { is_controlled_by = SOV } 3 = { is_controlled_by = ROM } } }
+			log = "ND 1917: the game dropped the occupation, setting it again"
+			nd_1917_control = yes
+		}
+		if = { limit = { country_exists = SER } log = "ND 1917: Serbia is still on the map" }
+		if = { limit = { country_exists = MNT } log = "ND 1917: Montenegro is still on the map" }
+		if = { limit = { ROM = { has_capitulated = yes } } log = "ND 1917: Romania has capitulated already" }
+		log = "ND 1917: control"
+		set_global_flag = nd_scenario_1914
+		set_global_flag = nd_scenario_1917
+		nd_load_focus_trees = yes
+		log = "ND 1917: trees"
+		SOV = { nd_scenario_1917_sov = yes }
+		GER = { nd_scenario_1917_ger = yes }
+		AUS = { nd_scenario_1917_aus = yes }
+		ITA = { nd_scenario_1917_ita = yes }
+		BUL = { nd_scenario_1917_bul = yes }
+		ROM = { nd_scenario_1917_rom = yes }
+		log = "ND 1917: focuses"
+		nd_1917_units = yes
+		log = "ND 1917: units"
+		nd_1917_trenches = yes
+		log = "ND 1917: trenches"
+		nd_1917_occupation = yes
+		log = "ND 1917: occupation"
+		nd_1917_aviation = yes
+		log = "ND 1917: aviation"
+		nd_1917_schedule = yes
+		log = "ND 1917: schedule"
+		nd_off_map_setup = yes
+		log = "ND 1917: done"
+	}
+}
+
+nd_1917_wars = {
+	if = {
+		limit = { SOV = { is_in_faction = no } }
+		SOV = {
+			create_faction_from_template = faction_template_nd_entente
+			add_to_faction = ROM
+			add_to_faction = ITA
+		}
+	}
+	if = {
+		limit = { GER = { is_in_faction = no } }
+		GER = {
+			create_faction_from_template = faction_template_nd_central_powers
+			add_to_faction = AUS
+			add_to_faction = TUR
+			add_to_faction = BUL
+		}
+	}
+	# Every pair is named, so no country waits for a call to arms.
+	if = {
+		limit = { GER = { NOT = { has_war_with = SOV } } }
+		GER = { declare_war_on = { target = SOV type = annex_everything } }
+	}
+	if = {
+		limit = { GER = { NOT = { has_war_with = ROM } } }
+		GER = { declare_war_on = { target = ROM type = annex_everything } }
+	}
+	if = {
+		limit = { GER = { NOT = { has_war_with = ITA } } }
+		GER = { declare_war_on = { target = ITA type = annex_everything } }
+	}
+	if = {
+		limit = { AUS = { NOT = { has_war_with = SOV } } }
+		AUS = { declare_war_on = { target = SOV type = annex_everything } }
+	}
+	if = {
+		limit = { AUS = { NOT = { has_war_with = ROM } } }
+		AUS = { declare_war_on = { target = ROM type = annex_everything } }
+	}
+	if = {
+		limit = { AUS = { NOT = { has_war_with = ITA } } }
+		AUS = { declare_war_on = { target = ITA type = annex_everything } }
+	}
+	if = {
+		limit = { TUR = { NOT = { has_war_with = SOV } } }
+		TUR = { declare_war_on = { target = SOV type = annex_everything } }
+	}
+	if = {
+		limit = { TUR = { NOT = { has_war_with = ROM } } }
+		TUR = { declare_war_on = { target = ROM type = annex_everything } }
+	}
+	if = {
+		limit = { TUR = { NOT = { has_war_with = ITA } } }
+		TUR = { declare_war_on = { target = ITA type = annex_everything } }
+	}
+	if = {
+		limit = { BUL = { NOT = { has_war_with = SOV } } }
+		BUL = { declare_war_on = { target = SOV type = annex_everything } }
+	}
+	if = {
+		limit = { BUL = { NOT = { has_war_with = ROM } } }
+		BUL = { declare_war_on = { target = ROM type = annex_everything } }
+	}
+	if = {
+		limit = { BUL = { NOT = { has_war_with = ITA } } }
+		BUL = { declare_war_on = { target = ITA type = annex_everything } }
+	}
+}
+
+nd_1917_aviation = {
+	18 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	42 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	59 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	87 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	160 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	112 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	SOV = {
+		add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 320 producer = SOV }
+		add_equipment_to_stockpile = { type = nd_fighter_1915_equipment amount = 140 producer = SOV }
+		add_equipment_to_stockpile = { type = nd_bomber_1914_equipment amount = 20 producer = SOV }
+	}
+	1 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	118 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	11 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	53 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	10 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	3 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	GER = {
+		add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 260 producer = GER }
+		add_equipment_to_stockpile = { type = nd_fighter_1915_equipment amount = 160 producer = GER }
+	}
+	2 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	151 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	158 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	85 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	AUS = {
+		add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 180 producer = AUS }
+		add_equipment_to_stockpile = { type = nd_fighter_1915_equipment amount = 80 producer = AUS }
+	}
+	13 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	217 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	ITA = {
+		add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 200 producer = ITA }
+		add_equipment_to_stockpile = { type = nd_fighter_1915_equipment amount = 100 producer = ITA }
+	}
+	3 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	210 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	ROM = {
+		add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 50 producer = ROM }
+		add_equipment_to_stockpile = { type = nd_fighter_1915_equipment amount = 20 producer = ROM }
+	}
+	7 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	BUL = {
+		add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 25 producer = BUL }
+		add_equipment_to_stockpile = { type = nd_fighter_1915_equipment amount = 10 producer = BUL }
+	}
+	16 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	TUR = {
+		add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 15 producer = TUR }
+		add_equipment_to_stockpile = { type = nd_fighter_1915_equipment amount = 5 producer = TUR }
+	}
+}
+
+# SOV: completed focuses, their lasting effects, events that have happened, national scales
+nd_scenario_1917_sov = {
+	nd_rus_setup = yes
+	unlock_national_focus = ND_RUS_general_mobilization
+	if = {
+		limit = {
+			has_idea = ND_RUS_slow_mobilization
+		}
+		remove_ideas = ND_RUS_slow_mobilization
+	}
+	unlock_national_focus = ND_RUS_sacred_union
+	unlock_national_focus = ND_RUS_galicia_first
+	unlock_national_focus = ND_RUS_war_economy
+	18 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = {
+			type = arms_factory
+			level = 1
+			instant_build = yes
+		}
+	}
+	unlock_national_focus = ND_RUS_warsaw_ivangorod
+	unlock_national_focus = ND_RUS_prohibition
+	add_ideas = ND_RUS_prohibition_idea
+	unlock_national_focus = ND_RUS_caucasus_front
+	unlock_national_focus = ND_RUS_foreign_orders
+	unlock_national_focus = ND_RUS_carpathian_battle
+	unlock_national_focus = ND_RUS_private_industry
+	241 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = {
+			type = arms_factory
+			level = 1
+			instant_build = yes
+		}
+	}
+	241 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = {
+			type = industrial_complex
+			level = 1
+			instant_build = yes
+		}
+	}
+	add_ideas = ND_RUS_private_industry_idea
+	unlock_national_focus = ND_RUS_straits
+	unlock_national_focus = ND_RUS_great_retreat
+	unlock_national_focus = ND_RUS_special_council
+	if = {
+		limit = {
+			has_idea = ND_RUS_shell_hunger_3
+		}
+		swap_ideas = {
+			remove_idea = ND_RUS_shell_hunger_3
+			add_idea = ND_RUS_shell_hunger_2
+		}
+	}
+	add_ideas = ND_RUS_shell_council
+	unlock_national_focus = ND_RUS_prorogue_duma
+	unlock_national_focus = ND_RUS_tsar_stavka
+	add_ideas = ND_RUS_tsar_stavka_idea
+	unlock_national_focus = ND_RUS_shell_program
+	if = {
+		limit = {
+			has_idea = ND_RUS_shell_hunger_2
+		}
+		swap_ideas = {
+			remove_idea = ND_RUS_shell_hunger_2
+			add_idea = ND_RUS_shell_hunger_1
+		}
+	}
+	91 = {
+		add_extra_state_shared_building_slots = 2
+		add_building_construction = {
+			type = arms_factory
+			level = 2
+			instant_build = yes
+		}
+	}
+	unlock_national_focus = ND_RUS_rebuild_army
+	unlock_national_focus = ND_RUS_sturmer_cabinet
+	unlock_national_focus = ND_RUS_rail_order
+	if = {
+		limit = {
+			has_idea = ND_RUS_rail_crisis_2
+		}
+		swap_ideas = {
+			remove_idea = ND_RUS_rail_crisis_2
+			add_idea = ND_RUS_rail_crisis_1
+		}
+	}
+	set_country_flag = nd_rus_rail_order
+	add_ideas = ND_RUS_rail_order_idea
+	unlock_national_focus = ND_RUS_brusilov
+	unlock_national_focus = ND_RUS_evacuate_industry
+	if = {
+		limit = {
+			controls_state = 10
+			10 = {
+				arms_factory > 0
+			}
+		}
+		10 = {
+		}
+	}
+	if = {
+		limit = {
+			controls_state = 12
+			12 = {
+				arms_factory > 0
+			}
+		}
+		12 = {
+		}
+	}
+	241 = {
+		add_extra_state_shared_building_slots = 2
+		add_building_construction = {
+			type = arms_factory
+			level = 2
+			instant_build = yes
+		}
+	}
+	unlock_national_focus = ND_RUS_zemgor
+	add_ideas = ND_RUS_zemgor_idea
+	unlock_national_focus = ND_RUS_arkhangelsk_port
+	unlock_national_focus = ND_RUS_murman_railway
+	unlock_national_focus = ND_RUS_turkestan_draft
+	unlock_national_focus = ND_RUS_remove_rasputin
+	set_country_flag = nd_rus_lvov_taken
+	set_country_flag = nd_rus_shell_crisis
+	set_country_flag = nd_rus_sarikamish
+	set_country_flag = nd_rus_salient_broken
+	set_country_flag = nd_rus_duma_crisis
+	set_country_flag = nd_rus_warsaw_lost
+	set_country_flag = nd_rus_rail_crisis
+	set_country_flag = nd_rus_command_crisis
+	set_country_flag = nd_rus_bread_crisis
+	add_ideas = ND_RUS_food_crisis
+	nd_rus_schedule_1917 = yes
+	nd_staff_setup_1917 = yes
+	set_variable = { nd_rus_tension = 94 }
+	set_variable = { nd_rus_army_trust = 37 }
+	set_variable = { nd_rus_war_months = 30 }
+	set_temp_variable = { nd_tension_change = 0 }
+	set_temp_variable = { nd_trust_change = 0 }
+	nd_rus_change_crisis = yes
+}
+
+# GER: completed focuses, their lasting effects, events that have happened, national scales
+nd_scenario_1917_ger = {
+	nd_ger_setup = yes
+	unlock_national_focus = ND_GER_mobilisation
+	unlock_national_focus = ND_GER_defend_prussia
+	unlock_national_focus = ND_GER_burgfrieden
+	unlock_national_focus = ND_GER_raw_materials
+	add_ideas = ND_GER_raw_materials_idea
+	unlock_national_focus = ND_GER_ninth_army
+	unlock_national_focus = ND_GER_haber_bosch
+	if = {
+		limit = {
+			controls_state = 137
+		}
+		137 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	if = {
+		limit = {
+			controls_state = 137
+		}
+		137 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	unlock_national_focus = ND_GER_east_first
+	set_country_flag = nd_ger_east_first
+	unlock_national_focus = ND_GER_war_loans
+	add_ideas = ND_GER_war_loans_idea
+	unlock_national_focus = ND_GER_gorlice
+	unlock_national_focus = ND_GER_bread_cards
+	add_ideas = ND_GER_bread_cards_idea
+	unlock_national_focus = ND_GER_vilna_pincers
+	unlock_national_focus = ND_GER_silesian_mines
+	if = {
+		limit = {
+			controls_state = 140
+		}
+		140 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	if = {
+		limit = {
+			controls_state = 139
+		}
+		139 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	unlock_national_focus = ND_GER_constantinople
+	unlock_national_focus = ND_GER_ober_ost
+	add_ideas = ND_GER_ober_ost_idea
+	unlock_national_focus = ND_GER_krupp_artillery
+	unlock_national_focus = ND_GER_siege_law
+	add_ideas = ND_GER_siege_law_idea
+	add_popularity = {
+		ideology = communism
+		popularity = -0.03
+	}
+	unlock_national_focus = ND_GER_gas_regiments
+	add_ideas = ND_GER_gas_regiments_idea
+	unlock_national_focus = ND_GER_eastern_railways
+	add_ideas = ND_GER_eastern_railways_idea
+	unlock_national_focus = ND_GER_flying_corps
+	unlock_national_focus = ND_GER_unrestricted_uboats
+	unlock_national_focus = ND_GER_kingdom_of_poland
+	add_ideas = ND_GER_kingdom_of_poland_idea
+	unlock_national_focus = ND_GER_third_ohl
+	add_ideas = ND_GER_third_ohl_idea
+	unlock_national_focus = ND_GER_hindenburg_programme
+	if = {
+		limit = {
+			controls_state = 1
+		}
+		1 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+	if = {
+		limit = {
+			controls_state = 138
+		}
+		138 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+	add_ideas = ND_GER_hindenburg_programme_idea
+	unlock_national_focus = ND_GER_mackensen_romania
+	unlock_national_focus = ND_GER_auxiliary_service
+	add_ideas = ND_GER_auxiliary_service_idea
+	unlock_national_focus = ND_GER_ploesti_oil
+	add_ideas = ND_GER_ploesti_oil_idea
+	unlock_national_focus = ND_GER_ersatz
+	add_ideas = ND_GER_ersatz_idea
+	set_country_flag = nd_ger_front_dispute
+	set_country_flag = nd_ger_shell_crisis
+	set_country_flag = nd_ger_command_crisis
+	set_country_flag = nd_ger_uboat_dispute
+	set_country_flag = nd_ger_turnip_winter
+	country_event = { id = nd_ger.8 days = 36 } # the United States declare war on 6 April 1917
+	set_variable = { nd_ger_exhaustion = 36 }
+	set_variable = { nd_ger_war_months = 30 }
+	set_temp_variable = { nd_ger_change = 0 }
+	nd_ger_change_crisis = yes
+}
+
+# AUS: completed focuses, their lasting effects, events that have happened, national scales
+nd_scenario_1917_aus = {
+	nd_aus_setup = yes
+	unlock_national_focus = ND_AUS_general_mobilisation
+	unlock_national_focus = ND_AUS_second_army_galicia
+	unlock_national_focus = ND_AUS_krasnik
+	unlock_national_focus = ND_AUS_hold_przemysl
+	unlock_national_focus = ND_AUS_polish_legions
+	unlock_national_focus = ND_AUS_punitive_expedition
+	unlock_national_focus = ND_AUS_carpathian_winter
+	unlock_national_focus = ND_AUS_emperors_manifesto
+	unlock_national_focus = ND_AUS_may_offensive
+	unlock_national_focus = ND_AUS_war_service_law
+	add_ideas = ND_AUS_war_service_law_idea
+	unlock_national_focus = ND_AUS_rule_by_decree
+	add_ideas = ND_AUS_rule_by_decree_idea
+	unlock_national_focus = ND_AUS_skoda_works
+	if = {
+		limit = {
+			controls_state = 145
+		}
+		145 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+	unlock_national_focus = ND_AUS_isonzo_line
+	add_ideas = ND_AUS_isonzo_line_idea
+	unlock_national_focus = ND_AUS_black_yellow_offensive
+	unlock_national_focus = ND_AUS_landsturm
+	add_ideas = ND_AUS_landsturm_idea
+	unlock_national_focus = ND_AUS_steyr_rifles
+	if = {
+		limit = {
+			controls_state = 182
+		}
+		182 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	unlock_national_focus = ND_AUS_fourth_invasion
+	unlock_national_focus = ND_AUS_serbian_government
+	add_ideas = ND_AUS_serbian_government_idea
+	unlock_national_focus = ND_AUS_alpine_troops
+	unlock_national_focus = ND_AUS_volhynia_line
+	unlock_national_focus = ND_AUS_spring_offensive
+	unlock_national_focus = ND_AUS_csepel
+	if = {
+		limit = {
+			controls_state = 170
+		}
+		170 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+	unlock_national_focus = ND_AUS_suspect_regiments
+	add_ideas = ND_AUS_suspect_regiments_idea
+	unlock_national_focus = ND_AUS_skoda_mortars
+	add_ideas = ND_AUS_skoda_mortars_idea
+	unlock_national_focus = ND_AUS_food_office
+	add_ideas = ND_AUS_food_office_idea
+	unlock_national_focus = ND_AUS_tisza
+	add_ideas = ND_AUS_tisza_idea
+	unlock_national_focus = ND_AUS_galician_railways
+	add_ideas = ND_AUS_galician_railways_idea
+	unlock_national_focus = ND_AUS_transylvania
+	unlock_national_focus = ND_AUS_german_credit
+	add_ideas = ND_AUS_german_credit_idea
+	unlock_national_focus = ND_AUS_emperor_karl
+	add_ideas = ND_AUS_emperor_karl_idea
+	unlock_national_focus = ND_AUS_amnesty
+	add_ideas = ND_AUS_amnesty_idea
+	unlock_national_focus = ND_AUS_drohobych_oil
+	add_ideas = ND_AUS_drohobych_oil_idea
+	if = {
+		limit = {
+			controls_state = 161
+		}
+		161 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	set_country_flag = nd_aus_galicia_lost
+	set_country_flag = nd_aus_food_crisis
+	set_country_flag = nd_aus_emperor_dead
+	set_country_flag = nd_aus_peace_voices
+	promote_character = ND_emperor_karl # Franz Joseph died in November 1916
+	set_variable = { nd_aus_discord = 60 }
+	set_variable = { nd_aus_war_months = 30 }
+	set_temp_variable = { nd_aus_change = 0 }
+	nd_aus_change_crisis = yes
+}
+
+# ITA: completed focuses, their lasting effects, events that have happened, national scales
+nd_scenario_1917_ita = {
+	nd_ita_setup = yes
+	unlock_national_focus = ND_ITA_neutrality
+	unlock_national_focus = ND_ITA_sacred_egoism
+	unlock_national_focus = ND_ITA_empty_depots
+	if = {
+		limit = {
+			has_idea = ND_ITA_libyan_war
+		}
+		remove_ideas = ND_ITA_libyan_war
+	}
+	unlock_national_focus = ND_ITA_terni_steel
+	if = {
+		limit = {
+			controls_state = 218
+		}
+		218 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	unlock_national_focus = ND_ITA_talks_with_london
+	unlock_national_focus = ND_ITA_talks_with_vienna
+	unlock_national_focus = ND_ITA_fiat_ansaldo
+	if = {
+		limit = {
+			controls_state = 13
+		}
+		13 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	unlock_national_focus = ND_ITA_radiant_days
+	if = {
+		limit = {
+			has_idea = ND_ITA_divided
+		}
+		remove_ideas = ND_ITA_divided
+	}
+	unlock_national_focus = ND_ITA_national_loan
+	add_ideas = ND_ITA_national_loan_idea
+	unlock_national_focus = ND_ITA_treaty_of_london
+	187 = {
+		add_claim_by = ITA
+	}
+	188 = {
+		add_claim_by = ITA
+	}
+	194 = {
+		add_claim_by = ITA
+	}
+	unlock_national_focus = ND_ITA_war_on_austria
+	unlock_national_focus = ND_ITA_isonzo
+	unlock_national_focus = ND_ITA_industrial_mobilisation
+	add_ideas = ND_ITA_industrial_mobilisation_idea
+	if = {
+		limit = {
+			controls_state = 216
+		}
+		216 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	unlock_national_focus = ND_ITA_cadorna_hammer
+	add_ideas = ND_ITA_cadorna_hammer_idea
+	unlock_national_focus = ND_ITA_censorship
+	add_ideas = ND_ITA_censorship_idea
+	unlock_national_focus = ND_ITA_white_war
+	unlock_national_focus = ND_ITA_english_coal
+	add_ideas = ND_ITA_english_coal_idea
+	unlock_national_focus = ND_ITA_heavy_guns
+	unlock_national_focus = ND_ITA_catholics
+	add_ideas = ND_ITA_catholics_idea
+	unlock_national_focus = ND_ITA_women_at_work
+	add_ideas = ND_ITA_women_at_work_idea
+	unlock_national_focus = ND_ITA_altipiani
+	unlock_national_focus = ND_ITA_boselli
+	unlock_national_focus = ND_ITA_caproni
+	unlock_national_focus = ND_ITA_gorizia
+	unlock_national_focus = ND_ITA_war_on_germany
+	unlock_national_focus = ND_ITA_bread_cards
+	add_ideas = ND_ITA_bread_cards_idea
+	unlock_national_focus = ND_ITA_battisti
+	add_ideas = ND_ITA_battisti_idea
+	unlock_national_focus = ND_ITA_mountain_roads
+	add_ideas = ND_ITA_mountain_roads_idea
+	unlock_national_focus = ND_ITA_valona
+	14 = {
+		add_claim_by = ITA
+	}
+	add_ideas = ND_ITA_valona_idea
+	unlock_national_focus = ND_ITA_neither_support
+	add_popularity = {
+		ideology = democratic
+		popularity = 0.05
+	}
+	set_country_flag = nd_ita_chosen
+	set_country_flag = nd_ita_mobilised
+	set_variable = { nd_ita_weariness = 33 }
+	set_variable = { nd_ita_europe_months = 30 }
+	set_variable = { nd_ita_war_months = 21 }
+	set_temp_variable = { nd_ita_change = 0 }
+	nd_ita_change_crisis = yes
+}
+
+# BUL: completed focuses, their lasting effects, events that have happened, national scales
+nd_scenario_1917_bul = {
+	nd_bul_setup = yes
+	unlock_national_focus = ND_BUL_strict_neutrality
+	unlock_national_focus = ND_BUL_personal_rule
+	unlock_national_focus = ND_BUL_tobacco
+	add_ideas = ND_BUL_tobacco_idea
+	unlock_national_focus = ND_BUL_berlin_loan
+	if = {
+		limit = {
+			has_idea = ND_BUL_empty_treasury
+		}
+		remove_ideas = ND_BUL_empty_treasury
+	}
+	unlock_national_focus = ND_BUL_sofia_arsenal
+	if = {
+		limit = {
+			controls_state = 7
+		}
+		7 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	unlock_national_focus = ND_BUL_radoslavov_majority
+	add_ideas = ND_BUL_radoslavov_majority_idea
+	unlock_national_focus = ND_BUL_entente_notes
+	unlock_national_focus = ND_BUL_pernik_coal
+	if = {
+		limit = {
+			controls_state = 7
+		}
+		7 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	unlock_national_focus = ND_BUL_two_auctions
+	200 = {
+		add_claim_by = BUL
+	}
+	unlock_national_focus = ND_BUL_macedonian_volunteers
+	add_ideas = ND_BUL_macedonian_volunteers_idea
+	unlock_national_focus = ND_BUL_danube_road
+	add_ideas = ND_BUL_danube_road_idea
+	unlock_national_focus = ND_BUL_secret_convention
+	197 = {
+		add_claim_by = BUL
+	}
+	unlock_national_focus = ND_BUL_strike_serbia
+	unlock_national_focus = ND_BUL_jail_the_tribune
+	add_ideas = ND_BUL_jail_the_tribune_idea
+	unlock_national_focus = ND_BUL_morava
+	unlock_national_focus = ND_BUL_nation_in_greatcoats
+	add_ideas = ND_BUL_nation_in_greatcoats_idea
+	unlock_national_focus = ND_BUL_new_lands
+	200 = {
+		add_core_of = BUL
+	}
+	add_ideas = ND_BUL_new_lands_idea
+	unlock_national_focus = ND_BUL_greek_border
+	unlock_national_focus = ND_BUL_doiran
+	add_ideas = ND_BUL_doiran_idea
+	unlock_national_focus = ND_BUL_german_batteries
+	unlock_national_focus = ND_BUL_food_directorate
+	add_ideas = ND_BUL_food_directorate_idea
+	unlock_national_focus = ND_BUL_plovdiv_workshops
+	if = {
+		limit = {
+			controls_state = 203
+		}
+		203 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	unlock_national_focus = ND_BUL_women_in_fields
+	add_ideas = ND_BUL_women_in_fields_idea
+	unlock_national_focus = ND_BUL_bor_copper
+	if = {
+		limit = {
+			controls_state = 7
+		}
+		7 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	add_ideas = ND_BUL_bor_copper_idea
+	unlock_national_focus = ND_BUL_dobruja_revenge
+	unlock_national_focus = ND_BUL_tutrakan
+	208 = {
+		add_core_of = BUL
+	}
+	unlock_national_focus = ND_BUL_kolev_cavalry
+	unlock_national_focus = ND_BUL_crna_bend
+	unlock_national_focus = ND_BUL_flying_school
+	unlock_national_focus = ND_BUL_grain_for_ally
+	set_country_flag = nd_bul_chosen
+	set_country_flag = nd_bul_mobilised
+	set_variable = { nd_bul_hardship = 40 }
+	set_variable = { nd_bul_europe_months = 30 }
+	set_variable = { nd_bul_war_months = 16 }
+	set_temp_variable = { nd_bul_change = 0 }
+	nd_bul_change_crisis = yes
+}
+
+# ROM: completed focuses, their lasting effects, events that have happened, national scales
+nd_scenario_1917_rom = {
+	nd_rom_setup = yes
+	unlock_national_focus = ND_ROM_crown_council
+	unlock_national_focus = ND_ROM_bratianu_cabinet
+	unlock_national_focus = ND_ROM_russian_accord
+	180 = {
+		add_claim_by = ROM
+	}
+	179 = {
+		add_claim_by = ROM
+	}
+	unlock_national_focus = ND_ROM_prahova_oil
+	if = {
+		limit = {
+			controls_state = 213
+		}
+		213 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	unlock_national_focus = ND_ROM_new_king
+	if = {
+		limit = {
+			has_idea = ND_ROM_treaty_of_1883
+		}
+		remove_ideas = ND_ROM_treaty_of_1883
+	}
+	unlock_national_focus = ND_ROM_watchful_waiting
+	add_ideas = ND_ROM_watchful_waiting_idea
+	unlock_national_focus = ND_ROM_grain_to_berlin
+	add_ideas = ND_ROM_grain_to_berlin_idea
+	unlock_national_focus = ND_ROM_bucharest_arsenal
+	if = {
+		limit = {
+			controls_state = 3
+		}
+		3 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	unlock_national_focus = ND_ROM_latin_sisters
+	unlock_national_focus = ND_ROM_national_action
+	unlock_national_focus = ND_ROM_czernin_offers
+	unlock_national_focus = ND_ROM_new_regiments
+	add_ideas = ND_ROM_new_regiments_idea
+	unlock_national_focus = ND_ROM_cultural_league
+	add_ideas = ND_ROM_cultural_league_idea
+	unlock_national_focus = ND_ROM_landlords_first
+	add_ideas = ND_ROM_landlords_first_idea
+	unlock_national_focus = ND_ROM_moldavian_railways
+	add_ideas = ND_ROM_moldavian_railways_idea
+	unlock_national_focus = ND_ROM_rifles_abroad
+	unlock_national_focus = ND_ROM_transylvanian_refugees
+	unlock_national_focus = ND_ROM_turtucaia
+	unlock_national_focus = ND_ROM_queen_marie
+	add_ideas = ND_ROM_queen_marie_idea
+	unlock_national_focus = ND_ROM_french_manuals
+	add_ideas = ND_ROM_french_manuals_idea
+	unlock_national_focus = ND_ROM_treaty_of_bucharest
+	180 = {
+		add_claim_by = ROM
+	}
+	179 = {
+		add_claim_by = ROM
+	}
+	181 = {
+		add_claim_by = ROM
+	}
+	178 = {
+		add_claim_by = ROM
+	}
+	174 = {
+		add_claim_by = ROM
+	}
+	177 = {
+		add_claim_by = ROM
+	}
+	164 = {
+		add_claim_by = ROM
+	}
+	unlock_national_focus = ND_ROM_constanta_port
+	if = {
+		limit = {
+			controls_state = 206
+		}
+		206 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	unlock_national_focus = ND_ROM_cross_carpathians
+	unlock_national_focus = ND_ROM_mountain_batteries
+	unlock_national_focus = ND_ROM_flying_corps
+	unlock_national_focus = ND_ROM_hypothesis_z
+	unlock_national_focus = ND_ROM_mountain_passes
+	unlock_national_focus = ND_ROM_flamanda
+	unlock_national_focus = ND_ROM_battle_of_arges
+	unlock_national_focus = ND_ROM_burn_the_oil
+	unlock_national_focus = ND_ROM_capital_in_jassy
+	set_country_flag = nd_rom_new_king_crowned
+	set_country_flag = nd_rom_chosen
+	set_country_flag = nd_rom_jassy
+	promote_character = ND_ferdinand_of_romania
+	set_variable = { nd_rom_resolve = 56 }
+	set_variable = { nd_rom_europe_months = 30 }
+	set_variable = { nd_rom_war_months = 6 }
+	set_temp_variable = { nd_rom_change = 0 }
+	nd_rom_change_crisis = yes
+}
+
+# Spare way, see nd_setup_1917.
+nd_1917_control = {
+	if = { limit = { 3 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 3 } }
+	if = { limit = { 4 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 4 } }
+	if = { limit = { 6 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 6 } }
+	if = { limit = { 10 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 10 } }
+	if = { limit = { 11 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 11 } }
+	if = { limit = { 14 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 14 } }
+	if = { limit = { 46 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 46 } }
+	if = { limit = { 47 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 47 } }
+	if = { limit = { 48 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 48 } }
+	if = { limit = { 50 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 50 } }
+	if = { limit = { 51 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 51 } }
+	if = { limit = { 52 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 52 } }
+	if = { limit = { 53 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 53 } }
+	if = { limit = { 54 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 54 } }
+	if = { limit = { 55 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 55 } }
+	if = { limit = { 56 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 56 } }
+	if = { limit = { 57 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 57 } }
+	if = { limit = { 66 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 66 } }
+	if = { limit = { 67 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 67 } }
+	if = { limit = { 68 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 68 } }
+	if = { limit = { 69 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 69 } }
+	if = { limit = { 70 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 70 } }
+	if = { limit = { 71 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 71 } }
+	if = { limit = { 72 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 72 } }
+	if = { limit = { 73 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 73 } }
+	if = { limit = { 74 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 74 } }
+	if = { limit = { 75 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 75 } }
+	if = { limit = { 76 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 76 } }
+	if = { limit = { 77 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 77 } }
+	if = { limit = { 78 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 78 } }
+	if = { limit = { 79 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 79 } }
+	if = { limit = { 80 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 80 } }
+	if = { limit = { 81 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 81 } }
+	if = { limit = { 82 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 82 } }
+	if = { limit = { 83 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 83 } }
+	if = { limit = { 84 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 84 } }
+	if = { limit = { 85 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 85 } }
+	if = { limit = { 159 = { NOT = { is_controlled_by = SOV } } } SOV = { set_state_controller = 159 } }
+	if = { limit = { 160 = { NOT = { is_controlled_by = SOV } } } SOV = { set_state_controller = 160 } }
+	if = { limit = { 162 = { NOT = { is_controlled_by = SOV } } } SOV = { set_state_controller = 162 } }
+	if = { limit = { 163 = { NOT = { is_controlled_by = SOV } } } SOV = { set_state_controller = 163 } }
+	if = { limit = { 164 = { NOT = { is_controlled_by = SOV } } } SOV = { set_state_controller = 164 } }
+	if = { limit = { 197 = { NOT = { is_controlled_by = BUL } } } BUL = { set_state_controller = 197 } }
+	if = { limit = { 198 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 198 } }
+	if = { limit = { 199 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 199 } }
+	if = { limit = { 200 = { NOT = { is_controlled_by = BUL } } } BUL = { set_state_controller = 200 } }
+	if = { limit = { 206 = { NOT = { is_controlled_by = BUL } } } BUL = { set_state_controller = 206 } }
+	if = { limit = { 207 = { NOT = { is_controlled_by = BUL } } } BUL = { set_state_controller = 207 } }
+	if = { limit = { 208 = { NOT = { is_controlled_by = BUL } } } BUL = { set_state_controller = 208 } }
+	if = { limit = { 212 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 212 } }
+	if = { limit = { 213 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 213 } }
+	if = { limit = { 214 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 214 } }
+	if = { limit = { 215 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 215 } }
+	if = { limit = { 237 = { NOT = { is_controlled_by = SOV } } } SOV = { set_state_controller = 237 } }
+	if = { limit = { 239 = { NOT = { is_controlled_by = AUS } } } AUS = { set_state_controller = 239 } }
+	if = { limit = { 240 = { NOT = { is_controlled_by = GER } } } GER = { set_state_controller = 240 } }
+}
+
+# Trenches of two winters. The line in Romania is new.
+nd_1917_trenches = {
+	12 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1216 } }
+	12 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1235 } }
+	12 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1247 } }
+	12 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1292 } }
+	12 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1304 } }
+	12 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1323 } }
+	48 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1335 } }
+	12 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1336 } }
+	48 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1345 } }
+	48 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1348 } }
+	12 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1349 } }
+	12 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1370 } }
+	48 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1387 } }
+	12 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1388 } }
+	12 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1401 } }
+	12 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1414 } }
+	12 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1421 } }
+	12 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1424 } }
+	12 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1439 } }
+	12 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1440 } }
+	12 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1450 } }
+	12 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1451 } }
+	12 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1466 } }
+	12 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1473 } }
+	12 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1474 } }
+	12 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1481 } }
+	12 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1499 } }
+	12 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1500 } }
+	12 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1501 } }
+	12 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1516 } }
+	12 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1517 } }
+	12 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1518 } }
+	49 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1529 } }
+	12 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1564 } }
+	49 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1565 } }
+	49 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1572 } }
+	49 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1587 } }
+	49 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1615 } }
+	49 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1624 } }
+	12 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1633 } }
+	49 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1634 } }
+	49 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1652 } }
+	49 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1654 } }
+	49 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1695 } }
+	49 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1696 } }
+	49 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1707 } }
+	49 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1732 } }
+	49 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1733 } }
+	49 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1771 } }
+	49 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1777 } }
+	49 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1795 } }
+	49 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1818 } }
+	49 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1819 } }
+	49 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1848 } }
+	49 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1866 } }
+	49 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1901 } }
+	49 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1902 } }
+	49 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 1919 } }
+	49 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 1967 } }
+	42 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 2016 } }
+	42 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 2025 } }
+	42 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 2036 } }
+	42 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 2089 } }
+	42 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 2097 } }
+	42 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 2143 } }
+	42 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 2189 } }
+	42 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 2207 } }
+	42 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 2254 } }
+	42 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 2283 } }
+	42 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 2353 } }
+	42 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 2354 } }
+	42 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 2389 } }
+	42 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 2411 } }
+	42 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 2457 } }
+	42 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 2458 } }
+	42 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 2528 } }
+	42 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 2551 } }
+	42 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 2605 } }
+	42 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 2637 } }
+	42 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 2674 } }
+	42 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 2687 } }
+	42 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 2720 } }
+	42 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 2759 } }
+	42 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 2787 } }
+	42 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 2799 } }
+	42 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 2821 } }
+	42 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 2822 } }
+	42 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 2848 } }
+	42 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 2902 } }
+	42 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 2914 } }
+	42 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 3004 } }
+	42 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 3018 } }
+	42 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 3031 } }
+	42 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 3063 } }
+	58 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 3083 } }
+	58 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 3120 } }
+	58 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 3175 } }
+	58 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 3184 } }
+	58 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 3264 } }
+	58 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 3265 } }
+	58 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 3352 } }
+	58 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 3370 } }
+	58 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 3433 } }
+	58 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 3434 } }
+	58 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 3465 } }
+	58 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 3473 } }
+	58 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 3508 } }
+	58 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 3557 } }
+	58 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 3584 } }
+	58 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 3597 } }
+	58 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 3624 } }
+	58 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 3642 } }
+	58 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 3772 } }
+	58 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 3782 } }
+	58 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 3872 } }
+	58 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 3891 } }
+	58 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 3896 } }
+	58 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 3915 } }
+	58 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 3998 } }
+	58 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 4023 } }
+	58 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 4069 } }
+	58 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 4093 } }
+	58 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 4151 } }
+	58 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 4234 } }
+	58 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 4259 } }
+	58 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 4288 } }
+	58 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 4289 } }
+	58 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 4367 } }
+	58 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 4423 } }
+	57 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 4471 } }
+	58 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 4472 } }
+	57 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 4544 } }
+	57 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 4558 } }
+	57 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 4615 } }
+	57 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 4650 } }
+	57 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 4715 } }
+	57 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 4783 } }
+	57 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 4809 } }
+	57 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 4823 } }
+	57 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 4894 } }
+	66 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 4905 } }
+	66 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 4950 } }
+	66 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 4984 } }
+	66 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 5003 } }
+	66 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 5085 } }
+	66 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 5108 } }
+	66 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 5123 } }
+	66 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 5192 } }
+	66 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 5242 } }
+	66 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 5275 } }
+	66 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 5328 } }
+	66 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 5390 } }
+	66 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 5439 } }
+	66 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 5489 } }
+	66 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 5543 } }
+	66 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 5574 } }
+	66 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 5639 } }
+	66 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 5671 } }
+	66 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 5749 } }
+	66 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 5763 } }
+	66 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 5809 } }
+	66 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 5810 } }
+	66 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 5927 } }
+	66 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 5947 } }
+	66 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 6017 } }
+	66 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 6041 } }
+	66 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 6138 } }
+	66 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 6139 } }
+	66 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 6145 } }
+	66 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 6168 } }
+	66 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 6227 } }
+	66 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 6322 } }
+	67 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 6333 } }
+	67 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 6352 } }
+	67 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 6450 } }
+	67 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 6502 } }
+	67 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 6566 } }
+	67 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 6590 } }
+	67 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 6628 } }
+	67 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 6658 } }
+	67 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 6729 } }
+	67 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 6799 } }
+	67 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 6834 } }
+	67 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 6835 } }
+	67 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 6865 } }
+	67 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 6948 } }
+	67 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 6949 } }
+	67 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 6982 } }
+	67 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 7028 } }
+	67 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 7044 } }
+	67 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 7045 } }
+	67 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 7114 } }
+	67 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 7141 } }
+	67 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 7163 } }
+	67 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 7184 } }
+	67 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 7194 } }
+	67 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 7195 } }
+	67 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 7213 } }
+	67 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 7260 } }
+	67 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 7273 } }
+	67 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 7299 } }
+	67 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 7348 } }
+	67 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 7355 } }
+	67 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 7418 } }
+	67 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 7429 } }
+	67 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 7430 } }
+	67 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 7490 } }
+	67 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 7532 } }
+	67 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 7566 } }
+	67 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 7567 } }
+	67 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 7584 } }
+	85 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 7661 } }
+	67 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 7662 } }
+	85 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 7696 } }
+	85 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 7748 } }
+	85 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 7794 } }
+	85 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 7880 } }
+	85 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 7903 } }
+	85 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 7963 } }
+	85 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 7986 } }
+	85 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 8058 } }
+	85 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 8076 } }
+	85 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 8111 } }
+	85 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 8175 } }
+	85 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 8207 } }
+	85 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 8216 } }
+	85 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 8320 } }
+	85 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 8340 } }
+	85 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 8398 } }
+	85 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 8399 } }
+	85 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 8511 } }
+	85 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 8526 } }
+	86 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 8569 } }
+	86 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 8606 } }
+	85 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 8643 } }
+	85 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 8703 } }
+	86 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 8704 } }
+	86 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 8776 } }
+	85 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 8788 } }
+	86 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 8868 } }
+	86 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 8869 } }
+	86 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 8982 } }
+	86 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 9000 } }
+	86 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 9094 } }
+	86 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 9123 } }
+	86 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 9176 } }
+	86 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 9177 } }
+	86 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 9220 } }
+	86 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 9261 } }
+	86 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 9274 } }
+	86 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 9345 } }
+	86 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 9363 } }
+	86 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 9441 } }
+	86 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 9442 } }
+	86 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 9499 } }
+	159 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 9517 } }
+	159 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 9522 } }
+	159 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 9576 } }
+	159 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 9577 } }
+	159 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 9651 } }
+	159 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 9700 } }
+	159 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 9775 } }
+	159 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 9791 } }
+	159 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 9854 } }
+	159 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 9868 } }
+	159 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 9933 } }
+	159 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 9953 } }
+	159 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 10066 } }
+	159 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 10067 } }
+	159 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 10115 } }
+	159 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 10169 } }
+	159 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 10259 } }
+	159 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 10288 } }
+	160 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 10350 } }
+	159 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 10364 } }
+	160 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 10443 } }
+	160 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 10487 } }
+	160 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 10513 } }
+	160 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 10539 } }
+	160 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 10610 } }
+	160 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 10611 } }
+	160 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 10625 } }
+	160 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 10678 } }
+	160 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 10720 } }
+	160 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 10739 } }
+	160 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 10764 } }
+	160 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 10806 } }
+	160 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 10829 } }
+	237 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 10874 } }
+	162 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 10923 } }
+	162 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 10957 } }
+	162 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 10968 } }
+	162 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 11020 } }
+	162 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 11099 } }
+	162 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 11127 } }
+	162 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 11193 } }
+	162 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 11204 } }
+	162 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 11236 } }
+	162 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 11246 } }
+	162 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 11341 } }
+	162 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 11408 } }
+	162 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 11420 } }
+	162 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 11513 } }
+	162 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 11529 } }
+	162 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 11622 } }
+	162 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 11665 } }
+	162 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 11730 } }
+	162 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 11768 } }
+	162 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 11862 } }
+	162 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 11878 } }
+	162 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 11956 } }
+	162 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 11979 } }
+	162 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 12031 } }
+	162 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 12062 } }
+	163 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 12126 } }
+	163 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 12146 } }
+	163 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 12240 } }
+	163 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 12254 } }
+	163 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 12260 } }
+	163 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 12316 } }
+	163 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 12383 } }
+	163 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 12392 } }
+	163 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 12438 } }
+	163 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 12449 } }
+	163 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 12487 } }
+	163 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 12500 } }
+	163 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 12584 } }
+	163 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 12585 } }
+	163 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 12648 } }
+	163 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 12660 } }
+	163 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 12699 } }
+	164 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 12705 } }
+	164 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 12741 } }
+	164 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 12751 } }
+	164 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 12798 } }
+	164 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 12801 } }
+	164 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 12807 } }
+	164 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 12810 } }
+	164 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 12822 } }
+	211 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 12836 } }
+	181 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 12857 } }
+	211 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 12858 } }
+	164 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 12859 } }
+	211 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 12860 } }
+	164 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 12871 } }
+	211 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 12881 } }
+	211 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 12897 } }
+	164 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 12903 } }
+	211 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 12904 } }
+	181 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 12920 } }
+	211 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 12935 } }
+	211 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 12963 } }
+	181 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 12972 } }
+	211 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 12987 } }
+	181 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13010 } }
+	181 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13033 } }
+	211 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13037 } }
+	181 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13065 } }
+	211 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13099 } }
+	211 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13105 } }
+	181 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13112 } }
+	183 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 13154 } }
+	211 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13177 } }
+	181 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13185 } }
+	181 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13198 } }
+	185 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 13215 } }
+	211 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13237 } }
+	185 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 13258 } }
+	181 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13259 } }
+	211 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13271 } }
+	217 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 13306 } }
+	217 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 13314 } }
+	185 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 13315 } }
+	185 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 13332 } }
+	180 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13338 } }
+	211 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13339 } }
+	185 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 13342 } }
+	217 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 13343 } }
+	185 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 13346 } }
+	185 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 13350 } }
+	217 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 13356 } }
+	180 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13361 } }
+	217 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 13369 } }
+	217 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 13378 } }
+	180 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13389 } }
+	211 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13404 } }
+	217 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 13413 } }
+	211 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13428 } }
+	217 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 13437 } }
+	185 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 13440 } }
+	185 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 13453 } }
+	211 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13455 } }
+	211 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13474 } }
+	180 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13494 } }
+	180 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13522 } }
+	211 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13523 } }
+	180 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13546 } }
+	187 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 13579 } }
+	180 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13586 } }
+	217 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 13587 } }
+	211 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13595 } }
+	212 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13632 } }
+	212 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13640 } }
+	180 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13658 } }
+	212 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13671 } }
+	187 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 13696 } }
+	217 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 13706 } }
+	187 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 13710 } }
+	212 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13722 } }
+	212 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13733 } }
+	212 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13737 } }
+	212 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13744 } }
+	212 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13768 } }
+	212 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13780 } }
+	212 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13818 } }
+	187 = { add_building_construction = { type = nd_trench level = 3 instant_build = yes province = 13819 } }
+	212 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13822 } }
+	217 = { add_building_construction = { type = nd_trench level = 2 instant_build = yes province = 13826 } }
+	212 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13861 } }
+	212 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13870 } }
+	212 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13871 } }
+	212 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13872 } }
+	212 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13914 } }
+	209 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13927 } }
+	114 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13973 } }
+	209 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13975 } }
+	209 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13985 } }
+	114 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 13998 } }
+	114 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 14007 } }
+	114 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 14022 } }
+	209 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 14031 } }
+	209 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 14047 } }
+	207 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 14055 } }
+	209 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 14059 } }
+	207 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 14060 } }
+	114 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 14066 } }
+	207 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 14067 } }
+	209 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 14089 } }
+	114 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 14106 } }
+	207 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 14107 } }
+	114 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 14119 } }
+	207 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 14120 } }
+	209 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 14125 } }
+	207 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 14139 } }
+	209 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 14163 } }
+	209 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 14182 } }
+	207 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 14183 } }
+	209 = { add_building_construction = { type = nd_trench level = 1 instant_build = yes province = 14202 } }
+}
+
+# Months of military rule: some order, some hatred.
+nd_1917_occupation = {
+	3 = { set_compliance = 10 set_resistance = 25 }
+	4 = { set_compliance = 10 set_resistance = 25 }
+	6 = { set_compliance = 10 set_resistance = 25 }
+	10 = { set_compliance = 30 set_resistance = 15 }
+	11 = { set_compliance = 30 set_resistance = 15 }
+	14 = { set_compliance = 10 set_resistance = 25 }
+	46 = { set_compliance = 30 set_resistance = 15 }
+	47 = { set_compliance = 30 set_resistance = 15 }
+	48 = { set_compliance = 30 set_resistance = 15 }
+	50 = { set_compliance = 30 set_resistance = 15 }
+	51 = { set_compliance = 30 set_resistance = 15 }
+	52 = { set_compliance = 30 set_resistance = 15 }
+	53 = { set_compliance = 30 set_resistance = 15 }
+	54 = { set_compliance = 30 set_resistance = 15 }
+	55 = { set_compliance = 30 set_resistance = 15 }
+	56 = { set_compliance = 30 set_resistance = 15 }
+	57 = { set_compliance = 30 set_resistance = 15 }
+	66 = { set_compliance = 30 set_resistance = 15 }
+	67 = { set_compliance = 30 set_resistance = 15 }
+	68 = { set_compliance = 30 set_resistance = 15 }
+	69 = { set_compliance = 30 set_resistance = 15 }
+	70 = { set_compliance = 30 set_resistance = 15 }
+	71 = { set_compliance = 30 set_resistance = 15 }
+	72 = { set_compliance = 30 set_resistance = 15 }
+	73 = { set_compliance = 30 set_resistance = 15 }
+	74 = { set_compliance = 30 set_resistance = 15 }
+	75 = { set_compliance = 30 set_resistance = 15 }
+	76 = { set_compliance = 30 set_resistance = 15 }
+	77 = { set_compliance = 30 set_resistance = 15 }
+	78 = { set_compliance = 30 set_resistance = 15 }
+	79 = { set_compliance = 30 set_resistance = 15 }
+	80 = { set_compliance = 30 set_resistance = 15 }
+	81 = { set_compliance = 30 set_resistance = 15 }
+	82 = { set_compliance = 30 set_resistance = 15 }
+	83 = { set_compliance = 30 set_resistance = 15 }
+	84 = { set_compliance = 30 set_resistance = 15 }
+	85 = { set_compliance = 30 set_resistance = 15 }
+	159 = { set_compliance = 10 set_resistance = 25 }
+	160 = { set_compliance = 30 set_resistance = 15 }
+	162 = { set_compliance = 10 set_resistance = 25 }
+	163 = { set_compliance = 10 set_resistance = 25 }
+	164 = { set_compliance = 10 set_resistance = 25 }
+	197 = { set_compliance = 10 set_resistance = 25 }
+	198 = { set_compliance = 10 set_resistance = 25 }
+	199 = { set_compliance = 10 set_resistance = 25 }
+	200 = { set_compliance = 10 set_resistance = 25 }
+	206 = { set_compliance = 10 set_resistance = 25 }
+	207 = { set_compliance = 10 set_resistance = 25 }
+	208 = { set_compliance = 10 set_resistance = 25 }
+	212 = { set_compliance = 10 set_resistance = 25 }
+	213 = { set_compliance = 10 set_resistance = 25 }
+	214 = { set_compliance = 10 set_resistance = 25 }
+	215 = { set_compliance = 10 set_resistance = 25 }
+	237 = { set_compliance = 30 set_resistance = 15 }
+	239 = { set_compliance = 30 set_resistance = 15 }
+	240 = { set_compliance = 30 set_resistance = 15 }
+}
+
+# Dated events of the first scenario that are still ahead
+nd_1917_schedule = {
+	GER = { country_event = { id = nd_1914.39 days = 131 } } # 1917-07-10
+}

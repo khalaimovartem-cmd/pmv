@@ -79,3 +79,23 @@ set_cosmetic_tag = ND_ROM_KINGDOM
 	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 80 producer = ROM }
 	add_equipment_to_stockpile = { type = train_equipment_1 amount = 20 producer = ROM }
 }
+
+# Third scenario, 1 March 1917: tools/scenario_1917.py
+1917.2.28 = {
+	set_technology = {
+		nd_machine_guns_1915 = 1
+		nd_engineers_1914 = 1
+		nd_engineers_1915 = 1
+		nd_shells_1915 = 1
+		nd_masks_1915 = 1
+		nd_fighter_1915 = 1
+		nd_trench_lines_1915 = 1
+	}
+	set_oob = "ND_ROM_1917"
+	set_stability = 0.35
+	set_war_support = 0.55
+	add_ideas = { extensive_conscription war_economy }
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = -3000 producer = ROM }
+	add_equipment_to_stockpile = { type = train_equipment_1 amount = -60 producer = ROM }
+	capital = 210
+}

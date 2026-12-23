@@ -91,9 +91,29 @@ recruit_character = ND_adv_rukhlov
 recruit_character = ND_adv_rasputin
 recruit_character = ND_adv_guchkov
 recruit_character = ND_adv_milyukov
+recruit_character = ND_adv_trotsky
+recruit_character = ND_adv_sverdlov
+recruit_character = ND_adv_stalin
+recruit_character = ND_adv_dzerzhinsky
+recruit_character = ND_adv_chicherin
 recruit_character = ND_lvov
 recruit_character = ND_kerensky
 recruit_character = ND_lenin
+recruit_character = ND_krylenko
+recruit_character = ND_antonov
+recruit_character = ND_vatsetis
+recruit_character = ND_kamenev_s
+recruit_character = ND_yegorov
+recruit_character = ND_frunze
+recruit_character = ND_tukhachevsky
+recruit_character = ND_budyonny
+recruit_character = ND_voroshilov
+recruit_character = ND_dybenko
+recruit_character = ND_yakir
+recruit_character = ND_uborevich
+recruit_character = ND_shchors
+recruit_character = ND_kotovsky
+recruit_character = ND_chapaev
 
 set_popularities = {
 	democratic = 20
@@ -129,11 +149,131 @@ set_cosmetic_tag = ND_RUS_EMPIRE
 	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = -300 producer = SOV }
 	add_equipment_to_stockpile = { type = train_equipment_1 amount = -150 producer = SOV }
 	if = {
+		limit = { has_start_date < 1917.1.1 }
+		if = {
+			limit = { SOV = { is_in_faction = no } }
+			SOV = {
+				create_faction_from_template = faction_template_nd_entente
+				add_to_faction = SER
+				add_to_faction = MNT
+				add_to_faction = ITA
+			}
+		}
+		if = {
+			limit = { GER = { is_in_faction = no } }
+			GER = {
+				create_faction_from_template = faction_template_nd_central_powers
+				add_to_faction = AUS
+				add_to_faction = TUR
+				add_to_faction = BUL
+			}
+		}
+		# Every pair is named, so no country waits for a call to arms.
+		if = {
+			limit = { GER = { NOT = { has_war_with = SOV } } }
+			GER = { declare_war_on = { target = SOV type = annex_everything } }
+		}
+		if = {
+			limit = { GER = { NOT = { has_war_with = SER } } }
+			GER = { declare_war_on = { target = SER type = annex_everything } }
+		}
+		if = {
+			limit = { GER = { NOT = { has_war_with = MNT } } }
+			GER = { declare_war_on = { target = MNT type = annex_everything } }
+		}
+		if = {
+			limit = { GER = { NOT = { has_war_with = ITA } } }
+			GER = { declare_war_on = { target = ITA type = annex_everything } }
+		}
+		if = {
+			limit = { AUS = { NOT = { has_war_with = SOV } } }
+			AUS = { declare_war_on = { target = SOV type = annex_everything } }
+		}
+		if = {
+			limit = { AUS = { NOT = { has_war_with = SER } } }
+			AUS = { declare_war_on = { target = SER type = annex_everything } }
+		}
+		if = {
+			limit = { AUS = { NOT = { has_war_with = MNT } } }
+			AUS = { declare_war_on = { target = MNT type = annex_everything } }
+		}
+		if = {
+			limit = { AUS = { NOT = { has_war_with = ITA } } }
+			AUS = { declare_war_on = { target = ITA type = annex_everything } }
+		}
+		if = {
+			limit = { TUR = { NOT = { has_war_with = SOV } } }
+			TUR = { declare_war_on = { target = SOV type = annex_everything } }
+		}
+		if = {
+			limit = { TUR = { NOT = { has_war_with = SER } } }
+			TUR = { declare_war_on = { target = SER type = annex_everything } }
+		}
+		if = {
+			limit = { TUR = { NOT = { has_war_with = MNT } } }
+			TUR = { declare_war_on = { target = MNT type = annex_everything } }
+		}
+		if = {
+			limit = { TUR = { NOT = { has_war_with = ITA } } }
+			TUR = { declare_war_on = { target = ITA type = annex_everything } }
+		}
+		if = {
+			limit = { BUL = { NOT = { has_war_with = SOV } } }
+			BUL = { declare_war_on = { target = SOV type = annex_everything } }
+		}
+		if = {
+			limit = { BUL = { NOT = { has_war_with = SER } } }
+			BUL = { declare_war_on = { target = SER type = annex_everything } }
+		}
+		if = {
+			limit = { BUL = { NOT = { has_war_with = MNT } } }
+			BUL = { declare_war_on = { target = MNT type = annex_everything } }
+		}
+		if = {
+			limit = { BUL = { NOT = { has_war_with = ITA } } }
+			BUL = { declare_war_on = { target = ITA type = annex_everything } }
+		}
+	}
+}
+
+# Third scenario, 1 March 1917: tools/scenario_1917.py
+1917.2.28 = {
+	set_technology = {
+		nd_rifles_1916 = 1
+		nd_machine_guns_1915 = 1
+		nd_trench_mortars_1916 = 1
+		nd_trench_raids_1915 = 1
+		nd_hunters_1915 = 1
+		nd_ski_1916 = 1
+		nd_engineers_1916 = 1
+		nd_signals_1915 = 1
+		nd_field_guns_1916 = 1
+		nd_heavy_howitzers_1914 = 1
+		nd_siege_mortars_1915 = 1
+		nd_gas_1915 = 1
+		nd_masks_1916 = 1
+		nd_armoured_car_1914 = 1
+		nd_armoured_car_1916 = 1
+		nd_recon_plane_1916 = 1
+		nd_fighter_1916 = 1
+		nd_bomber_1916 = 1
+		nd_trench_lines_1915 = 1
+		nd_machine_tools_1914 = 1
+		nd_shell_lines_1915 = 1
+		nd_war_industry_1915 = 1
+		nd_war_industry_1916 = 1
+	}
+	set_oob = "ND_SOV_1917"
+	set_stability = 0.22
+	set_war_support = 0.38
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 12000 producer = SOV }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 1100 producer = SOV }
+	add_equipment_to_stockpile = { type = train_equipment_1 amount = -70 producer = SOV }
+	if = {
 		limit = { SOV = { is_in_faction = no } }
 		SOV = {
 			create_faction_from_template = faction_template_nd_entente
-			add_to_faction = SER
-			add_to_faction = MNT
+			add_to_faction = ROM
 			add_to_faction = ITA
 		}
 	}
@@ -152,12 +292,8 @@ set_cosmetic_tag = ND_RUS_EMPIRE
 		GER = { declare_war_on = { target = SOV type = annex_everything } }
 	}
 	if = {
-		limit = { GER = { NOT = { has_war_with = SER } } }
-		GER = { declare_war_on = { target = SER type = annex_everything } }
-	}
-	if = {
-		limit = { GER = { NOT = { has_war_with = MNT } } }
-		GER = { declare_war_on = { target = MNT type = annex_everything } }
+		limit = { GER = { NOT = { has_war_with = ROM } } }
+		GER = { declare_war_on = { target = ROM type = annex_everything } }
 	}
 	if = {
 		limit = { GER = { NOT = { has_war_with = ITA } } }
@@ -168,12 +304,8 @@ set_cosmetic_tag = ND_RUS_EMPIRE
 		AUS = { declare_war_on = { target = SOV type = annex_everything } }
 	}
 	if = {
-		limit = { AUS = { NOT = { has_war_with = SER } } }
-		AUS = { declare_war_on = { target = SER type = annex_everything } }
-	}
-	if = {
-		limit = { AUS = { NOT = { has_war_with = MNT } } }
-		AUS = { declare_war_on = { target = MNT type = annex_everything } }
+		limit = { AUS = { NOT = { has_war_with = ROM } } }
+		AUS = { declare_war_on = { target = ROM type = annex_everything } }
 	}
 	if = {
 		limit = { AUS = { NOT = { has_war_with = ITA } } }
@@ -184,12 +316,8 @@ set_cosmetic_tag = ND_RUS_EMPIRE
 		TUR = { declare_war_on = { target = SOV type = annex_everything } }
 	}
 	if = {
-		limit = { TUR = { NOT = { has_war_with = SER } } }
-		TUR = { declare_war_on = { target = SER type = annex_everything } }
-	}
-	if = {
-		limit = { TUR = { NOT = { has_war_with = MNT } } }
-		TUR = { declare_war_on = { target = MNT type = annex_everything } }
+		limit = { TUR = { NOT = { has_war_with = ROM } } }
+		TUR = { declare_war_on = { target = ROM type = annex_everything } }
 	}
 	if = {
 		limit = { TUR = { NOT = { has_war_with = ITA } } }
@@ -200,12 +328,8 @@ set_cosmetic_tag = ND_RUS_EMPIRE
 		BUL = { declare_war_on = { target = SOV type = annex_everything } }
 	}
 	if = {
-		limit = { BUL = { NOT = { has_war_with = SER } } }
-		BUL = { declare_war_on = { target = SER type = annex_everything } }
-	}
-	if = {
-		limit = { BUL = { NOT = { has_war_with = MNT } } }
-		BUL = { declare_war_on = { target = MNT type = annex_everything } }
+		limit = { BUL = { NOT = { has_war_with = ROM } } }
+		BUL = { declare_war_on = { target = ROM type = annex_everything } }
 	}
 	if = {
 		limit = { BUL = { NOT = { has_war_with = ITA } } }

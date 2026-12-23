@@ -249,9 +249,9 @@ def german_names():
     return result
 
 
-def formation(tag, code, german, austro):
+def formation(tag, code, german, austro, formations=FORMATIONS, splits=SPLIT):
     """Name of a division and its [(unit, template)]."""
-    for pattern, name, kind in FORMATIONS[tag]:
+    for pattern, name, kind in formations[tag]:
         if match := re.fullmatch(pattern, code):
             break
     else:
@@ -262,11 +262,11 @@ def formation(tag, code, german, austro):
     if tag == 'GER' and german.get(division):
         parts = german[division]
         kind = kind or 'Infanterie-Division'
-        pattern = SPLIT[kind]
+        pattern = splits[kind]
         return division, [(unit, pattern[i % len(pattern)]) for i, unit in enumerate(parts)]
     if kind is None:  # the old divisions kept four regiments, the new ones have three
         kind = 'Infanterie-Division' if int(match[1]) < 50 else 'Infanterie-Division zu 3 Regimentern'
-    templates = SPLIT[kind]
+    templates = splits[kind]
     for mark, regiment in KINDS.items():
         if mark in division:
             first = len(templates) * (int(match[1]) - 1) + 1
@@ -483,16 +483,16 @@ def technologies(tag):
     return [k for k in T if k in wanted - known]
 
 
-def diplomacy(indent):
+def diplomacy(indent, entente=ENTENTE, central=CENTRAL):
     """Alliances and wars. The history of Russia declares them: the game keeps the occupation written in the
     state files only between countries at war (vanilla does the same for China in 1939)."""
     out = ''
-    for tags, template in ((ENTENTE, 'faction_template_nd_entente'), (CENTRAL, 'faction_template_nd_central_powers')):
+    for tags, template in ((entente, 'faction_template_nd_entente'), (central, 'faction_template_nd_central_powers')):
         out += (f'if = {{\n\tlimit = {{ {tags[0]} = {{ is_in_faction = no }} }}\n\t{tags[0]} = {{\n\t\tcreate_faction_from_template = {template}\n'
                 + ''.join(f'\t\tadd_to_faction = {t}\n' for t in tags[1:]) + '\t}\n}\n')
     out += '# Every pair is named, so no country waits for a call to arms.\n'
-    for a in CENTRAL:
-        for b in ENTENTE:
+    for a in central:
+        for b in entente:
             out += (f'if = {{\n\tlimit = {{ {a} = {{ NOT = {{ has_war_with = {b} }} }} }}\n'
                     f'\t{a} = {{ declare_war_on = {{ target = {b} type = annex_everything }} }}\n}}\n')
     return ''.join(indent + line + '\n' for line in out.splitlines())
@@ -514,8 +514,8 @@ def country(tag):
             out += f'\tadd_equipment_to_stockpile = {{ type = {kind} amount = {amount - before} producer = {tag} }}\n'
     if tag == 'GER':  # gas regiments of 1915, enough for several attacks by commanders, see abilities.py
         out += '\tadd_equipment_to_stockpile = { type = nd_gas_equipment_1 amount = 600 producer = GER }\n'
-    if tag == 'SOV':
-        out += diplomacy('\t')
+    if tag == 'SOV':  # a later scenario has other allies and runs this block too
+        out += '\tif = {\n\t\tlimit = { has_start_date < 1917.1.1 }\n' + diplomacy('\t\t') + '\t}\n'
     if tag == 'SER':
         out += f'\tcapital = {CITIES["Шкодер"]}\n'
     return out + '}\n' if out.count('\n') > 3 else ''
@@ -544,16 +544,21 @@ bookmarks = {{
 	}}
 }}
 ''')
-    for tag, (*_, (rifles, guns)) in C.items():
-        lines = ''.join(f'''	add_equipment_production = {{
+    for tag, (*_, factories) in C.items():
+        oob_file(w, tpl, tag, 1916, templates[tag] | NEW_TEMPLATES.get(tag, {}), factories)
+
+
+def oob_file(w, tpl, tag, year, templates, factories):
+    """Templates and production of a country at the start of a later scenario."""
+    lines = ''.join(f'''	add_equipment_production = {{
 		equipment = {{ type = {kind} creator = "{tag}" }}
 		requested_factories = {n}
 		progress = 0.1
 		efficiency = 70
 	}}
-''' for kind, n in (('infantry_equipment_0', rifles), ('artillery_equipment_1', guns)))
-        w(f'history/units/ND_{tag}_1916.txt', '# Templates and production. Divisions are placed in common/scripted_effects/nd_1916_units.txt\n\n'
-          + '\n'.join(tpl(n, s) for n, s in (templates[tag] | NEW_TEMPLATES.get(tag, {})).items()) + '\nunits = {\n}\n\ninstant_effect = {\n' + lines + '}\n')
+''' for kind, n in zip(('infantry_equipment_0', 'artillery_equipment_1'), factories))
+    w(f'history/units/ND_{tag}_{year}.txt', f'# Templates and production. Divisions are placed in common/scripted_effects/nd_{year}_units.txt\n\n'
+      + '\n'.join(tpl(n, s) for n, s in templates.items()) + '\nunits = {\n}\n\ninstant_effect = {\n' + lines + '}\n')
 
 
 def setup():
@@ -607,32 +612,40 @@ nd_setup_1916 = {{
 
 nd_1916_wars = {
 ''' + diplomacy('\t')
-    out += '}\n\nnd_1916_aviation = {\n'
+    return out + '}\n\n' + aviation(1916, AEROPLANES, AIRFIELDS) + ''.join(focuses(t) for t in FOCUSES)
+
+
+def aviation(year, aeroplanes, airfields):
+    out = f'nd_{year}_aviation = {{\n'
     capitals = {'SOV': 18, 'GER': 1, 'AUS': 2, 'ITA': 13, 'ROM': 3, 'BUL': 7, 'TUR': 16}
-    for tag, (scouts, fighters) in AEROPLANES.items():
-        out += ''.join(f'\t{s} = {{ add_building_construction = {{ type = air_base level = 2 instant_build = yes }} }}\n' for s in [capitals[tag]] + AIRFIELDS.get(tag, []))
+    for tag, (scouts, fighters) in aeroplanes.items():
+        out += ''.join(f'\t{s} = {{ add_building_construction = {{ type = air_base level = 2 instant_build = yes }} }}\n' for s in [capitals[tag]] + airfields.get(tag, []))
         out += f'\t{tag} = {{\n'
         for kind, n in (('nd_recon_plane_1914_equipment', scouts), ('nd_fighter_1915_equipment', fighters), ('nd_bomber_1914_equipment', 20 if tag == 'SOV' else 0)):
             if n:
                 out += f'\t\tadd_equipment_to_stockpile = {{ type = {kind} amount = {n} producer = {tag} }}\n'
         out += '\t}\n'
-    return out + '}\n\n' + ''.join(focuses(t) for t in FOCUSES)
+    return out + '}\n\n'
+
+
+def unit_script(world, units, year, equipment):
+    out = (f'# Written by tools/scenario_{year}.py from data/nd_{year}_corps.csv. The game accepts create_unit only inside a state.\n'
+           f'nd_{year}_units = {{\n')
+    before = None
+    for tag, p, name, template, experience in units:
+        if tag != before:
+            out += f'\tlog = "ND {year}: regiments of {tag}"\n'
+            before = tag
+        title = f'name = \\"{name}\\" ' if name else ''
+        out += (f'\t{world.state[p]} = {{ create_unit = {{ division = "{title}division_template = \\"{template}\\" start_experience_factor = {experience} '
+                f'start_equipment_factor = {equipment.get(tag, 1)}" owner = {tag} prioritize_location = {p} count = 1 }} }}\n')
+    return out + '}\n'
 
 
 def write(w, loc, world, arrivals):
     """arrivals: event id -> date of the events of the first scenario that are still ahead."""
     d, units = deploy(world)
-    out = '# Written by tools/scenario_1916.py from data/nd_1916_corps.csv. The game accepts create_unit only inside a state.\nnd_1916_units = {\n'
-    before = None
-    for tag, p, name, template, experience in units:
-        if tag != before:
-            out += f'\tlog = "ND 1916: regiments of {tag}"\n'
-            before = tag
-        title = f'name = \\"{name}\\" ' if name else ''
-        out += (f'\t{world.state[p]} = {{ create_unit = {{ division = "{title}division_template = \\"{template}\\" start_experience_factor = {experience} '
-                f'start_equipment_factor = {EQUIPMENT.get(tag, 1)}" owner = {tag} prioritize_location = {p} count = 1 }} }}\n')
-    out += '}\n'
-    w('common/scripted_effects/nd_1916_units.txt', out)
+    w('common/scripted_effects/nd_1916_units.txt', unit_script(world, units, 1916, EQUIPMENT))
 
     out = setup() + control(world) + '# The front has stood still since autumn, both sides have dug in.\nnd_1916_trenches = {\n'
     trenches = {}

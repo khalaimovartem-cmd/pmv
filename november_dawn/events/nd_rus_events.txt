@@ -334,7 +334,7 @@ country_event = {
 	option = {
 		name = nd_rus.31.a
 		ai_chance = { base = 95 }
-		FROM = { nd_rus_leave_war = yes nd_rus_brest_borders = yes country_event = { id = nd_rus.34 } }
+		FROM = { nd_rus_leave_war = yes nd_civ_brest_borders = yes country_event = { id = nd_rus.34 } }
 	}
 
 	option = {
@@ -384,5 +384,6 @@ country_event = {
 		name = nd_rus.34.a
 		ai_chance = { base = 1 }
 		add_political_power = 50
+		country_event = { id = nd_civ.7 days = 10 }
 	}
 }

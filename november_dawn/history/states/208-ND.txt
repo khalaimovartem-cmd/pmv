@@ -16,5 +16,8 @@ state = {
             14824 = { bunker = 1 }
             14874 = { bunker = 3 }
         }
+        1917.2.28 = {
+            controller = BUL
+        }
     }
 }

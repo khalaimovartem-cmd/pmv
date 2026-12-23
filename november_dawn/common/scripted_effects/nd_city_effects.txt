@@ -12,6 +12,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_10 }
 				SOV = { has_capitulated = no }
+				NOT = { 10 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_10 days = 45 value = 1 }
 			if = {
@@ -48,6 +49,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_53 }
 				SOV = { has_capitulated = no }
+				NOT = { 53 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_53 days = 45 value = 1 }
 			news_event = { id = nd_city.53 hours = 6 }
@@ -80,6 +82,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_11 }
 				SOV = { has_capitulated = no }
+				NOT = { 11 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_11 days = 45 value = 1 }
 			11 = { CONTROLLER = { news_event = { id = nd_city.11 hours = 6 } } }
@@ -114,6 +117,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_56 }
 				SOV = { has_capitulated = no }
+				NOT = { 56 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_56 days = 45 value = 1 }
 			56 = { CONTROLLER = { news_event = { id = nd_city.56 hours = 6 } } }
@@ -148,6 +152,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_69 }
 				SOV = { has_capitulated = no }
+				NOT = { 69 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_69 days = 45 value = 1 }
 			69 = { CONTROLLER = { news_event = { id = nd_city.69 hours = 6 } } }
@@ -182,6 +187,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_68 }
 				SOV = { has_capitulated = no }
+				NOT = { 68 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_68 days = 45 value = 1 }
 			news_event = { id = nd_city.68 hours = 6 }
@@ -214,6 +220,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_70 }
 				SOV = { has_capitulated = no }
+				NOT = { 70 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_70 days = 45 value = 1 }
 			70 = { CONTROLLER = { news_event = { id = nd_city.70 hours = 6 } } }
@@ -248,6 +255,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_74 }
 				SOV = { has_capitulated = no }
+				NOT = { 74 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_74 days = 45 value = 1 }
 			74 = { CONTROLLER = { news_event = { id = nd_city.74 hours = 6 } } }
@@ -282,6 +290,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_81 }
 				SOV = { has_capitulated = no }
+				NOT = { 81 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_81 days = 45 value = 1 }
 			81 = { CONTROLLER = { news_event = { id = nd_city.81 hours = 6 } } }
@@ -316,6 +325,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_76 }
 				SOV = { has_capitulated = no }
+				NOT = { 76 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_76 days = 45 value = 1 }
 			76 = { CONTROLLER = { news_event = { id = nd_city.76 hours = 6 } } }
@@ -350,6 +360,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_82 }
 				SOV = { has_capitulated = no }
+				NOT = { 82 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_82 days = 45 value = 1 }
 			82 = { CONTROLLER = { news_event = { id = nd_city.82 hours = 6 } } }
@@ -384,6 +395,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_46 }
 				SOV = { has_capitulated = no }
+				NOT = { 46 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_46 days = 45 value = 1 }
 			46 = { CONTROLLER = { news_event = { id = nd_city.46 hours = 6 } } }
@@ -418,6 +430,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_48 }
 				SOV = { has_capitulated = no }
+				NOT = { 48 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_48 days = 45 value = 1 }
 			48 = { CONTROLLER = { news_event = { id = nd_city.48 hours = 6 } } }
@@ -452,6 +465,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_12 }
 				SOV = { has_capitulated = no }
+				NOT = { 12 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_12 days = 45 value = 1 }
 			news_event = { id = nd_city.12 hours = 6 }
@@ -484,6 +498,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_42 }
 				SOV = { has_capitulated = no }
+				NOT = { 42 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_42 days = 45 value = 1 }
 			42 = { CONTROLLER = { news_event = { id = nd_city.42 hours = 6 } } }
@@ -518,6 +533,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_59 }
 				SOV = { has_capitulated = no }
+				NOT = { 59 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_59 days = 45 value = 1 }
 			news_event = { id = nd_city.59 hours = 6 }
@@ -550,6 +566,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_66 }
 				SOV = { has_capitulated = no }
+				NOT = { 66 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_66 days = 45 value = 1 }
 			66 = { CONTROLLER = { news_event = { id = nd_city.66 hours = 6 } } }
@@ -584,6 +601,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_62 }
 				SOV = { has_capitulated = no }
+				NOT = { 62 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_62 days = 45 value = 1 }
 			62 = { CONTROLLER = { news_event = { id = nd_city.62 hours = 6 } } }
@@ -618,6 +636,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_40 }
 				SOV = { has_capitulated = no }
+				NOT = { 40 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_40 days = 45 value = 1 }
 			40 = { CONTROLLER = { news_event = { id = nd_city.40 hours = 6 } } }
@@ -652,6 +671,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_20 }
 				SOV = { has_capitulated = no }
+				NOT = { 20 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_20 days = 45 value = 1 }
 			news_event = { id = nd_city.20 hours = 6 }
@@ -684,6 +704,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_31 }
 				SOV = { has_capitulated = no }
+				NOT = { 31 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_31 days = 45 value = 1 }
 			31 = { CONTROLLER = { news_event = { id = nd_city.31 hours = 6 } } }
@@ -718,6 +739,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_26 }
 				SOV = { has_capitulated = no }
+				NOT = { 26 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_26 days = 45 value = 1 }
 			26 = { CONTROLLER = { news_event = { id = nd_city.26 hours = 6 } } }
@@ -752,6 +774,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_22 }
 				SOV = { has_capitulated = no }
+				NOT = { 22 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_22 days = 45 value = 1 }
 			news_event = { id = nd_city.22 hours = 6 }
@@ -784,6 +807,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_18 }
 				SOV = { has_capitulated = no }
+				NOT = { 18 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_18 days = 45 value = 1 }
 			news_event = { id = nd_city.18 hours = 6 }
@@ -816,6 +840,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_241 }
 				SOV = { has_capitulated = no }
+				NOT = { 241 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_241 days = 45 value = 1 }
 			news_event = { id = nd_city.241 hours = 6 }
@@ -848,6 +873,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_91 }
 				SOV = { has_capitulated = no }
+				NOT = { 91 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_91 days = 45 value = 1 }
 			news_event = { id = nd_city.91 hours = 6 }
@@ -880,6 +906,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_90 }
 				SOV = { has_capitulated = no }
+				NOT = { 90 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_90 days = 45 value = 1 }
 			90 = { CONTROLLER = { news_event = { id = nd_city.90 hours = 6 } } }
@@ -914,6 +941,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_86 }
 				SOV = { has_capitulated = no }
+				NOT = { 86 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_86 days = 45 value = 1 }
 			86 = { CONTROLLER = { news_event = { id = nd_city.86 hours = 6 } } }
@@ -948,6 +976,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_87 }
 				SOV = { has_capitulated = no }
+				NOT = { 87 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_87 days = 45 value = 1 }
 			87 = { CONTROLLER = { news_event = { id = nd_city.87 hours = 6 } } }
@@ -982,6 +1011,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_94 }
 				SOV = { has_capitulated = no }
+				NOT = { 94 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_94 days = 45 value = 1 }
 			94 = { CONTROLLER = { news_event = { id = nd_city.94 hours = 6 } } }
@@ -1016,6 +1046,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_112 }
 				SOV = { has_capitulated = no }
+				NOT = { 112 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_112 days = 45 value = 1 }
 			112 = { CONTROLLER = { news_event = { id = nd_city.112 hours = 6 } } }
@@ -1050,6 +1081,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_108 }
 				SOV = { has_capitulated = no }
+				NOT = { 108 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_108 days = 45 value = 1 }
 			news_event = { id = nd_city.108 hours = 6 }
@@ -1082,6 +1114,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_109 }
 				SOV = { has_capitulated = no }
+				NOT = { 109 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_109 days = 45 value = 1 }
 			109 = { CONTROLLER = { news_event = { id = nd_city.109 hours = 6 } } }
@@ -1116,6 +1149,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_103 }
 				SOV = { has_capitulated = no }
+				NOT = { 103 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_103 days = 45 value = 1 }
 			103 = { CONTROLLER = { news_event = { id = nd_city.103 hours = 6 } } }
@@ -1150,6 +1184,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_245 }
 				SOV = { has_capitulated = no }
+				NOT = { 245 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_245 days = 45 value = 1 }
 			245 = { CONTROLLER = { news_event = { id = nd_city.245 hours = 6 } } }
@@ -1184,6 +1219,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_118 }
 				GER = { has_capitulated = no }
+				NOT = { 118 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_118 days = 45 value = 1 }
 			news_event = { id = nd_city.118 hours = 6 }
@@ -1216,6 +1252,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_117 }
 				GER = { has_capitulated = no }
+				NOT = { 117 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_117 days = 45 value = 1 }
 			117 = { CONTROLLER = { news_event = { id = nd_city.117 hours = 6 } } }
@@ -1250,6 +1287,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_116 }
 				GER = { has_capitulated = no }
+				NOT = { 116 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_116 days = 45 value = 1 }
 			116 = { CONTROLLER = { news_event = { id = nd_city.116 hours = 6 } } }
@@ -1284,6 +1322,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_115 }
 				GER = { has_capitulated = no }
+				NOT = { 115 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_115 days = 45 value = 1 }
 			115 = { CONTROLLER = { news_event = { id = nd_city.115 hours = 6 } } }
@@ -1318,6 +1357,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_5 }
 				GER = { has_capitulated = no }
+				NOT = { 5 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_5 days = 45 value = 1 }
 			5 = { CONTROLLER = { news_event = { id = nd_city.5 hours = 6 } } }
@@ -1352,6 +1392,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_128 }
 				GER = { has_capitulated = no }
+				NOT = { 128 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_128 days = 45 value = 1 }
 			128 = { CONTROLLER = { news_event = { id = nd_city.128 hours = 6 } } }
@@ -1386,6 +1427,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_125 }
 				GER = { has_capitulated = no }
+				NOT = { 125 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_125 days = 45 value = 1 }
 			news_event = { id = nd_city.125 hours = 6 }
@@ -1418,6 +1460,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_130 }
 				GER = { has_capitulated = no }
+				NOT = { 130 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_130 days = 45 value = 1 }
 			130 = { CONTROLLER = { news_event = { id = nd_city.130 hours = 6 } } }
@@ -1452,6 +1495,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_138 }
 				GER = { has_capitulated = no }
+				NOT = { 138 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_138 days = 45 value = 1 }
 			news_event = { id = nd_city.138 hours = 6 }
@@ -1484,6 +1528,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_140 }
 				GER = { has_capitulated = no }
+				NOT = { 140 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_140 days = 45 value = 1 }
 			140 = { CONTROLLER = { news_event = { id = nd_city.140 hours = 6 } } }
@@ -1518,6 +1563,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_136 }
 				GER = { has_capitulated = no }
+				NOT = { 136 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_136 days = 45 value = 1 }
 			136 = { CONTROLLER = { news_event = { id = nd_city.136 hours = 6 } } }
@@ -1552,6 +1598,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_1 }
 				GER = { has_capitulated = no }
+				NOT = { 1 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_1 days = 45 value = 1 }
 			news_event = { id = nd_city.1 hours = 6 }
@@ -1584,6 +1631,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_158 }
 				AUS = { has_capitulated = no }
+				NOT = { 158 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_158 days = 45 value = 1 }
 			if = {
@@ -1624,6 +1672,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_155 }
 				AUS = { has_capitulated = no }
+				NOT = { 155 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_155 days = 45 value = 1 }
 			news_event = { id = nd_city.155 hours = 6 }
@@ -1656,6 +1705,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_151 }
 				AUS = { has_capitulated = no }
+				NOT = { 151 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_151 days = 45 value = 1 }
 			news_event = { id = nd_city.151 hours = 6 }
@@ -1688,6 +1738,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_164 }
 				AUS = { has_capitulated = no }
+				NOT = { 164 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_164 days = 45 value = 1 }
 			164 = { CONTROLLER = { news_event = { id = nd_city.164 hours = 6 } } }
@@ -1722,6 +1773,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_160 }
 				AUS = { has_capitulated = no }
+				NOT = { 160 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_160 days = 45 value = 1 }
 			160 = { CONTROLLER = { news_event = { id = nd_city.160 hours = 6 } } }
@@ -1756,6 +1808,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_162 }
 				AUS = { has_capitulated = no }
+				NOT = { 162 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_162 days = 45 value = 1 }
 			162 = { CONTROLLER = { news_event = { id = nd_city.162 hours = 6 } } }
@@ -1790,6 +1843,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_153 }
 				AUS = { has_capitulated = no }
+				NOT = { 153 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_153 days = 45 value = 1 }
 			153 = { CONTROLLER = { news_event = { id = nd_city.153 hours = 6 } } }
@@ -1824,6 +1878,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_167 }
 				AUS = { has_capitulated = no }
+				NOT = { 167 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_167 days = 45 value = 1 }
 			167 = { CONTROLLER = { news_event = { id = nd_city.167 hours = 6 } } }
@@ -1858,6 +1913,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_169 }
 				AUS = { has_capitulated = no }
+				NOT = { 169 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_169 days = 45 value = 1 }
 			169 = { CONTROLLER = { news_event = { id = nd_city.169 hours = 6 } } }
@@ -1892,6 +1948,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_170 }
 				AUS = { has_capitulated = no }
+				NOT = { 170 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_170 days = 45 value = 1 }
 			news_event = { id = nd_city.170 hours = 6 }
@@ -1924,6 +1981,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_2 }
 				AUS = { has_capitulated = no }
+				NOT = { 2 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_2 days = 45 value = 1 }
 			news_event = { id = nd_city.2 hours = 6 }
@@ -1956,6 +2014,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_144 }
 				AUS = { has_capitulated = no }
+				NOT = { 144 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_144 days = 45 value = 1 }
 			news_event = { id = nd_city.144 hours = 6 }
@@ -1988,6 +2047,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_180 }
 				AUS = { has_capitulated = no }
+				NOT = { 180 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_180 days = 45 value = 1 }
 			180 = { CONTROLLER = { news_event = { id = nd_city.180 hours = 6 } } }
@@ -2022,6 +2082,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_192 }
 				AUS = { has_capitulated = no }
+				NOT = { 192 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_192 days = 45 value = 1 }
 			192 = { CONTROLLER = { news_event = { id = nd_city.192 hours = 6 } } }
@@ -2056,6 +2117,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_186 }
 				AUS = { has_capitulated = no }
+				NOT = { 186 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_186 days = 45 value = 1 }
 			186 = { CONTROLLER = { news_event = { id = nd_city.186 hours = 6 } } }
@@ -2090,6 +2152,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_187 }
 				AUS = { has_capitulated = no }
+				NOT = { 187 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_187 days = 45 value = 1 }
 			news_event = { id = nd_city.187 hours = 6 }
@@ -2122,6 +2185,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_4 }
 				SER = { has_capitulated = no }
+				NOT = { 4 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_4 days = 45 value = 1 }
 			news_event = { id = nd_city.4 hours = 6 }
@@ -2154,6 +2218,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_197 }
 				SER = { has_capitulated = no }
+				NOT = { 197 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_197 days = 45 value = 1 }
 			197 = { CONTROLLER = { news_event = { id = nd_city.197 hours = 6 } } }
@@ -2188,6 +2253,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_198 }
 				SER = { has_capitulated = no }
+				NOT = { 198 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_198 days = 45 value = 1 }
 			198 = { CONTROLLER = { news_event = { id = nd_city.198 hours = 6 } } }
@@ -2222,6 +2288,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_6 }
 				MNT = { has_capitulated = no }
+				NOT = { 6 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_6 days = 45 value = 1 }
 			6 = { CONTROLLER = { news_event = { id = nd_city.6 hours = 6 } } }
@@ -2256,6 +2323,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_3 }
 				ROM = { has_capitulated = no }
+				NOT = { 3 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_3 days = 45 value = 1 }
 			news_event = { id = nd_city.3 hours = 6 }
@@ -2288,6 +2356,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_210 }
 				ROM = { has_capitulated = no }
+				NOT = { 210 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_210 days = 45 value = 1 }
 			210 = { CONTROLLER = { news_event = { id = nd_city.210 hours = 6 } } }
@@ -2322,6 +2391,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_206 }
 				ROM = { has_capitulated = no }
+				NOT = { 206 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_206 days = 45 value = 1 }
 			206 = { CONTROLLER = { news_event = { id = nd_city.206 hours = 6 } } }
@@ -2356,6 +2426,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_7 }
 				BUL = { has_capitulated = no }
+				NOT = { 7 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_7 days = 45 value = 1 }
 			news_event = { id = nd_city.7 hours = 6 }
@@ -2388,6 +2459,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_201 }
 				BUL = { has_capitulated = no }
+				NOT = { 201 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_201 days = 45 value = 1 }
 			201 = { CONTROLLER = { news_event = { id = nd_city.201 hours = 6 } } }
@@ -2422,6 +2494,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_217 }
 				ITA = { has_capitulated = no }
+				NOT = { 217 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_217 days = 45 value = 1 }
 			217 = { CONTROLLER = { news_event = { id = nd_city.217 hours = 6 } } }
@@ -2456,6 +2529,7 @@ nd_city_check = {
 			limit = {
 				NOT = { has_global_flag = nd_city_quiet_13 }
 				ITA = { has_capitulated = no }
+				NOT = { 13 = { is_controlled_by = WRS } }
 			}
 			set_global_flag = { flag = nd_city_quiet_13 days = 45 value = 1 }
 			news_event = { id = nd_city.13 hours = 6 }

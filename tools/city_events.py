@@ -272,7 +272,7 @@ OWN_EVENT = {
 }
 
 # Countries that take cities without news, for example one side of a civil war: ('XXX',)
-SILENT = ()
+SILENT = ('WRS',)
 
 # ---------------------------------------------------------------- answers
 GLAD = ('Хорошие новости', 'Продолжать наступление', 'Наконец-то', 'Поздравить союзников', 'Теперь дальше')

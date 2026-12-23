@@ -42,5 +42,35 @@ state = {
                 set_province_controller = 10830
             }
         }
+        1917.2.28 = {
+            controller = SOV
+            SOV = {
+                set_province_controller = 10350
+                set_province_controller = 10381
+                set_province_controller = 10443
+                set_province_controller = 10444
+                set_province_controller = 10500
+                set_province_controller = 10539
+                set_province_controller = 10596
+                set_province_controller = 10625
+                set_province_controller = 10678
+                set_province_controller = 10739
+                set_province_controller = 10740
+                set_province_controller = 10806
+                set_province_controller = 10807
+                set_province_controller = 10830
+            }
+            AUS = {
+                set_province_controller = 10487
+                set_province_controller = 10499
+                set_province_controller = 10513
+                set_province_controller = 10595
+                set_province_controller = 10610
+                set_province_controller = 10611
+                set_province_controller = 10720
+                set_province_controller = 10764
+                set_province_controller = 10829
+            }
+        }
     }
 }

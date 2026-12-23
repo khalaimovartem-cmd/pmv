@@ -4151,6 +4151,594 @@ nd_TUR_dobruja = {
 	}
 }
 
+# Antonov-Ovseenko and Muravyov, 1918.1.5 - 1918.2.10
+nd_SOV_to_kiev = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = UKR
+		date > 1918.1.4
+		date < 1918.2.11
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = UKR
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 101
+		state = 98
+		state = 91
+		state = 103
+		state = 102
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 101
+		state = 98
+		state = 91
+		state = 103
+		state = 102
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = UKR
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Red Southern Front, 1918.5.1 - 1919.5.18
+nd_SOV_donbass_1918 = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = WRS
+		date > 1918.4.30
+		date < 1919.5.19
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = WRS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 260
+		state = 261
+		state = 259
+		state = 258
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 260
+		state = 261
+		state = 259
+		state = 258
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = WRS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 5
+	}
+}
+
+# Second campaign in Ukraine, 1919.1.5 - 1919.8.1
+nd_SOV_ukraine_1919 = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = UKR
+		date > 1919.1.4
+		date < 1919.8.2
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = UKR
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 101
+		state = 98
+		state = 91
+		state = 103
+		state = 102
+		state = 95
+		state = 93
+		state = 94
+		state = 90
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 101
+		state = 98
+		state = 91
+		state = 103
+		state = 102
+		state = 95
+		state = 93
+		state = 94
+		state = 90
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = UKR
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Armed Forces of South Russia, 1919.5.19 - 1919.10.19
+nd_WRS_to_moscow = {
+	allowed = { original_tag = WRS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1919.5.18
+		date < 1919.10.20
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 260
+		state = 261
+		state = 259
+		state = 258
+		state = 245
+		state = 246
+		state = 100
+		state = 243
+		state = 242
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 260
+		state = 261
+		state = 259
+		state = 258
+		state = 245
+		state = 246
+		state = 100
+		state = 243
+		state = 242
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Orel, Kastornoe, Rostov, 1919.10.20 - 1920.4.1
+nd_SOV_orel = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = WRS
+		date > 1919.10.19
+		date < 1920.4.2
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = WRS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 245
+		state = 246
+		state = 100
+		state = 243
+		state = 242
+		state = 260
+		state = 261
+		state = 259
+		state = 258
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 245
+		state = 246
+		state = 100
+		state = 243
+		state = 242
+		state = 260
+		state = 261
+		state = 259
+		state = 258
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = WRS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Wrangel leaves the Crimea, 1920.6.6 - 1920.10.10
+nd_WRS_north_taurida = {
+	allowed = { original_tag = WRS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1920.6.5
+		date < 1920.10.11
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 111
+		state = 110
+		state = 109
+		state = 263
+		state = 260
+		state = 261
+		state = 259
+		state = 258
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 111
+		state = 110
+		state = 109
+		state = 263
+		state = 260
+		state = 261
+		state = 259
+		state = 258
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Perekop, 1920.10.28 - 1920.12.31
+nd_SOV_perekop = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = WRS
+		date > 1920.10.27
+		date < 1921.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = WRS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 111
+		state = 110
+		state = 109
+		state = 263
+		state = 260
+		state = 261
+		state = 259
+		state = 258
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 111
+		state = 110
+		state = 109
+		state = 263
+		state = 260
+		state = 261
+		state = 259
+		state = 258
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = WRS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Polish march on Kiev, 1920.4.25 - 1920.5.12
+nd_POL_kiev_1920 = {
+	allowed = { original_tag = POL }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1920.4.24
+		date < 1920.5.13
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 95
+		state = 93
+		state = 94
+		state = 90
+		state = 101
+		state = 98
+		state = 91
+		state = 103
+		state = 102
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 95
+		state = 93
+		state = 94
+		state = 90
+		state = 101
+		state = 98
+		state = 91
+		state = 103
+		state = 102
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Tukhachevsky and Budyonny, 1920.5.26 - 1920.8.15
+nd_SOV_to_warsaw = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = POL
+		date > 1920.5.25
+		date < 1920.8.16
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = POL
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 59
+		state = 58
+		state = 60
+		state = 62
+		state = 63
+		state = 68
+		state = 75
+		state = 69
+		state = 66
+		state = 67
+		state = 10
+		state = 81
+		state = 79
+		state = 80
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 59
+		state = 58
+		state = 60
+		state = 62
+		state = 63
+		state = 68
+		state = 75
+		state = 69
+		state = 66
+		state = 67
+		state = 10
+		state = 81
+		state = 79
+		state = 80
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = POL
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Warsaw and the Neman, 1920.8.16 - 1920.10.12
+nd_POL_vistula_1920 = {
+	allowed = { original_tag = POL }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1920.8.15
+		date < 1920.10.13
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 10
+		state = 81
+		state = 79
+		state = 80
+		state = 75
+		state = 68
+		state = 69
+		state = 66
+		state = 67
+		state = 59
+		state = 58
+		state = 60
+		state = 62
+		state = 63
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 10
+		state = 81
+		state = 79
+		state = 80
+		state = 75
+		state = 68
+		state = 69
+		state = 66
+		state = 67
+		state = 59
+		state = 58
+		state = 60
+		state = 62
+		state = 63
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
 # 9th Army beside the Austrians
 nd_GER_help_AUS_0 = {
 	allowed = { original_tag = GER }

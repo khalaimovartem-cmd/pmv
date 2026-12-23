@@ -4,6 +4,7 @@ import os
 import re
 import sys
 
+import civil_war
 import generals
 import portraits
 from build_map import CAPITALS
@@ -48,7 +49,7 @@ def read(path):
 
 characters = read('common/characters/nd_1914_characters.txt') + read('common/characters/nd_rus_characters.txt')
 # leaders who come with the events of a focus tree
-trees = ''.join(read('common/characters/' + name) for name in sorted(os.listdir(MOD + '/common/characters')) if re.fullmatch(r'nd_(ger|aus|rom|bul|ita)_characters\.txt', name))
+trees = ''.join(read('common/characters/' + name) for name in sorted(os.listdir(MOD + '/common/characters')) if re.fullmatch(r'nd_(ger|aus|rom|bul|ita|civil_war)_characters\.txt', name))
 blocks = dict(re.findall(r'^\t(ND_\w+) = \{\n(.*?)^\t\}', characters + trees, re.M | re.S))
 names = dict(re.findall(r'^ (ND_\w+): "([^"]*)"', read('localisation/russian/nd_1914_l_russian.yml')
                         + read('localisation/russian/nd_rus_focus_l_russian.yml'), re.M))
@@ -67,12 +68,21 @@ for person in generals.PEOPLE:
     if not good:
         errors.append(f'{key} character')
 
+# People of the civil war: a leader or a commander gets the role from an event, so here only the name and the recruiting.
+new = read('localisation/russian/replace/nd_civil_war_countries_l_russian.yml')
+for person in civil_war.PEOPLE:
+    key = person['key']
+    if key in keys or key not in blocks or f' {key}: "{person["name"]}"' not in new:
+        errors.append(f'{key} character')
+    if histories[person['tag']].count(f'recruit_character = {key}\n') != 1:
+        errors.append(f'{key} not recruited once')
+
 files = {name[:-4] for name in os.listdir(portraits.FOLDER) if name.endswith('.jpg')}
 if files != set(portraits.SOURCES):
     errors.append(f'portraits without a source or file {files ^ set(portraits.SOURCES)}')
 sprites = read('interface/nd_sprites.gfx')
 for key, source in portraits.SOURCES.items():
-    if key not in keys and key not in trees:
+    if key not in keys and key not in blocks:
         errors.append(f'{key} portrait of nobody')
     if not source['page'].startswith('https://') or not source['status']:
         errors.append(f'{key} portrait source')
@@ -83,10 +93,10 @@ for key, source in portraits.SOURCES.items():
         if f'"{texture}"' not in sprites or Image.open(f'{MOD}/{texture}').size != shape:
             errors.append(f'{key} {texture}')
 
-# Commanders must cover every regiment of both scenarios with half of the places left for growth.
+# Commanders must cover every regiment of the three scenarios with half of the places left for growth.
 cap = int(re.search(r'CORPS_COMMANDER_DIVISIONS_CAP = (\d+)', read('common/defines/nd_army_scale.lua'))[1])
 units = {}
-for year in (1914, 1916):
+for year in (1914, 1916, 1917):
     count = units[year] = collections.Counter()
     for block in re.split(r'^(?=nd_\w+ = \{)', read(f'common/scripted_effects/nd_{year}_units.txt'), flags=re.M):
         # Reinforcements are written twice: for their state and for the fallback capital.

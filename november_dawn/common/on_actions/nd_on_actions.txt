@@ -7,8 +7,12 @@ on_actions = {
 				SOV = { nd_setup_1914 = yes }
 			}
 			if = {
-				limit = { has_start_date > 1915.12.31 }
+				limit = { has_start_date > 1915.12.31 has_start_date < 1917.1.1 }
 				SOV = { nd_setup_1916 = yes }
+			}
+			if = {
+				limit = { has_start_date > 1917.1.1 }
+				SOV = { nd_setup_1917 = yes }
 			}
 		}
 	}

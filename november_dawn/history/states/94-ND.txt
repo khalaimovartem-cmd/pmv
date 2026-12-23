@@ -20,5 +20,11 @@ state = {
                 set_province_controller = 12338
             }
         }
+        1917.2.28 = {
+            controller = SOV
+            SOV = {
+                set_province_controller = 12338
+            }
+        }
     }
 }

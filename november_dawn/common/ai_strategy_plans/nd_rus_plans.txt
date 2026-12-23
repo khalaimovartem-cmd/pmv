@@ -47,6 +47,24 @@ nd_rus_historical_plan = {
 		ND_RUS_decree_on_land
 		ND_RUS_brest_peace
 		ND_RUS_red_army
+		ND_RUS_war_commissariat
+		ND_RUS_cheka
+		ND_RUS_workers_control
+		ND_RUS_red_terror
+		ND_RUS_military_specialists
+		ND_RUS_moscow_capital
+		ND_RUS_mass_army
+		ND_RUS_war_communism
+		ND_RUS_red_cavalry
+		ND_RUS_against_denikin
+		ND_RUS_food_levy
+		ND_RUS_armoured_trains
+		ND_RUS_comintern
+		ND_RUS_perekop
+		ND_RUS_vsnkh
+		ND_RUS_to_warsaw
+		ND_RUS_goelro
+		ND_RUS_nep
 	}
 	weight = {
 		factor = 1.0

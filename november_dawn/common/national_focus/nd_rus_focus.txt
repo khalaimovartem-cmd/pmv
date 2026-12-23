@@ -2213,7 +2213,7 @@ focus_tree = {
 	focus = {
 		id = ND_RUS_october
 		icon = GFX_goal_generic_political_pressure
-		x = 48
+		x = 50
 		y = 0
 		cost = 2
 		available = {
@@ -2301,7 +2301,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_stability = -0.05
-			GER = { country_event = { id = nd_rus.31 } }
+			country_event = { id = nd_civ.20 }
 		}
 	}
 
@@ -2358,6 +2358,537 @@ focus_tree = {
 			hidden_effect = {
 				set_temp_variable = { nd_tension_change = 0 }
 				set_temp_variable = { nd_trust_change = 20 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_workers_control
+		icon = GFX_goal_generic_production2
+		x = 52
+		y = 1
+		cost = 3
+		prerequisite = { focus = ND_RUS_october }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_ideas = ND_RUS_workers_control_idea
+			custom_effect_tooltip = nd_rus_tension_down_3
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = -3 }
+				set_temp_variable = { nd_trust_change = 0 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_cheka
+		icon = GFX_goal_generic_political_pressure
+		x = 56
+		y = 1
+		cost = 3
+		prerequisite = { focus = ND_RUS_october }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_ideas = ND_RUS_cheka_idea
+			custom_effect_tooltip = nd_rus_tension_down_5
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = -5 }
+				set_temp_variable = { nd_trust_change = 0 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_war_communism
+		icon = GFX_goal_generic_production2
+		x = 52
+		y = 2
+		cost = 5
+		prerequisite = { focus = ND_RUS_workers_control }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_ideas = ND_RUS_war_communism_idea
+		}
+	}
+
+	focus = {
+		id = ND_RUS_red_terror
+		icon = GFX_goal_generic_political_pressure
+		x = 55
+		y = 2
+		cost = 3
+		prerequisite = { focus = ND_RUS_cheka }
+		mutually_exclusive = { focus = ND_RUS_soviet_coalition }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_ideas = ND_RUS_red_terror_idea
+			custom_effect_tooltip = nd_rus_tension_down_8
+			custom_effect_tooltip = nd_rus_trust_down_5
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = -8 }
+				set_temp_variable = { nd_trust_change = -5 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_soviet_coalition
+		icon = GFX_goal_generic_national_unity
+		x = 57
+		y = 2
+		cost = 5
+		prerequisite = { focus = ND_RUS_cheka }
+		mutually_exclusive = { focus = ND_RUS_red_terror }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 5
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			add_stability = 0.1
+			add_political_power = -50
+			add_ideas = ND_RUS_soviet_coalition_idea
+			custom_effect_tooltip = nd_rus_tension_down_8
+			custom_effect_tooltip = nd_rus_trust_up_5
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = -8 }
+				set_temp_variable = { nd_trust_change = 5 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_food_levy
+		icon = GFX_goal_generic_consumer_goods
+		x = 51
+		y = 3
+		cost = 5
+		prerequisite = { focus = ND_RUS_war_communism }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = { limit = { has_idea = ND_RUS_food_crisis } remove_ideas = ND_RUS_food_crisis }
+			add_ideas = ND_RUS_food_levy_idea
+			custom_effect_tooltip = nd_rus_tension_up_3
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = 3 }
+				set_temp_variable = { nd_trust_change = 0 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_vsnkh
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 53
+		y = 3
+		cost = 5
+		prerequisite = { focus = ND_RUS_war_communism }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			242 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			241 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = ND_RUS_moscow_capital
+		icon = GFX_goal_generic_national_unity
+		x = 56
+		y = 3
+		cost = 2
+		prerequisite = { focus = ND_RUS_red_terror focus = ND_RUS_soviet_coalition }
+		available = {
+			has_country_flag = nd_rus_october_happened
+			controls_state = 241
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = { limit = { controls_state = 241 } set_capital = { state = 241 } }
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = ND_RUS_war_commissariat
+		icon = GFX_goal_generic_military_sphere
+		x = 47
+		y = 4
+		cost = 4
+		prerequisite = { focus = ND_RUS_red_army }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_command_power = 40
+			if = { limit = { has_idea = nd_civ_soldier_committees } remove_ideas = nd_civ_soldier_committees }
+			add_ideas = ND_RUS_war_commissariat_idea
+			custom_effect_tooltip = nd_rus_trust_up_10
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = 0 }
+				set_temp_variable = { nd_trust_change = 10 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_goelro
+		icon = GFX_goal_generic_electrification
+		x = 52
+		y = 4
+		cost = 7
+		prerequisite = { focus = ND_RUS_food_levy focus = ND_RUS_vsnkh }
+		available = {
+			has_country_flag = nd_rus_october_happened
+			controls_state = 241
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_second_year
+				OR = {
+					has_war = no
+					check_variable = { nd_rus_soviet_months > 12 }
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = { name = ND_RUS_goelro_bonus bonus = 0.5 uses = 2 category = electronics }
+			18 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			241 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = ND_RUS_comintern
+		icon = GFX_goal_generic_propaganda
+		x = 56
+		y = 4
+		cost = 5
+		prerequisite = { focus = ND_RUS_moscow_capital }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_political_power = 75
+			add_ideas = ND_RUS_comintern_idea
+		}
+	}
+
+	focus = {
+		id = ND_RUS_military_specialists
+		icon = GFX_goal_generic_military_sphere
+		x = 45
+		y = 5
+		cost = 5
+		prerequisite = { focus = ND_RUS_war_commissariat }
+		mutually_exclusive = { focus = ND_RUS_military_opposition }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			army_experience = 30
+			add_ideas = ND_RUS_military_specialists_idea
+			custom_effect_tooltip = nd_rus_trust_up_10
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = 0 }
+				set_temp_variable = { nd_trust_change = 10 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_military_opposition
+		icon = GFX_goal_generic_political_pressure
+		x = 49
+		y = 5
+		cost = 5
+		prerequisite = { focus = ND_RUS_war_commissariat }
+		mutually_exclusive = { focus = ND_RUS_military_specialists }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 5
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			add_ideas = ND_RUS_military_opposition_idea
+			custom_effect_tooltip = nd_rus_tension_down_3
+			custom_effect_tooltip = nd_rus_trust_up_5
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = -3 }
+				set_temp_variable = { nd_trust_change = 5 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_nep
+		icon = GFX_goal_generic_trade
+		x = 52
+		y = 5
+		cost = 7
+		prerequisite = { focus = ND_RUS_goelro }
+		available = {
+			has_country_flag = nd_rus_october_happened
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_third_year
+				check_variable = { nd_rus_soviet_months > 24 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = { limit = { has_idea = ND_RUS_war_communism_idea } remove_ideas = ND_RUS_war_communism_idea }
+			if = { limit = { has_idea = ND_RUS_food_levy_idea } remove_ideas = ND_RUS_food_levy_idea }
+			if = { limit = { has_idea = ND_RUS_food_crisis } remove_ideas = ND_RUS_food_crisis }
+			add_stability = 0.15
+			add_ideas = ND_RUS_nep_idea
+			custom_effect_tooltip = nd_rus_tension_down_15
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = -15 }
+				set_temp_variable = { nd_trust_change = 0 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_mass_army
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 45
+		y = 6
+		cost = 5
+		prerequisite = { focus = ND_RUS_military_specialists focus = ND_RUS_military_opposition }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_manpower = 250000
+			add_ideas = ND_RUS_mass_army_idea
+			custom_effect_tooltip = nd_rus_red_regiments_tt
+			hidden_effect = { nd_rus_raise_red_army = yes }
+		}
+	}
+
+	focus = {
+		id = ND_RUS_red_cavalry
+		icon = GFX_goal_generic_special_forces
+		x = 47
+		y = 6
+		cost = 5
+		prerequisite = { focus = ND_RUS_military_specialists focus = ND_RUS_military_opposition }
+		available = {
+			has_country_flag = nd_rus_october_happened
+			OR = {
+				controls_state = 247
+				controls_state = 257
+			}
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = nd_rus_red_cavalry_tt
+			hidden_effect = { nd_rus_raise_red_cavalry = yes }
+			add_ideas = ND_RUS_red_cavalry_idea
+			custom_effect_tooltip = nd_rus_trust_up_5
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = 0 }
+				set_temp_variable = { nd_trust_change = 5 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_armoured_trains
+		icon = GFX_goal_generic_army_artillery
+		x = 49
+		y = 6
+		cost = 5
+		prerequisite = { focus = ND_RUS_military_specialists focus = ND_RUS_military_opposition }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 30 producer = SOV }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 200 producer = SOV }
+			add_timed_idea = { idea = ND_RUS_armoured_trains_idea days = 540 }
+			custom_effect_tooltip = nd_rus_trust_up_5
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = 0 }
+				set_temp_variable = { nd_trust_change = 5 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_against_denikin
+		icon = GFX_goal_generic_major_war
+		x = 46
+		y = 7
+		cost = 4
+		prerequisite = { focus = ND_RUS_mass_army focus = ND_RUS_red_cavalry }
+		available = {
+			has_country_flag = nd_rus_october_happened
+			has_war_with = WRS
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_timed_idea = { idea = ND_RUS_against_denikin_idea days = 240 }
+			add_war_support = 0.05
+			custom_effect_tooltip = nd_rus_trust_up_5
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = 0 }
+				set_temp_variable = { nd_trust_change = 5 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_to_warsaw
+		icon = GFX_goal_generic_major_war
+		x = 49
+		y = 7
+		cost = 4
+		prerequisite = { focus = ND_RUS_red_cavalry focus = ND_RUS_armoured_trains }
+		available = {
+			has_country_flag = nd_rus_october_happened
+			has_war_with = POL
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_timed_idea = { idea = ND_RUS_to_warsaw_idea days = 180 }
+			add_war_support = 0.05
+			custom_effect_tooltip = nd_rus_tension_up_5
+			custom_effect_tooltip = nd_rus_trust_down_5
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = 5 }
+				set_temp_variable = { nd_trust_change = -5 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_perekop
+		icon = GFX_goal_generic_territory_or_war
+		x = 46
+		y = 8
+		cost = 4
+		prerequisite = { focus = ND_RUS_against_denikin }
+		available = {
+			has_country_flag = nd_rus_october_happened
+			has_war_with = WRS
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_timed_idea = { idea = ND_RUS_perekop_idea days = 180 }
+			army_experience = 25
+			custom_effect_tooltip = nd_rus_trust_up_10
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = 0 }
+				set_temp_variable = { nd_trust_change = 10 }
 				nd_rus_change_crisis = yes
 			}
 		}

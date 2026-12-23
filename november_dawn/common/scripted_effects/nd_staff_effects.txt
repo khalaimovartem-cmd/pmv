@@ -26,6 +26,19 @@ nd_staff_setup_1916 = {
 	}
 }
 
+nd_staff_setup_1917 = {
+	set_variable = { nd_staff_chosen = 1 }
+	add_ideas = {
+		ND_staff_supreme_emperor
+		ND_staff_chief_klembovsky
+		ND_staff_quarter_lukomsky
+		ND_staff_general_averyanov
+		ND_staff_minister_shuvaev
+		ND_staff_guns_manikovsky
+		ND_staff_roads_tikhmenev
+	}
+}
+
 nd_staff_clear_supreme = {
 	if = { limit = { has_idea = ND_staff_supreme_nikolai } remove_ideas = ND_staff_supreme_nikolai }
 	if = { limit = { has_idea = ND_staff_supreme_emperor } remove_ideas = ND_staff_supreme_emperor }

@@ -91,4 +91,40 @@ spriteTypes = {
 		name = "GFX_nd_adv_hayri"
 		texturefile = "gfx/interface/ideas/ND/nd_adv_hayri.dds"
 	}
+	spriteType = {
+		name = "GFX_nd_adv_chicherin"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_chicherin.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_dzerzhinsky"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_dzerzhinsky.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_guchkov"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_guchkov.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_sverdlov"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_sverdlov.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_trotsky"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_trotsky.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_lukomsky"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_lukomsky.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_milyukov"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_milyukov.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_stalin"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_stalin.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_vynnychenko"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_vynnychenko.dds"
+	}
 }

@@ -47,6 +47,22 @@ on_actions = {
 			}
 		}
 	}
+	on_monthly_WRS = {
+		effect = {
+			if = {
+				limit = { has_global_flag = nd_scenario_1914 }
+				nd_wrs_monthly = yes
+			}
+		}
+	}
+	on_monthly_UKR = {
+		effect = {
+			if = {
+				limit = { has_global_flag = nd_scenario_1914 }
+				nd_ukr_monthly = yes
+			}
+		}
+	}
 	on_state_control_changed = {
 		effect = {
 			if = {
@@ -108,6 +124,26 @@ on_actions = {
 					}
 				}
 				ITA = { nd_ita_check_events = yes }
+			}
+			if = {
+				limit = {
+					has_global_flag = nd_scenario_1914
+					OR = {
+						tag = WRS
+						FROM = { tag = WRS }
+					}
+				}
+				WRS = { nd_wrs_check_events = yes }
+			}
+			if = {
+				limit = {
+					has_global_flag = nd_scenario_1914
+					OR = {
+						tag = UKR
+						FROM = { tag = UKR }
+					}
+				}
+				UKR = { nd_ukr_check_events = yes }
 			}
 		}
 	}

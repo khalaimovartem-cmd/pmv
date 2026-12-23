@@ -13,5 +13,8 @@ state = {
             arms_factory = 0
             industrial_complex = 0
         }
+        1917.2.28 = {
+            controller = GER
+        }
     }
 }

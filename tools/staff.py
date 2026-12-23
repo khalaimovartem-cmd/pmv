@@ -85,6 +85,9 @@ POSTS = [
 # Holders on 1 January 1916. The real chief of staff, Alekseev, is a general of the map, his later aide stands in for him.
 STAFF_1916 = {'supreme': 'emperor', 'chief': 'klembovsky', 'quarter': 'pustovoitenko', 'general': 'belyaev', 'minister': 'polivanov',
               'guns': 'manikovsky', 'roads': 'ronzhin'}
+# Holders on 1 March 1917. Belyaev, the last war minister of the emperor, is among the chiefs of the General Staff here, his predecessor stands in for him.
+STAFF_1917 = {'supreme': 'emperor', 'chief': 'klembovsky', 'quarter': 'lukomsky', 'general': 'averyanov', 'minister': 'shuvaev',
+              'guns': 'manikovsky', 'roads': 'tikhmenev'}
 # Portraits that the generals already have.
 PHOTO = {'nikolai': 'ND_grand_duke_nicholas', 'emperor': 'ND_nicholas_ii'}
 # Photographs of the staff officers, <key>.jpg; sources.csv is laid out as in data/portraits.
@@ -127,7 +130,7 @@ def ideas():
 
 def effects():
     out = '# Written by tools/staff.py. Scope: SOV.\n'
-    for name, holders in (('nd_staff_setup', {post: people[0][0] for post, _, _, people in POSTS}), ('nd_staff_setup_1916', STAFF_1916)):
+    for name, holders in (('nd_staff_setup', {post: people[0][0] for post, _, _, people in POSTS}), ('nd_staff_setup_1916', STAFF_1916), ('nd_staff_setup_1917', STAFF_1917)):
         out += f'\n{name} = {{\n\tset_variable = {{ {CHOSEN} = 1 }}\n\tadd_ideas = {{\n'
         out += ''.join(f'\t\t{idea(post, holders[post])}\n' for post, *_ in POSTS) + '\t}\n}\n'
     for post, _, _, people in POSTS:

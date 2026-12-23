@@ -2,7 +2,7 @@ import os, re, math, shutil, textwrap
 from PIL import Image, ImageDraw
 from build_map import build, CAPITALS
 from oob import SPLIT, TEMPLATES, units
-import neutrals, generals, tech, chronicle, portraits, buildings, advisors, staff, off_map, ai, abilities, unit_templates, scenario_1916, city_events, front_events
+import neutrals, generals, tech, chronicle, portraits, buildings, advisors, staff, off_map, ai, abilities, unit_templates, scenario_1916, scenario_1917, civil_war, city_events, front_events
 # own focus trees; when a tree is ready, add its country here. SOV: gen.py, the others: gen_trees.py
 TREES={'SOV':'nd_rus_focus_tree','GER':'nd_ger_focus_tree','AUS':'nd_aus_focus_tree','SER':'nd_ser_focus_tree',
        'ROM':'nd_rom_focus_tree','BUL':'nd_bul_focus_tree','ITA':'nd_ita_focus_tree'}
@@ -21,7 +21,7 @@ def tpl(name,spec):
     r=''.join(f'\t\t{u} = {{ x = {x} y = {y} }}\n' for u,x,y in cells); q=''.join(f'\t\t{u} = {{ x = 0 y = {y} }}\n' for y,u in enumerate(sup))
     return f'division_template = {{\n\tname = "{name}"\n\tregiments = {{\n{r}\t}}\n'+(f'\tsupport = {{\n{q}\t}}\n' if sup else '')+'}\n'
 
-desc='''version="0.12.0"
+desc='''version="0.13.0"
 tags={
 	"Historical"
 	"Map"
@@ -117,8 +117,12 @@ on_actions = {
 				SOV = { nd_setup_1914 = yes }
 			}
 			if = {
-				limit = { has_start_date > 1915.12.31 }
+				limit = { has_start_date > 1915.12.31 has_start_date < 1917.1.1 }
 				SOV = { nd_setup_1916 = yes }
+			}
+			if = {
+				limit = { has_start_date > 1917.1.1 }
+				SOV = { nd_setup_1917 = yes }
 			}
 		}
 	}
@@ -352,8 +356,9 @@ for tag,(fi,fa) in F.items():
     w(f'history/units/ND_{tag}_1914.txt','# Templates and production. Divisions are placed in common/scripted_effects/nd_1914_units.txt\n\n'
       +'\n'.join(tpl(n,sp) for n,sp in TEMPLATES[tag].items())+'\nunits = {\n}\n\ninstant_effect = {\n'+prod+'}\n')
 
-# ---- the second scenario: files that do not need the map
+# ---- the later scenarios: files that do not need the map
 scenario_1916.early(w,tpl,TEMPLATES)
+scenario_1917.early(w,tpl,TEMPLATES)
 
 # ---- countries
 t='# Leaders and generals of the 1914 scenario. Portraits are placeholders.\ncharacters = {\n'
@@ -378,7 +383,7 @@ scenario_1916.STOCK.update({t:(*v[8:10],buildings.TRAINS[t],v[7]) for t,v in C.i
 for tag,(f,cap,cos,sl,st,ws,(d,fa,co,ne),ideas,ri,gu,el,*_) in C.items():
     recruits = generals.recruits(tag) + advisors.recruits(tag)
     if tag == 'SOV':
-        recruits += ''.join(f'recruit_character = ND_{k}\n' for k in ('lvov','kerensky','lenin'))
+        recruits += ''.join(f'recruit_character = ND_{k}\n' for k in ('lvov','kerensky','lenin')) + civil_war.recruits('SOV')
     # Later leaders join here: the game lets a character be recruited only by the history files.
     recruits += {'GER': 'recruit_character = ND_ebert\npromote_character = ND_wilhelm_ii\n',
                  'AUS': 'recruit_character = ND_emperor_karl\npromote_character = ND_franz_joseph\n',
@@ -419,7 +424,7 @@ set_politics = {{
 }}
 
 set_cosmetic_tag = {cos}
-'''+scenario_1916.country(tag))
+'''+scenario_1916.country(tag)+scenario_1917.country(tag))
 
 for tag, capital in CAPITALS.items():
     if tag not in C:
@@ -432,14 +437,14 @@ set_popularities = {{ neutrality = 100 }}
 set_stability = 0.6
 set_war_support = 0.4
 
-{tech.start(tag)}{buildings.trains(tag)}{scenario_1916.country(tag)}""")
+{tech.start(tag)}{buildings.trains(tag)}{scenario_1916.country(tag)}{scenario_1917.country(tag)}""")
 
 # ---- colours: the game reads only these two file names, so both are full copies with Russia in green
 GREEN='color = rgb { 58 110 62 }\n\tcolor_ui = rgb { 78 143 82 }'
 game=lambda n: open(f'{ROOT}/data/game/{n}',encoding='utf-8-sig').read()
 colours,n=re.subn(r'(?m)^SOV = \{[^{}]*\{[^{}]*\}[^{}]*\{[^{}]*\}\s*\}',lambda m:f'SOV = {{\n\t{GREEN}\n}}',game('colors.txt'))
 assert n==1
-w('common/countries/colors.txt',colours)
+w('common/countries/colors.txt',colours.rstrip()+'\n'+civil_war.colours())
 w('common/countries/cosmetic.txt',game('cosmetic.txt').rstrip()+'\n\n'
   +''.join(f'ND_RUS_{k} = {{\n\t{GREEN}\n}}\n' for k in ('EMPIRE','PROVISIONAL','REPUBLIC'))
   +'ND_RUS_SOVIET = {\n\tcolor = rgb { 125 13 24 }\n\tcolor_ui = rgb { 163 17 31 }\n}\n')
@@ -545,6 +550,11 @@ for tag,im in fl.items():
         for nm in(tag+'_neutrality',C[tag][2],C[tag][2]+'_neutrality'):
             p=f'{M}/gfx/flags/{sub}{nm}.tga'; os.makedirs(os.path.dirname(p),exist_ok=True)
             im.resize(sz,Image.LANCZOS).convert('RGBA').save(p)
+def flag_file(name,cols):
+    im=bands(['#%02x%02x%02x'%c for c in cols])
+    for sub,sz in(('',(82,52)),('medium/',(41,26)),('small/',(10,7))):
+        im.resize(sz,Image.LANCZOS).convert('RGBA').save(f'{M}/gfx/flags/{sub}{name}.tga')
+civil_war.write_countries(w,loc,tpl,tech,flag_file)
 def dds(im,p): os.makedirs(os.path.dirname(M+'/'+p),exist_ok=True); im.convert('RGBA').save(M+'/'+p)
 P=Image.new('RGBA',(624,840),'#4b4a45'); d=ImageDraw.Draw(P); d.ellipse((202,190,422,470),fill='#8d897d'); d.pieslice((82,500,542,1180),180,360,fill='#8d897d')
 dds(P.resize((156,210),Image.LANCZOS),'gfx/leaders/ND/nd_placeholder.dds'); dds(P.crop((62,120,562,790)).resize((38,51),Image.LANCZOS),'gfx/leaders/ND/nd_placeholder_small.dds')
@@ -564,9 +574,11 @@ for d_,_,fs in os.walk(FT):
         assert not os.path.exists(dst),dst
         os.makedirs(os.path.dirname(dst),exist_ok=True); shutil.copyfile(src,dst)
 
-world=build(M,scenario_1916.states)
+world=build(M,scenario_1917.states)
 chronicle.build(M,w,loc)
 city_events.build(w,loc)
 front_events.build(w,loc)  # after the cities, it writes their spirits too
-scenario_1916.write(w,loc,world,{'nd_1914.2':('ROM',datetime.date(1916,8,27))}|{f'nd_1914.{30+i}':('GER',d) for i,d in enumerate(w3)})
+arrivals={'nd_1914.2':('ROM',datetime.date(1916,8,27))}|{f'nd_1914.{30+i}':('GER',d) for i,d in enumerate(w3)}
+scenario_1916.write(w,loc,world,arrivals)
+scenario_1917.write(w,loc,world,arrivals)
 unit_templates.write(w, M)

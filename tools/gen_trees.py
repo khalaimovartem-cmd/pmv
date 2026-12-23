@@ -1,9 +1,9 @@
-"""Writes the focus trees of all countries except Russia to build/focus. Run after gen.py, before build.py."""
+"""Writes the focus trees of all countries except Russia and the civil war events to build/focus. Run after gen.py, before build.py."""
 import os, struct
 from focus_lib import OUT, pretty, write
-import focus_ger, focus_aus, focus_ser, focus_rom, focus_bul, focus_ita
+import civil_war, focus_ger, focus_aus, focus_ser, focus_rom, focus_bul, focus_ita, focus_wrs, focus_ukr
 
-TREES = [m.T for m in (focus_ger, focus_aus, focus_ser, focus_rom, focus_bul, focus_ita)]
+TREES = [m.T for m in (focus_ger, focus_aus, focus_ser, focus_rom, focus_bul, focus_ita, focus_wrs, focus_ukr)]
 
 
 def flag(name, bands):
@@ -23,6 +23,7 @@ if __name__ == '__main__':
     for t in TREES:
         t.write()
         for name, bands in t.flags.items(): flag(name, bands)
+    civil_war.write_scripts()
     monthly = '\n'.join(f'''on_monthly_{t.tag} = {{
 effect = {{
 if = {{

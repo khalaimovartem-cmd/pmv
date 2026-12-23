@@ -32,6 +32,34 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/nd/infantry_equipment_0.dds"
 	}
 	spriteType = {
+		name = "GFX_WRS_infantry_equipment_0_medium"
+		texturefile = "gfx/interface/technologies/nd/infantry_equipment_0.dds"
+	}
+	spriteType = {
+		name = "GFX_UKR_infantry_equipment_0_medium"
+		texturefile = "gfx/interface/technologies/nd/infantry_equipment_0.dds"
+	}
+	spriteType = {
+		name = "GFX_FIN_infantry_equipment_0_medium"
+		texturefile = "gfx/interface/technologies/nd/infantry_equipment_0.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_infantry_equipment_0_medium"
+		texturefile = "gfx/interface/technologies/nd/infantry_equipment_0.dds"
+	}
+	spriteType = {
+		name = "GFX_EST_infantry_equipment_0_medium"
+		texturefile = "gfx/interface/technologies/nd/infantry_equipment_0.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT_infantry_equipment_0_medium"
+		texturefile = "gfx/interface/technologies/nd/infantry_equipment_0.dds"
+	}
+	spriteType = {
+		name = "GFX_LIT_infantry_equipment_0_medium"
+		texturefile = "gfx/interface/technologies/nd/infantry_equipment_0.dds"
+	}
+	spriteType = {
 		name = "GFX_SER_infantry_equipment_0_medium"
 		texturefile = "gfx/interface/technologies/nd/infantry_equipment_0.dds"
 	}
@@ -97,6 +125,34 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_BUL_artillery_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/artillery_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_WRS_artillery_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/artillery_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_UKR_artillery_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/artillery_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_FIN_artillery_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/artillery_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_artillery_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/artillery_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_EST_artillery_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/artillery_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT_artillery_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/artillery_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_LIT_artillery_equipment_1_medium"
 		texturefile = "gfx/interface/technologies/nd/artillery_equipment_1.dds"
 	}
 	spriteType = {
@@ -176,6 +232,34 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/nd/gw_armored_car_equipment.dds"
 	}
 	spriteType = {
+		name = "GFX_WRS_gw_armored_car_equipment_medium"
+		texturefile = "gfx/interface/technologies/nd/gw_armored_car_equipment.dds"
+	}
+	spriteType = {
+		name = "GFX_UKR_gw_armored_car_equipment_medium"
+		texturefile = "gfx/interface/technologies/nd/gw_armored_car_equipment.dds"
+	}
+	spriteType = {
+		name = "GFX_FIN_gw_armored_car_equipment_medium"
+		texturefile = "gfx/interface/technologies/nd/gw_armored_car_equipment.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_gw_armored_car_equipment_medium"
+		texturefile = "gfx/interface/technologies/nd/gw_armored_car_equipment.dds"
+	}
+	spriteType = {
+		name = "GFX_EST_gw_armored_car_equipment_medium"
+		texturefile = "gfx/interface/technologies/nd/gw_armored_car_equipment.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT_gw_armored_car_equipment_medium"
+		texturefile = "gfx/interface/technologies/nd/gw_armored_car_equipment.dds"
+	}
+	spriteType = {
+		name = "GFX_LIT_gw_armored_car_equipment_medium"
+		texturefile = "gfx/interface/technologies/nd/gw_armored_car_equipment.dds"
+	}
+	spriteType = {
 		name = "GFX_SER_gw_armored_car_equipment_medium"
 		texturefile = "gfx/interface/technologies/nd/gw_armored_car_equipment.dds"
 	}
@@ -240,6 +324,34 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/nd/motorized_equipment_0.dds"
 	}
 	spriteType = {
+		name = "GFX_WRS_motorized_equipment_0_medium"
+		texturefile = "gfx/interface/technologies/nd/motorized_equipment_0.dds"
+	}
+	spriteType = {
+		name = "GFX_UKR_motorized_equipment_0_medium"
+		texturefile = "gfx/interface/technologies/nd/motorized_equipment_0.dds"
+	}
+	spriteType = {
+		name = "GFX_FIN_motorized_equipment_0_medium"
+		texturefile = "gfx/interface/technologies/nd/motorized_equipment_0.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_motorized_equipment_0_medium"
+		texturefile = "gfx/interface/technologies/nd/motorized_equipment_0.dds"
+	}
+	spriteType = {
+		name = "GFX_EST_motorized_equipment_0_medium"
+		texturefile = "gfx/interface/technologies/nd/motorized_equipment_0.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT_motorized_equipment_0_medium"
+		texturefile = "gfx/interface/technologies/nd/motorized_equipment_0.dds"
+	}
+	spriteType = {
+		name = "GFX_LIT_motorized_equipment_0_medium"
+		texturefile = "gfx/interface/technologies/nd/motorized_equipment_0.dds"
+	}
+	spriteType = {
 		name = "GFX_SER_motorized_equipment_0_medium"
 		texturefile = "gfx/interface/technologies/nd/motorized_equipment_0.dds"
 	}
@@ -293,6 +405,34 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_BUL_motorized_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/motorized_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_WRS_motorized_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/motorized_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_UKR_motorized_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/motorized_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_FIN_motorized_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/motorized_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_motorized_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/motorized_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_EST_motorized_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/motorized_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT_motorized_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/motorized_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_LIT_motorized_equipment_1_medium"
 		texturefile = "gfx/interface/technologies/nd/motorized_equipment_1.dds"
 	}
 	spriteType = {
@@ -420,6 +560,34 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/nd/train_equipment_1.dds"
 	}
 	spriteType = {
+		name = "GFX_WRS_train_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/train_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_UKR_train_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/train_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_FIN_train_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/train_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_train_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/train_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_EST_train_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/train_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT_train_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/train_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_LIT_train_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/train_equipment_1.dds"
+	}
+	spriteType = {
 		name = "GFX_SER_train_equipment_1_medium"
 		texturefile = "gfx/interface/technologies/nd/train_equipment_1.dds"
 	}
@@ -473,6 +641,34 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_BUL_train_equipment_2_medium"
+		texturefile = "gfx/interface/technologies/nd/train_equipment_2.dds"
+	}
+	spriteType = {
+		name = "GFX_WRS_train_equipment_2_medium"
+		texturefile = "gfx/interface/technologies/nd/train_equipment_2.dds"
+	}
+	spriteType = {
+		name = "GFX_UKR_train_equipment_2_medium"
+		texturefile = "gfx/interface/technologies/nd/train_equipment_2.dds"
+	}
+	spriteType = {
+		name = "GFX_FIN_train_equipment_2_medium"
+		texturefile = "gfx/interface/technologies/nd/train_equipment_2.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_train_equipment_2_medium"
+		texturefile = "gfx/interface/technologies/nd/train_equipment_2.dds"
+	}
+	spriteType = {
+		name = "GFX_EST_train_equipment_2_medium"
+		texturefile = "gfx/interface/technologies/nd/train_equipment_2.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT_train_equipment_2_medium"
+		texturefile = "gfx/interface/technologies/nd/train_equipment_2.dds"
+	}
+	spriteType = {
+		name = "GFX_LIT_train_equipment_2_medium"
 		texturefile = "gfx/interface/technologies/nd/train_equipment_2.dds"
 	}
 	spriteType = {
@@ -532,6 +728,34 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/nd/train_equipment_3.dds"
 	}
 	spriteType = {
+		name = "GFX_WRS_train_equipment_3_medium"
+		texturefile = "gfx/interface/technologies/nd/train_equipment_3.dds"
+	}
+	spriteType = {
+		name = "GFX_UKR_train_equipment_3_medium"
+		texturefile = "gfx/interface/technologies/nd/train_equipment_3.dds"
+	}
+	spriteType = {
+		name = "GFX_FIN_train_equipment_3_medium"
+		texturefile = "gfx/interface/technologies/nd/train_equipment_3.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_train_equipment_3_medium"
+		texturefile = "gfx/interface/technologies/nd/train_equipment_3.dds"
+	}
+	spriteType = {
+		name = "GFX_EST_train_equipment_3_medium"
+		texturefile = "gfx/interface/technologies/nd/train_equipment_3.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT_train_equipment_3_medium"
+		texturefile = "gfx/interface/technologies/nd/train_equipment_3.dds"
+	}
+	spriteType = {
+		name = "GFX_LIT_train_equipment_3_medium"
+		texturefile = "gfx/interface/technologies/nd/train_equipment_3.dds"
+	}
+	spriteType = {
 		name = "GFX_SER_train_equipment_3_medium"
 		texturefile = "gfx/interface/technologies/nd/train_equipment_3.dds"
 	}
@@ -588,6 +812,34 @@ spriteTypes = {
 		texturefile = "gfx/interface/technologies/nd/railway_gun_equipment_1.dds"
 	}
 	spriteType = {
+		name = "GFX_WRS_railway_gun_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/railway_gun_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_UKR_railway_gun_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/railway_gun_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_FIN_railway_gun_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/railway_gun_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_railway_gun_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/railway_gun_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_EST_railway_gun_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/railway_gun_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT_railway_gun_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/railway_gun_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_LIT_railway_gun_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/railway_gun_equipment_1.dds"
+	}
+	spriteType = {
 		name = "GFX_SER_railway_gun_equipment_1_medium"
 		texturefile = "gfx/interface/technologies/nd/railway_gun_equipment_1.dds"
 	}
@@ -641,6 +893,34 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_BUL_support_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/support_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_WRS_support_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/support_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_UKR_support_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/support_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_FIN_support_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/support_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_POL_support_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/support_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_EST_support_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/support_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT_support_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/nd/support_equipment_1.dds"
+	}
+	spriteType = {
+		name = "GFX_LIT_support_equipment_1_medium"
 		texturefile = "gfx/interface/technologies/nd/support_equipment_1.dds"
 	}
 	spriteType = {

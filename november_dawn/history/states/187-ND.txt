@@ -14,5 +14,11 @@ state = {
             industrial_complex = 1
             13849 = { naval_base = 2 coastal_bunker = 2 }
         }
+        1917.2.28 = {
+            controller = AUS
+            ITA = {
+                set_province_controller = 13710
+            }
+        }
     }
 }

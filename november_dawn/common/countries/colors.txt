@@ -1261,3 +1261,8 @@ GAL = {
 	color = rgb { 195 72 17 }
 	color_ui = rgb { 195 72 16 }	
 }
+
+WRS = {
+	color = rgb { 226 226 214 }
+	color_ui = rgb { 226 226 214 }
+}

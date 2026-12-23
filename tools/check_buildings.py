@@ -6,6 +6,7 @@ from pathlib import Path
 
 from PIL import Image
 
+import civil_war
 from off_map import FACTORIES, RECRUITS, RESOURCES, spirit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,6 +84,8 @@ trains = {}
 for path in (MOD / 'history/countries').glob('*.txt'):
     text = read(path.relative_to(MOD))
     tag = path.name[:3]
+    if tag in civil_war.COUNTRIES:  # they have no states at the start of a game
+        continue
     assert text.index('nd_trains_1914 = 1') < text.index('type = train_equipment_1')
     trains[tag] = int(re.search(r'type = train_equipment_1 amount = (\d+)', text)[1])
 assert trains.keys() == supply.keys() and min(trains.values()) > 0

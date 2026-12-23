@@ -295,4 +295,43 @@ leader_traits = {
 		random = no
 		trade_opinion_factor = 0.15
 	}
+	nd_adv_trotsky = {
+		random = no
+		conscription_factor = 0.05
+		war_support_factor = 0.08
+		stability_factor = -0.03
+	}
+	nd_adv_sverdlov = {
+		random = no
+		political_power_factor = 0.15
+	}
+	nd_adv_stalin = {
+		random = no
+		political_power_factor = 0.05
+		stability_factor = 0.04
+		drift_defence_factor = 0.10
+	}
+	nd_adv_dzerzhinsky = {
+		random = no
+		stability_factor = 0.08
+		drift_defence_factor = 0.15
+		political_power_factor = -0.05
+	}
+	nd_adv_chicherin = {
+		random = no
+		trade_opinion_factor = 0.15
+		stability_factor = 0.02
+	}
+	nd_adv_lukomsky = {
+		random = no
+		political_power_factor = 0.08
+		production_speed_buildings_factor = 0.05
+		stability_factor = 0.03
+	}
+	nd_adv_vynnychenko = {
+		random = no
+		political_power_factor = 0.10
+		war_support_factor = -0.03
+		stability_factor = 0.03
+	}
 }

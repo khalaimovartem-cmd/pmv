@@ -25,6 +25,14 @@ nd_chronicle_schedule_1916 = {
 	country_event = { id = nd_chron.127 days = 1018 } # 1918-10-15
 }
 
+nd_chronicle_schedule_1917 = {
+	country_event = { id = nd_chron.124 days = 125 } # 1917-07-04
+	country_event = { id = nd_chron.127 days = 593 } # 1918-10-15
+	set_global_flag = nd_chronicle_15
+	set_global_flag = nd_chronicle_18
+	set_global_flag = nd_chronicle_21
+}
+
 nd_chronicle_check = {
 	if = {
 		limit = {

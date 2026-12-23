@@ -143,3 +143,81 @@ nd_template_TUR_2 = {
 		division_template = { name = "Suvari Tugayi" regiments = { cavalry = { x = 0 y = 0 } cavalry = { x = 0 y = 1 } } }
 	}
 }
+nd_template_SOV_5 = {
+	if = {
+		limit = { NOT = { has_template = "Pekhotnyi Polk 1917" } }
+		division_template = { name = "Pekhotnyi Polk 1917" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } support = { artillery = { x = 0 y = 0 } } }
+	}
+}
+nd_template_UKR_1 = {
+	if = {
+		limit = { NOT = { has_template = "Pikhotnyi Polk" } }
+		division_template = { name = "Pikhotnyi Polk" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } support = { artillery = { x = 0 y = 0 } } }
+	}
+}
+nd_template_UKR_2 = {
+	if = {
+		limit = { NOT = { has_template = "Kinna Brigada" } }
+		division_template = { name = "Kinna Brigada" regiments = { cavalry = { x = 0 y = 0 } cavalry = { x = 0 y = 1 } } }
+	}
+}
+nd_template_WRS_1 = {
+	if = {
+		limit = { NOT = { has_template = "Dobrovolcheskiy Polk" } }
+		division_template = { name = "Dobrovolcheskiy Polk" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } support = { artillery = { x = 0 y = 0 } engineer = { x = 0 y = 1 } } }
+	}
+}
+nd_template_WRS_2 = {
+	if = {
+		limit = { NOT = { has_template = "Kazachya Brigada" } }
+		division_template = { name = "Kazachya Brigada" regiments = { cavalry = { x = 0 y = 0 } cavalry = { x = 0 y = 1 } } support = { artillery = { x = 0 y = 0 } } }
+	}
+}
+nd_template_FIN_1 = {
+	if = {
+		limit = { NOT = { has_template = "Jaakarirykmentti" } }
+		division_template = { name = "Jaakarirykmentti" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } support = { artillery = { x = 0 y = 0 } } }
+	}
+}
+nd_template_SOV_6 = {
+	if = {
+		limit = { NOT = { has_template = "Krasnoarmeyskiy Polk" } }
+		division_template = { name = "Krasnoarmeyskiy Polk" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } support = { artillery = { x = 0 y = 0 } } }
+	}
+}
+nd_template_SOV_7 = {
+	if = {
+		limit = { NOT = { has_template = "Krasnaya Konnaya Brigada" } }
+		division_template = { name = "Krasnaya Konnaya Brigada" regiments = { cavalry = { x = 0 y = 0 } cavalry = { x = 0 y = 1 } } support = { artillery = { x = 0 y = 0 } } }
+	}
+}
+nd_template_POL_1 = {
+	if = {
+		limit = { NOT = { has_template = "Pulk Piechoty" } }
+		division_template = { name = "Pulk Piechoty" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } support = { artillery = { x = 0 y = 0 } } }
+	}
+}
+nd_template_POL_2 = {
+	if = {
+		limit = { NOT = { has_template = "Brygada Kawalerii" } }
+		division_template = { name = "Brygada Kawalerii" regiments = { cavalry = { x = 0 y = 0 } cavalry = { x = 0 y = 1 } } support = { artillery = { x = 0 y = 0 } } }
+	}
+}
+nd_template_LIT_1 = {
+	if = {
+		limit = { NOT = { has_template = "Pestininku Pulkas" } }
+		division_template = { name = "Pestininku Pulkas" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } support = { artillery = { x = 0 y = 0 } } }
+	}
+}
+nd_template_LAT_1 = {
+	if = {
+		limit = { NOT = { has_template = "Kajnieku Pulks" } }
+		division_template = { name = "Kajnieku Pulks" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } support = { artillery = { x = 0 y = 0 } } }
+	}
+}
+nd_template_EST_1 = {
+	if = {
+		limit = { NOT = { has_template = "Jalavaepolk" } }
+		division_template = { name = "Jalavaepolk" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } support = { artillery = { x = 0 y = 0 } } }
+	}
+}

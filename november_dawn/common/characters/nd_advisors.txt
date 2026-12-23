@@ -108,7 +108,7 @@ characters = {
 	ND_adv_guchkov = {
 		name = ND_adv_guchkov
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_guchkov }
 		}
 		advisor = {
 			slot = political_advisor
@@ -123,7 +123,7 @@ characters = {
 	ND_adv_milyukov = {
 		name = ND_adv_milyukov
 		portraits = {
-			civilian = { small = GFX_nd_adv_placeholder }
+			civilian = { small = GFX_nd_adv_milyukov }
 		}
 		advisor = {
 			slot = political_advisor
@@ -834,6 +834,109 @@ characters = {
 			idea_token = nd_adv_ihlen_idea
 			allowed = { original_tag = NOR }
 			traits = { nd_adv_ihlen }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_trotsky = {
+		name = ND_adv_trotsky
+		portraits = {
+			civilian = { small = GFX_nd_adv_trotsky }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_trotsky_idea
+			allowed = { original_tag = SOV }
+			available = { has_country_flag = nd_rus_october_happened }
+			traits = { nd_adv_trotsky }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_sverdlov = {
+		name = ND_adv_sverdlov
+		portraits = {
+			civilian = { small = GFX_nd_adv_sverdlov }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_sverdlov_idea
+			allowed = { original_tag = SOV }
+			available = { has_country_flag = nd_rus_october_happened }
+			traits = { nd_adv_sverdlov }
+			cost = 125
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_stalin = {
+		name = ND_adv_stalin
+		portraits = {
+			civilian = { small = GFX_nd_adv_stalin }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_stalin_idea
+			allowed = { original_tag = SOV }
+			available = { has_country_flag = nd_rus_october_happened }
+			traits = { nd_adv_stalin }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_dzerzhinsky = {
+		name = ND_adv_dzerzhinsky
+		portraits = {
+			civilian = { small = GFX_nd_adv_dzerzhinsky }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_dzerzhinsky_idea
+			allowed = { original_tag = SOV }
+			available = { has_country_flag = nd_rus_october_happened }
+			traits = { nd_adv_dzerzhinsky }
+			cost = 125
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_chicherin = {
+		name = ND_adv_chicherin
+		portraits = {
+			civilian = { small = GFX_nd_adv_chicherin }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_chicherin_idea
+			allowed = { original_tag = SOV }
+			available = { has_country_flag = nd_rus_october_happened }
+			traits = { nd_adv_chicherin }
+			cost = 75
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_lukomsky = {
+		name = ND_adv_lukomsky
+		portraits = {
+			civilian = { small = GFX_nd_adv_lukomsky }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_lukomsky_idea
+			allowed = { original_tag = WRS }
+			traits = { nd_adv_lukomsky }
+			cost = 125
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_vynnychenko = {
+		name = ND_adv_vynnychenko
+		portraits = {
+			civilian = { small = GFX_nd_adv_vynnychenko }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_vynnychenko_idea
+			allowed = { original_tag = UKR }
+			traits = { nd_adv_vynnychenko }
 			cost = 100
 			ai_will_do = { factor = 1 }
 		}

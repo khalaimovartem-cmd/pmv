@@ -16,5 +16,8 @@ state = {
             14794 = { naval_base = 1 coastal_bunker = 1 }
             14694 = { bunker = 2 }
         }
+        1917.2.28 = {
+            controller = BUL
+        }
     }
 }

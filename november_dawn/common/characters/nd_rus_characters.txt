@@ -2,7 +2,7 @@ characters = {
 	ND_lvov = {
 		name = ND_lvov
 		portraits = {
-			civilian = { large = GFX_nd_portrait_placeholder }
+			civilian = { large = GFX_nd_portrait_lvov }
 		}
 		country_leader = {
 			ideology = liberalism
@@ -14,7 +14,7 @@ characters = {
 	ND_kerensky = {
 		name = ND_kerensky
 		portraits = {
-			civilian = { large = GFX_nd_portrait_placeholder }
+			civilian = { large = GFX_nd_portrait_kerensky }
 		}
 		country_leader = {
 			ideology = socialism
@@ -48,7 +48,7 @@ characters = {
 	ND_lenin = {
 		name = ND_lenin
 		portraits = {
-			civilian = { large = GFX_nd_portrait_placeholder }
+			civilian = { large = GFX_nd_portrait_lenin }
 		}
 		country_leader = {
 			ideology = leninism

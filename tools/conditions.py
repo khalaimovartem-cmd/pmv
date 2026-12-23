@@ -135,6 +135,14 @@ COND = {
     'last_offensive': [AT_WAR],
     'constituent_assembly': [OCTOBER_AVERTED, holds('Санкт-Петербург')],
     'brest_peace': [war('GER', 'Германия')],
+    # civil war
+    'moscow_capital': [holds('Москва')],
+    'goelro': [holds('Москва'), tip('second_year', 'Идёт второй год Советской власти или война закончилась', 'OR = {\nhas_war = no\ncheck_variable = { nd_rus_soviet_months > 12 }\n}')],
+    'nep': [tip('third_year', 'Идёт третий год Советской власти', 'check_variable = { nd_rus_soviet_months > 24 }')],
+    'red_cavalry': [holds('Елец', 'Старый Оскол')],
+    'against_denikin': [war('WRS', 'Белое движение')],
+    'perekop': [war('WRS', 'Белое движение')],
+    'to_warsaw': [war('POL', 'Польша')],
 }
 
 # Historical AI takes the other branch when its own cannot open.

@@ -14,5 +14,30 @@ state = {
             industrial_complex = 1
             13985 = { bunker = 3 }
         }
+        1917.2.28 = {
+            controller = ROM
+            GER = {
+                set_province_controller = 13975
+                set_province_controller = 14064
+                set_province_controller = 14089
+                set_province_controller = 14125
+                set_province_controller = 14152
+                set_province_controller = 14157
+                set_province_controller = 14163
+                set_province_controller = 14182
+                set_province_controller = 14202
+                set_province_controller = 14248
+                set_province_controller = 14249
+                set_province_controller = 14260
+                set_province_controller = 14281
+                set_province_controller = 14292
+                set_province_controller = 14293
+                set_province_controller = 14310
+                set_province_controller = 14332
+                set_province_controller = 14349
+                set_province_controller = 14391
+                set_province_controller = 14400
+            }
+        }
     }
 }

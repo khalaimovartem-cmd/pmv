@@ -82,3 +82,19 @@ set_cosmetic_tag = ND_BUL_KINGDOM
 	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 2000 producer = BUL }
 	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 30 producer = BUL }
 }
+
+# Third scenario, 1 March 1917: tools/scenario_1917.py
+1917.2.28 = {
+	set_technology = {
+		nd_engineers_1915 = 1
+		nd_shells_1915 = 1
+		nd_fighter_1915 = 1
+		nd_fortresses_1914 = 1
+		nd_trench_lines_1915 = 1
+	}
+	set_oob = "ND_BUL_1917"
+	set_stability = 0.45
+	set_war_support = 0.5
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = -1000 producer = BUL }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 50 producer = BUL }
+}

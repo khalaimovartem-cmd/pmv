@@ -1,0 +1,61 @@
+# Поддержка села: monthly change and the events that open focuses.
+# nd_ukr_setup is called once from nd_1914_focus_trees (scope: UKR).
+nd_ukr_setup = {
+	set_variable = { nd_ukr_village = 55 }
+	set_variable = { nd_ukr_war_months = 0 }
+	add_ideas = { ND_UKR_ukrainised_corps }
+}
+
+# Input: temp variable nd_ukr_change
+nd_ukr_change_crisis = {
+	add_to_variable = { nd_ukr_village = nd_ukr_change }
+	clamp_variable = { var = nd_ukr_village min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { nd_ukr_village < 20 } }
+		if = { limit = { has_idea = ND_UKR_uprisings } remove_ideas = ND_UKR_uprisings }
+		if = { limit = { NOT = { has_idea = ND_UKR_warlords } } add_ideas = ND_UKR_warlords }
+	}
+	else_if = {
+		limit = { check_variable = { nd_ukr_village < 40 } }
+		if = { limit = { has_idea = ND_UKR_warlords } remove_ideas = ND_UKR_warlords }
+		if = { limit = { NOT = { has_idea = ND_UKR_uprisings } } add_ideas = ND_UKR_uprisings }
+	}
+	else = {
+		if = { limit = { has_idea = ND_UKR_uprisings } remove_ideas = ND_UKR_uprisings }
+		if = { limit = { has_idea = ND_UKR_warlords } remove_ideas = ND_UKR_warlords }
+	}
+}
+
+nd_ukr_monthly = {
+	if = {
+		limit = { has_war = yes }
+		add_to_variable = { nd_ukr_war_months = 1 }
+		set_temp_variable = { nd_ukr_change = -1 }
+		nd_ukr_change_crisis = yes
+	}
+	nd_ukr_check_events = yes
+}
+
+# Called every month and when a state changes hands on this country's fronts.
+nd_ukr_check_events = {
+}
+
+nd_ukr_win = {
+	set_temp_variable = { nd_ukr_change = 10 }
+	nd_ukr_change_crisis = yes
+}
+
+nd_ukr_lose = {
+	set_temp_variable = { nd_ukr_change = -10 }
+	nd_ukr_change_crisis = yes
+}
+
+nd_ukr_raise = {
+	if = {
+		limit = { controls_state = 91 }
+		91 = {
+			UKR = { nd_template_UKR_1 = yes } create_unit = { division = "division_template = \"Pikhotnyi Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = UKR count = 6 }
+		}
+	}
+}
+

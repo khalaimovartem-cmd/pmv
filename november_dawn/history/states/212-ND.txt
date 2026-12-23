@@ -20,5 +20,32 @@ state = {
             13914 = { bunker = 3 }
             13632 = { bunker = 1 }
         }
+        1917.2.28 = {
+            controller = GER
+            ROM = {
+                set_province_controller = 13580
+                set_province_controller = 13609
+                set_province_controller = 13610
+                set_province_controller = 13617
+                set_province_controller = 13632
+                set_province_controller = 13633
+                set_province_controller = 13640
+                set_province_controller = 13655
+                set_province_controller = 13672
+                set_province_controller = 13682
+                set_province_controller = 13683
+                set_province_controller = 13694
+                set_province_controller = 13721
+                set_province_controller = 13727
+                set_province_controller = 13737
+                set_province_controller = 13744
+                set_province_controller = 13752
+                set_province_controller = 13768
+                set_province_controller = 13801
+                set_province_controller = 13822
+                set_province_controller = 13861
+                set_province_controller = 13872
+            }
+        }
     }
 }

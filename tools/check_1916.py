@@ -74,7 +74,7 @@ effects = {k: v for path in glob.glob(MOD + 'common/scripted_effects/*.txt') for
 def wars(block):
     found = set()
     for item in every(block, 'if'):
-        found |= {(tag, get(war, 'target')) for tag, _, body in item if tag in s.ENEMY for war in every(body, 'declare_war_on')}
+        found |= wars(item) | {(tag, get(war, 'target')) for tag, _, body in item if tag in s.ENEMY for war in every(body, 'declare_war_on')}
     return found
 
 
