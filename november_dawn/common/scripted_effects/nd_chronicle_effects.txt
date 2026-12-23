@@ -23,36 +23,9 @@ nd_chronicle_schedule_1916 = {
 	country_event = { id = nd_chron.119 days = 259 } # 1916-09-16
 	country_event = { id = nd_chron.124 days = 550 } # 1917-07-04
 	country_event = { id = nd_chron.127 days = 1018 } # 1918-10-15
-	set_global_flag = nd_chronicle_2
-	set_global_flag = nd_chronicle_8
-	set_global_flag = nd_chronicle_13
 }
 
 nd_chronicle_check = {
-	if = {
-		limit = {
-			NOT = { has_global_flag = nd_chronicle_2 }
-			SOV = { has_war_with = GER } 117 = { is_controlled_by = SOV }
-		}
-		set_global_flag = nd_chronicle_2
-		news_event = { id = nd_chron.2 }
-	}
-	if = {
-		limit = {
-			NOT = { has_global_flag = nd_chronicle_8 }
-			SOV = { has_war_with = AUS } 155 = { is_controlled_by = SOV }
-		}
-		set_global_flag = nd_chronicle_8
-		news_event = { id = nd_chron.8 }
-	}
-	if = {
-		limit = {
-			NOT = { has_global_flag = nd_chronicle_13 }
-			AUS = { has_war_with = SER } 4 = { OR = { is_controlled_by = AUS is_controlled_by = GER } }
-		}
-		set_global_flag = nd_chronicle_13
-		news_event = { id = nd_chron.13 }
-	}
 	if = {
 		limit = {
 			NOT = { has_global_flag = nd_chronicle_15 }
@@ -71,14 +44,6 @@ nd_chronicle_check = {
 	}
 	if = {
 		limit = {
-			NOT = { has_global_flag = nd_chronicle_20 }
-			ROM = { has_war_with = GER } 3 = { OR = { is_controlled_by = GER is_controlled_by = AUS is_controlled_by = BUL } }
-		}
-		set_global_flag = nd_chronicle_20
-		news_event = { id = nd_chron.20 }
-	}
-	if = {
-		limit = {
 			NOT = { has_global_flag = nd_chronicle_21 }
 			SOV = { has_completed_focus = ND_RUS_remove_rasputin }
 		}
@@ -92,21 +57,5 @@ nd_chronicle_check = {
 		}
 		set_global_flag = nd_chronicle_23
 		news_event = { id = nd_chron.23 }
-	}
-	if = {
-		limit = {
-			NOT = { has_global_flag = nd_chronicle_25 }
-			SOV = { has_war_with = GER } 12 = { OR = { is_controlled_by = GER is_controlled_by = AUS } }
-		}
-		set_global_flag = nd_chronicle_25
-		news_event = { id = nd_chron.25 }
-	}
-	if = {
-		limit = {
-			NOT = { has_global_flag = nd_chronicle_26 }
-			AUS = { has_war_with = ITA } 217 = { OR = { is_controlled_by = AUS is_controlled_by = GER } }
-		}
-		set_global_flag = nd_chronicle_26
-		news_event = { id = nd_chron.26 }
 	}
 }

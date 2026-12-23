@@ -185,7 +185,7 @@ for path in glob.glob(R + 'common/**/nd_rus_*.txt', recursive=True):
         if s not in STATES: err.append(f'{os.path.basename(path)}: no state {s}')
 
 scripts = ''.join(open(p, encoding='utf-8-sig').read() for d in ('common', 'events') for p in glob.glob(R + d + '/**/*.txt', recursive=True))
-unset = set(re.findall(r'has_country_flag = (nd_\w+)', scripts)) - set(re.findall(r'set_country_flag = (nd_\w+)', scripts))
+unset = set(re.findall(r'has_country_flag = (nd_\w+)', scripts)) - set(re.findall(r'set_country_flag = (?:\{ flag = )?(nd_\w+)', scripts))
 if unset: err.append(f'flags never set: {unset}')
 
 D = datetime.date

@@ -1,0 +1,30 @@
+# Written by tools/front_events.py
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = { country_event = { id = nd_front.110 days = 1 } }
+		}
+	}
+	on_monthly_SOV = {
+		effect = {
+			nd_front_start = yes
+			if = {
+				limit = { has_global_flag = nd_front_started }
+				nd_front_calendar = yes
+			}
+		}
+	}
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					has_war = yes
+					has_global_flag = nd_front_started
+					has_capitulated = no
+					NOT = { has_country_flag = nd_front_rest }
+				}
+				nd_front_monthly = yes
+			}
+		}
+	}
+}
