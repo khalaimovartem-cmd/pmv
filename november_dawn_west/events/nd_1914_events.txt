@@ -13,6 +13,7 @@ country_event = {
 		if = {
 			limit = { country_exists = LUX NOT = { has_war_with = LUX } }
 			declare_war_on = { target = LUX type = annex_everything }
+			log = "ND West: GER declares war on LUX"
 		}
 		BEL = { country_event = { id = nd_1914.2 hours = 8 } }
 	}
@@ -75,6 +76,7 @@ country_event = {
 		if = {
 			limit = { country_exists = BEL NOT = { has_war_with = BEL } }
 			declare_war_on = { target = BEL type = annex_everything }
+			log = "ND West: GER declares war on BEL"
 		}
 		if = {
 			limit = { BEL = { is_in_faction = no } FRA = { is_faction_leader = yes } }
@@ -170,6 +172,7 @@ country_event = {
 		if = {
 			limit = { country_exists = FRA NOT = { has_war_with = FRA } }
 			declare_war_on = { target = FRA type = annex_everything }
+			log = "ND West: GER declares war on FRA"
 		}
 		if = {
 			limit = { LUX = { has_war_with = GER is_in_faction = no } FRA = { is_faction_leader = yes } }

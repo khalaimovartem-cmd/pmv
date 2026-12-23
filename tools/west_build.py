@@ -182,7 +182,7 @@ NEVER = lambda usual: f'base = {usual} modifier = {{ factor = 0 is_historical_fo
 
 
 def declare(tag, target):
-    return f'if = {{\nlimit = {{ country_exists = {target} NOT = {{ has_war_with = {target} }} }}\ndeclare_war_on = {{ target = {target} type = annex_everything }}\n}}\n'
+    return f'if = {{\nlimit = {{ country_exists = {target} NOT = {{ has_war_with = {target} }} }}\ndeclare_war_on = {{ target = {target} type = annex_everything }}\n' + log(f'{tag} declares war on {target}') + '}\n'
 
 
 def join(tag, leader='FRA'):
@@ -248,15 +248,22 @@ def opening():
     return block(text)
 
 
+def log(text):
+    """A line in game.log: after a freeze it shows the last finished step."""
+    return f'log = "ND West: {text}"\n'
+
+
 def effects():
     days = lambda when: (when - START).days
-    t = '# Written by tools/west_build.py\nnd_setup_1914 = {\nif = {\nlimit = { NOT = { has_global_flag = nd_scenario_1914 } }\nset_global_flag = nd_scenario_1914\n'
+    t = '# Written by tools/west_build.py\nnd_setup_1914 = {\nif = {\nlimit = { NOT = { has_global_flag = nd_scenario_1914 } }\nset_global_flag = nd_scenario_1914\n' + log('start')
     for tag in CAPITALS:
         t += f'{tag} = {{ load_focus_tree = {"nd_" + tag.lower() + "_focus_tree" if tag in TREES else "generic_focus"} }}\n'
-    t += ''.join(f'{tag} = {{ nd_{tag.lower()}_setup = yes }}\n' for tag in TREES)
+    t += log('focus trees')
+    t += ''.join(f'{tag} = {{ nd_{tag.lower()}_setup = yes }}\n' + log(f'{tag} setup') for tag in TREES)
     t += ''.join(f'{state} = {{ add_claim_by = FRA }}\n' for state in ALSACE)
     t += ('FRA = { create_faction_from_template = faction_template_nd_entente }\nGER = { create_faction_from_template = faction_template_nd_central_powers }\n'
-          'nd_1914_units = yes\nnd_west_mines = yes\nnd_1914_aviation = yes\nnd_off_map_setup = yes\nnd_1914_schedule = yes\n}\n}\n')
+          + log('factions') + ''.join(f'{step} = yes\n' + log(step) for step in ('nd_1914_units', 'nd_west_mines', 'nd_1914_aviation', 'nd_off_map_setup', 'nd_1914_schedule'))
+          + log('ready') + '}\n}\n')
     t += '\n# Fixed days of August 1914 and the dated reinforcements. Scope: any.\nnd_1914_schedule = {\n'
     t += ('GER = { country_event = { id = nd_1914.1 hours = 12 } country_event = { id = nd_1914.9 days = 2 } country_event = { id = nd_1914.7 days = 25 } }\n'
           'FRA = { country_event = { id = nd_1914.3 hours = 6 } }\n')
@@ -293,7 +300,7 @@ def unit_effects():
     t = '# One infantry regiment or brigade = one unit in the game. Written by tools/west_build.py from data/west/nd_1914_oob_divisions.csv\nnd_1914_units = {\n'
     t += standing(at_start) + '}\n'
     for i, ((tag, when), group) in enumerate(waves.items()):
-        t += f'\n# {tag}, {when}\nnd_west_wave_{i + 1} = {{\n{arriving(group)}}}\n'
+        t += f'\n# {tag}, {when}\nnd_west_wave_{i + 1} = {{\n{arriving(group)}{log(f"{tag} reinforcements of {when}")}}}\n'
     for i, (days, group) in enumerate(america.items()):
         t += f'\n# American divisions, {days} days after the declaration of war\nnd_west_america_{i + 1} = {{\n{arriving(group)}}}\n'
     t += f'\nnd_west_from_the_east = {{\n{arriving(FROM_THE_EAST)}}}\n'
@@ -563,7 +570,7 @@ def install():
         if 'replace_path="common/technologies"' not in text:
             text = text.replace('replace_path="common/decisions"', 'replace_path="common/technologies"\nreplace_path="common/decisions"')
         with open(path, 'w', encoding='utf-8', newline='\n') as target:
-            target.write(re.sub(r'version="0\.13\.0-west\.\d+"', 'version="0.13.0-west.2"', text))
+            target.write(re.sub(r'version="0\.13\.0-west\.\d+"', 'version="0.13.0-west.3"', text))
     print(len(new), 'files of the scenario')
 
 

@@ -1,4 +1,4 @@
-version="0.13.0-west.2"
+version="0.13.0-west.3"
 tags={
 	"Historical"
 	"Map"

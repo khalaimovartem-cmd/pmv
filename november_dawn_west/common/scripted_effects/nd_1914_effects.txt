@@ -3,6 +3,7 @@ nd_setup_1914 = {
 	if = {
 		limit = { NOT = { has_global_flag = nd_scenario_1914 } }
 		set_global_flag = nd_scenario_1914
+		log = "ND West: start"
 		FRA = { load_focus_tree = nd_fra_focus_tree }
 		GER = { load_focus_tree = nd_ger_focus_tree }
 		ENG = { load_focus_tree = nd_eng_focus_tree }
@@ -10,10 +11,15 @@ nd_setup_1914 = {
 		HOL = { load_focus_tree = generic_focus }
 		LUX = { load_focus_tree = generic_focus }
 		SWI = { load_focus_tree = generic_focus }
+		log = "ND West: focus trees"
 		FRA = { nd_fra_setup = yes }
+		log = "ND West: FRA setup"
 		GER = { nd_ger_setup = yes }
+		log = "ND West: GER setup"
 		ENG = { nd_eng_setup = yes }
+		log = "ND West: ENG setup"
 		BEL = { nd_bel_setup = yes }
+		log = "ND West: BEL setup"
 		9 = { add_claim_by = FRA }
 		10 = { add_claim_by = FRA }
 		163 = { add_claim_by = FRA }
@@ -38,11 +44,18 @@ nd_setup_1914 = {
 		182 = { add_claim_by = FRA }
 		FRA = { create_faction_from_template = faction_template_nd_entente }
 		GER = { create_faction_from_template = faction_template_nd_central_powers }
+		log = "ND West: factions"
 		nd_1914_units = yes
+		log = "ND West: nd_1914_units"
 		nd_west_mines = yes
+		log = "ND West: nd_west_mines"
 		nd_1914_aviation = yes
+		log = "ND West: nd_1914_aviation"
 		nd_off_map_setup = yes
+		log = "ND West: nd_off_map_setup"
 		nd_1914_schedule = yes
+		log = "ND West: nd_1914_schedule"
+		log = "ND West: ready"
 	}
 }
 # Fixed days of August 1914 and the dated reinforcements. Scope: any.
@@ -88,6 +101,7 @@ nd_west_britain_enters = {
 		if = {
 			limit = { country_exists = GER NOT = { has_war_with = GER } }
 			declare_war_on = { target = GER type = annex_everything }
+			log = "ND West: ENG declares war on GER"
 		}
 	}
 }

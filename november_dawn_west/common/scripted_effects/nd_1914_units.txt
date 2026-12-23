@@ -1031,6 +1031,7 @@ nd_west_wave_1 = {
 				create_unit = { division = "name = \"5th (Independent) Cavalry Brigade\" division_template = \"Cavalry Brigade\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = ENG count = 1 }
 			} }
 	}
+	log = "ND West: ENG reinforcements of 1914-08-17"
 }
 # ENG, 1914-08-22
 nd_west_wave_2 = {
@@ -1045,6 +1046,7 @@ nd_west_wave_2 = {
 				ENG = { nd_template_ENG_1 = yes } create_unit = { division = "name = \"19th Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = ENG count = 1 }
 			} }
 	}
+	log = "ND West: ENG reinforcements of 1914-08-22"
 }
 # ENG, 1914-08-23
 nd_west_wave_3 = {
@@ -1063,6 +1065,7 @@ nd_west_wave_3 = {
 				create_unit = { division = "name = \"12th Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = ENG count = 1 }
 			} }
 	}
+	log = "ND West: ENG reinforcements of 1914-08-23"
 }
 # ENG, 1914-09-10
 nd_west_wave_4 = {
@@ -1081,6 +1084,7 @@ nd_west_wave_4 = {
 				create_unit = { division = "name = \"18th Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = ENG count = 1 }
 			} }
 	}
+	log = "ND West: ENG reinforcements of 1914-09-10"
 }
 # ENG, 1914-10-07
 nd_west_wave_5 = {
@@ -1099,6 +1103,7 @@ nd_west_wave_5 = {
 				create_unit = { division = "name = \"22nd Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = ENG count = 1 }
 			} }
 	}
+	log = "ND West: ENG reinforcements of 1914-10-07"
 }
 # ENG, 1914-10-08
 nd_west_wave_6 = {
@@ -1115,6 +1120,7 @@ nd_west_wave_6 = {
 				create_unit = { division = "name = \"7th Cavalry Brigade\" division_template = \"Cavalry Brigade\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = ENG count = 1 }
 			} }
 	}
+	log = "ND West: ENG reinforcements of 1914-10-08"
 }
 # ENG, 1914-10-20
 nd_west_wave_7 = {
@@ -1133,6 +1139,7 @@ nd_west_wave_7 = {
 				create_unit = { division = "name = \"Sirhind Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = ENG count = 1 }
 			} }
 	}
+	log = "ND West: ENG reinforcements of 1914-10-20"
 }
 # ENG, 1914-10-29
 nd_west_wave_8 = {
@@ -1151,6 +1158,7 @@ nd_west_wave_8 = {
 				create_unit = { division = "name = \"Bareilly Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.35 start_equipment_factor = 1" owner = ENG count = 1 }
 			} }
 	}
+	log = "ND West: ENG reinforcements of 1914-10-29"
 }
 # ENG, 1914-11-06
 nd_west_wave_9 = {
@@ -1169,6 +1177,7 @@ nd_west_wave_9 = {
 				create_unit = { division = "name = \"25th Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = ENG count = 1 }
 			} }
 	}
+	log = "ND West: ENG reinforcements of 1914-11-06"
 }
 # FRA, 1914-08-14
 nd_west_wave_10 = {
@@ -1189,6 +1198,7 @@ nd_west_wave_10 = {
 				create_unit = { division = "name = \"163e régiment d’infanterie\" division_template = \"Regiment d Infanterie\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FRA count = 1 }
 			} }
 	}
+	log = "ND West: FRA reinforcements of 1914-08-14"
 }
 # FRA, 1914-08-15
 nd_west_wave_11 = {
@@ -1213,6 +1223,7 @@ nd_west_wave_11 = {
 				create_unit = { division = "name = \"288e régiment d’infanterie\" division_template = \"Regiment de Reserve\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = FRA count = 1 }
 			} }
 	}
+	log = "ND West: FRA reinforcements of 1914-08-15"
 }
 # FRA, 1914-08-16
 nd_west_wave_12 = {
@@ -1241,6 +1252,7 @@ nd_west_wave_12 = {
 				create_unit = { division = "name = \"4e et 8e régiments de tirailleurs\" division_template = \"Regiment d Afrique\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = FRA count = 1 }
 			} }
 	}
+	log = "ND West: FRA reinforcements of 1914-08-16"
 }
 # FRA, 1914-08-20
 nd_west_wave_13 = {
@@ -1315,6 +1327,7 @@ nd_west_wave_13 = {
 				create_unit = { division = "name = \"Tirailleurs du Maroc occidental\" division_template = \"Regiment d Afrique\" start_experience_factor = 0.45 start_equipment_factor = 1" owner = FRA count = 1 }
 			} }
 	}
+	log = "ND West: FRA reinforcements of 1914-08-20"
 }
 # FRA, 1914-09-03
 nd_west_wave_14 = {
@@ -1335,6 +1348,7 @@ nd_west_wave_14 = {
 				create_unit = { division = "name = \"90e brigade d’Algérie, 2-й полк\" division_template = \"Regiment d Afrique\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = FRA count = 1 }
 			} }
 	}
+	log = "ND West: FRA reinforcements of 1914-09-03"
 }
 # GER, 1914-08-10
 nd_west_wave_15 = {
@@ -1355,6 +1369,7 @@ nd_west_wave_15 = {
 				create_unit = { division = "name = \"Landwehr-Infanterie-Regiment Nr. 65\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
 			} }
 	}
+	log = "ND West: GER reinforcements of 1914-08-10"
 }
 # GER, 1914-08-18
 nd_west_wave_16 = {
@@ -1579,6 +1594,7 @@ nd_west_wave_16 = {
 				create_unit = { division = "name = \"2. Bayerische Landwehr-Brigade, 2-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
 			} }
 	}
+	log = "ND West: GER reinforcements of 1914-08-18"
 }
 # GER, 1914-08-22
 nd_west_wave_17 = {
@@ -1607,6 +1623,7 @@ nd_west_wave_17 = {
 				create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 86\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = GER count = 1 }
 			} }
 	}
+	log = "ND West: GER reinforcements of 1914-08-22"
 }
 # GER, 1914-10-14
 nd_west_wave_18 = {
@@ -1683,6 +1700,7 @@ nd_west_wave_18 = {
 				create_unit = { division = "name = \"Reserve-Infanterie-Regiment Nr. 248\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = GER count = 1 }
 			} }
 	}
+	log = "ND West: GER reinforcements of 1914-10-14"
 }
 # GER, 1914-10-21
 nd_west_wave_19 = {
@@ -1703,6 +1721,7 @@ nd_west_wave_19 = {
 				create_unit = { division = "name = \"Kgl. Bayer. Reserve-Infanterie-Regiment Nr. 21\" division_template = \"Reserve-Regiment\" start_experience_factor = 0.05 start_equipment_factor = 1" owner = GER count = 1 }
 			} }
 	}
+	log = "ND West: GER reinforcements of 1914-10-21"
 }
 # ENG, 1915-02-20
 nd_west_wave_20 = {
@@ -1766,6 +1785,7 @@ nd_west_wave_20 = {
 				create_unit = { division = "name = \"85th Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = ENG count = 1 }
 			} }
 	}
+	log = "ND West: ENG reinforcements of 1915-02-20"
 }
 # ENG, 1915-04-20
 nd_west_wave_21 = {
@@ -1829,6 +1849,7 @@ nd_west_wave_21 = {
 				create_unit = { division = "name = \"151st Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = ENG count = 1 }
 			} }
 	}
+	log = "ND West: ENG reinforcements of 1915-04-20"
 }
 # ENG, 1915-06-10
 nd_west_wave_22 = {
@@ -1892,6 +1913,7 @@ nd_west_wave_22 = {
 				create_unit = { division = "name = \"154th Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ENG count = 1 }
 			} }
 	}
+	log = "ND West: ENG reinforcements of 1915-06-10"
 }
 # ENG, 1915-08-01
 nd_west_wave_23 = {
@@ -1985,6 +2007,7 @@ nd_west_wave_23 = {
 				create_unit = { division = "name = \"112th Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ENG count = 1 }
 			} }
 	}
+	log = "ND West: ENG reinforcements of 1915-08-01"
 }
 # ENG, 1915-09-20
 nd_west_wave_24 = {
@@ -2074,6 +2097,7 @@ nd_west_wave_24 = {
 				create_unit = { division = "name = \"6th Canadian Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ENG count = 1 }
 			} }
 	}
+	log = "ND West: ENG reinforcements of 1915-09-20"
 }
 # ENG, 1916-01-15
 nd_west_wave_25 = {
@@ -2203,6 +2227,7 @@ nd_west_wave_25 = {
 				create_unit = { division = "name = \"169th Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ENG count = 1 }
 			} }
 	}
+	log = "ND West: ENG reinforcements of 1916-01-15"
 }
 # ENG, 1916-04-10
 nd_west_wave_26 = {
@@ -2311,6 +2336,7 @@ nd_west_wave_26 = {
 				create_unit = { division = "name = \"New Zealand Rifle Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = ENG count = 1 }
 			} }
 	}
+	log = "ND West: ENG reinforcements of 1916-04-10"
 }
 # ENG, 1916-06-10
 nd_west_wave_27 = {
@@ -2419,6 +2445,7 @@ nd_west_wave_27 = {
 				create_unit = { division = "name = \"34th Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ENG count = 1 }
 			} }
 	}
+	log = "ND West: ENG reinforcements of 1916-06-10"
 }
 # ENG, 1916-10-15
 nd_west_wave_28 = {
@@ -2452,6 +2479,7 @@ nd_west_wave_28 = {
 				create_unit = { division = "name = \"11th Australian Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.15 start_equipment_factor = 1" owner = ENG count = 1 }
 			} }
 	}
+	log = "ND West: ENG reinforcements of 1916-10-15"
 }
 # ENG, 1917-02-10
 nd_west_wave_29 = {
@@ -2530,6 +2558,7 @@ nd_west_wave_29 = {
 				create_unit = { division = "name = \"199th Infantry Brigade\" division_template = \"Infantry Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ENG count = 1 }
 			} }
 	}
+	log = "ND West: ENG reinforcements of 1917-02-10"
 }
 # American divisions, 200 days after the declaration of war
 nd_west_america_1 = {
