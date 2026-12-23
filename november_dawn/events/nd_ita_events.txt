@@ -1,0 +1,106 @@
+add_namespace = nd_ita
+
+country_event = {
+	id = nd_ita.1
+	title = nd_ita.1.t
+	desc = nd_ita.1.d
+	picture = GFX_nd_report_milan_crowd
+	is_triggered_only = yes
+	option = {
+		name = nd_ita.1.a
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = nd_ita_weariness_up_3
+		hidden_effect = {
+			set_temp_variable = { nd_ita_change = 3 }
+			nd_ita_change_crisis = yes
+		}
+	}
+}
+
+country_event = {
+	id = nd_ita.2
+	title = nd_ita.2.t
+	desc = nd_ita.2.d
+	picture = GFX_nd_report_caporetto
+	is_triggered_only = yes
+	option = {
+		name = nd_ita.2.a
+		ai_chance = { base = 1 }
+		add_war_support = 0.1
+		custom_effect_tooltip = nd_ita_weariness_up_5
+		hidden_effect = {
+			set_temp_variable = { nd_ita_change = 5 }
+			nd_ita_change_crisis = yes
+		}
+	}
+}
+
+country_event = {
+	id = nd_ita.3
+	title = nd_ita.3.t
+	desc = nd_ita.3.d
+	picture = GFX_nd_report_milan_crowd
+	is_triggered_only = yes
+	option = {
+		name = nd_ita.3.a
+		ai_chance = { base = 90 }
+		nd_ita_start_republic = yes
+		nd_ita_leave_war = yes
+	}
+	option = {
+		name = nd_ita.3.b
+		ai_chance = { base = 10 }
+		nd_ita_start_republic = yes
+	}
+}
+
+country_event = {
+	id = nd_ita.30
+	title = nd_ita.30.t
+	desc = nd_ita.30.d
+	picture = GFX_nd_report_italy
+	is_triggered_only = yes
+	option = {
+		name = nd_ita.30.a
+		ai_chance = { base = 25 }
+		add_stability = -0.05
+		set_temp_variable = { nd_aus_change = 4 }
+		nd_aus_change_crisis = yes
+		ITA = { country_event = { id = nd_ita.31 } }
+	}
+	option = {
+		name = nd_ita.30.b
+		ai_chance = { base = 75 }
+		add_war_support = 0.03
+		ITA = { country_event = { id = nd_ita.32 } }
+	}
+}
+
+country_event = {
+	id = nd_ita.31
+	title = nd_ita.31.t
+	desc = nd_ita.31.d
+	picture = GFX_nd_report_italy
+	is_triggered_only = yes
+	option = {
+		name = nd_ita.31.a
+		ai_chance = { base = 1 }
+		add_stability = 0.1
+		add_political_power = 100
+		set_country_flag = nd_ita_trentino
+	}
+}
+
+country_event = {
+	id = nd_ita.32
+	title = nd_ita.32.t
+	desc = nd_ita.32.d
+	picture = GFX_nd_report_dannunzio
+	is_triggered_only = yes
+	option = {
+		name = nd_ita.32.a
+		ai_chance = { base = 1 }
+		add_war_support = 0.1
+		add_political_power = 25
+	}
+}

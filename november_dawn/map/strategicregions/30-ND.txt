@@ -1,11 +1,11 @@
 strategic_region = {
     id = 30
     name = "ND_SECTOR_30"
-    provinces = { 2469 2490 2513 2525 2533 2536 2557 2560 2572 2587 2592 2617 2634 2651 2655 2660 2674 2676 2677 2694 2722 2736 2742 2743 2744 2750 2771 2776 2777 2813 2815 2826 2830 2854 2855 2872 2873 2879 2880 2882 2883 2886 2895 2905 2924 2950 2953 2960 2972 2978 2985 3012 3020 3021 3025 3028 3029 3036 3038 3039 3043 3047 3048 3107 3142 3150 3162 3168 3171 3176 3177 3178 3180 3181 3188 3222 3238 3242 3246 3253 3260 3312 3392 3396 3412 3413 }
+    provinces = { 2970 3252 3337 3364 3462 3499 3509 3824 3883 3888 3893 3938 4175 4265 4268 4292 4358 4386 4442 4457 4638 4651 4652 4787 4837 4842 4912 4913 5017 5133 5146 5319 5398 5409 5423 5500 5530 5578 5599 5827 5882 5908 5909 5958 5988 6065 6170 6248 6249 6426 6466 6524 6570 6595 6951 6964 6984 7005 7016 7433 7615 7628 7680 7681 8104 }
     weather = {
         period = {
             between = { 0.0 30.0 }
-            temperature = { -14 0 }
+            temperature = { -13 1 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08
@@ -18,7 +18,7 @@ strategic_region = {
         }
         period = {
             between = { 0.1 27.1 }
-            temperature = { -12 2 }
+            temperature = { -11 3 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08
@@ -31,7 +31,7 @@ strategic_region = {
         }
         period = {
             between = { 0.2 30.2 }
-            temperature = { -7 7 }
+            temperature = { -6 8 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08
@@ -135,7 +135,7 @@ strategic_region = {
         }
         period = {
             between = { 0.10 29.10 }
-            temperature = { -7 7 }
+            temperature = { -6 8 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08
@@ -148,7 +148,7 @@ strategic_region = {
         }
         period = {
             between = { 0.11 30.11 }
-            temperature = { -12 2 }
+            temperature = { -11 3 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08

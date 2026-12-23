@@ -46,7 +46,7 @@ for d,_,fs in os.walk(R):
 allt=[x for t in txt.values() for x in t]
 for k in {x for x in allt if x.startswith(('ND_','nd_')) }:
     pass
-chars=set(re.findall(r'^\t(ND_\w+) = \{','\n'.join(open(R+'/common/characters/'+name,encoding='utf8').read() for name in ('nd_1914_characters.txt','nd_rus_characters.txt')),re.M))
+chars=set(re.findall(r'^\t(ND_\w+) = \{','\n'.join(open(R+'/common/characters/'+name,encoding='utf8').read() for name in sorted(os.listdir(R+'/common/characters'))),re.M))
 rec=[]
 for r,t in txt.items():
     if r.startswith('history/countries'): rec+=[t[i+2] for i,x in enumerate(t) if x=='recruit_character']
@@ -58,7 +58,8 @@ for r in txt:
         if x in('name','title','desc','description','history','set_state_name') and txt[r][i+1]=='=' and txt[r][i+2].startswith(('ND_','nd_1914.')) and txt[r][i+2] not in loc: err.append('no loc '+txt[r][i+2])
         if x=='oob' and not os.path.exists(f'{R}/history/units/{txt[r][i+2][1:-1]}.txt'): err.append('oob')
         if x=='set_cosmetic_tag' and (not os.path.exists(f'{R}/gfx/flags/{txt[r][i+2]}.tga') or txt[r][i+2] not in loc): err.append('cosmetic')
-        if x=='texturefile' and not os.path.exists(R+'/'+txt[r][i+2][1:-1]): err.append('tex '+txt[r][i+2])
+        # A copy of a base game list, its pictures stay in the game.
+        if x=='texturefile' and not r.endswith('countrystateview.gfx') and not os.path.exists(R+'/'+txt[r][i+2][1:-1]): err.append('tex '+txt[r][i+2])
 # scripted effects defined/used, templates
 se=' '.join(' '.join(txt[r]) for r in txt if 'scripted_effects' in r)
 defs=set(re.findall(r'(\bnd_\w+) = \{',se)); used=set(re.findall(r'(\bnd_\w+) = yes',' '.join(allt)))
@@ -75,7 +76,7 @@ for path,tokens in txt.items():
 u=open(R+'/common/scripted_effects/nd_1914_units.txt').read()
 used={}
 for s,body in re.findall(r'^\t+(\d+) = \{\n(.*?)^\t+\}',u,re.M|re.S):
-    for tn2,o in re.findall(r'division_template = ..([^"\\]+).*?owner = (\w+)',body):
+    for tn2,o in re.findall(r'division_template = \\"([^"\\]+).*?owner = (\w+)',body):
         if own.get(s)!=o: err.append(f'unit {s} {o}')
         used.setdefault(o,set()).add(tn2)
 for o,names in used.items():

@@ -1,16 +1,26 @@
 # Crisis of the Russian Empire: variables, monthly change, revolutions.
-# nd_rus_setup is called once from nd_setup_1914 (scope: SOV).
+# nd_rus_setup and one of the schedules are called once at the start (scope: SOV).
 
 nd_rus_setup = {
 	set_variable = { nd_rus_tension = 20 }
 	set_variable = { nd_rus_army_trust = 65 }
+	set_variable = { nd_rus_war_months = 0 }
 	add_ideas = { ND_RUS_autocracy ND_RUS_slow_mobilization ND_RUS_shell_hunger_1 ND_RUS_rail_crisis_1 }
-	# days are counted from 6 August 1914
-	country_event = { id = nd_rus.1 days = 117 } # 1.12.1914
-	country_event = { id = nd_rus.2 days = 391 } # 1.9.1915
-	country_event = { id = nd_rus.4 days = 787 } # 1.10.1916
+}
+# days are counted from 1914-08-06
+nd_rus_schedule_1914 = {
 	country_event = { id = nd_rus.5 days = 945 } # 8.3.1917
 	country_event = { id = nd_rus.6 days = 1189 } # 7.11.1917
+}
+# days are counted from 1916-01-01
+nd_rus_schedule_1916 = {
+	country_event = { id = nd_rus.5 days = 432 } # 8.3.1917
+	country_event = { id = nd_rus.6 days = 676 } # 7.11.1917
+}
+# days are counted from 1917-03-01
+nd_rus_schedule_1917 = {
+	country_event = { id = nd_rus.5 days = 7 } # 8.3.1917
+	country_event = { id = nd_rus.6 days = 251 } # 7.11.1917
 }
 
 # Input: temp variables nd_tension_change and nd_trust_change
@@ -47,6 +57,7 @@ nd_rus_monthly = {
 	if = {
 		limit = { has_country_flag = nd_rus_october_happened }
 		set_temp_variable = { nd_tension_change = 0 }
+		add_to_variable = { nd_rus_soviet_months = 1 }
 	}
 	else_if = {
 		limit = { has_country_flag = nd_rus_february_happened }
@@ -78,34 +89,160 @@ nd_rus_monthly = {
 		add_to_temp_variable = { nd_trust_change = -1 }
 	}
 	nd_rus_change_crisis = yes
+	if = { limit = { has_war = yes } add_to_variable = { nd_rus_war_months = 1 } }
+	nd_rus_check_front = yes
+	nd_rus_check_rear = yes
+}
+
+# Events that follow the control of states. Called when a state changes hands and every month.
+nd_rus_check_front = {
 	if = {
-		limit = {
-			date > 1915.8.31
-			NOT = { controls_state = 10 }
-			NOT = { has_country_flag = nd_rus_warsaw_lost }
-			NOT = { has_country_flag = nd_rus_february_happened }
+		limit = { NOT = { has_country_flag = nd_rus_february_happened } }
+		if = {
+			limit = {
+				NOT = { has_country_flag = nd_rus_lvov_taken }
+				has_war_with = AUS controls_state = 158
+			}
+			set_country_flag = nd_rus_lvov_taken
+			country_event = { id = nd_rus.14 }
 		}
-		set_country_flag = nd_rus_warsaw_lost
-		country_event = { id = nd_rus.3 }
+		if = {
+			limit = {
+				NOT = { has_country_flag = nd_rus_warsaw_lost }
+				NOT = { controls_state = 10 }
+			}
+			set_country_flag = nd_rus_warsaw_lost
+			country_event = { id = nd_rus.3 }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = nd_rus_salient_broken }
+				OR = {
+					AND = {
+						has_country_flag = nd_rus_lvov_taken NOT = { controls_state = 158 }
+					}
+					OR = {
+						NOT = { controls_state = 10 }
+						NOT = { controls_state = 81 }
+						NOT = { controls_state = 82 }
+						NOT = { controls_state = 71 }
+						NOT = { controls_state = 69 }
+					}
+				}
+			}
+			set_country_flag = nd_rus_salient_broken
+			country_event = { id = nd_rus.15 }
+		}
+	}
+}
+
+# Events that follow losses, supply and the length of the war.
+nd_rus_check_rear = {
+	if = {
+		limit = { NOT = { has_country_flag = nd_rus_february_happened } }
+		if = {
+			limit = {
+				NOT = { has_country_flag = nd_rus_shell_crisis }
+				OR = { check_variable = { nd_rus_war_months > 3 } casualties_k > 300 }
+			}
+			set_country_flag = nd_rus_shell_crisis
+			country_event = { id = nd_rus.1 }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = nd_rus_rail_crisis }
+				has_idea = ND_RUS_rail_crisis_1 NOT = { has_country_flag = nd_rus_rail_order }
+				OR = {
+					check_variable = { nd_rus_war_months > 12 }
+					OR = {
+						NOT = { controls_state = 53 }
+						NOT = { controls_state = 68 }
+						NOT = { controls_state = 10 }
+					}
+				}
+			}
+			set_country_flag = nd_rus_rail_crisis
+			country_event = { id = nd_rus.7 }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = nd_rus_duma_crisis }
+				has_country_flag = nd_rus_shell_crisis
+				OR = { check_variable = { nd_rus_war_months > 10 } AND = { check_variable = { nd_rus_war_months > 6 } has_country_flag = nd_rus_salient_broken } }
+			}
+			set_country_flag = nd_rus_duma_crisis
+			country_event = { id = nd_rus.17 }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = nd_rus_command_crisis }
+				has_country_flag = nd_rus_duma_crisis
+				OR = {
+					check_variable = { nd_rus_war_months > 14 }
+					OR = {
+						NOT = { controls_state = 10 }
+						NOT = { controls_state = 11 }
+						NOT = { controls_state = 68 }
+					}
+				}
+			}
+			set_country_flag = nd_rus_command_crisis
+			country_event = { id = nd_rus.16 }
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = nd_rus_bread_crisis }
+				OR = { check_variable = { nd_rus_war_months > 25 } AND = { check_variable = { nd_rus_war_months > 12 } has_idea = ND_RUS_rail_crisis_2 OR = {
+							NOT = { controls_state = 91 }
+							NOT = { controls_state = 101 }
+							NOT = { controls_state = 103 }
+							NOT = { controls_state = 107 }
+						} } }
+			}
+			set_country_flag = nd_rus_bread_crisis
+			country_event = { id = nd_rus.8 }
+		}
 	}
 }
 
 nd_rus_raise_national_units = {
 	if = {
 		limit = { controls_state = 12 }
-		12 = { create_unit = { division = "division_template = \"Strelkovaya Brigada\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = SOV count = 2 } }
+		12 = { SOV = { nd_template_SOV_3 = yes } create_unit = { division = "division_template = \"Strelkovyi Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = SOV count = 4 } }
 	}
 	else = {
-		18 = { create_unit = { division = "division_template = \"Strelkovaya Brigada\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = SOV count = 2 } }
+		18 = { SOV = { nd_template_SOV_3 = yes } create_unit = { division = "division_template = \"Strelkovyi Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = SOV count = 4 } }
 	}
 }
 
 nd_rus_raise_garrison = {
-	18 = { create_unit = { division = "division_template = \"Pekhotnaya Diviziya\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = SOV count = 2 } }
+	18 = { SOV = { nd_template_SOV_1 = yes } create_unit = { division = "division_template = \"Pekhotnyi Polk\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = SOV count = 8 } }
 }
 
 nd_rus_raise_shock_battalions = {
-	18 = { create_unit = { division = "division_template = \"Strelkovaya Brigada\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = SOV count = 2 } }
+	18 = { SOV = { nd_template_SOV_3 = yes } create_unit = { division = "division_template = \"Strelkovyi Polk\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = SOV count = 4 } }
+}
+
+# The capital and the towns behind the southern front; a lost town sends nobody.
+nd_rus_raise_red_army = {
+	if = { limit = { controls_state = 241 }
+		241 = { SOV = { nd_template_SOV_6 = yes } create_unit = { division = "division_template = \"Krasnoarmeyskiy Polk\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = SOV count = 12 } }
+	}
+	if = { limit = { controls_state = 100 }
+		100 = { SOV = { nd_template_SOV_6 = yes } create_unit = { division = "division_template = \"Krasnoarmeyskiy Polk\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = SOV count = 10 } }
+	}
+	if = { limit = { controls_state = 242 }
+		242 = { SOV = { nd_template_SOV_6 = yes } create_unit = { division = "division_template = \"Krasnoarmeyskiy Polk\" start_experience_factor = 0.25 start_equipment_factor = 1" owner = SOV count = 8 } }
+	}
+}
+
+nd_rus_raise_red_cavalry = {
+	if = { limit = { controls_state = 247 }
+		247 = { SOV = { nd_template_SOV_7 = yes } create_unit = { division = "division_template = \"Krasnaya Konnaya Brigada\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = SOV count = 6 } }
+	}
+	if = { limit = { controls_state = 257 }
+		257 = { SOV = { nd_template_SOV_7 = yes } create_unit = { division = "division_template = \"Krasnaya Konnaya Brigada\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = SOV count = 4 } }
+	}
 }
 
 nd_rus_february = {
@@ -152,34 +289,22 @@ nd_rus_kornilov_coup = {
 
 nd_rus_october = {
 	set_country_flag = nd_rus_october_happened
+	set_variable = { nd_rus_soviet_months = 0 }
 	if = { limit = { has_idea = ND_RUS_dual_power } remove_ideas = ND_RUS_dual_power }
 	promote_character = ND_lenin
 	add_popularity = { ideology = communism popularity = 0.20 }
 	set_politics = { ruling_party = communism elections_allowed = no }
 	set_cosmetic_tag = ND_RUS_SOVIET
+	nd_civ_start = yes
 }
 
 nd_rus_leave_war = {
-	if = {
-		limit = { is_faction_leader = yes }
-		if = { limit = { SER = { is_in_faction_with = SOV } } SER = { set_faction_leader = yes } }
-	}
-	if = {
-		limit = { is_in_faction = yes }
-		leave_faction = yes
-	}
-	if = { limit = { has_war_with = GER } white_peace = GER }
-	if = { limit = { has_war_with = AUS } white_peace = AUS }
+	nd_civ_end_armistice = yes
+	nd_civ_leave_entente = yes
+	if = { limit = { has_war_with = ROM ROM = { is_in_faction_with = GER } } white_peace = ROM }
+	if = { limit = { has_war_with = ITA ITA = { is_in_faction_with = GER } } white_peace = ITA }
+	if = { limit = { has_war_with = BUL BUL = { is_in_faction_with = GER } } white_peace = BUL }
 	if = { limit = { has_war_with = TUR } white_peace = TUR }
-	if = { limit = { has_war_with = BUL } white_peace = BUL }
-}
-
-# Poland and the Baltic go to Germany, Finland and Ukraine become independent.
-nd_rus_brest_borders = {
-	every_owned_state = {
-		limit = { OR = { is_core_of = POL is_core_of = LIT is_core_of = LAT is_core_of = EST } }
-		GER = { transfer_state = PREV }
-	}
-	release = FIN
-	release = UKR
+	if = { limit = { has_war_with = AUS } white_peace = AUS }
+	if = { limit = { has_war_with = GER } white_peace = GER }
 }

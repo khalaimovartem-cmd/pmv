@@ -1,5 +1,32 @@
 capital = 8
+
+recruit_character = ND_gustaf_v
+recruit_character = ND_bildt
+recruit_character = ND_tingsten
+recruit_character = ND_matern
+recruit_character = ND_platen
+recruit_character = ND_malm
+recruit_character = ND_adv_hammarskjold
+recruit_character = ND_adv_wallenberg
+recruit_character = ND_adv_branting
+
 set_politics = { ruling_party = neutrality elections_allowed = no }
 set_popularities = { neutrality = 100 }
 set_stability = 0.6
 set_war_support = 0.4
+
+set_technology = {
+	nd_rifles_1914 = 1
+	nd_support_1914 = 1
+	nd_field_guns_1914 = 1
+	nd_cavalry_1914 = 1
+	nd_trains_1914 = 1
+	nd_telegraph_1914 = 1
+	nd_machine_guns_1914 = 1
+	nd_engineers_1914 = 1
+	nd_fortresses_1914 = 1
+	nd_trucks_1914 = 1
+	nd_mining_1914 = 1
+	nd_machine_tools_1914 = 1
+}
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 120 producer = SWE }

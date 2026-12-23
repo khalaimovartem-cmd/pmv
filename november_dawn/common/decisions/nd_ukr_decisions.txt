@@ -1,0 +1,19 @@
+nd_ukr_crisis_category = {
+	nd_ukr_talk_to_village = {
+		icon = generic_political_discourse
+		allowed = { original_tag = UKR }
+		available = {
+			has_war = yes
+		}
+		cost = 60
+		days_re_enable = 120
+		ai_will_do = { base = 5 }
+		complete_effect = {
+			custom_effect_tooltip = nd_ukr_village_up_6
+			hidden_effect = {
+				set_temp_variable = { nd_ukr_change = 6 }
+				nd_ukr_change_crisis = yes
+			}
+		}
+	}
+}

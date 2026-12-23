@@ -1,6 +1,5 @@
 # November Dawn. Replaces the vanilla file with the same name.
-# Undated part = 1914. For later scenarios add blocks such as 1916.6.1 = { ... };
-# a dated block runs only when the start date is later than its date.
+# Undated part = 1914. A dated block runs only when the start date is not earlier than its date.
 
 capital = 1
 oob = "ND_GER_1914"
@@ -10,24 +9,73 @@ set_stability = 0.8
 set_war_support = 0.9
 
 set_technology = {
-	infantry_weapons = 1
-	tech_support = 1
-	tech_engineers = 1
-	gw_artillery = 1
-	basic_train = 1
+	nd_rifles_1914 = 1
+	nd_support_1914 = 1
+	nd_field_guns_1914 = 1
+	nd_cavalry_1914 = 1
+	nd_trains_1914 = 1
+	nd_telegraph_1914 = 1
+	nd_machine_guns_1914 = 1
+	nd_engineers_1914 = 1
+	nd_recon_1914 = 1
+	nd_hospital_1914 = 1
+	nd_heavy_howitzers_1914 = 1
+	nd_fortresses_1914 = 1
+	nd_recon_plane_1914 = 1
+	nd_trucks_1914 = 1
+	nd_war_science_1914 = 1
+	nd_machine_tools_1914 = 1
+	nd_construction_1914 = 1
+	nd_mining_1914 = 1
 }
 
 add_ideas = { extensive_conscription war_economy }
 
-add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 25000 producer = GER }
-add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 900 producer = GER }
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 30000 producer = GER }
+add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 1800 producer = GER }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 800 producer = GER }
 
 recruit_character = ND_wilhelm_ii
 recruit_character = ND_moltke
 recruit_character = ND_hindenburg
+recruit_character = ND_falkenhayn
+recruit_character = ND_leopold_bayern
+recruit_character = ND_eichhorn
 recruit_character = ND_ludendorff
 recruit_character = ND_prittwitz
 recruit_character = ND_mackensen
+recruit_character = ND_francois
+recruit_character = ND_below_otto
+recruit_character = ND_scholtz
+recruit_character = ND_woyrsch
+recruit_character = ND_goltz_georg
+recruit_character = ND_morgen
+recruit_character = ND_hoffmann
+recruit_character = ND_seeckt
+recruit_character = ND_linsingen
+recruit_character = ND_gallwitz
+recruit_character = ND_litzmann
+recruit_character = ND_scheffer
+recruit_character = ND_emmich
+recruit_character = ND_plettenberg
+recruit_character = ND_marwitz
+recruit_character = ND_schmettow
+recruit_character = ND_bothmer
+recruit_character = ND_krafft
+recruit_character = ND_beseler
+recruit_character = ND_fabeck
+recruit_character = ND_hutier
+recruit_character = ND_kirchbach_g
+recruit_character = ND_adv_bethmann
+recruit_character = ND_adv_jagow
+recruit_character = ND_adv_delbrueck
+recruit_character = ND_adv_rathenau
+recruit_character = ND_adv_helfferich
+recruit_character = ND_adv_krupp
+recruit_character = ND_adv_tirpitz
+recruit_character = ND_adv_erzberger
+recruit_character = ND_ebert
+promote_character = ND_wilhelm_ii
 
 set_popularities = {
 	democratic = 30
@@ -43,3 +91,68 @@ set_politics = {
 }
 
 set_cosmetic_tag = ND_GER_EMPIRE
+
+# Second scenario, 1 January 1916: tools/scenario_1916.py
+1915.12.31 = {
+	set_technology = {
+		nd_grenades_1915 = 1
+		nd_machine_guns_1915 = 1
+		nd_trench_raids_1915 = 1
+		nd_engineers_1915 = 1
+		nd_logistics_1915 = 1
+		nd_signals_1915 = 1
+		nd_shells_1915 = 1
+		nd_siege_mortars_1915 = 1
+		nd_gas_1915 = 1
+		nd_masks_1915 = 1
+		nd_fighter_1915 = 1
+		nd_synchroniser_1915 = 1
+		nd_radio_intercept_1915 = 1
+		nd_trench_lines_1915 = 1
+		nd_war_science_1915 = 1
+		nd_shell_lines_1915 = 1
+		nd_war_industry_1915 = 1
+	}
+	set_oob = "ND_GER_1916"
+	set_stability = 0.7
+	set_war_support = 0.75
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 15000 producer = GER }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 700 producer = GER }
+	add_equipment_to_stockpile = { type = train_equipment_1 amount = -50 producer = GER }
+	add_equipment_to_stockpile = { type = nd_gas_equipment_1 amount = 600 producer = GER }
+}
+
+# Third scenario, 1 March 1917: tools/scenario_1917.py
+1917.2.28 = {
+	set_technology = {
+		nd_rifles_1916 = 1
+		nd_trench_mortars_1916 = 1
+		nd_assault_troops_1916 = 1
+		nd_mountain_troops_1914 = 1
+		nd_mountain_troops_1916 = 1
+		nd_engineers_1916 = 1
+		nd_recon_1916 = 1
+		nd_hospital_1916 = 1
+		nd_logistics_1916 = 1
+		nd_field_guns_1916 = 1
+		nd_drumfire_1916 = 1
+		nd_gas_1916 = 1
+		nd_masks_1916 = 1
+		nd_recon_plane_1916 = 1
+		nd_fighter_1916 = 1
+		nd_bomber_1914 = 1
+		nd_bomber_1916 = 1
+		nd_pillboxes_1916 = 1
+		nd_standard_parts_1916 = 1
+		nd_war_industry_1916 = 1
+		nd_women_workers_1915 = 1
+		nd_construction_1916 = 1
+		nd_mining_1916 = 1
+	}
+	set_oob = "ND_GER_1917"
+	set_stability = 0.55
+	set_war_support = 0.62
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 5000 producer = GER }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 1000 producer = GER }
+	add_equipment_to_stockpile = { type = train_equipment_1 amount = -50 producer = GER }
+}

@@ -1,0 +1,4 @@
+opinion_modifiers = {
+	nd_wrs_opinion_plus_50 = { value = 50 }
+	nd_wrs_opinion_minus_50 = { value = -50 }
+}

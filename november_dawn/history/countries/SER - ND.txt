@@ -1,5 +1,49 @@
 capital = 4
+
+recruit_character = ND_petar_i
+recruit_character = ND_putnik
+recruit_character = ND_aleksandar
+recruit_character = ND_stepanovic
+recruit_character = ND_misic
+recruit_character = ND_bojovic
+recruit_character = ND_jurisic_sturm
+recruit_character = ND_bozanovic
+recruit_character = ND_aracic
+recruit_character = ND_jankovic
+recruit_character = ND_rasic
+recruit_character = ND_gojkovic
+recruit_character = ND_kondic
+recruit_character = ND_milutinovic
+recruit_character = ND_jovanovic
+recruit_character = ND_terzic
+recruit_character = ND_adv_pasic
+recruit_character = ND_adv_pacu
+recruit_character = ND_adv_protic
+recruit_character = ND_adv_ljuba_jovanovic
+recruit_character = ND_adv_davidovic
+recruit_character = ND_adv_reiss
+
 set_politics = { ruling_party = neutrality elections_allowed = no }
 set_popularities = { neutrality = 100 }
 set_stability = 0.6
 set_war_support = 0.4
+
+set_technology = {
+	nd_rifles_1914 = 1
+	nd_support_1914 = 1
+	nd_field_guns_1914 = 1
+	nd_cavalry_1914 = 1
+	nd_trains_1914 = 1
+	nd_telegraph_1914 = 1
+	nd_machine_guns_1914 = 1
+	nd_engineers_1914 = 1
+}
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 50 producer = SER }
+
+# Second scenario, 1 January 1916: tools/scenario_1916.py
+1915.12.31 = {
+	set_technology = {
+		nd_grenades_1915 = 1
+	}
+	capital = 14
+}

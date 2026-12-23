@@ -1,0 +1,19 @@
+nd_aus_crisis_category = {
+	nd_aus_concessions = {
+		icon = generic_political_discourse
+		allowed = { original_tag = AUS }
+		available = {
+			has_war = yes
+		}
+		cost = 60
+		days_re_enable = 120
+		ai_will_do = { base = 5 }
+		complete_effect = {
+			custom_effect_tooltip = nd_aus_discord_down_4
+			hidden_effect = {
+				set_temp_variable = { nd_aus_change = -4 }
+				nd_aus_change_crisis = yes
+			}
+		}
+	}
+}

@@ -1,0 +1,130 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_nd_adv_placeholder"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_placeholder.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_goremykin"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_goremykin.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_bethmann"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_bethmann.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_jagow"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_jagow.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_delbrueck"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_delbrueck.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_rathenau"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_rathenau.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_helfferich"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_helfferich.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_krupp"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_krupp.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_tirpitz"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_tirpitz.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_erzberger"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_erzberger.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_berchtold"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_berchtold.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_burian"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_burian.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_talaat"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_talaat.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_said_halim"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_said_halim.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_halil"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_halil.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_pasic"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_pasic.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_malinov"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_malinov.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_salandra"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_salandra.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_sonnino"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_sonnino.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_giolitti"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_giolitti.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_knudsen"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_knudsen.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_ihlen"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_ihlen.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_hayri"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_hayri.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_chicherin"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_chicherin.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_dzerzhinsky"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_dzerzhinsky.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_guchkov"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_guchkov.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_sverdlov"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_sverdlov.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_trotsky"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_trotsky.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_lukomsky"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_lukomsky.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_milyukov"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_milyukov.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_stalin"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_stalin.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_vynnychenko"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_vynnychenko.dds"
+	}
+}

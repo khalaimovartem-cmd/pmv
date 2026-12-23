@@ -1,6 +1,5 @@
 # November Dawn. Replaces the vanilla file with the same name.
-# Undated part = 1914. For later scenarios add blocks such as 1916.6.1 = { ... };
-# a dated block runs only when the start date is later than its date.
+# Undated part = 1914. A dated block runs only when the start date is not earlier than its date.
 
 capital = 16
 oob = "ND_TUR_1914"
@@ -10,21 +9,45 @@ set_stability = 0.4
 set_war_support = 0.5
 
 set_technology = {
-	infantry_weapons = 1
-	tech_support = 1
-	tech_engineers = 1
-	gw_artillery = 1
-	basic_train = 1
+	nd_rifles_1914 = 1
+	nd_support_1914 = 1
+	nd_field_guns_1914 = 1
+	nd_cavalry_1914 = 1
+	nd_trains_1914 = 1
+	nd_telegraph_1914 = 1
+	nd_machine_guns_1914 = 1
 }
 
 add_ideas = { limited_conscription partial_economic_mobilisation }
 
 add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 6000 producer = TUR }
 add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 150 producer = TUR }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 80 producer = TUR }
 
 recruit_character = ND_mehmed_v
 recruit_character = ND_enver
+recruit_character = ND_djemal
+recruit_character = ND_ahmed_izzet
+recruit_character = ND_goltz_pasha
 recruit_character = ND_liman
+recruit_character = ND_kemal
+recruit_character = ND_esat
+recruit_character = ND_vehip
+recruit_character = ND_cevat
+recruit_character = ND_yakup_sevki
+recruit_character = ND_hilmi
+recruit_character = ND_fevzi
+recruit_character = ND_hasan_izzet
+recruit_character = ND_hafiz_hakki
+recruit_character = ND_abdulkerim
+recruit_character = ND_mahmud_kamil
+recruit_character = ND_halil
+recruit_character = ND_adv_said_halim
+recruit_character = ND_adv_talaat
+recruit_character = ND_adv_cavid
+recruit_character = ND_adv_halil
+recruit_character = ND_adv_hayri
+recruit_character = ND_adv_gokalp
 
 set_popularities = {
 	democratic = 15
@@ -40,3 +63,34 @@ set_politics = {
 }
 
 set_cosmetic_tag = ND_OTTOMAN_EMPIRE
+
+# Second scenario, 1 January 1916: tools/scenario_1916.py
+1915.12.31 = {
+	set_technology = {
+		nd_grenades_1915 = 1
+		nd_machine_guns_1915 = 1
+	}
+	set_oob = "ND_TUR_1916"
+	set_stability = 0.4
+	set_war_support = 0.55
+	add_ideas = { extensive_conscription war_economy }
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = -1000 producer = TUR }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = -50 producer = TUR }
+	add_equipment_to_stockpile = { type = train_equipment_1 amount = -20 producer = TUR }
+}
+
+# Third scenario, 1 March 1917: tools/scenario_1917.py
+1917.2.28 = {
+	set_technology = {
+		nd_engineers_1914 = 1
+		nd_engineers_1915 = 1
+		nd_masks_1915 = 1
+		nd_recon_plane_1914 = 1
+		nd_fighter_1915 = 1
+	}
+	set_oob = "ND_TUR_1917"
+	set_stability = 0.35
+	set_war_support = 0.45
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = -1000 producer = TUR }
+	add_equipment_to_stockpile = { type = train_equipment_1 amount = -10 producer = TUR }
+}

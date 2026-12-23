@@ -1,0 +1,34 @@
+nd_wrs_historical_plan = {
+	name = nd_wrs_historical_plan
+	desc = nd_wrs_historical_plan_desc
+	enable = {
+		original_tag = WRS
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+	}
+	ai_national_focuses = {
+		ND_WRS_volunteer_army
+		ND_WRS_cossack_alliance
+		ND_WRS_bykhov_programme
+		ND_WRS_coloured_regiments
+		ND_WRS_undivided_russia
+		ND_WRS_unified_command
+		ND_WRS_donbass_coal
+		ND_WRS_special_conference
+		ND_WRS_kharkov_first
+		ND_WRS_allied_convoys
+		ND_WRS_armoured_trains
+		ND_WRS_constituent_oath
+		ND_WRS_mamontov_raid
+		ND_WRS_tank_school
+		ND_WRS_osvag
+		ND_WRS_moscow_directive
+		ND_WRS_supreme_ruler
+		ND_WRS_clean_the_rear
+		ND_WRS_russian_army
+		ND_WRS_land_law
+	}
+	weight = {
+		factor = 1.0
+	}
+}

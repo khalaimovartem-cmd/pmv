@@ -12,8 +12,18 @@ from shapely.geometry import box, shape
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / 'build/geo'
 DATA = ROOT / 'data/map'
-WIDTH, HEIGHT = 3072, 3840
-FRAME = box(12, 42, 36, 61)
+# Canvas. HOI4 needs multiples of 256 and at most about 13 238 272 pixels.
+WIDTH, HEIGHT = 4608, 2816
+# Theatre, degrees. It fills the columns LEFT..RIGHT-1 and the full height.
+WEST, EAST, SOUTH, NORTH = 12, 39, 42, 61
+# HOI4 joins the west and east edges of the map, and a country wider than half
+# of the canvas gets its name laid across that seam. The columns outside the
+# theatre are empty water that keeps every country below that limit.
+THEATRE = round((EAST-WEST) * HEIGHT / (NORTH-SOUTH) * .6333)
+LEFT = (WIDTH-THEATRE) // 2
+RIGHT = LEFT + THEATRE
+KM_PER_PIXEL = round(111.2 * (NORTH-SOUTH) / HEIGHT, 3)
+FRAME = box(WEST, SOUTH, EAST, NORTH)
 TAGS = ['SEA', 'SOV', 'GER', 'AUS', 'SWE', 'NOR', 'DEN', 'ITA',
         'MNT', 'SER', 'ALB', 'BUL', 'ROM', 'TUR', 'LAKE']
 COUNTRIES = ['Russia', 'Germany', 'Austria-Hungary', 'Sweden', 'Norway',
@@ -22,8 +32,29 @@ COUNTRIES = ['Russia', 'Germany', 'Austria-Hungary', 'Sweden', 'Norway',
 
 
 def pixel(lon, lat):
-    return (round((lon - 12) * (WIDTH - 1) / 24),
-            round((61 - lat) * (HEIGHT - 1) / 19))
+    return (LEFT + round((lon - WEST) * (THEATRE - 1) / (EAST - WEST)),
+            round((NORTH - lat) * (HEIGHT - 1) / (NORTH - SOUTH)))
+
+
+def degrees():
+    """Latitude column and longitude row of the canvas, for broadcasting."""
+    lon = WEST + (np.arange(WIDTH) - LEFT) * (EAST - WEST) / (THEATRE - 1)
+    return np.linspace(NORTH, SOUTH, HEIGHT)[:, None], lon[None]
+
+
+def layer(name, outside, resample=Image.Resampling.NEAREST):
+    """Fit a stored layer to the theatre and fill the columns around it."""
+    image = Image.open(DATA / name)
+    if image.mode == 'RGB':
+        image = image.resize((THEATRE, HEIGHT), resample)
+        pad = [(0, 0), (LEFT, WIDTH-RIGHT), (0, 0)]
+        return np.pad(np.asarray(image), pad, constant_values=outside)
+    dtype = np.asarray(image).dtype
+    if resample != Image.Resampling.NEAREST:
+        image = image.convert('F')
+    result = np.full((HEIGHT, WIDTH), outside, dtype)
+    result[:, LEFT:RIGHT] = np.asarray(image.resize((THEATRE, HEIGHT), resample))
+    return result
 
 
 def fetch(name, url):
@@ -65,12 +96,9 @@ def paint(draw, geom, value):
                 draw.polygon([pixel(*point) for point in hole.coords], 0)
 
 
-def boundaries():
-    land = Image.new('L', (WIDTH, HEIGHT))
-    for _, geom in features('land'):
-        paint(ImageDraw.Draw(land), geom, 1)
-    sea = np.asarray(land) == 0
-    borders = Image.new('L', land.size)
+def political():
+    """Owners of 1914 without coasts, from the map of Jack Kavanagh."""
+    borders = Image.new('L', (WIDTH, HEIGHT))
     url = 'https://zenodo.org/api/records/21341486/files/europe_1914_low_res.geojson/content'
     source = json.loads(fetch('europe.geojson', url).read_text(encoding='utf-8'))
     for item in source['features']:
@@ -78,8 +106,16 @@ def boundaries():
         if name in COUNTRIES:
             geom = shape(item['geometry']).buffer(0).intersection(FRAME)
             paint(ImageDraw.Draw(borders), geom, COUNTRIES.index(name) + 1)
+    return np.array(borders)
+
+
+def boundaries():
+    land = Image.new('L', (WIDTH, HEIGHT))
+    for _, geom in features('land'):
+        paint(ImageDraw.Draw(land), geom, 1)
+    sea = np.asarray(land) == 0
     # Different source scales leave narrow coastal gaps. Use the nearest owner.
-    owner = np.array(borders)
+    owner = political()
     missing = (owner == 0) & ~sea
     nearest = ndi.distance_transform_edt(owner == 0, return_distances=False, return_indices=True)
     owner[missing] = owner[tuple(nearest[:, missing])]
@@ -110,24 +146,28 @@ def boundaries():
                              (21.78, 53.63, .027, .046), (21.14, 53.83, .024, .053)]:
         draw.ellipse([pixel(lon-dx, lat+dy), pixel(lon+dx, lat-dy)], 1)
     owner[(np.asarray(lakes) == 1) & ~sea] = TAGS.index('LAKE')
-    Image.fromarray(owner).save(DATA / 'borders.png')
+    Image.fromarray(owner[:, LEFT:RIGHT]).save(DATA / 'borders.png')
 
 
 def elevation():
-    # Terrarium zoom 7, exact tile envelope of the map.
+    # Terrarium zoom 8, exact tile envelope of the map. Stored in decimetres:
+    # whole metres are too coarse to tell a bog from the meadow above it.
+    x = (np.linspace(WEST, EAST, THEATRE) / 360 + .5) * 256
+    y = 128 - 128 * np.arcsinh(np.tan(np.deg2rad(np.linspace(NORTH, SOUTH, HEIGHT)))) / np.pi
+    x0, y0 = int(x[0]), int(y[0])
     rows = []
-    for y in range(36, 48):
+    for row in range(y0, int(y[-1]) + 1):
         tiles = []
-        for x in range(68, 77):
-            url = f'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/{x}/{y}.png'
-            tile = np.asarray(Image.open(fetch(f'tile-{x}-{y}.png', url)), dtype=np.float32)
+        for col in range(x0, int(x[-1]) + 1):
+            url = f'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/{col}/{row}.png'
+            tile = np.asarray(Image.open(fetch(f'tile8-{col}-{row}.png', url)), dtype=np.float32)
             tiles.append(tile[..., 0]*256 + tile[..., 1] + tile[..., 2]/256 - 32768)
         rows.append(np.hstack(tiles))
-    lat = np.deg2rad(np.linspace(61, 42, HEIGHT))
-    x = (np.linspace(12, 36, WIDTH) / 360 * 128 + 64 - 68) * 256 - .5
-    y = (64 - 64 * np.arcsinh(np.tan(lat)) / np.pi - 36) * 256 - .5
-    heights = ndi.map_coordinates(np.vstack(rows), np.meshgrid(y, x, indexing='ij'), order=1)
-    Image.fromarray(np.maximum(0, heights).round().astype('uint16')).save(DATA / 'elevation.png')
+    x, y = (x - x0) * 256 - .5, (y - y0) * 256 - .5
+    mosaic = ndi.gaussian_filter(np.vstack(rows), .8)
+    heights = ndi.map_coordinates(mosaic, np.meshgrid(y, x, indexing='ij'),
+                                  order=1, mode='nearest')
+    Image.fromarray((np.maximum(0, heights)*10).round().astype('uint16')).save(DATA / 'elevation.png')
 
 
 def rivers():
@@ -139,9 +179,47 @@ def rivers():
             for line in parts(geom):
                 if line.geom_type != 'LineString' or line.length < .20:
                     continue
-                points = [pixel(*p) for p in line.simplify(.006).coords]
+                points = [[round(v, 4) for v in p[:2]] for p in line.simplify(.006).coords]
                 lines.append([record.name, record.scalerank, points])
     (DATA / 'rivers.json').write_text(json.dumps(lines, ensure_ascii=False), encoding='utf-8')
+
+
+def cover():
+    """Shares of trees, fields and wetland from ESA WorldCover 2021."""
+    # Imported here: only a refresh of the sources needs it.
+    import rasterio
+    size = 1125
+    south = SOUTH // 3 * 3
+    west = WEST // 3 * 3
+    rows = []
+    for lat in range(south, NORTH, 3):
+        tiles = []
+        for lon in range(west, EAST, 3):
+            path = CACHE / f'cover-N{lat}E{lon:03d}.npy'
+            if not path.exists():
+                url = ('https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/'
+                       f'ESA_WorldCover_10m_2021_v200_N{lat:02d}E{lon:03d}_Map.tif')
+                try:
+                    with rasterio.open(url) as source:
+                        np.save(path, source.read(1, out_shape=(size, size)))
+                except rasterio.errors.RasterioIOError as error:
+                    if '404' not in str(error):
+                        raise
+                    # Tiles without any land are not published.
+                    np.save(path, np.full((size, size), 80, 'uint8'))
+            tiles.append(np.load(path))
+        rows.append(np.hstack(tiles))
+    classes = np.vstack(rows[::-1])
+    north = south + 3*len(rows)
+    scale = size / 3
+    top, left = round((north-NORTH)*scale), round((WEST-west)*scale)
+    classes = classes[top:top+round((NORTH-SOUTH)*scale), left:left+round((EAST-WEST)*scale)]
+    channels = []
+    for wanted in [(10,), (40,), (90, 100)]:
+        share = Image.fromarray(np.isin(classes, wanted).astype('uint8')*255)
+        share = np.asarray(share.resize((THEATRE, HEIGHT), Image.Resampling.BOX))
+        channels.append((share//16*17).astype('uint8'))
+    Image.fromarray(np.dstack(channels)).save(DATA / 'cover.png')
 
 
 if __name__ == '__main__':
@@ -149,4 +227,5 @@ if __name__ == '__main__':
     DATA.mkdir(exist_ok=True, parents=True)
     boundaries()
     elevation()
+    cover()
     rivers()

@@ -1,18 +1,59 @@
 state = {
     id = 85
     name = "ND_DISTRICT_85"
-    manpower = 762000
+    manpower = 832000
     state_category = city
-    provinces = { 4068 4101 4174 4178 4179 4184 4203 4212 4233 4236 4239 4284 4285 4298 4308 4312 4328 4332 4336 4337 4343 4359 4360 4409 4416 4421 4431 4448 4474 4475 4480 4481 4509 4520 4542 4570 4585 4603 4634 4651 4662 4684 4696 4731 4805 }
+    provinces = { 7382 7428 7442 7454 7462 7463 7487 7488 7565 7582 7583 7596 7597 7612 7613 7636 7650 7651 7661 7673 7674 7694 7695 7696 7725 7726 7732 7746 7747 7748 7764 7765 7775 7776 7794 7830 7843 7844 7858 7859 7860 7861 7862 7878 7879 7880 7892 7903 7916 7917 7928 7929 7941 7942 7962 7963 7964 7983 7984 7985 7986 8011 8023 8044 8045 8058 8073 8074 8075 8076 8077 8078 8086 8087 8109 8110 8111 8128 8129 8142 8157 8158 8159 8175 8184 8185 8196 8197 8205 8206 8207 8216 8217 8246 8247 8248 8264 8273 8288 8293 8307 8308 8309 8319 8320 8338 8339 8340 8341 8370 8374 8379 8389 8397 8398 8399 8433 8434 8451 8497 8509 8510 8511 8523 8524 8525 8526 8542 8585 8622 8623 8624 8642 8643 8653 8676 8701 8702 8703 8736 8746 8775 8788 8804 8805 8821 8822 8867 8882 8883 8930 8967 8998 9070 9142 }
     history = {
         owner = SOV
         add_core_of = SOV
 		add_core_of = UKR
-        victory_points = { 4475 12 }
+        victory_points = { 8308 12 }
+        victory_points = { 8775 1 }
+        victory_points = { 7725 1 }
         buildings = {
             infrastructure = 3
             arms_factory = 1
             industrial_complex = 1
+        }
+        1915.12.31 = {
+            controller = AUS
+        }
+        1917.2.28 = {
+            controller = AUS
+            SOV = {
+                set_province_controller = 7696
+                set_province_controller = 7726
+                set_province_controller = 7794
+                set_province_controller = 7861
+                set_province_controller = 7862
+                set_province_controller = 7903
+                set_province_controller = 7941
+                set_province_controller = 7942
+                set_province_controller = 7964
+                set_province_controller = 7986
+                set_province_controller = 8045
+                set_province_controller = 8058
+                set_province_controller = 8077
+                set_province_controller = 8078
+                set_province_controller = 8087
+                set_province_controller = 8129
+                set_province_controller = 8142
+                set_province_controller = 8159
+                set_province_controller = 8175
+                set_province_controller = 8185
+                set_province_controller = 8197
+                set_province_controller = 8216
+                set_province_controller = 8217
+                set_province_controller = 8264
+                set_province_controller = 8293
+                set_province_controller = 8309
+                set_province_controller = 8320
+                set_province_controller = 8341
+                set_province_controller = 8399
+                set_province_controller = 8451
+                set_province_controller = 8511
+            }
         }
     }
 }

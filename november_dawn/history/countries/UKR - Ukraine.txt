@@ -1,0 +1,40 @@
+# November Dawn. The country is not on the map at the start, see tools/civil_war.py
+capital = 91
+
+set_research_slots = 2
+set_stability = 0.5
+set_war_support = 0.7
+
+set_technology = {
+	nd_rifles_1914 = 1
+	nd_support_1914 = 1
+	nd_field_guns_1914 = 1
+	nd_cavalry_1914 = 1
+	nd_trains_1914 = 1
+	nd_telegraph_1914 = 1
+	nd_machine_guns_1914 = 1
+	nd_engineers_1914 = 1
+}
+
+add_ideas = { extensive_conscription war_economy }
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 9000 producer = UKR }
+add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 200 producer = UKR }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 40 producer = UKR }
+
+recruit_character = ND_hrushevsky
+recruit_character = ND_skoropadsky
+recruit_character = ND_petliura
+recruit_character = ND_omelianovych
+recruit_character = ND_bolbochan
+recruit_character = ND_konovalets
+recruit_character = ND_udovychenko
+recruit_character = ND_tiutiunnyk
+recruit_character = ND_adv_vynnychenko
+
+set_popularities = {
+	democratic = 60
+	fascism = 0
+	communism = 15
+	neutrality = 25
+}
+set_politics = { ruling_party = democratic elections_allowed = no }

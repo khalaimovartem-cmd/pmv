@@ -9,7 +9,9 @@ nd_setup_1914 = {
 		nd_1914_factions = yes
 		nd_1914_wars = yes
 		nd_1914_units = yes
-		SOV = { nd_rus_setup = yes }
+		nd_1914_aviation = yes
+		nd_off_map_setup = yes
+		SOV = { nd_rus_setup = yes nd_rus_schedule_1914 = yes nd_staff_setup = yes }
 	}
 }
 
@@ -18,30 +20,13 @@ nd_minor_army_setup = {
 	set_popularities = { democratic = 30 fascism = 0 communism = 0 neutrality = 70 }
 	set_stability = 0.6
 	set_war_support = 0.9
-	set_technology = {
-		infantry_weapons = 1
-		tech_support = 1
-		tech_engineers = 1
-		gw_artillery = 1
-		basic_train = 1
-	}
 	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 3000 }
 	division_template = {
-		name = "Pesadijska Divizija"
+		name = "Pesadijski Puk"
 		regiments = {
 			infantry = { x = 0 y = 0 }
 			infantry = { x = 0 y = 1 }
 			infantry = { x = 0 y = 2 }
-			infantry = { x = 1 y = 0 }
-			infantry = { x = 1 y = 1 }
-			infantry = { x = 1 y = 2 }
-			infantry = { x = 2 y = 0 }
-			infantry = { x = 2 y = 1 }
-			infantry = { x = 2 y = 2 }
-			infantry = { x = 3 y = 0 }
-			infantry = { x = 3 y = 1 }
-			infantry = { x = 3 y = 2 }
-			artillery_brigade = { x = 4 y = 0 }
 		}
 		support = {
 			artillery = { x = 0 y = 0 }
@@ -49,14 +34,31 @@ nd_minor_army_setup = {
 	}
 }
 
-# Vanilla national trees are replaced: SOV has its own tree, the others get the generic one.
-# When a custom tree is ready, change the id for its country here.
+# Vanilla national trees are replaced: countries in TREES have their own tree, the others get the generic one.
+nd_load_focus_trees = {
+	if = { limit = { country_exists = SOV } SOV = { load_focus_tree = nd_rus_focus_tree } }
+	if = { limit = { country_exists = GER } GER = { load_focus_tree = nd_ger_focus_tree } }
+	if = { limit = { country_exists = AUS } AUS = { load_focus_tree = nd_aus_focus_tree } }
+	if = { limit = { country_exists = ROM } ROM = { load_focus_tree = nd_rom_focus_tree } }
+	if = { limit = { country_exists = SER } SER = { load_focus_tree = nd_ser_focus_tree } }
+	if = { limit = { country_exists = MNT } MNT = { load_focus_tree = generic_focus } }
+	if = { limit = { country_exists = BUL } BUL = { load_focus_tree = nd_bul_focus_tree } }
+	if = { limit = { country_exists = SWE } SWE = { load_focus_tree = generic_focus } }
+	if = { limit = { country_exists = DEN } DEN = { load_focus_tree = generic_focus } }
+	if = { limit = { country_exists = ITA } ITA = { load_focus_tree = nd_ita_focus_tree } }
+	if = { limit = { country_exists = ALB } ALB = { load_focus_tree = generic_focus } }
+	if = { limit = { country_exists = NOR } NOR = { load_focus_tree = generic_focus } }
+	if = { limit = { country_exists = TUR } TUR = { load_focus_tree = generic_focus } }
+}
+
 nd_1914_focus_trees = {
-	SOV = { load_focus_tree = nd_rus_focus_tree }
-	GER = { load_focus_tree = generic_focus }
-	AUS = { load_focus_tree = generic_focus }
-	TUR = { load_focus_tree = generic_focus }
-	ROM = { load_focus_tree = generic_focus }
+	nd_load_focus_trees = yes
+	GER = { nd_ger_setup = yes }
+	AUS = { nd_aus_setup = yes }
+	SER = { nd_ser_setup = yes }
+	ROM = { nd_rom_setup = yes }
+	BUL = { nd_bul_setup = yes }
+	ITA = { nd_ita_setup = yes }
 }
 
 nd_1914_factions = {
@@ -69,7 +71,7 @@ nd_1914_factions = {
 		create_faction_from_template = faction_template_nd_central_powers
 		add_to_faction = AUS
 	}
-	# Ottoman Empire (joins in autumn 1914) and Romania (1916) start neutral.
+	# Ottoman Empire (joins in autumn 1914), Italy, Bulgaria (1915) and Romania (1916) start neutral.
 }
 
 nd_1914_wars = {
@@ -89,4 +91,28 @@ nd_1914_wars = {
 		limit = { AUS = { NOT = { has_war_with = MNT } } }
 		AUS = { declare_war_on = { target = MNT type = annex_everything } }
 	}
+}
+
+# Airfields and the first aeroplanes
+nd_1914_aviation = {
+	18 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	10 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	53 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	91 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	SOV = { add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 150 producer = SOV } }
+	1 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	118 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	138 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	GER = { add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 60 producer = GER } }
+	2 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	151 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	158 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	AUS = { add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 40 producer = AUS } }
+	13 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	ITA = { add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 50 producer = ITA } }
+	3 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	ROM = { add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 20 producer = ROM } }
+	7 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+	BUL = { add_equipment_to_stockpile = { type = nd_recon_plane_1914_equipment amount = 5 producer = BUL } }
+	SOV = { add_equipment_to_stockpile = { type = nd_bomber_1914_equipment amount = 3 producer = SOV } }
 }

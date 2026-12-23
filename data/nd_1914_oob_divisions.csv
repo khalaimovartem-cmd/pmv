@@ -147,6 +147,33 @@ GER,Крепости,Позен,,19. Landwehr-Brigade,Landwehr-Brigade,86,Поз
 GER,Ландверный корпус,Ландверный корпус,von Woyrsch,3. Landwehr-Division,Landwehr-Division,67,Верхняя Силезия,1,1914-08-06,,0.1,A,К 30 августа на Висле рядом с Данклем
 GER,Ландверный корпус,Ландверный корпус,von Woyrsch,4. Landwehr-Division,Landwehr-Division,67,Верхняя Силезия,1,1914-08-06,,0.1,A,К 30 августа на Висле рядом с Данклем
 GER,8-я армия,Ландвер,von der Goltz,1. Landwehr-Division,Landwehr-Division,909,Шлезвиг,1,1914-08-06,5,0.1,A,До 22 августа охраняла побережье Шлезвиг-Гольштейна
+GER,Восточный резерв,V,,9. Infanterie-Division,Infanterie-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,V,,10. Infanterie-Division,Infanterie-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,VI,,11. Infanterie-Division,Infanterie-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,VI,,12. Infanterie-Division,Infanterie-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,XII,,23. Infanterie-Division,Infanterie-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,XII,,32. Infanterie-Division,Infanterie-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,XIX,,24. Infanterie-Division,Infanterie-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,XIX,,40. Infanterie-Division,Infanterie-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,IV,,7. Infanterie-Division,Infanterie-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,IV,,8. Infanterie-Division,Infanterie-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,III баварский,,5. Bayerische Infanterie-Division,Infanterie-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,III баварский,,6. Bayerische Infanterie-Division,Infanterie-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,V резервный,,9. Reserve-Division,Reserve-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,VI резервный,,11. Reserve-Division,Reserve-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,VI резервный,,12. Reserve-Division,Reserve-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,XII резервный,,23. Reserve-Division,Reserve-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,XII резервный,,24. Reserve-Division,Reserve-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,IV резервный,,7. Reserve-Division,Reserve-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,IV резервный,,22. Reserve-Division,Reserve-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,Эрзац,,4. Ersatz-Division,Reserve-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,Эрзац,,8. Ersatz-Division,Reserve-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,Эрзац,,10. Ersatz-Division,Reserve-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,Эрзац,,19. Ersatz-Division,Reserve-Division,86,Познань,1,1914-08-06,,0.3,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,Ландвер,,Korps Posen,Landwehr-Division,86,Познань,1,1914-08-06,,0.15,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,Ландвер,,Korps Breslau,Landwehr-Division,86,Познань,1,1914-08-06,,0.15,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,Ландвер,,Landwehr-Division Bredow,Landwehr-Division,86,Познань,1,1914-08-06,,0.15,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
+GER,Восточный резерв,Ландвер,,Division Menges,Landwehr-Division,86,Познань,1,1914-08-06,,0.15,C,"Оставлена на Востоке ради баланса, на деле воевала на Западе или собрана позже"
 AUS,Группа Куммера,Группа,Kummer von Falkenfeld,7. Kavallerietruppendivision,Kavallerietruppendivision,88,Краков,1,1914-08-06,,0.15,A,
 AUS,Группа Куммера,Группа,Kummer von Falkenfeld,"95. Landsturm-Division, 1-я бригада",Landsturm-Brigade,88,Краков,1,1914-08-06,,0,A,Дивизия ландштурма записана двумя бригадами
 AUS,Группа Куммера,Группа,Kummer von Falkenfeld,"95. Landsturm-Division, 2-я бригада",Landsturm-Brigade,88,Краков,1,1914-08-06,,0,A,Дивизия ландштурма записана двумя бригадами
@@ -167,6 +194,7 @@ AUS,1-я армия,Ландштурм,,1. Landsturm-Brigade,Landsturm-Brigade,8
 AUS,1-я армия,Ландштурм,,36. Landsturm-Brigade,Landsturm-Brigade,88,Краков,1,1914-08-06,,0,A,
 AUS,1-я армия,Ландштурм,,101. Landsturm-Brigade,Landsturm-Brigade,88,Краков,1,1914-08-06,,0,A,
 AUS,1-я армия,Ландштурм,,110. Landsturm-Brigade,Landsturm-Brigade,88,Краков,1,1914-08-06,,0,A,
+AUS,1-я армия,Ландштурм,,100. Landsturm-Brigade,Landsturm-Brigade,88,Краков,1,1914-08-06,,0,A,Группа Куммера
 AUS,4-я армия,II,von Schemua,4. Infanterietruppendivision,Infanterietruppendivision,91,Львов,1,1914-08-06,,0.15,A,
 AUS,4-я армия,II,von Schemua,25. Infanterietruppendivision,Infanterietruppendivision,91,Львов,1,1914-08-06,,0.15,A,
 AUS,4-я армия,II,von Schemua,13. Landwehr-Infanterietruppendivision,Landwehr-Honved-Division,91,Львов,1,1914-08-06,,0.15,A,
@@ -187,10 +215,9 @@ AUS,3-я армия,Армейские части,Nikić,41. Honvéd-Infanteried
 AUS,3-я армия,Конница,,2. Kavallerietruppendivision,Kavallerietruppendivision,91,Львов,1,1914-08-06,,0.15,A,"Ziegler, Zaremba, Nagy"
 AUS,3-я армия,Конница,,4. Kavallerietruppendivision,Kavallerietruppendivision,91,Львов,1,1914-08-06,,0.15,A,"Ziegler, Zaremba, Nagy"
 AUS,3-я армия,Конница,,11. Honvéd-Kavalleriedivision,Kavallerietruppendivision,91,Львов,1,1914-08-06,,0.15,A,"Ziegler, Zaremba, Nagy"
-AUS,3-я армия,Ландштурм,,Ландштурменная бригада А 3-й армии,Landsturm-Brigade,91,Львов,1,1914-08-06,,0,C,Источник даёт только число: 4 бригады. Номера не найдены
-AUS,3-я армия,Ландштурм,,Ландштурменная бригада Б 3-й армии,Landsturm-Brigade,91,Львов,1,1914-08-06,,0,C,Источник даёт только число: 4 бригады. Номера не найдены
-AUS,3-я армия,Ландштурм,,Ландштурменная бригада В 3-й армии,Landsturm-Brigade,91,Львов,1,1914-08-06,,0,C,Источник даёт только число: 4 бригады. Номера не найдены
-AUS,3-я армия,Ландштурм,,Ландштурменная бригада Г 3-й армии,Landsturm-Brigade,91,Львов,1,1914-08-06,,0,C,Источник даёт только число: 4 бригады. Номера не найдены
+AUS,3-я армия,Ландштурм,,93. Landsturm-Brigade,Landsturm-Brigade,91,Львов,1,1914-08-06,,0,A,
+AUS,3-я армия,Ландштурм,,97. Landsturm-Brigade,Landsturm-Brigade,91,Львов,1,1914-08-06,,0,A,
+AUS,3-я армия,Ландштурм,,108. Landsturm-Brigade,Landsturm-Brigade,91,Львов,1,1914-08-06,,0,A,
 AUS,Группа Кёвесса,III,Colerus von Geldern,6. Infanterietruppendivision,Infanterietruppendivision,89,Станислав,1,1914-08-06,,0.15,A,22 августа передан 3-й армии
 AUS,Группа Кёвесса,III,Colerus von Geldern,28. Infanterietruppendivision,Infanterietruppendivision,89,Станислав,1,1914-08-06,,0.15,A,22 августа передан 3-й армии
 AUS,Группа Кёвесса,III,Colerus von Geldern,22. Landwehr-Infanterietruppendivision,Landwehr-Honved-Division,89,Станислав,1,1914-08-06,,0.15,A,
@@ -203,6 +230,11 @@ AUS,Группа Кёвесса,Отдельные,Csanády,20. Honvéd-Infanter
 AUS,Группа Кёвесса,Конница,,1. Kavallerietruppendivision,Kavallerietruppendivision,89,Станислав,1,1914-08-06,,0.15,A,"Peteani, Lehmann, Froreich"
 AUS,Группа Кёвесса,Конница,,8. Kavallerietruppendivision,Kavallerietruppendivision,89,Станислав,1,1914-08-06,,0.15,A,"Peteani, Lehmann, Froreich"
 AUS,Группа Кёвесса,Конница,,5. Honvéd-Kavalleriedivision,Kavallerietruppendivision,89,Станислав,1,1914-08-06,,0.15,A,"Peteani, Lehmann, Froreich"
+AUS,Группа Кёвесса,Ландштурм,,105. Landsturm-Brigade,Landsturm-Brigade,89,Станислав,1,1914-08-06,,0,A,Группа Кёвесса
+AUS,Группа Кёвесса,Ландштурм,,103. Landsturm-Brigade,Landsturm-Brigade,89,Станислав,1,1914-08-06,,0,A,Группа Кёвесса
+AUS,Группа Кёвесса,Ландштурм,,102. Landsturm-Brigade,Landsturm-Brigade,89,Станислав,1,1914-08-06,,0,A,Группа Кёвесса
+AUS,Группа Кёвесса,Ландштурм,,40. Landsturm-Brigade,Landsturm-Brigade,89,Станислав,1,1914-08-06,,0,A,Группа Кёвесса
+AUS,Группа Кёвесса,Ландштурм,,35. Landsturm-Brigade,Landsturm-Brigade,89,Станислав,1,1914-08-06,,0,A,Группа Кёвесса
 AUS,2-я армия,IV,Tersztyánszky,31. Infanterietruppendivision,Infanterietruppendivision,45,Воеводина,1,1914-08-06,89,0.15,A,Уходит на восток около 30 августа
 AUS,2-я армия,IV,Tersztyánszky,32. Infanterietruppendivision,Infanterietruppendivision,45,Воеводина,1,1914-08-06,89,0.15,A,Уходит на восток около 30 августа
 AUS,2-я армия,VII,Meixner O.,17. Infanterietruppendivision,Infanterietruppendivision,764,Западный Банат,1,1914-08-06,89,0.15,A,Уходит на восток около 24 августа

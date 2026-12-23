@@ -1,0 +1,6 @@
+nd_staff_category = {
+	icon = generic_political_actions
+	allowed = { original_tag = SOV }
+	visible = { has_global_flag = nd_scenario_1914 NOT = { has_country_flag = nd_rus_october_happened } }
+	priority = 90
+}

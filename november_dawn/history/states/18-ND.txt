@@ -1,18 +1,35 @@
 state = {
     id = 18
     name = "ND_DISTRICT_18"
-    manpower = 1881800
+    manpower = 1715200
     state_category = metropolis
-    provinces = { 52 103 108 130 145 152 182 246 255 265 271 291 336 337 370 374 385 389 390 395 397 406 416 426 431 440 454 458 501 510 511 521 }
+    resources = {
+        steel = 20
+    }
+    provinces = { 39 90 94 95 170 179 186 195 199 207 231 246 247 255 257 259 266 272 279 293 294 297 298 304 362 363 391 }
     history = {
         owner = SOV
         add_core_of = SOV
-        victory_points = { 336 50 }
+        victory_points = { 259 50 }
+        victory_points = { 257 5 }
+        victory_points = { 179 5 }
+        victory_points = { 199 5 }
+        victory_points = { 279 5 }
+        victory_points = { 272 5 }
+        victory_points = { 246 8 }
+        victory_points = { 255 1 }
+        victory_points = { 195 1 }
+        victory_points = { 294 3 }
+        victory_points = { 304 1 }
         buildings = {
             infrastructure = 5
             arms_factory = 3
             industrial_complex = 3
-            336 = { naval_base = 8 }
+            257 = { naval_base = 8 }
+            246 = { bunker = 2 coastal_bunker = 8 }
+            255 = { bunker = 1 coastal_bunker = 6 }
+            195 = { bunker = 1 }
+            179 = { coastal_bunker = 1 }
         }
     }
 }

@@ -1,0 +1,2 @@
+# The other countries of the civil war have tags in the base game.
+WRS = "countries/nd_Whites.txt"

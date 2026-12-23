@@ -1,0 +1,22 @@
+# Written by tools/scenario_1916.py
+bookmarks = {
+	bookmark = {
+		name = ND_BOOKMARK_1916_NAME
+		desc = ND_BOOKMARK_1916_DESC
+		date = 1916.1.1.12
+		picture = GFX_select_date_1939 # vanilla picture, placeholder
+		default_country = SOV
+
+		SOV = { history = ND_1916_SOV_DESC ideology = neutrality }
+		GER = { history = ND_1916_GER_DESC ideology = neutrality }
+		AUS = { history = ND_1916_AUS_DESC ideology = neutrality }
+		ITA = { history = ND_1916_ITA_DESC ideology = neutrality }
+		ROM = { history = ND_1916_ROM_DESC ideology = neutrality }
+		SER = { history = ND_1916_SER_DESC ideology = neutrality }
+		BUL = { history = ND_1916_BUL_DESC ideology = neutrality }
+
+		"---" = { history = ND_1916_OTHER_DESC }
+
+		effect = { randomize_weather = 19160101 }
+	}
+}

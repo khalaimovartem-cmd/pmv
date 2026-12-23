@@ -3,21 +3,35 @@ import calendar
 import math
 from collections import defaultdict
 from pathlib import Path
+from types import SimpleNamespace
 
 import networkx as nx
 import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 
-from map_grid import DATA, HEIGHT, WIDTH, LAKE, borders, cities, generate, pixel
-from map_assets import TERRAIN, textures
+from geography import KM_PER_PIXEL, LEFT, RIGHT
+from map_grid import (DATA, HEIGHT, WIDTH, LAKE, borders, cities, generate, pixel,
+                      places)
+from map_assets import textures
+from buildings import resources as resource_table
 
 CAPITALS = {'SOV':18, 'GER':1, 'AUS':2, 'ROM':3, 'SER':4, 'MNT':6, 'BUL':7,
             'SWE':8, 'DEN':9, 'ITA':13, 'ALB':14, 'NOR':15, 'TUR':16}
 PORTS = {8, 9, 12, 13, 17, 18, 22, 23, 24, 25, 26, 29, 30, 46, 47, 108, 109,
          115, 118, 125, 133, 134, 187, 188, 190, 194, 195, 201, 202, 206, 216,
-         219, 220, 221, 222, 223, 224, 232}
-FORTS = {5, 10, 11, 42, 56, 68, 70, 74, 81, 109, 118, 120, 128, 151, 155}
+         219, 220, 221, 222, 223, 224, 232, 261, 262, 263, 264}
+# Fort levels in the city itself, 0-10: land forts, then coastal batteries.
+# Outer forts and quarters have their own levels in quarters.csv and places.csv.
+FORTS = {3: 3, 4: 2, 5: 1, 10: 2, 11: 4, 42: 2, 56: 3, 68: 6, 70: 7, 74: 6, 81: 5,
+         91: 2, 109: 2, 118: 6, 120: 2, 125: 2, 127: 4, 128: 5, 130: 4, 138: 1,
+         151: 5, 155: 8, 156: 2, 158: 1, 162: 1, 209: 3, 212: 3, 208: 1}
+COASTAL_FORTS = {9: 5, 18: 1, 22: 3, 24: 3, 26: 4, 46: 2, 108: 2, 109: 6, 115: 1,
+                 134: 1, 187: 2, 188: 7, 190: 2, 194: 1, 201: 1, 206: 1, 221: 3,
+                 222: 4, 263: 2, 264: 1}
+
+
+OUTSIDE = ['За западным краем карты', 'За восточным краем карты']
 
 
 def write(path, content, bom=False):
@@ -32,7 +46,7 @@ def centres(grid):
         mask = grid[rows, cols] == pid
         y, x = np.where(mask)
         distance = ndi.distance_transform_cdt(np.pad(mask, 1))[1:-1, 1:-1]
-        candidates = distance[y, x] >= min(4, distance.max())
+        candidates = distance[y, x] >= min(3, distance.max())
         cost = (y-y.mean())**2 + (x-x.mean())**2
         k = np.argmin(np.where(candidates, cost, np.inf))
         result.append((int(x[k]+cols.start), int(y[k]+rows.start)))
@@ -54,7 +68,7 @@ def coastline(grid, country, land):
     return coast
 
 
-def districts(grid, country, land, centres, hubs):
+def districts(grid, country, land, centres, hubs, quarters):
     graph = nx.Graph()
     graph.add_nodes_from(np.flatnonzero(land).tolist())
     for starts, stops in borders(grid):
@@ -63,7 +77,8 @@ def districts(grid, country, land, centres, hubs):
         for pair in np.unique(pairs):
             a, b = divmod(int(pair), len(country))
             graph.add_edge(a, b, weight=math.dist(centres[a], centres[b]))
-    by_pid = {p: sid for sid, p in hubs.items()}
+    # Quarters belong to the district of their city.
+    by_pid = {p: sid for sid, p in hubs.items()} | quarters
     paths = nx.multi_source_dijkstra_path(graph, list(by_pid), weight='weight')
     state = np.zeros(len(country), dtype='int32')
     for p, path in paths.items():
@@ -80,7 +95,7 @@ def logistics(directory, graph, hubs, types):
     rails = nx.Graph()
     rails.add_nodes_from(hubs.values())
     for a, b, edge in graph.edges(data=True):
-        edge['cost'] = edge['weight'] * (1.7 if 6 in (types[a], types[b]) else 1)
+        edge['cost'] = edge['weight'] * (1.7 if 'mountain' in (types[a], types[b]) else 1)
 
     def connect(line, level):
         for a, b in zip(line, line[1:]):
@@ -92,6 +107,7 @@ def logistics(directory, graph, hubs, types):
             continue
         level, *stops = map(int, line.split())
         for a, b in zip(stops, stops[1:]):
+            assert nx.has_path(graph, hubs[a], hubs[b]), f'No land route {a}-{b}'
             connect(nx.shortest_path(graph, hubs[a], hubs[b], weight='cost'), level)
 
     # Link branch lines to a trunk without crossing a border or a strait.
@@ -129,7 +145,19 @@ def logistics(directory, graph, hubs, types):
     print(len(lines), 'railways,', len(nodes), 'hubs')
 
 
-def state_history(mod, towns, hubs, state, coast, centres, loc):
+def nearest_shore(p, graph, coast, state):
+    """The province itself, or the closest coastal one in the same district."""
+    ring = nx.single_source_shortest_path_length(graph, p, cutoff=6)
+    return min((q for q in ring if q in coast and state[q] == state[p]),
+               key=lambda q: (ring[q], q))
+
+
+def state_history(mod, towns, hubs, spots, graph, state, coast, centres, loc, later):
+    deposits = resource_table()
+    named = defaultdict(list)
+    for p, spot in spots.items():
+        named[int(state[p])].append((p, spot))
+        loc[f'VICTORY_POINTS_{p}'] = spot.name
     for sid, city in towns.items():
         ids = np.flatnonzero(state == sid)
         label = f'ND_DISTRICT_{sid}'
@@ -146,34 +174,45 @@ def state_history(mod, towns, hubs, state, coast, centres, loc):
             else:
                 print('No coast in district', sid, city.name)
         if sid in FORTS:
-            province_buildings[hubs[sid]].append('bunker = 2')
+            province_buildings[hubs[sid]].append(f'bunker = {FORTS[sid]}')
+        batteries = defaultdict(int)
+        if sid in COASTAL_FORTS:
+            batteries[nearest_shore(hubs[sid], graph, coast, state)] = COASTAL_FORTS[sid]
+        for p, spot in named[sid]:
+            if spot.bunker:
+                province_buildings[p].append(f'bunker = {spot.bunker}')
+            if spot.coastal:
+                shore = nearest_shore(p, graph, coast, state)
+                batteries[shore] = max(batteries[shore], spot.coastal)
+        for p, level in batteries.items():
+            province_buildings[p].append(f'coastal_bunker = {level}')
         extra = ''.join(f'            {p} = {{ {" ".join(items)} }}\n'
                         for p, items in province_buildings.items())
         cores = f'\t\tadd_core_of = {city.core}\n' if city.core else ''
-        resources = ''
-        if sid in {21, 104, 138, 139, 140, 145, 150, 136, 137, 228}:
-            resources = '    resources = { steel = 24 coal = 30 }\n'
-        if sid in {161, 213, 103}:
-            resources = '    resources = { oil = 18 }\n'
+        # The game writes one resource per line, so do we.
+        resources = ''.join(f'        {kind} = {amount}\n' for kind, amount in deposits.pop(sid, {}).items())
+        resources = f'    resources = {{\n{resources}    }}\n' if resources else ''
+        points = ''.join(f'\n        victory_points = {{ {p} {spot.vp} }}' for p, spot in named[sid])
         text = f"""state = {{
     id = {sid}
     name = "{label}"
-    manpower = {45000 + city.vp*32000 + len(ids)*7400}
+    manpower = {45000 + city.vp*32000 + len(ids)*2600}
     state_category = {category}
 {resources}    provinces = {{ {' '.join(map(str, ids))} }}
     history = {{
         owner = {city.tag}
         add_core_of = {city.tag}
-{cores}        victory_points = {{ {hubs[sid]} {city.vp} }}
+{cores}        victory_points = {{ {hubs[sid]} {city.vp} }}{points}
         buildings = {{
             infrastructure = {min(5, 2 + city.vp//10)}
             arms_factory = {industry}
             industrial_complex = {industry}
 {extra}        }}
-    }}
+{later.get(sid, '')}    }}
 }}
 """
         write(mod / f'history/states/{sid}-ND.txt', text)
+    assert not deposits, f'resources.csv names missing districts: {sorted(deposits)}'
 
 
 def naval_sectors(grid, country, centres):
@@ -207,6 +246,9 @@ def region_files(directory, towns, state, country, centres, loc, grid):
         x, y = centres[p]
         if state[p]:
             name = towns[state[p]].region
+        elif not LEFT <= x < RIGHT:
+            # Two sectors, because one would stretch across the map seam.
+            name = OUTSIDE[x >= RIGHT]
         elif country[p] == LAKE:
             name = min(towns.values(), key=lambda city: math.dist((city.x, city.y), (x, y))).region
         else:
@@ -252,12 +294,20 @@ def region_files(directory, towns, state, country, centres, loc, grid):
     write(directory / 'weatherpositions.txt', ''.join(positions))
     med = list(regions).index('Адриатическое море') + 1
     write(directory.parent / 'common/defines/nd_geography.lua',
-          f'NDefines.NGeography.MEDITERRANEAN_SEA_REGIONS = {{ {med} }}\n')
+          f'NDefines.NGeography.MEDITERRANEAN_SEA_REGIONS = {{ {med} }}\n'
+          f'NDefines.NGame.MAP_SCALE_PIXEL_TO_KM = {KM_PER_PIXEL}\n'
+          # Supply fades with every province passed. Ours are several times
+          # smaller than vanilla ones, so the penalty is smaller as well.
+          'NDefines.NSupply.NODE_STARTING_PENALTY_PER_PROVINCE = 0.12\n'
+          'NDefines.NSupply.NODE_ADDED_PENALTY_PER_PROVINCE = 0.05\n'
+          'NDefines.NSupply.CAPITAL_STARTING_PENALTY_PER_PROVINCE = 0.14\n'
+          'NDefines.NSupply.CAPITAL_ADDED_PENALTY_PER_PROVINCE = 0.12\n')
+    playable = [rid for rid, name in enumerate(regions, 1) if name not in OUTSIDE]
     loc['ND_EASTERN_FRONT'] = 'Восточный фронт'
     write(directory.parent / 'common/ai_faction_theaters/ai_faction_theaters.txt',
           f"""nd_eastern_front = {{
     name = ND_EASTERN_FRONT
-    regions = {{ {' '.join(map(str, range(1, len(regions)+1)))} }}
+    regions = {{ {' '.join(map(str, playable))} }}
     can_skip_first_region = yes
     cancel = {{ has_war = no }}
     ai_will_do = {{ base = 1 }}
@@ -295,14 +345,14 @@ def buildings(directory, grid, state, centres, heights, coast, hubs, country):
                 i = 0
                 for kind, count in slots.items():
                     for _ in range(count):
-                        x, y = cx + i%5*3-6, cy + i//5*3-5
+                        x, y = cx + i%5*2-4, cy + i//5*2-4
                         i += 1
                         if not (0 <= x < WIDTH and 0 <= y < HEIGHT and grid[y, x] == p):
                             x, y = cx, cy
                         models.append(f'{sid};{kind};{x+.5};{heights[y,x]/10};{HEIGHT-y-.5};0;0\n')
         for index in (0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 21, 22, 23, 24, 25, 26, 27, 28):
             angle = index * 2.4
-            x, y = cx + round(4*math.cos(angle)), cy + round(4*math.sin(angle))
+            x, y = cx + round(3*math.cos(angle)), cy + round(3*math.sin(angle))
             if index == 0 or not (0 <= x < WIDTH and 0 <= y < HEIGHT and grid[y, x] == p):
                 x, y = cx, cy
             units.append(f'{p};{index};{x+.5};{max(9.5, heights[y,x]/10)};{HEIGHT-y-.5};0;0.35\n')
@@ -322,37 +372,50 @@ def definitions(directory, grid, country, types, land, coast):
         kind = 'land' if land[p] else 'lake' if country[p] == LAKE else 'sea'
         color = ';'.join(map(str, rgb[p]))
         shore = str(p in coastal).lower()
-        lines.append(f'{p};{color};{kind};{shore};{TERRAIN[types[p]]};{int(country[p]!=0)}\n')
+        lines.append(f'{p};{color};{kind};{shore};{types[p]};{int(country[p]!=0)}\n')
     write(directory / 'definition.csv', ''.join(lines))
-    # HOI4 folds the west and east edges of its world map together.
-    seam = sorted(set(zip(grid[:, 0], grid[:, -1])))
-    blocked = ''.join(f'{a};{b};impassable;-1;-1;-1;-1;-1;;Map edge\n' for a, b in seam)
+    # Do not block the map seam with impassable entries: the game draws a red
+    # line between the centres of each pair, here across the whole map. The
+    # empty water outside the theatre already stops movement over the seam.
     write(directory / 'adjacencies.csv',
           'From;To;Type;Through;start_x;start_y;stop_x;stop_y;adjacency_rule_name;Comment\n'
-          + blocked + '-1;-1;;-1;-1;-1;-1;-1;-1\n')
+          '-1;-1;;-1;-1;-1;-1;-1;-1\n')
     for name in ['positions', 'adjacency_rules', 'ambient_object']:
         write(directory / (name+'.txt'), '')
 
 
-def build(mod):
+def build(mod, scenario):
+    """scenario(world) returns dated blocks for the state files: state id -> text."""
     mod = Path(mod)
     directory = mod / 'map'
     directory.mkdir(exist_ok=True, parents=True)
     towns = cities()
-    grid, country, rivers = generate(towns)
+    spots = places(towns)
+    grid, country, rivers = generate(towns, spots)
     land = (country > 0) & (country != LAKE)
     print(len(country)-1, 'provinces,', sum(land), 'land,', len(towns), 'districts', flush=True)
-    heights, types = textures(directory, grid, country, towns, rivers)
+    heights, types = textures(directory, grid, country, towns, spots, rivers)
     points = centres(grid)
     hubs = {sid:int(grid[c.y, c.x]) for sid, c in towns.items()}
     assert len(set(hubs.values())) == len(hubs)
-    graph, state = districts(grid, country, land, points, hubs)
+    named = {int(grid[spot.y, spot.x]): spot for spot in spots}
+    assert len(named) == len(spots) and not named.keys() & set(hubs.values())
+    quarters = {p: spot.city for p, spot in named.items() if spot.city}
+    graph, state = districts(grid, country, land, points, hubs, quarters)
     coast = coastline(grid, country, land)
     loc = {}
     definitions(directory, grid, country, types, land, coast)
-    state_history(mod, towns, hubs, state, coast, points, loc)
+    neighbours = defaultdict(set)
+    for a, b in borders(grid):
+        for key in np.unique(a.astype('int64')*len(country) + b):
+            p, q = divmod(int(key), len(country))
+            neighbours[p].add(q)
+            neighbours[q].add(p)
+    world = SimpleNamespace(towns=towns, hubs=hubs, state=state, points=points, neighbours=neighbours)
+    state_history(mod, towns, hubs, named, graph, state, coast, points, loc, scenario(world))
     region_files(directory, towns, state, country, points, loc, grid)
     logistics(directory, graph, hubs, types)
     buildings(directory, grid, state, points, heights, coast, hubs, country)
     write(mod / 'localisation/russian/replace/nd_map_l_russian.yml',
           'l_russian:\n'+''.join(f' {k}: "{v}"\n' for k,v in loc.items()), bom=True)
+    return world

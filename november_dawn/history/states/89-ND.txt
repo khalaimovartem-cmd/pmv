@@ -1,18 +1,52 @@
 state = {
     id = 89
     name = "ND_DISTRICT_89"
-    manpower = 708200
+    manpower = 675600
     state_category = town
-    provinces = { 3988 4064 4095 4096 4123 4124 4130 4152 4166 4176 4177 4190 4198 4207 4213 4217 4231 4234 4254 4261 4270 4273 4279 4286 4287 4292 4303 4309 4314 4325 4330 4349 4363 4367 4368 4369 4372 4379 4385 4389 4403 4422 4423 4426 4432 4437 4449 4451 4452 4453 4454 4471 4488 4491 4498 4499 4510 4511 4531 4548 4553 4562 4572 4573 4577 4612 4635 4636 }
+    provinces = { 7144 7177 7266 7338 7339 7349 7400 7401 7443 7455 7467 7468 7492 7493 7524 7525 7538 7570 7571 7572 7599 7600 7614 7622 7626 7637 7638 7652 7675 7676 7677 7708 7709 7710 7711 7715 7716 7722 7733 7734 7739 7740 7749 7778 7779 7780 7781 7796 7797 7798 7823 7824 7831 7845 7863 7864 7865 7866 7867 7868 7881 7893 7904 7905 7906 7918 7919 7930 7943 7944 7965 7966 7967 7968 7969 7987 7988 7989 7990 8000 8001 8002 8015 8016 8024 8025 8059 8060 8061 8062 8063 8079 8088 8089 8094 8096 8099 8112 8113 8143 8144 8160 8161 8162 8163 8164 8165 8176 8177 8186 8187 8191 8208 8218 8226 8227 8228 8251 8252 8253 8254 8265 8266 8274 8275 8277 8279 8280 8285 8294 8295 8321 8322 8342 8343 8356 8357 8358 8359 8360 8369 8401 8402 8416 8417 8418 8436 8437 8438 8439 8453 8454 8464 8465 8469 8471 8480 8485 8498 8499 8528 8544 8545 8549 8555 8556 8562 8570 8571 8587 8607 8608 8629 8668 8679 8680 8708 8754 8778 8779 8825 }
     history = {
         owner = SOV
         add_core_of = SOV
 		add_core_of = UKR
-        victory_points = { 4385 5 }
+        victory_points = { 8161 5 }
+        victory_points = { 8279 1 }
         buildings = {
             infrastructure = 2
             arms_factory = 0
             industrial_complex = 0
+        }
+        1915.12.31 = {
+            AUS = {
+                set_province_controller = 7778
+                set_province_controller = 7863
+                set_province_controller = 7864
+                set_province_controller = 7904
+                set_province_controller = 7918
+                set_province_controller = 8000
+                set_province_controller = 8001
+                set_province_controller = 8079
+                set_province_controller = 8096
+                set_province_controller = 8176
+                set_province_controller = 8186
+                set_province_controller = 8265
+            }
+        }
+        1917.2.28 = {
+            controller = SOV
+            SOV = {
+                set_province_controller = 7778
+                set_province_controller = 7863
+                set_province_controller = 7864
+                set_province_controller = 7904
+                set_province_controller = 7918
+                set_province_controller = 8000
+                set_province_controller = 8001
+                set_province_controller = 8079
+                set_province_controller = 8096
+                set_province_controller = 8176
+                set_province_controller = 8186
+                set_province_controller = 8265
+            }
         }
     }
 }

@@ -1,13 +1,16 @@
 state = {
     id = 147
     name = "ND_DISTRICT_147"
-    manpower = 367800
+    manpower = 233600
     state_category = town
-    provinces = { 4592 4598 4609 4613 4656 4687 4704 4736 4748 4754 4755 4807 4812 4824 4876 4891 4892 4898 4959 4973 5000 5069 }
+    resources = {
+        coal = 35
+    }
+    provinces = { 8553 8574 8662 8836 8972 9101 9126 9135 9136 9414 9426 }
     history = {
         owner = AUS
         add_core_of = AUS
-        victory_points = { 4656 5 }
+        victory_points = { 8662 5 }
         buildings = {
             infrastructure = 2
             arms_factory = 0

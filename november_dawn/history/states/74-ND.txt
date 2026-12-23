@@ -1,19 +1,32 @@
 state = {
     id = 74
     name = "ND_DISTRICT_74"
-    manpower = 520400
+    manpower = 588600
     state_category = city
-    provinces = { 3506 3557 3564 3568 3569 3595 3599 3615 3631 3661 3672 3700 3750 3763 3770 3781 3830 3831 3918 3932 3969 }
+    provinces = { 5885 5917 5965 5994 6010 6011 6028 6071 6095 6096 6097 6116 6117 6130 6131 6148 6155 6162 6176 6177 6199 6200 6201 6213 6214 6224 6225 6235 6254 6288 6289 6290 6291 6292 6313 6326 6330 6347 6348 6357 6373 6374 6375 6376 6398 6411 6412 6457 6458 6459 6473 6474 6475 6476 6508 6528 6535 6560 6615 6620 6622 6631 6632 6672 6673 6711 6714 6715 6716 6736 6737 6751 6788 6825 6839 6876 6877 6878 6893 6935 6936 6937 6988 7019 7032 7109 }
     history = {
         owner = SOV
         add_core_of = SOV
 		add_core_of = POL
-        victory_points = { 3763 10 }
+        victory_points = { 6615 10 }
+        victory_points = { 6622 1 }
+        victory_points = { 6716 1 }
+        victory_points = { 6508 1 }
+        victory_points = { 6225 1 }
+        victory_points = { 6825 1 }
+        victory_points = { 7109 1 }
         buildings = {
             infrastructure = 3
             arms_factory = 1
             industrial_complex = 1
-            3763 = { bunker = 2 }
+            6615 = { bunker = 6 }
+            6622 = { bunker = 5 }
+            6716 = { bunker = 5 }
+            6508 = { bunker = 5 }
+            6225 = { bunker = 1 }
+        }
+        1915.12.31 = {
+            controller = GER
         }
     }
 }

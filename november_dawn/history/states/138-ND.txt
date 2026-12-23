@@ -1,18 +1,31 @@
 state = {
     id = 138
     name = "ND_DISTRICT_138"
-    manpower = 1032800
+    manpower = 887800
     state_category = metropolis
-    resources = { steel = 24 coal = 30 }
-    provinces = { 4126 4192 4196 4199 4200 4220 4243 4244 4293 4294 4300 4310 4317 4322 4326 4340 4346 4356 4374 4398 4399 4433 4441 4473 4477 4516 4518 4519 4529 4535 4549 4563 4588 4597 4599 4617 4639 4688 4730 4739 4749 4888 4903 4990 5050 5115 5116 }
+    resources = {
+        steel = 15
+        coal = 40
+    }
+    provinces = { 7471 7526 7527 7549 7574 7601 7623 7624 7632 7665 7666 7667 7697 7717 7735 7750 7783 7784 7820 7835 7836 7849 7869 7883 7884 7894 7895 7909 7913 7914 7947 7972 7994 8008 8017 8027 8028 8064 8095 8101 8130 8145 8169 8189 8192 8219 8229 8230 8276 8282 8283 8296 8311 8376 8404 8422 8423 8441 8457 8551 8591 8630 8631 8655 8660 8729 8858 8939 8943 9061 9184 9213 9244 9315 9320 9504 9580 9643 }
     history = {
         owner = GER
         add_core_of = GER
-        victory_points = { 4519 20 }
+        victory_points = { 8422 20 }
+        victory_points = { 8192 3 }
+        victory_points = { 8283 1 }
+        victory_points = { 8441 1 }
+        victory_points = { 7549 1 }
+        victory_points = { 8095 3 }
         buildings = {
             infrastructure = 4
             arms_factory = 3
             industrial_complex = 3
+            8422 = { bunker = 1 }
+            8192 = { bunker = 1 }
+            8283 = { bunker = 1 }
+            8441 = { bunker = 1 }
+            7549 = { bunker = 2 }
         }
     }
 }

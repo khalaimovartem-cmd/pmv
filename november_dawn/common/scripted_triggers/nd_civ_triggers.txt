@@ -1,0 +1,96 @@
+# November Dawn. Explicit tag scopes allow the same tests from events and state on-actions.
+nd_civ_reds_victory_ready = {
+	NOT = { has_global_flag = nd_civ_finished }
+	NOT = { has_global_flag = nd_civ_reds_won }
+	NOT = { has_global_flag = nd_civ_whites_won }
+	SOV = { has_war_with = WRS }
+	SOV = { controls_state = 260 }
+	SOV = { controls_state = 261 }
+	NOT = { WRS = { controls_state = 245 } }
+	NOT = { WRS = { controls_state = 258 } }
+	NOT = { WRS = { controls_state = 259 } }
+	NOT = { WRS = { controls_state = 109 } }
+	NOT = { WRS = { controls_state = 110 } }
+	NOT = { WRS = { controls_state = 263 } }
+}
+nd_civ_whites_victory_ready = {
+	NOT = { has_global_flag = nd_civ_finished }
+	NOT = { has_global_flag = nd_civ_reds_won }
+	NOT = { has_global_flag = nd_civ_whites_won }
+	WRS = { has_war_with = SOV }
+	WRS = { controls_state = 241 }
+	WRS = { controls_state = 18 }
+}
+nd_civ_ukraine_victory_ready = {
+	NOT = { has_global_flag = nd_civ_ukraine_lost }
+	SOV = { has_war_with = UKR }
+	SOV = { controls_state = 91 }
+	SOV = { controls_state = 95 }
+	SOV = { controls_state = 101 }
+	SOV = { controls_state = 103 }
+}
+nd_civ_can_form_UKR = {
+	NOT = { country_exists = UKR }
+	OR = {
+		91 = { is_owned_by = SOV is_controlled_by = SOV }
+		85 = { is_owned_by = SOV is_controlled_by = SOV }
+		86 = { is_owned_by = SOV is_controlled_by = SOV }
+		87 = { is_owned_by = SOV is_controlled_by = SOV }
+		88 = { is_owned_by = SOV is_controlled_by = SOV }
+		89 = { is_owned_by = SOV is_controlled_by = SOV }
+		90 = { is_owned_by = SOV is_controlled_by = SOV }
+		92 = { is_owned_by = SOV is_controlled_by = SOV }
+		93 = { is_owned_by = SOV is_controlled_by = SOV }
+		94 = { is_owned_by = SOV is_controlled_by = SOV }
+		95 = { is_owned_by = SOV is_controlled_by = SOV }
+		96 = { is_owned_by = SOV is_controlled_by = SOV }
+		97 = { is_owned_by = SOV is_controlled_by = SOV }
+		98 = { is_owned_by = SOV is_controlled_by = SOV }
+		99 = { is_owned_by = SOV is_controlled_by = SOV }
+		101 = { is_owned_by = SOV is_controlled_by = SOV }
+		102 = { is_owned_by = SOV is_controlled_by = SOV }
+		103 = { is_owned_by = SOV is_controlled_by = SOV }
+		104 = { is_owned_by = SOV is_controlled_by = SOV }
+		105 = { is_owned_by = SOV is_controlled_by = SOV }
+		106 = { is_owned_by = SOV is_controlled_by = SOV }
+		107 = { is_owned_by = SOV is_controlled_by = SOV }
+		108 = { is_owned_by = SOV is_controlled_by = SOV }
+		111 = { is_owned_by = SOV is_controlled_by = SOV }
+		236 = { is_owned_by = SOV is_controlled_by = SOV }
+	}
+}
+nd_civ_can_form_WRS = {
+	NOT = { country_exists = WRS }
+	OR = {
+		260 = { is_owned_by = SOV is_controlled_by = SOV }
+		261 = { is_owned_by = SOV is_controlled_by = SOV }
+		262 = { is_owned_by = SOV is_controlled_by = SOV }
+		264 = { is_owned_by = SOV is_controlled_by = SOV }
+	}
+}
+
+nd_civ_germany_out = {
+	OR = {
+		has_global_flag = nd_ger_war_ended
+		NOT = { country_exists = GER }
+		GER = {
+			OR = {
+				has_capitulated = yes
+				AND = {
+					has_country_flag = nd_ger_revolution
+					OR = {
+						has_war = no
+						AND = {
+							has_country_flag = nd_ger_accepted_armistice
+							NOT = { has_war_with = SOV }
+							NOT = { has_war_with = SER }
+							NOT = { has_war_with = MNT }
+							NOT = { has_war_with = ITA }
+							NOT = { has_war_with = ROM }
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,8 @@
+opinion_modifiers = {
+	nd_bul_opinion_minus_75 = { value = -75 }
+	nd_bul_opinion_minus_25 = { value = -25 }
+	nd_bul_opinion_plus_25 = { value = 25 }
+	nd_bul_opinion_plus_50 = { value = 50 }
+	nd_bul_opinion_minus_50 = { value = -50 }
+	nd_bul_opinion_plus_75 = { value = 75 }
+}

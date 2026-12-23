@@ -1,0 +1,19 @@
+nd_ger_crisis_category = {
+	nd_ger_extra_rations = {
+		icon = generic_political_discourse
+		allowed = { original_tag = GER }
+		available = {
+			has_war = yes
+		}
+		cost = 60
+		days_re_enable = 120
+		ai_will_do = { base = 5 }
+		complete_effect = {
+			custom_effect_tooltip = nd_ger_exhaustion_down_4
+			hidden_effect = {
+				set_temp_variable = { nd_ger_change = -4 }
+				nd_ger_change_crisis = yes
+			}
+		}
+	}
+}

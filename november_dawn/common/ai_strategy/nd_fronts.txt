@@ -1,0 +1,5018 @@
+# Historical course of the war, written by tools/ai.py. Works only with historical focuses.
+
+# Holds the line between offensives
+nd_GER_hold_SOV = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date < 1918.3.4
+		controls_state = 118
+		controls_state = 125
+		controls_state = 130
+		controls_state = 138
+		controls_state = 1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_GER_hold_ROM = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = ROM
+		date < 1918.3.4
+		controls_state = 118
+		controls_state = 125
+		controls_state = 130
+		controls_state = 138
+		controls_state = 1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = ROM
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_GER_hold_ITA = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = ITA
+		date < 1918.11.5
+		controls_state = 118
+		controls_state = 125
+		controls_state = 130
+		controls_state = 138
+		controls_state = 1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = ITA
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_AUS_hold_SOV = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date < 1918.3.4
+		controls_state = 151
+		controls_state = 167
+		controls_state = 170
+		controls_state = 2
+		controls_state = 148
+		controls_state = 189
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_AUS_hold_SER = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SER
+		date < 1918.3.4
+		controls_state = 151
+		controls_state = 167
+		controls_state = 170
+		controls_state = 2
+		controls_state = 148
+		controls_state = 189
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SER
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_AUS_hold_MNT = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = MNT
+		date < 1918.3.4
+		controls_state = 151
+		controls_state = 167
+		controls_state = 170
+		controls_state = 2
+		controls_state = 148
+		controls_state = 189
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = MNT
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_AUS_hold_ROM = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = ROM
+		date < 1918.3.4
+		controls_state = 151
+		controls_state = 167
+		controls_state = 170
+		controls_state = 2
+		controls_state = 148
+		controls_state = 189
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = ROM
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_AUS_hold_ITA = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = ITA
+		date < 1918.11.5
+		controls_state = 151
+		controls_state = 167
+		controls_state = 170
+		controls_state = 2
+		controls_state = 148
+		controls_state = 189
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = ITA
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_SOV_hold_GER = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = GER
+		date < 1918.3.4
+		controls_state = 59
+		controls_state = 91
+		controls_state = 108
+		controls_state = 31
+		controls_state = 18
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = GER
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_SOV_hold_AUS = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date < 1918.3.4
+		controls_state = 59
+		controls_state = 91
+		controls_state = 108
+		controls_state = 31
+		controls_state = 18
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_SOV_hold_BUL = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = BUL
+		date < 1918.3.4
+		controls_state = 59
+		controls_state = 91
+		controls_state = 108
+		controls_state = 31
+		controls_state = 18
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = BUL
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_SOV_hold_TUR = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = TUR
+		date < 1918.3.4
+		controls_state = 59
+		controls_state = 91
+		controls_state = 108
+		controls_state = 31
+		controls_state = 18
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = TUR
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_SER_hold_AUS = {
+	allowed = { original_tag = SER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date < 1918.3.4
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_SER_hold_BUL = {
+	allowed = { original_tag = SER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = BUL
+		date < 1918.3.4
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = BUL
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_MNT_hold_AUS = {
+	allowed = { original_tag = MNT }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date < 1918.3.4
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_ITA_hold_AUS = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date < 1918.11.5
+		controls_state = 13
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_ROM_hold_GER = {
+	allowed = { original_tag = ROM }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = GER
+		date < 1918.3.4
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = GER
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_ROM_hold_AUS = {
+	allowed = { original_tag = ROM }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date < 1918.3.4
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_ROM_hold_BUL = {
+	allowed = { original_tag = ROM }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = BUL
+		date < 1918.3.4
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = BUL
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_ROM_hold_TUR = {
+	allowed = { original_tag = ROM }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = TUR
+		date < 1918.3.4
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = TUR
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_BUL_hold_SOV = {
+	allowed = { original_tag = BUL }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date < 1918.3.4
+		controls_state = 7
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_BUL_hold_ROM = {
+	allowed = { original_tag = BUL }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = ROM
+		date < 1918.3.4
+		controls_state = 7
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = ROM
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_TUR_hold_SOV = {
+	allowed = { original_tag = TUR }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date < 1918.3.4
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Holds the line between offensives
+nd_TUR_hold_ROM = {
+	allowed = { original_tag = TUR }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = ROM
+		date < 1918.3.4
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = ROM
+		ratio = 0.25
+		priority = 50
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Great Retreat
+nd_SOV_great_retreat = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		OR = { has_war_with = GER has_war_with = AUS }
+		date > 1915.5.1
+		date < 1915.10.1
+		controls_state = 59
+		controls_state = 91
+		controls_state = 108
+		controls_state = 31
+		controls_state = 18
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = GER
+		ratio = 0.25
+		priority = 150
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 150
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+}
+
+# The old army goes home
+nd_SOV_dissolution = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		OR = { has_war_with = GER has_war_with = AUS }
+		date > 1917.11.6
+		date < 1918.3.4
+		controls_state = 59
+		controls_state = 91
+		controls_state = 108
+		controls_state = 31
+		controls_state = 18
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = GER
+		ratio = 0.25
+		priority = 150
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 150
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+}
+
+# Retreat through Albania
+nd_SER_golgotha = {
+	allowed = { original_tag = SER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		OR = { has_war_with = AUS has_war_with = BUL }
+		date > 1915.10.5
+		date < 1916.1.21
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 150
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+	ai_strategy = {
+		type = front_control
+		tag = BUL
+		ratio = 0.25
+		priority = 150
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+}
+
+# Tannenberg and the Masurian Lakes, 1914.8.23 - 1914.9.15
+nd_GER_tannenberg = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1914.8.22
+		date < 1914.9.16
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 5
+		state = 117
+		state = 119
+		state = 120
+		state = 121
+		state = 122
+		state = 123
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 5
+		state = 117
+		state = 119
+		state = 120
+		state = 121
+		state = 122
+		state = 123
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Warsaw and Ivangorod, 1914.9.28 - 1914.10.27
+nd_GER_vistula = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1914.9.27
+		date < 1914.10.28
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 10
+		state = 81
+		state = 79
+		state = 80
+		state = 75
+		state = 76
+		state = 77
+		state = 73
+		state = 78
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 10
+		state = 81
+		state = 79
+		state = 80
+		state = 75
+		state = 76
+		state = 77
+		state = 73
+		state = 78
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Lodz, 1914.11.11 - 1914.12.17
+nd_GER_lodz = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1914.11.10
+		date < 1914.12.18
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 76
+		state = 77
+		state = 73
+		state = 78
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 76
+		state = 77
+		state = 73
+		state = 78
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Winter battle in Masuria, 1915.2.7 - 1915.2.28
+nd_GER_masuria = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1915.2.6
+		date < 1915.3.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 54
+		state = 55
+		state = 56
+		state = 11
+		state = 5
+		state = 117
+		state = 119
+		state = 120
+		state = 121
+		state = 122
+		state = 123
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 54
+		state = 55
+		state = 56
+		state = 11
+		state = 5
+		state = 117
+		state = 119
+		state = 120
+		state = 121
+		state = 122
+		state = 123
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Gorlice, Galicia, Courland, 1915.4.27 - 1915.7.12
+nd_GER_gorlice = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1915.4.26
+		date < 1915.7.13
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 153
+		state = 152
+		state = 154
+		state = 238
+		state = 155
+		state = 156
+		state = 157
+		state = 158
+		state = 160
+		state = 159
+		state = 162
+		state = 237
+		state = 46
+		state = 52
+		state = 50
+		state = 48
+		state = 47
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 153
+		state = 152
+		state = 154
+		state = 238
+		state = 155
+		state = 156
+		state = 157
+		state = 158
+		state = 160
+		state = 159
+		state = 162
+		state = 237
+		state = 46
+		state = 52
+		state = 50
+		state = 48
+		state = 47
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Warsaw, Kovno, Brest-Litovsk, 1915.7.13 - 1915.9.7
+nd_GER_great_advance = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1915.7.12
+		date < 1915.9.8
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 72
+		state = 71
+		state = 70
+		state = 69
+		state = 74
+		state = 10
+		state = 81
+		state = 79
+		state = 80
+		state = 75
+		state = 54
+		state = 55
+		state = 56
+		state = 11
+		state = 68
+		state = 66
+		state = 67
+		state = 82
+		state = 83
+		state = 84
+		state = 239
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 72
+		state = 71
+		state = 70
+		state = 69
+		state = 74
+		state = 10
+		state = 81
+		state = 79
+		state = 80
+		state = 75
+		state = 54
+		state = 55
+		state = 56
+		state = 11
+		state = 68
+		state = 66
+		state = 67
+		state = 82
+		state = 83
+		state = 84
+		state = 239
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Vilna and Sventsiany, 1915.9.8 - 1915.10.2
+nd_GER_vilna = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1915.9.7
+		date < 1915.10.3
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 11
+		state = 53
+		state = 51
+		state = 58
+		state = 57
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 11
+		state = 53
+		state = 51
+		state = 58
+		state = 57
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Mackensen in Serbia, 1915.10.6 - 1915.12.5
+nd_GER_serbia_1915 = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		OR = { has_war_with = SER has_war_with = MNT }
+		date > 1915.10.5
+		date < 1915.12.6
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SER
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = MNT
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 4
+		state = 198
+		state = 176
+		state = 175
+		state = 197
+		state = 200
+		state = 205
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 4
+		state = 198
+		state = 176
+		state = 175
+		state = 197
+		state = 200
+		state = 205
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SER
+		tag = MNT
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Falkenhayn and Mackensen in Romania, 1916.9.18 - 1917.1.10
+nd_GER_romania_1916 = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = ROM
+		date > 1916.9.17
+		date < 1917.1.11
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = ROM
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 180
+		state = 179
+		state = 181
+		state = 3
+		state = 214
+		state = 213
+		state = 215
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 180
+		state = 179
+		state = 181
+		state = 3
+		state = 214
+		state = 213
+		state = 215
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = ROM
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Counterstroke at Tarnopol, 1917.7.19 - 1917.8.5
+nd_GER_zlochow = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1917.7.18
+		date < 1917.8.6
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 160
+		state = 237
+		state = 162
+		state = 159
+		state = 164
+		state = 163
+		state = 94
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 160
+		state = 237
+		state = 162
+		state = 159
+		state = 164
+		state = 163
+		state = 94
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Marasesti, 1917.8.6 - 1917.9.3
+nd_GER_marasesti = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = ROM
+		date > 1917.8.5
+		date < 1917.9.4
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = ROM
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 212
+		state = 209
+		state = 210
+		state = 211
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 212
+		state = 209
+		state = 210
+		state = 211
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = ROM
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Riga and Jakobstadt, 1917.9.1 - 1917.9.21
+nd_GER_riga = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1917.8.31
+		date < 1917.9.22
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 12
+		state = 48
+		state = 49
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 12
+		state = 48
+		state = 49
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Caporetto, 1917.10.24 - 1917.11.30
+nd_GER_caporetto = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = ITA
+		date > 1917.10.23
+		date < 1917.12.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = ITA
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 187
+		state = 217
+		state = 186
+		state = 13
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 187
+		state = 217
+		state = 186
+		state = 13
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = ITA
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Operation Faustschlag, 1918.2.18 - 1918.3.3
+nd_GER_faustschlag = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1918.2.17
+		date < 1918.3.4
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 12
+		state = 45
+		state = 42
+		state = 31
+		state = 26
+		state = 59
+		state = 58
+		state = 60
+		state = 62
+		state = 63
+		state = 91
+		state = 90
+		state = 87
+		state = 92
+		state = 93
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 12
+		state = 45
+		state = 42
+		state = 31
+		state = 26
+		state = 59
+		state = 58
+		state = 60
+		state = 62
+		state = 63
+		state = 91
+		state = 90
+		state = 87
+		state = 92
+		state = 93
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Krasnik and Komarow, 1914.8.20 - 1914.9.11
+nd_AUS_krasnik = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1914.8.19
+		date < 1914.9.12
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 82
+		state = 83
+		state = 84
+		state = 239
+		state = 158
+		state = 160
+		state = 159
+		state = 157
+		state = 162
+		state = 237
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 82
+		state = 83
+		state = 84
+		state = 239
+		state = 158
+		state = 160
+		state = 159
+		state = 157
+		state = 162
+		state = 237
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# First invasion of Serbia, 1914.8.12 - 1914.8.24
+nd_AUS_cer = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		OR = { has_war_with = SER has_war_with = MNT }
+		date > 1914.8.11
+		date < 1914.8.25
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SER
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = MNT
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 192
+		state = 199
+		state = 175
+		state = 4
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 192
+		state = 199
+		state = 175
+		state = 4
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SER
+		tag = MNT
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Second invasion of Serbia, 1914.9.7 - 1914.10.4
+nd_AUS_drina = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		OR = { has_war_with = SER has_war_with = MNT }
+		date > 1914.9.6
+		date < 1914.10.5
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SER
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = MNT
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 192
+		state = 199
+		state = 175
+		state = 4
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 192
+		state = 199
+		state = 175
+		state = 4
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SER
+		tag = MNT
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# The San and Ivangorod, 1914.10.1 - 1914.11.2
+nd_AUS_san = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1914.9.30
+		date < 1914.11.3
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 155
+		state = 156
+		state = 154
+		state = 157
+		state = 10
+		state = 81
+		state = 79
+		state = 80
+		state = 75
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 155
+		state = 156
+		state = 154
+		state = 157
+		state = 10
+		state = 81
+		state = 79
+		state = 80
+		state = 75
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Third invasion, Belgrade falls, 1914.11.6 - 1914.12.2
+nd_AUS_kolubara = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		OR = { has_war_with = SER has_war_with = MNT }
+		date > 1914.11.5
+		date < 1914.12.3
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SER
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = MNT
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 192
+		state = 199
+		state = 175
+		state = 4
+		state = 198
+		state = 176
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 192
+		state = 199
+		state = 175
+		state = 4
+		state = 198
+		state = 176
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SER
+		tag = MNT
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Limanowa, 1914.12.1 - 1914.12.17
+nd_AUS_limanowa = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1914.11.30
+		date < 1914.12.18
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 151
+		state = 152
+		state = 153
+		state = 80
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 151
+		state = 152
+		state = 153
+		state = 80
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Relief of Przemysl, 1915.1.23 - 1915.3.31
+nd_AUS_carpathian_winter = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1915.1.22
+		date < 1915.4.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 238
+		state = 155
+		state = 161
+		state = 165
+		state = 166
+		state = 167
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 238
+		state = 155
+		state = 161
+		state = 165
+		state = 166
+		state = 167
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Gorlice and Lemberg, 1915.5.2 - 1915.8.26
+nd_AUS_gorlice = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1915.5.1
+		date < 1915.8.27
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 153
+		state = 152
+		state = 154
+		state = 238
+		state = 155
+		state = 156
+		state = 157
+		state = 158
+		state = 160
+		state = 159
+		state = 162
+		state = 237
+		state = 82
+		state = 83
+		state = 84
+		state = 239
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 153
+		state = 152
+		state = 154
+		state = 238
+		state = 155
+		state = 156
+		state = 157
+		state = 158
+		state = 160
+		state = 159
+		state = 162
+		state = 237
+		state = 82
+		state = 83
+		state = 84
+		state = 239
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Lutsk and Rovno, 1915.8.27 - 1915.10.14
+nd_AUS_rovno = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1915.8.26
+		date < 1915.10.15
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 86
+		state = 85
+		state = 87
+		state = 88
+		state = 160
+		state = 237
+		state = 162
+		state = 159
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 86
+		state = 85
+		state = 87
+		state = 88
+		state = 160
+		state = 237
+		state = 162
+		state = 159
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Fourth invasion, Montenegro, 1915.10.6 - 1916.1.25
+nd_AUS_serbia_1915 = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		OR = { has_war_with = SER has_war_with = MNT }
+		date > 1915.10.5
+		date < 1916.1.26
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SER
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = MNT
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 4
+		state = 198
+		state = 176
+		state = 175
+		state = 192
+		state = 199
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 4
+		state = 198
+		state = 176
+		state = 175
+		state = 192
+		state = 199
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SER
+		tag = MNT
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Trentino, 1916.5.15 - 1916.6.10
+nd_AUS_trentino = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = ITA
+		date > 1916.5.14
+		date < 1916.6.11
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = ITA
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 183
+		state = 185
+		state = 13
+		state = 217
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 183
+		state = 185
+		state = 13
+		state = 217
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = ITA
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Romania, 1916.9.18 - 1917.1.10
+nd_AUS_romania_1916 = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = ROM
+		date > 1916.9.17
+		date < 1917.1.11
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = ROM
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 180
+		state = 179
+		state = 181
+		state = 3
+		state = 214
+		state = 213
+		state = 215
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 180
+		state = 179
+		state = 181
+		state = 3
+		state = 214
+		state = 213
+		state = 215
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = ROM
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Return to Bukovina, 1917.7.19 - 1917.8.5
+nd_AUS_zlochow = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1917.7.18
+		date < 1917.8.6
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 160
+		state = 237
+		state = 162
+		state = 159
+		state = 164
+		state = 163
+		state = 94
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 160
+		state = 237
+		state = 162
+		state = 159
+		state = 164
+		state = 163
+		state = 94
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Caporetto, 1917.10.24 - 1917.11.30
+nd_AUS_caporetto = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = ITA
+		date > 1917.10.23
+		date < 1917.12.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = ITA
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 187
+		state = 217
+		state = 186
+		state = 13
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 187
+		state = 217
+		state = 186
+		state = 13
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = ITA
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Operation Faustschlag, 1918.2.18 - 1918.3.3
+nd_AUS_faustschlag = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1918.2.17
+		date < 1918.3.4
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 91
+		state = 90
+		state = 87
+		state = 92
+		state = 93
+		state = 86
+		state = 85
+		state = 88
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 91
+		state = 90
+		state = 87
+		state = 92
+		state = 93
+		state = 86
+		state = 85
+		state = 88
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Piave, 1918.6.15 - 1918.6.29
+nd_AUS_piave = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = ITA
+		date > 1918.6.14
+		date < 1918.6.30
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = ITA
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 217
+		state = 13
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 217
+		state = 13
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = ITA
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Gumbinnen, Rennenkampf and Samsonov, 1914.8.12 - 1914.9.5
+nd_SOV_prussia = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = GER
+		date > 1914.8.11
+		date < 1914.9.6
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = GER
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 5
+		state = 117
+		state = 119
+		state = 120
+		state = 121
+		state = 122
+		state = 123
+		state = 118
+		state = 116
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 5
+		state = 117
+		state = 119
+		state = 120
+		state = 121
+		state = 122
+		state = 123
+		state = 118
+		state = 116
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = GER
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Battle of Galicia, 1914.8.18 - 1914.9.26
+nd_SOV_galicia = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date > 1914.8.17
+		date < 1914.9.27
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 158
+		state = 160
+		state = 159
+		state = 157
+		state = 162
+		state = 237
+		state = 82
+		state = 83
+		state = 84
+		state = 239
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 158
+		state = 160
+		state = 159
+		state = 157
+		state = 162
+		state = 237
+		state = 82
+		state = 83
+		state = 84
+		state = 239
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Pursuit from the Vistula, 1914.10.18 - 1914.11.10
+nd_SOV_to_silesia = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		OR = { has_war_with = GER has_war_with = AUS }
+		date > 1914.10.17
+		date < 1914.11.11
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = GER
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 78
+		state = 77
+		state = 140
+		state = 138
+		state = 130
+		state = 155
+		state = 156
+		state = 154
+		state = 157
+		state = 151
+		state = 152
+		state = 153
+		state = 80
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 78
+		state = 77
+		state = 140
+		state = 138
+		state = 130
+		state = 155
+		state = 156
+		state = 154
+		state = 157
+		state = 151
+		state = 152
+		state = 153
+		state = 80
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = GER
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Advance on Krakow, 1914.11.11 - 1914.12.5
+nd_SOV_krakow = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date > 1914.11.10
+		date < 1914.12.6
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 151
+		state = 152
+		state = 153
+		state = 80
+		state = 238
+		state = 155
+		state = 161
+		state = 165
+		state = 166
+		state = 167
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 151
+		state = 152
+		state = 153
+		state = 80
+		state = 238
+		state = 155
+		state = 161
+		state = 165
+		state = 166
+		state = 167
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Battle of the Carpathians, Przemysl falls, 1915.1.20 - 1915.4.20
+nd_SOV_carpathians = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date > 1915.1.19
+		date < 1915.4.21
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 238
+		state = 155
+		state = 161
+		state = 165
+		state = 166
+		state = 167
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 238
+		state = 155
+		state = 161
+		state = 165
+		state = 166
+		state = 167
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# The Strypa, 1915.12.27 - 1916.1.15
+nd_SOV_strypa = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date > 1915.12.26
+		date < 1916.1.16
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 164
+		state = 162
+		state = 163
+		state = 94
+		state = 160
+		state = 237
+		state = 159
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 164
+		state = 162
+		state = 163
+		state = 94
+		state = 160
+		state = 237
+		state = 159
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 5
+	}
+}
+
+# Lake Naroch, 1916.3.18 - 1916.4.1
+nd_SOV_naroch = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = GER
+		date > 1916.3.17
+		date < 1916.4.2
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = GER
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 11
+		state = 53
+		state = 51
+		state = 58
+		state = 57
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 11
+		state = 53
+		state = 51
+		state = 58
+		state = 57
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = GER
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Brusilov offensive, 1916.6.4 - 1916.9.20
+nd_SOV_brusilov = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date > 1916.6.3
+		date < 1916.9.21
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 86
+		state = 85
+		state = 87
+		state = 88
+		state = 164
+		state = 162
+		state = 163
+		state = 94
+		state = 160
+		state = 237
+		state = 159
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 86
+		state = 85
+		state = 87
+		state = 88
+		state = 164
+		state = 162
+		state = 163
+		state = 94
+		state = 160
+		state = 237
+		state = 159
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Baranovichi, 1916.7.3 - 1916.7.29
+nd_SOV_baranovichi = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = GER
+		date > 1916.7.2
+		date < 1916.7.30
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = GER
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 66
+		state = 235
+		state = 57
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 66
+		state = 235
+		state = 57
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = GER
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 5
+	}
+}
+
+# Christmas battles, 1917.1.5 - 1917.1.19
+nd_SOV_mitau = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = GER
+		date > 1917.1.4
+		date < 1917.1.20
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = GER
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 12
+		state = 48
+		state = 49
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 12
+		state = 48
+		state = 49
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = GER
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 5
+	}
+}
+
+# Kerensky offensive, 1917.7.1 - 1917.7.18
+nd_SOV_june_offensive = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		OR = { has_war_with = GER has_war_with = AUS }
+		date > 1917.6.30
+		date < 1917.7.19
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = GER
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 160
+		state = 237
+		state = 162
+		state = 159
+		state = 164
+		state = 163
+		state = 94
+		state = 158
+		state = 157
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 160
+		state = 237
+		state = 162
+		state = 159
+		state = 164
+		state = 163
+		state = 94
+		state = 158
+		state = 157
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = GER
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Cer, 1914.8.16 - 1914.8.24
+nd_SER_cer = {
+	allowed = { original_tag = SER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date > 1914.8.15
+		date < 1914.8.25
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 192
+		state = 199
+		state = 175
+		state = 4
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 192
+		state = 199
+		state = 175
+		state = 4
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Raid into Srem, 1914.9.6 - 1914.9.20
+nd_SER_srem = {
+	allowed = { original_tag = SER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date > 1914.9.5
+		date < 1914.9.21
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 4
+		state = 198
+		state = 176
+		state = 175
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 4
+		state = 198
+		state = 176
+		state = 175
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 5
+	}
+}
+
+# Kolubara, Belgrade retaken, 1914.12.3 - 1914.12.15
+nd_SER_kolubara = {
+	allowed = { original_tag = SER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date > 1914.12.2
+		date < 1914.12.16
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 4
+		state = 198
+		state = 176
+		state = 175
+		state = 192
+		state = 199
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 4
+		state = 198
+		state = 176
+		state = 175
+		state = 192
+		state = 199
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Raid on Sarajevo, 1914.9.7 - 1914.10.20
+nd_MNT_bosnia = {
+	allowed = { original_tag = MNT }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date > 1914.9.6
+		date < 1914.10.21
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 192
+		state = 199
+		state = 175
+		state = 4
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 192
+		state = 199
+		state = 175
+		state = 4
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 5
+	}
+}
+
+# Isonzo 1, 1915.6.23 - 1915.7.7
+nd_ITA_isonzo_1 = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date > 1915.6.22
+		date < 1915.7.8
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 187
+		state = 217
+		state = 186
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 187
+		state = 217
+		state = 186
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Isonzo 2, 1915.7.18 - 1915.8.3
+nd_ITA_isonzo_2 = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date > 1915.7.17
+		date < 1915.8.4
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 187
+		state = 217
+		state = 186
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 187
+		state = 217
+		state = 186
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Isonzo 3, 1915.10.18 - 1915.11.4
+nd_ITA_isonzo_3 = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date > 1915.10.17
+		date < 1915.11.5
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 187
+		state = 217
+		state = 186
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 187
+		state = 217
+		state = 186
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 5
+	}
+}
+
+# Isonzo 4, 1915.11.10 - 1915.12.2
+nd_ITA_isonzo_4 = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date > 1915.11.9
+		date < 1915.12.3
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 187
+		state = 217
+		state = 186
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 187
+		state = 217
+		state = 186
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 5
+	}
+}
+
+# Isonzo 5, 1916.3.9 - 1916.3.23
+nd_ITA_isonzo_5 = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date > 1916.3.8
+		date < 1916.3.24
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 187
+		state = 217
+		state = 186
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 187
+		state = 217
+		state = 186
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 5
+	}
+}
+
+# Isonzo 6, 1916.8.4 - 1916.8.18
+nd_ITA_isonzo_6 = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date > 1916.8.3
+		date < 1916.8.19
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 187
+		state = 217
+		state = 186
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 187
+		state = 217
+		state = 186
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Isonzo 7, 1916.9.14 - 1916.9.28
+nd_ITA_isonzo_7 = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date > 1916.9.13
+		date < 1916.9.29
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 187
+		state = 217
+		state = 186
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 187
+		state = 217
+		state = 186
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 5
+	}
+}
+
+# Isonzo 8, 1916.10.9 - 1916.10.23
+nd_ITA_isonzo_8 = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date > 1916.10.8
+		date < 1916.10.24
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 187
+		state = 217
+		state = 186
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 187
+		state = 217
+		state = 186
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 5
+	}
+}
+
+# Isonzo 9, 1916.10.31 - 1916.11.14
+nd_ITA_isonzo_9 = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date > 1916.10.30
+		date < 1916.11.15
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 187
+		state = 217
+		state = 186
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 187
+		state = 217
+		state = 186
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 5
+	}
+}
+
+# Isonzo 10, 1917.5.12 - 1917.6.8
+nd_ITA_isonzo_10 = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date > 1917.5.11
+		date < 1917.6.9
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 187
+		state = 217
+		state = 186
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 187
+		state = 217
+		state = 186
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Isonzo 11, 1917.8.18 - 1917.9.12
+nd_ITA_isonzo_11 = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date > 1917.8.17
+		date < 1917.9.13
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 187
+		state = 217
+		state = 186
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 187
+		state = 217
+		state = 186
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Vittorio Veneto, 1918.10.24 - 1918.11.4
+nd_ITA_vittorio_veneto = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date > 1918.10.23
+		date < 1918.11.5
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 217
+		state = 13
+		state = 187
+		state = 186
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 217
+		state = 13
+		state = 187
+		state = 186
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Into Transylvania, 1916.8.27 - 1916.9.17
+nd_ROM_transylvania = {
+	allowed = { original_tag = ROM }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = AUS
+		date > 1916.8.26
+		date < 1916.9.18
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 180
+		state = 179
+		state = 181
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 180
+		state = 179
+		state = 181
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Marasti, 1917.7.22 - 1917.8.5
+nd_ROM_marasti = {
+	allowed = { original_tag = ROM }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		OR = { has_war_with = GER has_war_with = AUS }
+		date > 1917.7.21
+		date < 1917.8.6
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = GER
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 212
+		state = 209
+		state = 210
+		state = 211
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 212
+		state = 209
+		state = 210
+		state = 211
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = GER
+		tag = AUS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Macedonia and Nish, 1915.10.14 - 1915.12.12
+nd_BUL_serbia_1915 = {
+	allowed = { original_tag = BUL }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		OR = { has_war_with = SER has_war_with = MNT }
+		date > 1915.10.13
+		date < 1915.12.13
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SER
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = MNT
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 197
+		state = 200
+		state = 205
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 197
+		state = 200
+		state = 205
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SER
+		tag = MNT
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Turtucaia, Dobruja, Bucharest, 1916.9.2 - 1917.1.10
+nd_BUL_dobruja = {
+	allowed = { original_tag = BUL }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = ROM
+		date > 1916.9.1
+		date < 1917.1.11
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = ROM
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 208
+		state = 206
+		state = 207
+		state = 204
+		state = 3
+		state = 214
+		state = 213
+		state = 215
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 208
+		state = 206
+		state = 207
+		state = 204
+		state = 3
+		state = 214
+		state = 213
+		state = 215
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = ROM
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# VI corps in Dobruja, 1916.9.18 - 1917.1.10
+nd_TUR_dobruja = {
+	allowed = { original_tag = TUR }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = ROM
+		date > 1916.9.17
+		date < 1917.1.11
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = ROM
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 208
+		state = 206
+		state = 207
+		state = 204
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 208
+		state = 206
+		state = 207
+		state = 204
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = ROM
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Antonov-Ovseenko and Muravyov, 1918.1.5 - 1918.2.10
+nd_SOV_to_kiev = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = UKR
+		date > 1918.1.4
+		date < 1918.2.11
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = UKR
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 101
+		state = 98
+		state = 91
+		state = 103
+		state = 102
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 101
+		state = 98
+		state = 91
+		state = 103
+		state = 102
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = UKR
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Red Southern Front, 1918.5.1 - 1919.5.18
+nd_SOV_donbass_1918 = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = WRS
+		date > 1918.4.30
+		date < 1919.5.19
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = WRS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 260
+		state = 261
+		state = 259
+		state = 258
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 260
+		state = 261
+		state = 259
+		state = 258
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = WRS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 5
+	}
+}
+
+# Second campaign in Ukraine, 1919.1.5 - 1919.8.1
+nd_SOV_ukraine_1919 = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = UKR
+		date > 1919.1.4
+		date < 1919.8.2
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = UKR
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 101
+		state = 98
+		state = 91
+		state = 103
+		state = 102
+		state = 95
+		state = 93
+		state = 94
+		state = 90
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 101
+		state = 98
+		state = 91
+		state = 103
+		state = 102
+		state = 95
+		state = 93
+		state = 94
+		state = 90
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = UKR
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Armed Forces of South Russia, 1919.5.19 - 1919.10.19
+nd_WRS_to_moscow = {
+	allowed = { original_tag = WRS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1919.5.18
+		date < 1919.10.20
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 260
+		state = 261
+		state = 259
+		state = 258
+		state = 245
+		state = 246
+		state = 100
+		state = 243
+		state = 242
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 260
+		state = 261
+		state = 259
+		state = 258
+		state = 245
+		state = 246
+		state = 100
+		state = 243
+		state = 242
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Orel, Kastornoe, Rostov, 1919.10.20 - 1920.4.1
+nd_SOV_orel = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = WRS
+		date > 1919.10.19
+		date < 1920.4.2
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = WRS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 245
+		state = 246
+		state = 100
+		state = 243
+		state = 242
+		state = 260
+		state = 261
+		state = 259
+		state = 258
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 245
+		state = 246
+		state = 100
+		state = 243
+		state = 242
+		state = 260
+		state = 261
+		state = 259
+		state = 258
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = WRS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Wrangel leaves the Crimea, 1920.6.6 - 1920.10.10
+nd_WRS_north_taurida = {
+	allowed = { original_tag = WRS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1920.6.5
+		date < 1920.10.11
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 111
+		state = 110
+		state = 109
+		state = 263
+		state = 260
+		state = 261
+		state = 259
+		state = 258
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 111
+		state = 110
+		state = 109
+		state = 263
+		state = 260
+		state = 261
+		state = 259
+		state = 258
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Perekop, 1920.10.28 - 1920.12.31
+nd_SOV_perekop = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = WRS
+		date > 1920.10.27
+		date < 1921.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = WRS
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 111
+		state = 110
+		state = 109
+		state = 263
+		state = 260
+		state = 261
+		state = 259
+		state = 258
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 111
+		state = 110
+		state = 109
+		state = 263
+		state = 260
+		state = 261
+		state = 259
+		state = 258
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = WRS
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Polish march on Kiev, 1920.4.25 - 1920.5.12
+nd_POL_kiev_1920 = {
+	allowed = { original_tag = POL }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1920.4.24
+		date < 1920.5.13
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 95
+		state = 93
+		state = 94
+		state = 90
+		state = 101
+		state = 98
+		state = 91
+		state = 103
+		state = 102
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 95
+		state = 93
+		state = 94
+		state = 90
+		state = 101
+		state = 98
+		state = 91
+		state = 103
+		state = 102
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Tukhachevsky and Budyonny, 1920.5.26 - 1920.8.15
+nd_SOV_to_warsaw = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = POL
+		date > 1920.5.25
+		date < 1920.8.16
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = POL
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 59
+		state = 58
+		state = 60
+		state = 62
+		state = 63
+		state = 68
+		state = 75
+		state = 69
+		state = 66
+		state = 67
+		state = 10
+		state = 81
+		state = 79
+		state = 80
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 59
+		state = 58
+		state = 60
+		state = 62
+		state = 63
+		state = 68
+		state = 75
+		state = 69
+		state = 66
+		state = 67
+		state = 10
+		state = 81
+		state = 79
+		state = 80
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = POL
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Warsaw and the Neman, 1920.8.16 - 1920.10.12
+nd_POL_vistula_1920 = {
+	allowed = { original_tag = POL }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		has_war_with = SOV
+		date > 1920.8.15
+		date < 1920.10.13
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 10
+		state = 81
+		state = 79
+		state = 80
+		state = 75
+		state = 68
+		state = 69
+		state = 66
+		state = 67
+		state = 59
+		state = 58
+		state = 60
+		state = 62
+		state = 63
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 10
+		state = 81
+		state = 79
+		state = 80
+		state = 75
+		state = 68
+		state = 69
+		state = 66
+		state = 67
+		state = 59
+		state = 58
+		state = 60
+		state = 62
+		state = 63
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# 9th Army beside the Austrians
+nd_GER_help_AUS_0 = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		is_in_faction_with = AUS
+		date > 1914.9.27
+		date < 1914.11.11
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_defend_ally_borders
+		id = AUS
+		value = 100
+	}
+}
+
+# South Army, 11th Army, Linsingen
+nd_GER_help_AUS_1 = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		is_in_faction_with = AUS
+		date > 1915.1.9
+		date < 1918.11.5
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_defend_ally_borders
+		id = AUS
+		value = 100
+	}
+}
+
+# Mackensen on the Danube
+nd_BUL_help_GER_2 = {
+	allowed = { original_tag = BUL }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		is_in_faction_with = GER
+		date > 1916.8.31
+		date < 1917.1.11
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_defend_ally_borders
+		id = GER
+		value = 100
+	}
+}
+
+# VI corps in Dobruja
+nd_TUR_help_BUL_3 = {
+	allowed = { original_tag = TUR }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		is_in_faction_with = BUL
+		date > 1916.8.26
+		date < 1918.3.4
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_defend_ally_borders
+		id = BUL
+		value = 100
+	}
+}
+
+# XV corps in Galicia
+nd_TUR_help_AUS_4 = {
+	allowed = { original_tag = TUR }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		is_in_faction_with = AUS
+		date > 1916.7.31
+		date < 1917.10.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_defend_ally_borders
+		id = AUS
+		value = 100
+	}
+}
+
+# Romanian front
+nd_SOV_help_ROM_5 = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		is_in_faction_with = ROM
+		date > 1916.8.26
+		date < 1918.3.4
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_defend_ally_borders
+		id = ROM
+		value = 100
+	}
+}
+
+nd_GER_leave_AUS_0 = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		is_in_faction_with = AUS
+		date > 1914.7.31
+		date < 1914.9.28
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = AUS
+		value = 100
+	}
+}
+
+nd_GER_leave_AUS_1 = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		is_in_faction_with = AUS
+		date > 1914.11.10
+		date < 1915.1.10
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = AUS
+		value = 100
+	}
+}
+
+nd_GER_leave_TUR_2 = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		is_in_faction_with = TUR
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = TUR
+		value = 100
+	}
+}
+
+nd_AUS_leave_TUR_3 = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		is_in_faction_with = TUR
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = TUR
+		value = 100
+	}
+}
+
+nd_SOV_leave_SER_4 = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		is_in_faction_with = SER
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = SER
+		value = 100
+	}
+}
+
+nd_SOV_leave_MNT_5 = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		is_in_faction_with = MNT
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = MNT
+		value = 100
+	}
+}
+
+nd_ITA_leave_SOV_6 = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		is_in_faction_with = SOV
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = SOV
+		value = 100
+	}
+}
+
+nd_ITA_leave_SER_7 = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		is_in_faction_with = SER
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = SER
+		value = 100
+	}
+}
+
+nd_ITA_leave_MNT_8 = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		is_in_faction_with = MNT
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = MNT
+		value = 100
+	}
+}
+
+nd_ITA_leave_ROM_9 = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+		is_in_faction_with = ROM
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = ROM
+		value = 100
+	}
+}

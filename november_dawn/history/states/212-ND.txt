@@ -1,17 +1,51 @@
 state = {
     id = 212
     name = "ND_DISTRICT_212"
-    manpower = 530600
+    manpower = 361000
     state_category = town
-    provinces = { 7289 7297 7310 7355 7373 7374 7378 7392 7409 7419 7427 7430 7445 7463 7468 7473 7479 7488 7490 7519 7523 7533 7534 7543 7544 7565 7581 7591 7595 7613 7620 7625 7632 7651 7679 7685 7711 7714 7771 7775 7781 7800 7818 7875 }
+    provinces = { 13580 13609 13610 13617 13632 13633 13640 13655 13671 13672 13682 13683 13694 13721 13722 13727 13733 13737 13744 13752 13768 13780 13801 13814 13817 13818 13822 13861 13870 13871 13872 13880 13881 13882 13883 13913 13914 13918 13932 13943 13944 13949 13957 13996 14006 14012 14013 14019 14020 14073 14095 14103 14104 14105 14134 14156 14177 14239 14247 14327 }
     history = {
         owner = ROM
         add_core_of = ROM
-        victory_points = { 7544 5 }
+        victory_points = { 13870 5 }
+        victory_points = { 13752 1 }
+        victory_points = { 13914 1 }
+        victory_points = { 13632 1 }
         buildings = {
             infrastructure = 2
             arms_factory = 0
             industrial_complex = 0
+            13870 = { bunker = 3 }
+            13752 = { bunker = 1 }
+            13914 = { bunker = 3 }
+            13632 = { bunker = 1 }
+        }
+        1917.2.28 = {
+            controller = GER
+            ROM = {
+                set_province_controller = 13580
+                set_province_controller = 13609
+                set_province_controller = 13610
+                set_province_controller = 13617
+                set_province_controller = 13632
+                set_province_controller = 13633
+                set_province_controller = 13640
+                set_province_controller = 13655
+                set_province_controller = 13672
+                set_province_controller = 13682
+                set_province_controller = 13683
+                set_province_controller = 13694
+                set_province_controller = 13721
+                set_province_controller = 13727
+                set_province_controller = 13737
+                set_province_controller = 13744
+                set_province_controller = 13752
+                set_province_controller = 13768
+                set_province_controller = 13801
+                set_province_controller = 13822
+                set_province_controller = 13861
+                set_province_controller = 13872
+            }
         }
     }
 }

@@ -42,7 +42,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			add_timed_idea = { idea = ND_RUS_save_paris_idea days = 120 }
@@ -100,6 +103,7 @@ focus_tree = {
 		completion_reward = {
 			add_tech_bonus = { name = ND_RUS_caucasus_front_bonus bonus = 0.5 uses = 1 category = mountaineers_tech }
 			add_timed_idea = { idea = ND_RUS_caucasus_front_idea days = 180 }
+			hidden_effect = { country_event = { id = nd_rus.18 days = 60 } }
 		}
 	}
 
@@ -112,7 +116,16 @@ focus_tree = {
 		prerequisite = { focus = ND_RUS_save_paris focus = ND_RUS_galicia_first }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			controls_state = 10
+			OR = {
+				OR = {
+					controls_state = 10
+					controls_state = 81
+				}
+				custom_trigger_tooltip = {
+					tooltip = nd_rus_need_salient_broken
+					has_country_flag = nd_rus_salient_broken
+				}
+			}
 		}
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
@@ -135,7 +148,11 @@ focus_tree = {
 		mutually_exclusive = { focus = ND_RUS_strategic_defence }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1914.12.31
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_lvov_taken
+				has_country_flag = nd_rus_lvov_taken
+			}
+			controls_state = 158
 		}
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = {
@@ -164,12 +181,30 @@ focus_tree = {
 		mutually_exclusive = { focus = ND_RUS_carpathian_battle }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1914.12.31
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = nd_rus_need_shell_crisis
+					has_country_flag = nd_rus_shell_crisis
+				}
+				custom_trigger_tooltip = {
+					tooltip = nd_rus_need_salient_broken
+					has_country_flag = nd_rus_salient_broken
+				}
+			}
 		}
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+				NOT = {
+					AND = {
+						NOT = { controls_state = 158 }
+						check_variable = { nd_rus_war_months > 5 }
+					}
+				}
+			}
 		}
 		completion_reward = {
 			add_timed_idea = { idea = ND_RUS_strategic_defence_idea days = 240 }
@@ -192,6 +227,8 @@ focus_tree = {
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
 			has_war_with = TUR
+			controls_state = 108
+			controls_state = 109
 		}
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = {
@@ -218,13 +255,20 @@ focus_tree = {
 		prerequisite = { focus = ND_RUS_caucasus_front }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1915.9.30
 			has_war_with = TUR
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_sarikamish
+				has_country_flag = nd_rus_sarikamish
+			}
+			controls_state = 109
 		}
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			add_timed_idea = { idea = ND_RUS_erzurum_idea days = 120 }
@@ -248,7 +292,10 @@ focus_tree = {
 		mutually_exclusive = { focus = ND_RUS_hold_fortresses }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1915.4.30
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_salient_broken
+				has_country_flag = nd_rus_salient_broken
+			}
 		}
 		search_filters = { FOCUS_FILTER_STABILITY }
 		ai_will_do = {
@@ -277,12 +324,27 @@ focus_tree = {
 		mutually_exclusive = { focus = ND_RUS_great_retreat }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1915.4.30
+			OR = {
+				controls_state = 74
+				controls_state = 81
+				controls_state = 70
+				controls_state = 11
+				controls_state = 68
+			}
 		}
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+				NOT = {
+					AND = {
+						NOT = { has_country_flag = nd_rus_salient_broken }
+						check_variable = { nd_rus_war_months > 12 }
+					}
+				}
+			}
 		}
 		completion_reward = {
 			if = { limit = { controls_state = 10 } 10 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } }
@@ -306,7 +368,10 @@ focus_tree = {
 		mutually_exclusive = { focus = ND_RUS_grand_duke_stavka }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1915.7.31
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_command_crisis
+				has_country_flag = nd_rus_command_crisis
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
@@ -334,12 +399,18 @@ focus_tree = {
 		mutually_exclusive = { focus = ND_RUS_tsar_stavka }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1915.7.31
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_command_crisis
+				has_country_flag = nd_rus_command_crisis
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			add_political_power = -75
@@ -392,7 +463,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			add_tech_bonus = { name = ND_RUS_assault_units_bonus bonus = 0.5 uses = 1 category = infantry_weapons }
@@ -416,8 +490,16 @@ focus_tree = {
 		mutually_exclusive = { focus = ND_RUS_western_front_strike }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1916.4.30
-			NOT = { has_idea = ND_RUS_shell_hunger_3 }
+			has_war_with = AUS
+			OR = {
+				controls_state = 86
+				controls_state = 87
+				controls_state = 160
+			}
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_shells_eased
+				NOT = { has_idea = ND_RUS_shell_hunger_3 }
+			}
 		}
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = {
@@ -446,13 +528,30 @@ focus_tree = {
 		mutually_exclusive = { focus = ND_RUS_brusilov }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1916.4.30
-			NOT = { has_idea = ND_RUS_shell_hunger_3 }
+			has_war_with = GER
+			OR = {
+				controls_state = 59
+				controls_state = 42
+			}
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_shells_eased
+				NOT = { has_idea = ND_RUS_shell_hunger_3 }
+			}
 		}
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+				NOT = {
+					AND = {
+						NOT = { controls_state = 86 }
+						NOT = { controls_state = 87 }
+						NOT = { controls_state = 160 }
+					}
+				}
+			}
 		}
 		completion_reward = {
 			add_timed_idea = { idea = ND_RUS_western_front_strike_idea days = 120 }
@@ -475,11 +574,18 @@ focus_tree = {
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
 			ROM = { has_war_with = AUS }
+			OR = {
+				controls_state = 112
+				controls_state = 114
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			add_timed_idea = { idea = ND_RUS_romanian_front_idea days = 365 }
@@ -504,13 +610,21 @@ focus_tree = {
 		mutually_exclusive = { focus = ND_RUS_separate_peace }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1916.12.31
 			has_war = yes
+			OR = {
+				controls_state = 12
+				controls_state = 42
+			}
+			controls_state = 59
+			controls_state = 91
 		}
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			add_timed_idea = { idea = ND_RUS_campaign_1917_idea days = 180 }
@@ -580,7 +694,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			21 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
@@ -605,8 +722,8 @@ focus_tree = {
 			base = 10
 		}
 		completion_reward = {
-			20 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
-			20 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			241 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			241 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 			add_ideas = ND_RUS_private_industry_idea
 			custom_effect_tooltip = nd_rus_tension_down_3
 			hidden_effect = {
@@ -657,7 +774,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			add_tech_bonus = { name = ND_RUS_aviation_bonus bonus = 0.5 uses = 2 category = light_air }
@@ -675,6 +795,7 @@ focus_tree = {
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
 			controls_state = 18
+			controls_state = 36
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
@@ -694,7 +815,10 @@ focus_tree = {
 		prerequisite = { focus = ND_RUS_state_arsenals focus = ND_RUS_private_industry }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1915.4.30
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_duma_crisis
+				has_country_flag = nd_rus_duma_crisis
+			}
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
@@ -722,7 +846,16 @@ focus_tree = {
 		prerequisite = { focus = ND_RUS_rail_order }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1915.5.31
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = nd_rus_need_salient_broken
+					has_country_flag = nd_rus_salient_broken
+				}
+				custom_trigger_tooltip = {
+					tooltip = nd_rus_need_duma_crisis
+					has_country_flag = nd_rus_duma_crisis
+				}
+			}
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
@@ -749,8 +882,12 @@ focus_tree = {
 		prerequisite = { focus = ND_RUS_arkhangelsk_port }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1915.2.28
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_shell_crisis
+				has_country_flag = nd_rus_shell_crisis
+			}
 			controls_state = 18
+			controls_state = 35
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
@@ -798,7 +935,14 @@ focus_tree = {
 		prerequisite = { focus = ND_RUS_special_council }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			OR = { has_completed_focus = ND_RUS_great_retreat has_completed_focus = ND_RUS_hold_fortresses }
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_salient_broken
+				has_country_flag = nd_rus_salient_broken
+			}
+			OR = {
+				controls_state = 12
+				controls_state = 10
+			}
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
@@ -807,7 +951,7 @@ focus_tree = {
 		completion_reward = {
 			if = { limit = { controls_state = 10 10 = { arms_factory > 0 } } 10 = { remove_building = { type = arms_factory level = 1 } } }
 			if = { limit = { controls_state = 12 12 = { arms_factory > 0 } } 12 = { remove_building = { type = arms_factory level = 1 } } }
-			20 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			241 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
 			add_political_power = -25
 		}
 	}
@@ -826,7 +970,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			if = { limit = { has_idea = ND_RUS_rail_crisis_1 } remove_ideas = ND_RUS_rail_crisis_1 }
@@ -850,12 +997,15 @@ focus_tree = {
 		prerequisite = { focus = ND_RUS_shell_program }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1915.12.31
+			controls_state = 18
 		}
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			if = { limit = { has_idea = ND_RUS_shell_hunger_1 } remove_ideas = ND_RUS_shell_hunger_1 }
@@ -881,15 +1031,18 @@ focus_tree = {
 		prerequisite = { focus = ND_RUS_shell_program }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1915.12.31
+			controls_state = 241
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
-			20 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			241 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 			add_tech_bonus = { name = ND_RUS_motor_plants_bonus bonus = 0.5 uses = 1 category = motorized_equipment }
 		}
 	}
@@ -904,8 +1057,10 @@ focus_tree = {
 		mutually_exclusive = { focus = ND_RUS_free_grain }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1916.9.30
-			has_idea = ND_RUS_food_crisis
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_food_crisis
+				has_idea = ND_RUS_food_crisis
+			}
 		}
 		search_filters = { FOCUS_FILTER_STABILITY }
 		ai_will_do = {
@@ -934,13 +1089,18 @@ focus_tree = {
 		mutually_exclusive = { focus = ND_RUS_grain_levy }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1916.9.30
-			has_idea = ND_RUS_food_crisis
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_food_crisis
+				has_idea = ND_RUS_food_crisis
+			}
 		}
 		search_filters = { FOCUS_FILTER_STABILITY }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			if = { limit = { has_idea = ND_RUS_food_crisis } remove_ideas = ND_RUS_food_crisis }
@@ -1022,7 +1182,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			add_ideas = ND_RUS_keep_vodka_idea
@@ -1045,12 +1208,19 @@ focus_tree = {
 		prerequisite = { focus = ND_RUS_sacred_union }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			controls_state = 10
+			OR = {
+				controls_state = 10
+				controls_state = 76
+				controls_state = 82
+			}
 		}
 		search_filters = { FOCUS_FILTER_MANPOWER }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			add_manpower = 30000
@@ -1068,12 +1238,29 @@ focus_tree = {
 		prerequisite = { focus = ND_RUS_polish_appeal }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1915.5.31
+			OR = {
+				controls_state = 12
+				controls_state = 42
+			}
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = nd_rus_need_salient_broken
+					has_country_flag = nd_rus_salient_broken
+				}
+				OR = {
+					NOT = { controls_state = 46 }
+					NOT = { controls_state = 48 }
+					NOT = { controls_state = 50 }
+				}
+			}
 		}
 		search_filters = { FOCUS_FILTER_MANPOWER }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			nd_rus_raise_national_units = yes
@@ -1097,12 +1284,18 @@ focus_tree = {
 		mutually_exclusive = { focus = ND_RUS_prorogue_duma }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1915.6.30
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_duma_crisis
+				has_country_flag = nd_rus_duma_crisis
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			add_popularity = { ideology = democratic popularity = 0.1 }
@@ -1126,7 +1319,10 @@ focus_tree = {
 		mutually_exclusive = { focus = ND_RUS_progressive_bloc }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1915.6.30
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_duma_crisis
+				has_country_flag = nd_rus_duma_crisis
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
@@ -1157,7 +1353,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			add_stability = 0.05
@@ -1185,7 +1384,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			add_war_support = 0.05
@@ -1210,12 +1412,19 @@ focus_tree = {
 		prerequisite = { focus = ND_RUS_ministry_of_trust }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1916.2.29
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_command_crisis
+				has_country_flag = nd_rus_command_crisis
+			}
+			controls_state = 18
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			if = { limit = { has_idea = ND_RUS_autocracy } remove_ideas = ND_RUS_autocracy }
@@ -1239,7 +1448,10 @@ focus_tree = {
 		prerequisite = { focus = ND_RUS_prorogue_duma }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1915.12.31
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_command_crisis
+				has_country_flag = nd_rus_command_crisis
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
@@ -1266,12 +1478,15 @@ focus_tree = {
 		prerequisite = { focus = ND_RUS_prorogue_duma }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1915.9.30
+			controls_state = 18
 		}
 		search_filters = { FOCUS_FILTER_STABILITY }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			add_popularity = { ideology = communism popularity = -0.05 }
@@ -1295,7 +1510,13 @@ focus_tree = {
 		prerequisite = { focus = ND_RUS_sturmer_cabinet }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1916.5.31
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_losses
+				OR = {
+					casualties_k > 1000
+					has_manpower < 200000
+				}
+			}
 		}
 		search_filters = { FOCUS_FILTER_MANPOWER }
 		ai_will_do = {
@@ -1322,7 +1543,14 @@ focus_tree = {
 		prerequisite = { focus = ND_RUS_sturmer_cabinet }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1916.10.31
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_command_crisis
+				has_country_flag = nd_rus_command_crisis
+			}
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_tension_40
+				check_variable = { nd_rus_tension > 39 }
+			}
 		}
 		search_filters = { FOCUS_FILTER_STABILITY }
 		ai_will_do = {
@@ -1349,13 +1577,19 @@ focus_tree = {
 		prerequisite = { focus = ND_RUS_okhrana }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1916.7.31
-			check_variable = { nd_rus_army_trust > 29 }
+			controls_state = 18
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_trust_30
+				check_variable = { nd_rus_army_trust > 29 }
+			}
 		}
 		search_filters = { FOCUS_FILTER_STABILITY }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			nd_rus_raise_garrison = yes
@@ -1381,13 +1615,26 @@ focus_tree = {
 		mutually_exclusive = { focus = ND_RUS_campaign_1917 }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			date > 1916.8.31
 			has_war_with = GER
+			OR = {
+				OR = {
+					NOT = { controls_state = 10 }
+					NOT = { controls_state = 12 }
+					NOT = { controls_state = 91 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = nd_rus_need_food_crisis
+					has_idea = ND_RUS_food_crisis
+				}
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			add_war_support = -0.15
@@ -1411,12 +1658,18 @@ focus_tree = {
 		prerequisite = { focus = ND_RUS_responsible_ministry focus = ND_RUS_petrograd_garrison }
 		available = {
 			NOT = { has_country_flag = nd_rus_february_happened }
-			has_country_flag = nd_rus_february_averted
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_february_averted
+				has_country_flag = nd_rus_february_averted
+			}
 		}
 		search_filters = { FOCUS_FILTER_STABILITY }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			add_stability = 0.1
@@ -1502,7 +1755,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			add_stability = -0.05
@@ -1562,7 +1818,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_STABILITY }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			add_stability = 0.05
@@ -1588,7 +1847,13 @@ focus_tree = {
 		available = {
 			has_country_flag = nd_rus_february_happened
 			NOT = { has_country_flag = nd_rus_october_happened }
-			date > 1917.4.30
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = nd_rus_need_april_crisis
+					has_country_flag = nd_rus_april_crisis
+				}
+				has_completed_focus = ND_RUS_democratic_peace
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
@@ -1619,7 +1884,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			nd_rus_raise_shock_battalions = yes
@@ -1644,7 +1912,13 @@ focus_tree = {
 		available = {
 			has_country_flag = nd_rus_february_happened
 			NOT = { has_country_flag = nd_rus_october_happened }
-			date > 1917.5.31
+			has_war = yes
+			OR = {
+				controls_state = 160
+				controls_state = 94
+				controls_state = 93
+				controls_state = 87
+			}
 		}
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = {
@@ -1675,12 +1949,22 @@ focus_tree = {
 		available = {
 			has_country_flag = nd_rus_february_happened
 			NOT = { has_country_flag = nd_rus_october_happened }
-			date > 1917.5.31
 		}
 		search_filters = { FOCUS_FILTER_STABILITY }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+				NOT = {
+					AND = {
+						NOT = { controls_state = 160 }
+						NOT = { controls_state = 94 }
+						NOT = { controls_state = 93 }
+						NOT = { controls_state = 87 }
+					}
+				}
+			}
 		}
 		completion_reward = {
 			add_timed_idea = { idea = ND_RUS_hold_the_front_idea days = 180 }
@@ -1703,7 +1987,14 @@ focus_tree = {
 		available = {
 			has_country_flag = nd_rus_february_happened
 			NOT = { has_country_flag = nd_rus_october_happened }
-			date > 1917.6.30
+			controls_state = 18
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = nd_rus_need_june_failed
+					has_country_flag = nd_rus_june_failed
+				}
+				has_completed_focus = ND_RUS_hold_the_front
+			}
 		}
 		search_filters = { FOCUS_FILTER_STABILITY }
 		ai_will_do = {
@@ -1733,14 +2024,24 @@ focus_tree = {
 		prerequisite = { focus = ND_RUS_shock_battalions }
 		mutually_exclusive = { focus = ND_RUS_proclaim_republic }
 		available = {
+			NOT = { has_country_flag = nd_rus_october_pending }
 			has_country_flag = nd_rus_february_happened
 			NOT = { has_country_flag = nd_rus_october_happened }
-			date > 1917.7.31
+			OR = {
+				NOT = { controls_state = 12 }
+				custom_trigger_tooltip = {
+					tooltip = nd_rus_need_tension_50
+					check_variable = { nd_rus_tension > 49 }
+				}
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			nd_rus_kornilov_coup = yes
@@ -1765,7 +2066,7 @@ focus_tree = {
 		available = {
 			has_country_flag = nd_rus_february_happened
 			NOT = { has_country_flag = nd_rus_october_happened }
-			date > 1917.7.31
+			controls_state = 18
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
@@ -1797,7 +2098,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			add_ideas = ND_RUS_militarized_rear_idea
@@ -1825,7 +2129,10 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			add_timed_idea = { idea = ND_RUS_last_offensive_idea days = 120 }
@@ -1877,12 +2184,19 @@ focus_tree = {
 		available = {
 			has_country_flag = nd_rus_february_happened
 			NOT = { has_country_flag = nd_rus_october_happened }
-			date > 1917.11.7
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_october_averted
+				has_country_flag = nd_rus_october_averted
+			}
+			controls_state = 18
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
 			if = { limit = { has_idea = ND_RUS_dual_power } remove_ideas = ND_RUS_dual_power }
@@ -1900,7 +2214,7 @@ focus_tree = {
 	focus = {
 		id = ND_RUS_october
 		icon = GFX_goal_generic_political_pressure
-		x = 48
+		x = 50
 		y = 0
 		cost = 2
 		available = {
@@ -1988,7 +2302,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_stability = -0.05
-			GER = { country_event = { id = nd_rus.31 } }
+			country_event = { id = nd_civ.20 }
 		}
 	}
 
@@ -2006,9 +2320,13 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = {
 			base = 5
-			modifier = { factor = 0 is_historical_focus_on = yes }
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
 		}
 		completion_reward = {
+			nd_civ_end_armistice = yes
 			add_ideas = ND_RUS_revolutionary_war_idea
 			GER = { add_popularity = { ideology = communism popularity = 0.05 } }
 			custom_effect_tooltip = nd_rus_tension_up_10
@@ -2042,6 +2360,537 @@ focus_tree = {
 			hidden_effect = {
 				set_temp_variable = { nd_tension_change = 0 }
 				set_temp_variable = { nd_trust_change = 20 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_workers_control
+		icon = GFX_goal_generic_production2
+		x = 52
+		y = 1
+		cost = 3
+		prerequisite = { focus = ND_RUS_october }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_political_power = 50
+			add_ideas = ND_RUS_workers_control_idea
+			custom_effect_tooltip = nd_rus_tension_down_3
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = -3 }
+				set_temp_variable = { nd_trust_change = 0 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_cheka
+		icon = GFX_goal_generic_political_pressure
+		x = 56
+		y = 1
+		cost = 3
+		prerequisite = { focus = ND_RUS_october }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_ideas = ND_RUS_cheka_idea
+			custom_effect_tooltip = nd_rus_tension_down_5
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = -5 }
+				set_temp_variable = { nd_trust_change = 0 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_war_communism
+		icon = GFX_goal_generic_production2
+		x = 52
+		y = 2
+		cost = 5
+		prerequisite = { focus = ND_RUS_workers_control }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_ideas = ND_RUS_war_communism_idea
+		}
+	}
+
+	focus = {
+		id = ND_RUS_red_terror
+		icon = GFX_goal_generic_political_pressure
+		x = 55
+		y = 2
+		cost = 3
+		prerequisite = { focus = ND_RUS_cheka }
+		mutually_exclusive = { focus = ND_RUS_soviet_coalition }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_ideas = ND_RUS_red_terror_idea
+			custom_effect_tooltip = nd_rus_tension_down_8
+			custom_effect_tooltip = nd_rus_trust_down_5
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = -8 }
+				set_temp_variable = { nd_trust_change = -5 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_soviet_coalition
+		icon = GFX_goal_generic_national_unity
+		x = 57
+		y = 2
+		cost = 5
+		prerequisite = { focus = ND_RUS_cheka }
+		mutually_exclusive = { focus = ND_RUS_red_terror }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 5
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			add_stability = 0.1
+			add_political_power = -50
+			add_ideas = ND_RUS_soviet_coalition_idea
+			custom_effect_tooltip = nd_rus_tension_down_8
+			custom_effect_tooltip = nd_rus_trust_up_5
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = -8 }
+				set_temp_variable = { nd_trust_change = 5 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_food_levy
+		icon = GFX_goal_generic_consumer_goods
+		x = 51
+		y = 3
+		cost = 5
+		prerequisite = { focus = ND_RUS_war_communism }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = { limit = { has_idea = ND_RUS_food_crisis } remove_ideas = ND_RUS_food_crisis }
+			add_ideas = ND_RUS_food_levy_idea
+			custom_effect_tooltip = nd_rus_tension_up_3
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = 3 }
+				set_temp_variable = { nd_trust_change = 0 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_vsnkh
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 53
+		y = 3
+		cost = 5
+		prerequisite = { focus = ND_RUS_war_communism }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			242 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			241 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = ND_RUS_moscow_capital
+		icon = GFX_goal_generic_national_unity
+		x = 56
+		y = 3
+		cost = 2
+		prerequisite = { focus = ND_RUS_red_terror focus = ND_RUS_soviet_coalition }
+		available = {
+			has_country_flag = nd_rus_october_happened
+			controls_state = 241
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = { limit = { controls_state = 241 } set_capital = { state = 241 } }
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = ND_RUS_war_commissariat
+		icon = GFX_goal_generic_military_sphere
+		x = 47
+		y = 4
+		cost = 4
+		prerequisite = { focus = ND_RUS_red_army }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_command_power = 40
+			if = { limit = { has_idea = nd_civ_soldier_committees } remove_ideas = nd_civ_soldier_committees }
+			add_ideas = ND_RUS_war_commissariat_idea
+			custom_effect_tooltip = nd_rus_trust_up_10
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = 0 }
+				set_temp_variable = { nd_trust_change = 10 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_goelro
+		icon = GFX_goal_generic_construction
+		x = 52
+		y = 4
+		cost = 7
+		prerequisite = { focus = ND_RUS_food_levy focus = ND_RUS_vsnkh }
+		available = {
+			has_country_flag = nd_rus_october_happened
+			controls_state = 241
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_second_year
+				OR = {
+					has_war = no
+					check_variable = { nd_rus_soviet_months > 12 }
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = { name = ND_RUS_goelro_bonus bonus = 0.5 uses = 2 category = electronics }
+			18 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			241 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = ND_RUS_comintern
+		icon = GFX_goal_generic_propaganda
+		x = 56
+		y = 4
+		cost = 5
+		prerequisite = { focus = ND_RUS_moscow_capital }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_political_power = 75
+			add_ideas = ND_RUS_comintern_idea
+		}
+	}
+
+	focus = {
+		id = ND_RUS_military_specialists
+		icon = GFX_goal_generic_military_sphere
+		x = 45
+		y = 5
+		cost = 5
+		prerequisite = { focus = ND_RUS_war_commissariat }
+		mutually_exclusive = { focus = ND_RUS_military_opposition }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			army_experience = 30
+			add_ideas = ND_RUS_military_specialists_idea
+			custom_effect_tooltip = nd_rus_trust_up_10
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = 0 }
+				set_temp_variable = { nd_trust_change = 10 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_military_opposition
+		icon = GFX_goal_generic_political_pressure
+		x = 49
+		y = 5
+		cost = 5
+		prerequisite = { focus = ND_RUS_war_commissariat }
+		mutually_exclusive = { focus = ND_RUS_military_specialists }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 5
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			add_ideas = ND_RUS_military_opposition_idea
+			custom_effect_tooltip = nd_rus_tension_down_3
+			custom_effect_tooltip = nd_rus_trust_up_5
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = -3 }
+				set_temp_variable = { nd_trust_change = 5 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_nep
+		icon = GFX_goal_generic_trade
+		x = 52
+		y = 5
+		cost = 7
+		prerequisite = { focus = ND_RUS_goelro }
+		available = {
+			has_country_flag = nd_rus_october_happened
+			custom_trigger_tooltip = {
+				tooltip = nd_rus_need_third_year
+				check_variable = { nd_rus_soviet_months > 24 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = { limit = { has_idea = ND_RUS_war_communism_idea } remove_ideas = ND_RUS_war_communism_idea }
+			if = { limit = { has_idea = ND_RUS_food_levy_idea } remove_ideas = ND_RUS_food_levy_idea }
+			if = { limit = { has_idea = ND_RUS_food_crisis } remove_ideas = ND_RUS_food_crisis }
+			add_stability = 0.15
+			add_ideas = ND_RUS_nep_idea
+			custom_effect_tooltip = nd_rus_tension_down_15
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = -15 }
+				set_temp_variable = { nd_trust_change = 0 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_mass_army
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 45
+		y = 6
+		cost = 5
+		prerequisite = { focus = ND_RUS_military_specialists focus = ND_RUS_military_opposition }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_manpower = 250000
+			add_ideas = ND_RUS_mass_army_idea
+			custom_effect_tooltip = nd_rus_red_regiments_tt
+			hidden_effect = { nd_rus_raise_red_army = yes }
+		}
+	}
+
+	focus = {
+		id = ND_RUS_red_cavalry
+		icon = GFX_goal_generic_special_forces
+		x = 47
+		y = 6
+		cost = 5
+		prerequisite = { focus = ND_RUS_military_specialists focus = ND_RUS_military_opposition }
+		available = {
+			has_country_flag = nd_rus_october_happened
+			OR = {
+				controls_state = 247
+				controls_state = 257
+			}
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			custom_effect_tooltip = nd_rus_red_cavalry_tt
+			hidden_effect = { nd_rus_raise_red_cavalry = yes }
+			add_ideas = ND_RUS_red_cavalry_idea
+			custom_effect_tooltip = nd_rus_trust_up_5
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = 0 }
+				set_temp_variable = { nd_trust_change = 5 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_armoured_trains
+		icon = GFX_goal_generic_army_artillery
+		x = 49
+		y = 6
+		cost = 5
+		prerequisite = { focus = ND_RUS_military_specialists focus = ND_RUS_military_opposition }
+		available = {
+			has_country_flag = nd_rus_october_happened
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 30 producer = SOV }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 200 producer = SOV }
+			add_timed_idea = { idea = ND_RUS_armoured_trains_idea days = 540 }
+			custom_effect_tooltip = nd_rus_trust_up_5
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = 0 }
+				set_temp_variable = { nd_trust_change = 5 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_against_denikin
+		icon = GFX_goal_generic_major_war
+		x = 46
+		y = 7
+		cost = 4
+		prerequisite = { focus = ND_RUS_mass_army focus = ND_RUS_red_cavalry }
+		available = {
+			has_country_flag = nd_rus_october_happened
+			has_war_with = WRS
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_timed_idea = { idea = ND_RUS_against_denikin_idea days = 240 }
+			add_war_support = 0.05
+			custom_effect_tooltip = nd_rus_trust_up_5
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = 0 }
+				set_temp_variable = { nd_trust_change = 5 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_to_warsaw
+		icon = GFX_goal_generic_major_war
+		x = 49
+		y = 7
+		cost = 4
+		prerequisite = { focus = ND_RUS_red_cavalry focus = ND_RUS_armoured_trains }
+		available = {
+			has_country_flag = nd_rus_october_happened
+			has_war_with = POL
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_timed_idea = { idea = ND_RUS_to_warsaw_idea days = 180 }
+			add_war_support = 0.05
+			custom_effect_tooltip = nd_rus_tension_up_5
+			custom_effect_tooltip = nd_rus_trust_down_5
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = 5 }
+				set_temp_variable = { nd_trust_change = -5 }
+				nd_rus_change_crisis = yes
+			}
+		}
+	}
+
+	focus = {
+		id = ND_RUS_perekop
+		icon = GFX_goal_generic_territory_or_war
+		x = 46
+		y = 8
+		cost = 4
+		prerequisite = { focus = ND_RUS_against_denikin }
+		available = {
+			has_country_flag = nd_rus_october_happened
+			has_war_with = WRS
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_timed_idea = { idea = ND_RUS_perekop_idea days = 180 }
+			army_experience = 25
+			custom_effect_tooltip = nd_rus_trust_up_10
+			hidden_effect = {
+				set_temp_variable = { nd_tension_change = 0 }
+				set_temp_variable = { nd_trust_change = 10 }
 				nd_rus_change_crisis = yes
 			}
 		}

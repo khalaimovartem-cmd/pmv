@@ -1,0 +1,26 @@
+characters = {
+	ND_boris_iii = {
+		name = ND_boris_iii
+		portraits = {
+			civilian = { large = GFX_nd_portrait_boris_iii }
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_stamboliyski = {
+		name = ND_stamboliyski
+		portraits = {
+			civilian = { large = GFX_nd_portrait_stamboliyski }
+		}
+		country_leader = {
+			ideology = socialism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

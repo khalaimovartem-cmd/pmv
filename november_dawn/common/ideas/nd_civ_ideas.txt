@@ -1,0 +1,227 @@
+ideas = {
+	country = {
+		nd_civ_no_army = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -0.15
+				army_attack_factor = -0.10
+			}
+			targeted_modifier = { tag = WRS attack_bonus_against = -0.50 }
+		}
+		nd_civ_demobilised = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = -0.10
+				training_time_army_factor = 0.15
+				army_org_factor = -0.05
+			}
+		}
+		nd_civ_soldier_committees = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -0.30
+				army_attack_factor = -0.25
+				stability_factor = -0.10
+				supply_consumption_factor = 0.15
+			}
+		}
+		nd_civ_armistice = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SOV attack_bonus_against = -1.0 }
+		}
+		nd_civ_truce_ROM = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ROM attack_bonus_against = -1.0 }
+		}
+		nd_civ_truce_ITA = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ITA attack_bonus_against = -1.0 }
+		}
+		nd_civ_truce_BUL = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = BUL attack_bonus_against = -1.0 }
+		}
+		nd_civ_truce_TUR = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = TUR attack_bonus_against = -1.0 }
+		}
+		nd_civ_truce_AUS = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = AUS attack_bonus_against = -1.0 }
+		}
+		nd_civ_truce_GER = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = GER attack_bonus_against = -1.0 }
+		}
+		nd_civ_faustschlag = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 0.25
+				supply_consumption_factor = -0.15
+				planning_speed = 0.30
+			}
+			targeted_modifier = { tag = SOV attack_bonus_against = 0.25 }
+		}
+		nd_civ_collapse = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -0.25
+				army_defence_factor = -0.25
+			}
+		}
+		nd_civ_fatherland_in_danger = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.20
+				conscription_factor = 0.05
+				stability_factor = -0.05
+			}
+		}
+		nd_civ_ice_march = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.30
+				army_org_factor = 0.10
+				surrender_limit = 0.20
+			}
+		}
+		nd_civ_cossack_lands = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				weekly_manpower = 1500
+				country_resource_steel = 6
+				country_resource_coal = 6
+				country_resource_oil = 8
+			}
+		}
+		nd_civ_allied_aid = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.15
+				army_artillery_attack_factor = 0.10
+				supply_consumption_factor = -0.05
+			}
+		}
+		nd_civ_eastern_front = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = -0.15
+				army_attack_factor = -0.10
+				industrial_capacity_factory = -0.10
+			}
+		}
+		nd_civ_yudenich = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = -0.10
+				stability_factor = -0.05
+			}
+		}
+		nd_civ_bread_peace = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.10
+				army_core_defence_factor = 0.15
+			}
+		}
+		nd_civ_hetmanate = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				political_power_factor = 0.10
+				conscription_factor = -0.10
+			}
+		}
+		nd_civ_otamans = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -0.10
+				army_core_defence_factor = 0.05
+				stability_factor = -0.10
+			}
+		}
+		nd_civ_young_state = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.15
+				conscription_factor = 0.03
+			}
+		}
+		nd_civ_finnish_war = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.15
+				conscription_factor = -0.05
+			}
+		}
+	}
+}
