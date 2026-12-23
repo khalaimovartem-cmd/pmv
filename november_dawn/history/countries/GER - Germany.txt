@@ -119,4 +119,5 @@ set_cosmetic_tag = ND_GER_EMPIRE
 	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 15000 producer = GER }
 	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 700 producer = GER }
 	add_equipment_to_stockpile = { type = train_equipment_1 amount = -50 producer = GER }
+	add_equipment_to_stockpile = { type = nd_gas_equipment_1 amount = 600 producer = GER }
 }

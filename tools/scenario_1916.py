@@ -493,6 +493,8 @@ def country(tag):
         for kind, amount, before in ((k, a, b) for k, a, b in (('infantry_equipment_0', rifles, STOCK[tag][0]), ('artillery_equipment_1', guns, STOCK[tag][1]),
                                                                ('train_equipment_1', trains, STOCK[tag][2])) if a != b):
             out += f'\tadd_equipment_to_stockpile = {{ type = {kind} amount = {amount - before} producer = {tag} }}\n'
+    if tag == 'GER':  # gas regiments of 1915, enough for several attacks by commanders, see abilities.py
+        out += '\tadd_equipment_to_stockpile = { type = nd_gas_equipment_1 amount = 600 producer = GER }\n'
     if tag == 'SOV':
         out += diplomacy('\t')
     if tag == 'SER':
