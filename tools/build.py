@@ -2,7 +2,7 @@ import os, re, math, shutil, textwrap
 from PIL import Image, ImageDraw
 from build_map import build, CAPITALS
 from oob import SPLIT, TEMPLATES, units
-import neutrals, generals, tech, chronicle, portraits, buildings, advisors, staff, off_map, ai, abilities, unit_templates, scenario_1916
+import neutrals, generals, tech, chronicle, portraits, buildings, advisors, staff, off_map, ai, abilities, unit_templates, scenario_1916, city_events, front_events
 # own focus trees; when a tree is ready, add its country here. SOV: gen.py, the others: gen_trees.py
 TREES={'SOV':'nd_rus_focus_tree','GER':'nd_ger_focus_tree','AUS':'nd_aus_focus_tree','SER':'nd_ser_focus_tree',
        'ROM':'nd_rom_focus_tree','BUL':'nd_bul_focus_tree','ITA':'nd_ita_focus_tree'}
@@ -21,7 +21,7 @@ def tpl(name,spec):
     r=''.join(f'\t\t{u} = {{ x = {x} y = {y} }}\n' for u,x,y in cells); q=''.join(f'\t\t{u} = {{ x = 0 y = {y} }}\n' for y,u in enumerate(sup))
     return f'division_template = {{\n\tname = "{name}"\n\tregiments = {{\n{r}\t}}\n'+(f'\tsupport = {{\n{q}\t}}\n' if sup else '')+'}\n'
 
-desc='''version="0.11.0"
+desc='''version="0.12.0"
 tags={
 	"Historical"
 	"Map"
@@ -566,5 +566,7 @@ for d_,_,fs in os.walk(FT):
 
 world=build(M,scenario_1916.states)
 chronicle.build(M,w,loc)
+city_events.build(w,loc)
+front_events.build(w,loc)  # after the cities, it writes their spirits too
 scenario_1916.write(w,loc,world,{'nd_1914.2':('ROM',datetime.date(1916,8,27))}|{f'nd_1914.{30+i}':('GER',d) for i,d in enumerate(w3)})
 unit_templates.write(w, M)

@@ -150,7 +150,7 @@ MONTHS = {'ITA': 7, 'BUL': 2, 'ROM': 0}  # full months of war, counted by the tr
 SCALES = {'SOV': {'nd_rus_tension': 45, 'nd_rus_army_trust': 38}, 'GER': {'nd_ger_exhaustion': 15}, 'AUS': {'nd_aus_discord': 50}, 'SER': {'nd_ser_spirit': 50},
           'ITA': {'nd_ita_weariness': 39, 'nd_ita_europe_months': 16}, 'BUL': {'nd_bul_hardship': 34, 'nd_bul_europe_months': 16},
           'ROM': {'nd_rom_resolve': 65, 'nd_rom_europe_months': 16}}
-CHRONICLE_TOLD = (2, 8, 13)  # undated chronicle events of 1914 and 1915
+CHRONICLE_TOLD = ()  # undated chronicle events of 1914 and 1915
 
 LOC = {
     'ND_BOOKMARK_1916_NAME': 'Январь 1916',
