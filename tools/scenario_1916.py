@@ -557,6 +557,19 @@ nd_setup_1916 = {{
 			log = "ND 1916: the game dropped the occupation, setting it again"
 			nd_1916_control = yes
 		}}
+		# On 0.9.4 all ten Serbian regiments were refused here: "Not allowed on enemy provinces".
+		if = {{
+			limit = {{ {CITIES['Шкодер']} = {{ NOT = {{ is_controlled_by = SER }} }} }}
+			if = {{ limit = {{ {CITIES['Шкодер']} = {{ is_controlled_by = ALB }} }} log = "ND 1916: Scutari was held by ALB" }}
+			if = {{ limit = {{ {CITIES['Шкодер']} = {{ is_controlled_by = AUS }} }} log = "ND 1916: Scutari was held by AUS" }}
+			if = {{ limit = {{ {CITIES['Шкодер']} = {{ is_controlled_by = GER }} }} log = "ND 1916: Scutari was held by GER" }}
+			if = {{ limit = {{ {CITIES['Шкодер']} = {{ is_controlled_by = BUL }} }} log = "ND 1916: Scutari was held by BUL" }}
+			if = {{ limit = {{ {CITIES['Шкодер']} = {{ is_controlled_by = MNT }} }} log = "ND 1916: Scutari was held by MNT" }}
+			if = {{ limit = {{ {CITIES['Шкодер']} = {{ is_controlled_by = ITA }} }} log = "ND 1916: Scutari was held by ITA" }}
+			SER = {{ transfer_state = {CITIES['Шкодер']} }}
+			log = "ND 1916: Scutari given to Serbia"
+		}}
+		if = {{ limit = {{ SER = {{ has_capitulated = yes }} }} log = "ND 1916: Serbia has capitulated already" }}
 		log = "ND 1916: control"
 		set_global_flag = nd_scenario_1914
 		set_global_flag = {FLAG}
