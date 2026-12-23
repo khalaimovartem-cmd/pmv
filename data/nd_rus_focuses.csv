@@ -68,9 +68,29 @@ ND_RUS_militarized_rear,38,6,5,35,(ND_RUS_kornilov),,,-10,0,0
 ND_RUS_last_offensive,40,6,5,35,(ND_RUS_kornilov),,Россия воюет,0,5,0
 ND_RUS_land_committees,42,6,5,35,(ND_RUS_proclaim_republic),,,-8,-5,1
 ND_RUS_constituent_assembly,42,7,7,49,(ND_RUS_land_committees),,Произошло событие «Большевики отступают»; Санкт-Петербург под контролем,-15,0,0
-ND_RUS_october,48,0,2,14,,,,0,0,1
+ND_RUS_october,50,0,2,14,,,,0,0,1
 ND_RUS_decree_on_land,46,1,3,21,(ND_RUS_october),,,-15,0,1
 ND_RUS_decree_on_peace,48,1,2,14,(ND_RUS_october),,,-10,0,1
 ND_RUS_brest_peace,46,2,5,35,(ND_RUS_decree_on_peace),ND_RUS_revolutionary_war,война: Германия,0,0,1
 ND_RUS_revolutionary_war,48,2,5,35,(ND_RUS_decree_on_peace),ND_RUS_brest_peace,,10,0,0
 ND_RUS_red_army,47,3,7,49,(ND_RUS_brest_peace OR ND_RUS_revolutionary_war),,,0,20,1
+ND_RUS_workers_control,52,1,3,21,(ND_RUS_october),,,-3,0,1
+ND_RUS_cheka,56,1,3,21,(ND_RUS_october),,,-5,0,1
+ND_RUS_war_communism,52,2,5,35,(ND_RUS_workers_control),,,0,0,1
+ND_RUS_red_terror,55,2,3,21,(ND_RUS_cheka),ND_RUS_soviet_coalition,,-8,-5,1
+ND_RUS_soviet_coalition,57,2,5,35,(ND_RUS_cheka),ND_RUS_red_terror,,-8,5,0
+ND_RUS_food_levy,51,3,5,35,(ND_RUS_war_communism),,,3,0,1
+ND_RUS_vsnkh,53,3,5,35,(ND_RUS_war_communism),,,0,0,1
+ND_RUS_moscow_capital,56,3,2,14,(ND_RUS_red_terror OR ND_RUS_soviet_coalition),,Москва под контролем,0,0,1
+ND_RUS_war_commissariat,47,4,4,28,(ND_RUS_red_army),,,0,10,1
+ND_RUS_goelro,52,4,7,49,(ND_RUS_food_levy OR ND_RUS_vsnkh),,Москва под контролем; Идёт второй год Советской власти или война закончилась,0,0,1
+ND_RUS_comintern,56,4,5,35,(ND_RUS_moscow_capital),,,0,0,1
+ND_RUS_military_specialists,45,5,5,35,(ND_RUS_war_commissariat),ND_RUS_military_opposition,,0,10,1
+ND_RUS_military_opposition,49,5,5,35,(ND_RUS_war_commissariat),ND_RUS_military_specialists,,-3,5,0
+ND_RUS_nep,52,5,7,49,(ND_RUS_goelro),,Идёт третий год Советской власти,-15,0,1
+ND_RUS_mass_army,45,6,5,35,(ND_RUS_military_specialists OR ND_RUS_military_opposition),,,0,0,1
+ND_RUS_red_cavalry,47,6,5,35,(ND_RUS_military_specialists OR ND_RUS_military_opposition),,"под контролем хотя бы один город: Елец, Старый Оскол",0,5,1
+ND_RUS_armoured_trains,49,6,5,35,(ND_RUS_military_specialists OR ND_RUS_military_opposition),,,0,5,1
+ND_RUS_against_denikin,46,7,4,28,(ND_RUS_mass_army OR ND_RUS_red_cavalry),,война: Белое движение,0,5,1
+ND_RUS_to_warsaw,49,7,4,28,(ND_RUS_red_cavalry OR ND_RUS_armoured_trains),,война: Польша,5,-5,1
+ND_RUS_perekop,46,8,4,28,(ND_RUS_against_denikin),,война: Белое движение,0,10,1

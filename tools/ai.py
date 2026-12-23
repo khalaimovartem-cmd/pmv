@@ -58,6 +58,11 @@ SECTORS = {
     'wallachia': 'Бухарест Крайова Плоешти Турну-Северин',
     'dobruja': 'Силистрия Констанца Тулча Русе',
     'moldavia': 'Фокшаны Галац Яссы Бакэу',
+    'donbass': 'Юзовка Мариуполь Бахмут Купянск',
+    'moscow_road': 'Харьков Белгород Курск Орёл Тула',
+    'crimea': 'Мелитополь Симферополь Севастополь Керчь',
+    'dnieper': 'Полтава Чернигов Киев Екатеринослав Кременчуг',
+    'podolia': 'Винница Проскуров Каменец-Подольский Житомир',
 }
 
 # execution: careful attacks only with good odds, balanced is a normal offensive,
@@ -126,6 +131,17 @@ CAMPAIGNS = [Campaign(*row) for row in (
     ('serbia_1915', 'BUL', 'SER MNT', '1915.10.14', '1915.12.12', 'rush', 'morava', 'Macedonia and Nish'),
     ('dobruja', 'BUL', 'ROM', '1916.9.2', '1917.1.10', 'rush', 'dobruja wallachia', 'Turtucaia, Dobruja, Bucharest'),
     ('dobruja', 'TUR', 'ROM', '1916.9.18', '1917.1.10', 'balanced', 'dobruja', 'VI corps in Dobruja'),
+    # The civil war, see tools/civil_war.py
+    ('to_kiev', 'SOV', 'UKR', '1918.1.5', '1918.2.10', 'rush', 'dnieper', 'Antonov-Ovseenko and Muravyov'),
+    ('donbass_1918', 'SOV', 'WRS', '1918.5.1', '1919.5.18', 'careful', 'donbass', 'Red Southern Front'),
+    ('ukraine_1919', 'SOV', 'UKR', '1919.1.5', '1919.8.1', 'rush', 'dnieper podolia', 'Second campaign in Ukraine'),
+    ('to_moscow', 'WRS', 'SOV', '1919.5.19', '1919.10.19', 'rush', 'donbass moscow_road', 'Armed Forces of South Russia'),
+    ('orel', 'SOV', 'WRS', '1919.10.20', '1920.4.1', 'rush', 'moscow_road donbass', 'Orel, Kastornoe, Rostov'),
+    ('north_taurida', 'WRS', 'SOV', '1920.6.6', '1920.10.10', 'balanced', 'crimea donbass', 'Wrangel leaves the Crimea'),
+    ('perekop', 'SOV', 'WRS', '1920.10.28', '1920.12.31', 'rush', 'crimea donbass', 'Perekop'),
+    ('kiev_1920', 'POL', 'SOV', '1920.4.25', '1920.5.12', 'rush', 'podolia dnieper', 'Polish march on Kiev'),
+    ('to_warsaw', 'SOV', 'POL', '1920.5.26', '1920.8.15', 'rush', 'belarus brest vistula', 'Tukhachevsky and Budyonny'),
+    ('vistula_1920', 'POL', 'SOV', '1920.8.16', '1920.10.12', 'rush', 'vistula brest belarus', 'Warsaw and the Neman'),
 )]
 
 # Pairs that stand still between offensives: country -> enemy -> last day of the calendar.
@@ -282,7 +298,7 @@ def general():
 
 
 # Battalions of a line regiment, as in TEMPLATES of tools/oob.py and tools/neutrals.py.
-REGIMENTS = {4: ('SOV', 'AUS', 'BUL'), 3: ('GER', 'TUR', 'ROM', 'SER', 'MNT', 'ITA', 'ALB', 'SWE', 'NOR', 'DEN')}
+REGIMENTS = {4: ('SOV', 'AUS', 'BUL'), 3: ('GER', 'TUR', 'ROM', 'SER', 'MNT', 'ITA', 'ALB', 'SWE', 'NOR', 'DEN', 'WRS', 'UKR', 'FIN', 'POL', 'EST', 'LAT', 'LIT')}
 
 
 def templates():

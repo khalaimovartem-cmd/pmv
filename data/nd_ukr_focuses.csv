@@ -1,0 +1,22 @@
+﻿id,title,x,y,cost,days,prerequisite_and_groups,mutually_exclusive,start_condition,variable_change,historical_ai
+ND_UKR_general_secretariat,Генеральный секретариат,5,0,2,14,,,,0,1
+ND_UKR_land_to_village,Земля селу без выкупа,3,1,4,28,(ND_UKR_general_secretariat),ND_UKR_respect_property,,15,1
+ND_UKR_respect_property,Не трогать имений,7,1,4,28,(ND_UKR_general_secretariat),ND_UKR_land_to_village,,-10,0
+ND_UKR_fourth_universal,Четвёртый Универсал,5,2,4,28,(ND_UKR_land_to_village OR ND_UKR_respect_property),,,5,1
+ND_UKR_directory,Социалистическая республика,3,3,5,35,(ND_UKR_fourth_universal),ND_UKR_strong_hand,,10,1
+ND_UKR_strong_hand,Твёрдая рука,7,3,5,35,(ND_UKR_fourth_universal),ND_UKR_directory,,-8,0
+ND_UKR_academy,Академия наук,7,4,5,35,(ND_UKR_strong_hand OR ND_UKR_directory),,Киев под контролем,3,1
+ND_UKR_act_of_unity,Акт соборности,5,4,4,28,(ND_UKR_strong_hand OR ND_UKR_directory),,Киев под контролем,5,1
+ND_UKR_treaty_with_warsaw,Варшавский договор,3,4,4,28,(ND_UKR_strong_hand OR ND_UKR_directory),,Польша независима,-5,1
+ND_UKR_free_cossacks,Вольное казачество,13,0,3,21,,,Киев под контролем,2,1
+ND_UKR_sich_riflemen,Сечевые стрельцы,12,1,4,28,(ND_UKR_free_cossacks),,,0,1
+ND_UKR_blue_coats,Синежупанники,14,1,4,28,(ND_UKR_free_cossacks),,Киев под контролем; Германия ещё не проиграла войну,0,1
+ND_UKR_regular_army,Восемь корпусов,13,2,5,35,(ND_UKR_sich_riflemen OR ND_UKR_blue_coats),,,-3,1
+ND_UKR_crimean_march,Поход Болбочана,12,3,4,28,(ND_UKR_regular_army),,война: Советская Россия,3,1
+ND_UKR_iron_division,Железная дивизия,14,3,4,28,(ND_UKR_regular_army),,война: Советская Россия,3,1
+ND_UKR_winter_campaign,Зимний поход,13,4,5,35,(ND_UKR_crimean_march OR ND_UKR_iron_division),,Война с красными или с белыми,8,1
+ND_UKR_own_money,Гривна,21,0,4,28,,,,0,1
+ND_UKR_kiev_arsenal,Киевский арсенал,20,1,5,35,(ND_UKR_own_money),,Киев под контролем,0,1
+ND_UKR_grain_for_guns,Зерно за оружие,22,1,5,35,(ND_UKR_own_money),,,-6,1
+ND_UKR_odessa_depots,Склады Румынского фронта,22,2,4,28,(ND_UKR_kiev_arsenal OR ND_UKR_grain_for_guns),,Одесса под контролем,0,1
+ND_UKR_sugar_industry,Сахарозаводчики,20,2,5,35,(ND_UKR_kiev_arsenal OR ND_UKR_grain_for_guns),,,0,1

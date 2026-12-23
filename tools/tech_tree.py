@@ -711,6 +711,8 @@ START = {
     'TUR': CORE + [MG],
     'ROM': CORE + [MG, 'nd_fortresses_1914', 'nd_recon_plane_1914'],
     'BUL': CORE + [MG, 'nd_engineers_1914', 'nd_recon_plane_1914'],
+    # Born of the Russian army; on the day they appear they also take over its later technologies, see civil_war.py.
+    **{tag: CORE + [MG, 'nd_engineers_1914'] for tag in ('WRS', 'UKR', 'FIN', 'POL', 'EST', 'LAT', 'LIT')},
     'SER': CORE + [MG, 'nd_engineers_1914'],
     'MNT': ['nd_rifles_1914', 'nd_support_1914', 'nd_field_guns_1914', 'nd_cavalry_1914', 'nd_trains_1914'],
     'ALB': ['nd_rifles_1914', 'nd_support_1914', 'nd_field_guns_1914', 'nd_trains_1914'],

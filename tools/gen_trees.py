@@ -1,9 +1,9 @@
-"""Writes the focus trees of Germany, Austria-Hungary and Serbia to build/focus. Run after gen.py, before build.py."""
+"""Writes the focus trees of Germany, Austria-Hungary, Serbia, the White movement and Ukraine and the civil war events to build/focus. Run after gen.py, before build.py."""
 import os, struct
 from focus_lib import OUT, pretty, write
-import focus_ger, focus_aus, focus_ser
+import civil_war, focus_ger, focus_aus, focus_ser, focus_wrs, focus_ukr
 
-TREES = [m.T for m in (focus_ger, focus_aus, focus_ser)]
+TREES = [m.T for m in (focus_ger, focus_aus, focus_ser, focus_wrs, focus_ukr)]
 
 
 def flag(name, bands):  # uncompressed 32-bit TGA, bottom-up, BGRA
@@ -19,6 +19,7 @@ if __name__ == '__main__':
     for t in TREES:
         t.write()
         for name, bands in t.flags.items(): flag(name, bands)
+    civil_war.write_scripts()
     monthly = '\n'.join(f'''on_monthly_{t.tag} = {{
 effect = {{
 if = {{

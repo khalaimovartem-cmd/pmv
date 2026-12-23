@@ -1,6 +1,6 @@
-"""Shared builder of the national focus trees of Germany, Austria-Hungary and Serbia.
+"""Shared builder of the national focus trees, except the Russian one.
 
-The trees themselves are in focus_ger.py, focus_aus.py and focus_ser.py, gen_trees.py writes them.
+The trees themselves are in focus_<tag>.py, gen_trees.py writes them.
 States are named by city (data/map/cities.csv). No focus may depend on a calendar date.
 """
 import csv, os, re

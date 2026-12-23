@@ -1,0 +1,54 @@
+tag,key,name,role,ideology,skill,attack,defense,planning,logistics,traits,post
+SOV,ND_krylenko,Николай Крыленко,gen,,1,1,1,1,1,politically_connected,"Верховный главнокомандующий, прапорщик, с ноября 1917 года"
+SOV,ND_antonov,Владимир Антонов-Овсеенко,gen,,2,3,1,2,1,politically_connected trait_reckless,командующий советскими войсками Южной России
+SOV,ND_vatsetis,Юкумс Вацетис,fm,,3,2,3,3,2,infantry_officer,"латышские стрелки, с сентября 1918 года главнокомандующий"
+SOV,ND_kamenev_s,Сергей Каменев,fm,,3,3,2,3,2,organizer,"Восточный фронт, с июля 1919 года главнокомандующий"
+SOV,ND_yegorov,Александр Егоров,gen,,3,3,2,3,2,infantry_officer,Южный фронт
+SOV,ND_frunze,Михаил Фрунзе,gen,,4,4,3,4,2,brilliant_strategist politically_connected,Южная группа Восточного фронта
+SOV,ND_tukhachevsky,Михаил Тухачевский,gen,,4,5,2,4,2,trait_reckless brilliant_strategist,1-я и 5-я армии
+SOV,ND_budyonny,Семён Будённый,gen,,3,4,2,2,2,cavalry_officer cavalry_leader,1-я Конная армия
+SOV,ND_voroshilov,Климент Ворошилов,gen,,1,1,2,1,1,politically_connected,10-я армия у Царицына
+SOV,ND_dybenko,Павел Дыбенко,gen,,1,1,1,1,1,trait_reckless,матросские отряды
+SOV,ND_yakir,Иона Якир,gen,,2,2,2,2,1,infantry_leader,45-я стрелковая дивизия
+SOV,ND_uborevich,Иероним Уборевич,gen,,3,3,3,2,2,infantry_leader,14-я армия
+SOV,ND_shchors,Николай Щорс,gen,,2,2,2,2,1,infantry_leader,Богунский полк
+SOV,ND_kotovsky,Григорий Котовский,gen,,2,3,1,1,2,cavalry_leader,кавалерийская бригада
+SOV,ND_chapaev,Василий Чапаев,gen,,2,3,2,1,1,trait_reckless war_hero,25-я стрелковая дивизия
+WRS,ND_white_alekseev,Михаил Алексеев,lead,despotism,,,,,,,Верховный руководитель Добровольческой армии
+WRS,ND_white_denikin,Антон Деникин,lead,oligarchism,,,,,,,Главнокомандующий Вооружёнными силами Юга России
+WRS,ND_white_wrangel,Пётр Врангель,lead,despotism,,,,,,,Правитель Юга России
+WRS,ND_white_kolchak,Александр Колчак,lead,despotism,,,,,,,Верховный правитель России
+WRS,ND_wrangel,Пётр Врангель,fm,,4,4,3,4,2,cavalry_officer cavalry_leader,Кавказская армия
+WRS,ND_markov,Сергей Марков,gen,,3,4,3,2,1,infantry_leader trait_reckless,1-й Офицерский полк
+WRS,ND_drozdovsky,Михаил Дроздовский,gen,,3,3,3,2,2,infantry_leader war_hero,отряд из Ясс
+WRS,ND_kutepov,Александр Кутепов,gen,,3,4,3,2,1,infantry_officer harsh_leader,1-й армейский корпус
+WRS,ND_mai_maevsky,Владимир Май-Маевский,gen,,3,3,2,3,2,trait_reckless,Добровольческая армия
+WRS,ND_romanovsky,Иван Романовский,gen,,2,1,2,3,1,organizer,начальник штаба Добровольческой армии
+WRS,ND_shkuro,Андрей Шкуро,gen,,2,3,1,2,1,cavalry_leader trait_reckless,Кубанский партизанский отряд
+WRS,ND_mamontov,Константин Мамонтов,gen,,2,3,1,1,2,cavalry_leader,4-й Донской корпус
+WRS,ND_pokrovsky,Виктор Покровский,gen,,2,3,2,1,1,cavalry_leader harsh_leader,Кубанская армия
+WRS,ND_ulagay,Сергей Улагай,gen,,3,3,2,3,2,cavalry_leader,2-й Кубанский корпус
+WRS,ND_slashchov,Яков Слащов,gen,,4,4,4,3,2,trickster trait_reckless,3-й армейский корпус в Крыму
+WRS,ND_sidorin,Владимир Сидорин,gen,,3,3,2,3,2,cavalry_officer,Донская армия
+UKR,ND_hrushevsky,Михаил Грушевский,lead,socialism,,,,,,,председатель Центральной рады
+UKR,ND_skoropadsky,Павел Скоропадский,lead,despotism,,,,,,,гетман
+UKR,ND_petliura,Симон Петлюра,lead,socialism,,,,,,,Главный атаман
+UKR,ND_omelianovych,Михаил Омельянович-Павленко,fm,,3,2,3,3,2,cavalry_officer,Галицкая армия и Действующая армия УНР
+UKR,ND_bolbochan,Пётр Болбочан,gen,,3,4,2,2,2,infantry_leader,Запорожский корпус
+UKR,ND_konovalets,Евгений Коновалец,gen,,2,2,2,2,1,infantry_leader,Сечевые стрельцы
+UKR,ND_udovychenko,Александр Удовиченко,gen,,3,2,4,2,2,infantry_officer,3-я Железная дивизия
+UKR,ND_natiev,Александр Натиев,gen,,2,2,2,2,1,infantry_officer,Запорожская дивизия
+UKR,ND_tiutiunnyk,Юрий Тютюнник,gen,,2,3,1,2,1,trickster,повстанческие отряды
+FIN,ND_svinhufvud,Пер Эвинд Свинхувуд,lead,conservatism,,,,,,,"председатель Сената, регент"
+FIN,ND_nenonen,Вилхо Ненонен,gen,,3,2,3,3,2,trait_engineer,артиллерия белой армии
+POL,ND_pilsudski,Юзеф Пилсудский,lead,socialism,,,,,,,Начальник государства
+POL,ND_rydz,Эдвард Рыдз-Смиглы,gen,,3,3,3,3,1,infantry_leader,легионы
+POL,ND_haller,Юзеф Галлер,gen,,3,3,2,2,3,infantry_officer,«голубая» армия
+POL,ND_sikorski,Владислав Сикорский,gen,,4,4,3,4,2,brilliant_strategist,5-я армия
+POL,ND_rozwadowski,Тадеуш Розвадовский,fm,,4,3,4,4,2,organizer,начальник Генерального штаба
+EST,ND_pats,Константин Пятс,lead,conservatism,,,,,,,глава Временного правительства
+EST,ND_laidoner,Йохан Лайдонер,gen,,4,3,4,3,3,organizer,главнокомандующий
+LAT,ND_ulmanis,Карлис Улманис,lead,conservatism,,,,,,,премьер-министр
+LAT,ND_balodis,Янис Балодис,gen,,3,3,3,2,2,infantry_officer,главнокомандующий
+LIT,ND_smetona,Антанас Сметона,lead,conservatism,,,,,,,председатель Тарибы
+LIT,ND_zukauskas,Сильвестрас Жукаускас,gen,,3,2,4,2,2,infantry_officer,главнокомандующий

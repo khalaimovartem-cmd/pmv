@@ -6,7 +6,7 @@ from conditions import COND, AI_FALLBACK, TIPS, city, lost
 from datetime import date
 O=ROOT+'/build/focus/november_dawn'
 P='ND_RUS_'
-hist='general_mobilization sacred_union galicia_first war_economy warsaw_ivangorod prohibition caucasus_front foreign_orders carpathian_battle private_industry straits great_retreat special_council prorogue_duma tsar_stavka shell_program rebuild_army sturmer_cabinet rail_order brusilov evacuate_industry zemgor arkhangelsk_port murman_railway turkestan_draft remove_rasputin grain_levy provisional_government order_no1 war_to_victory coalition_government june_offensive july_days proclaim_republic land_committees october decree_on_peace decree_on_land brest_peace red_army'.split()
+hist='general_mobilization sacred_union galicia_first war_economy warsaw_ivangorod prohibition caucasus_front foreign_orders carpathian_battle private_industry straits great_retreat special_council prorogue_duma tsar_stavka shell_program rebuild_army sturmer_cabinet rail_order brusilov evacuate_industry zemgor arkhangelsk_port murman_railway turkestan_draft remove_rasputin grain_levy provisional_government order_no1 war_to_victory coalition_government june_offensive july_days proclaim_republic land_committees october decree_on_peace decree_on_land brest_peace red_army war_commissariat cheka workers_control red_terror military_specialists moscow_capital mass_army war_communism red_cavalry against_denikin food_levy armoured_trains comintern perekop vsnkh to_warsaw goelro nep'.split()
 loc={}
 # ---------- ideas: id -> (name, desc, modifiers, targeted(tag,val)|None, picture)
 I={}
@@ -32,8 +32,6 @@ idea('constitutional_monarchy','Конституционная монархия'
 idea('democratic_republic','Демократическая республика','Власть получила то, чего не хватало с февраля: избирателей.','stability_factor = 0.15; war_support_factor = 0.05')
 idea('june_failure','Провал июньского наступления','Полки, которые шли в атаку, больше не верят приказам.','army_org_factor = -0.15')
 idea('turkestan_revolt','Восстание в Туркестане','Войска нужны не только на фронте, но и в степи.','stability_factor = -0.05; conscription_factor = -0.03')
-idea('armistice','Перемирие','Пушки молчат, пока идут переговоры.','army_core_defence_factor = 0.10')
-I['ND_GER_armistice']=('',('SOV',-0.25),'generic_morale_bonus'); loc['ND_GER_armistice']='Перемирие на Востоке'; loc['ND_GER_armistice_desc']='Дивизии ждут исхода переговоров с Россией.'
 # ---------- helpers
 def fac(st,t,n=1):
     return f'{st} = {{ add_extra_state_shared_building_slots = {n} add_building_construction = {{ type = {t} level = {n} instant_build = yes }} }}'
@@ -44,6 +42,8 @@ def tech(name,cat,uses=1):
     loc[P+name+'_bonus']='Исследования: '+N[name][0]
     return f'add_tech_bonus = {{ name = {P}{name}_bonus bonus = 0.5 uses = {uses} {cats} }}'
 def pop(i,v): return f'add_popularity = {{ ideology = {i} popularity = {v} }}'
+# Trotsky's discipline also ends the soldiers' committees of tools/civil_war.py.
+def swap_or(old,mods): return f'if = {{ limit = {{ has_idea = nd_civ_{old} }} remove_ideas = nd_civ_{old} }}\n'+pidea('war_commissariat',mods,M)
 ops={}
 def opin(tags,val):
     m='nd_rus_opinion_'+('plus' if val>0 else 'minus')+f'_{abs(val)}'; ops[m]=val
@@ -133,6 +133,26 @@ decree_on_peace|Декрет о мире|Новая власть предлаг�
 brest_peace|Брестский мир|Мир покупают ценой западных губерний.
 revolutionary_war|Революционная война|Левые коммунисты отвергают мир и ждут восстания в Германии.
 red_army|Красная армия|Вместо распавшихся полков набирают новую армию.
+workers_control|Рабочий контроль|Фабзавкомы проверяют счета, хозяева бегут, станки пока работают.
+cheka|Всероссийская чрезвычайная комиссия|Дзержинский получает дом на Гороховой, несколько помощников и почти неограниченные права.
+war_communism|Военный коммунизм|Торговля запрещена, заводы национализированы, всё распределяют по карточкам.
+red_terror|Красный террор|Заложники, списки в газетах, ночные грузовики.
+soviet_coalition|Коалиция с левыми эсерами|Крестьянская партия получает настоящую долю власти и требует её всё время.
+food_levy|Продразвёрстка|Продотряды с пулемётом описывают амбары, город получает свой фунт хлеба.
+vsnkh|Высший совет народного хозяйства|Заводы, рудники и дороги управляются из одного кабинета.
+moscow_capital|Столица в Москве|Поезд с погашенными огнями вывозит Совнарком из Петрограда подальше от фронта.
+war_commissariat|Наркомвоен Троцкий|Поезд председателя Реввоенсовета два с половиной года почти не остановится.
+goelro|План ГОЭЛРО|Кржижановский показывает съезду карту страны, на которой загораются лампочки.
+comintern|Коммунистический Интернационал|Делегаты из трёх десятков стран ждут мировой революции к осени.
+military_specialists|Военные специалисты|Бывшие полковники командуют, комиссары ставят вторую подпись.
+military_opposition|Военная оппозиция|Ворошилов и его товарищи не доверяют золотопогонникам и хотят выборных командиров.
+nep|Новая экономическая политика|Продналог вместо развёрстки, на рынках снова есть белый хлеб.
+mass_army|Всеобщая воинская повинность|Добровольцев мало, и республика призывает миллионы.
+red_cavalry|Пролетарий, на коня!|Конный корпус Будённого вырастает в Первую Конную армию.
+armoured_trains|Бронепоезда республики|Путиловский, Сормовский и Коломенский заводы одевают паровозы в броню.
+against_denikin|Все на борьбу с Деникиным!|Коммунисты мобилизованы, лучшие дивизии сняты с Урала, латыши стоят под Орлом.
+to_warsaw|Даёшь Варшаву!|Тухачевский пишет, что путь мирового пожара лежит через труп белой Польши.
+perekop|Перекоп|Бойцы Фрунзе идут вброд через Сиваш, Крым закрыт валом и проволокой.
 '''.strip().split('\n'):
     k,a,b=l.split('|'); N[k]=(a,b)
 assert set(N)==set(F)
@@ -218,9 +238,29 @@ R={
 'october':([pp(100),pop('communism',.20)],'political_pressure','POLITICAL'),
 'decree_on_land':([st(.10),pidea('decree_on_land','conscription_factor = 0.05',M)],'political_pressure','STABILITY'),
 'decree_on_peace':([ws(-.10),opin('ENG FRA',-50),'custom_effect_tooltip = nd_rus_armistice_tt'],'neutrality_focus','POLITICAL'),
-'brest_peace':([st(-.05),'GER = { country_event = { id = nd_rus.31 } }'],'dangerous_deal','POLITICAL'),
+'brest_peace':([st(-.05),'country_event = { id = nd_civ.20 }'],'dangerous_deal','POLITICAL'),
 'revolutionary_war':([pidea('revolutionary_war','army_core_defence_factor = 0.15; army_org_factor = -0.10'),'GER = { '+pop('communism',.05)+' }'],'major_war','WAR_SUPPORT'),
 'red_army':([rem('order_no1_idea'),xp(30),pidea('red_army','conscription_factor = 0.10; training_time_army_factor = -0.10',M)],'allies_build_infantry','MANPOWER'),
+'workers_control':([pp(50),pidea('workers_control','industrial_capacity_factory = -0.05; stability_factor = 0.05',Q)],'production2','INDUSTRY'),
+'cheka':([st(.05),pidea('cheka','political_power_factor = 0.10; drift_defence_factor = 0.30')],'political_pressure','STABILITY'),
+'war_communism':([pidea('war_communism','industrial_capacity_factory = 0.10; consumer_goods_factor = -0.10; stability_factor = -0.08',Q)],'production2','INDUSTRY'),
+'red_terror':([st(.05),ws(.05),pidea('red_terror','conscription_factor = 0.03; stability_factor = 0.05; political_power_factor = -0.05')],'political_pressure','STABILITY'),
+'soviet_coalition':([st(.10),pp(-50),pidea('soviet_coalition','stability_factor = 0.10; political_power_factor = -0.15')],'national_unity','POLITICAL'),
+'food_levy':([rem('food_crisis'),pidea('food_levy','supply_consumption_factor = -0.10; conscription_factor = -0.03',M)],'consumer_goods','INDUSTRY'),
+'vsnkh':([fac(city('Тула'),'arms_factory'),fac(city('Москва'),'arms_factory')],'construct_mil_factory','INDUSTRY'),
+'moscow_capital':([f"if = {{ limit = {{ controls_state = {city('Москва')} }} set_capital = {{ state = {city('Москва')} }} }}",pp(50),st(.03)],'national_unity','POLITICAL'),
+'war_commissariat':([cp(40),swap_or('soldier_committees','army_org_factor = 0.10; planning_speed = 0.10')],'military_sphere','ARMY_XP'),
+'goelro':([tech('goelro','electronics',2),fac(city('Санкт-Петербург'),'industrial_complex'),fac(city('Москва'),'industrial_complex')],'electrification','RESEARCH'),
+'comintern':([pp(75),pidea('comintern','war_support_factor = 0.05; political_power_factor = 0.05')],'propaganda','WAR_SUPPORT'),
+'military_specialists':([xp(30),pidea('military_specialists','army_org_factor = 0.08; planning_speed = 0.15; max_planning_factor = 0.10',M)],'military_sphere','ARMY_XP'),
+'military_opposition':([ws(.05),pidea('military_opposition','army_morale_factor = 0.15; army_attack_factor = 0.05; planning_speed = -0.15',M)],'political_pressure','ARMY_XP'),
+'nep':([rem('war_communism_idea','food_levy_idea','food_crisis'),st(.15),pidea('nep','consumer_goods_factor = -0.10; production_speed_buildings_factor = 0.15',Q)],'trade','STABILITY'),
+'mass_army':([mp(250000),pidea('mass_army','conscription_factor = 0.15; training_time_army_factor = -0.10',M),'custom_effect_tooltip = nd_rus_red_regiments_tt','hidden_effect = { nd_rus_raise_red_army = yes }'],'allies_build_infantry','MANPOWER'),
+'red_cavalry':(['custom_effect_tooltip = nd_rus_red_cavalry_tt','hidden_effect = { nd_rus_raise_red_cavalry = yes }',pidea('red_cavalry','cavalry_attack_factor = 0.15; army_speed_factor = 0.05',M)],'special_forces','ARMY_XP'),
+'armoured_trains':([eq('train_equipment_1',30),eq('artillery_equipment_1',200),tidea('armoured_trains',540,'army_artillery_attack_factor = 0.10',pic=Q)],'army_artillery','INDUSTRY'),
+'against_denikin':([tidea('against_denikin',240,'army_speed_factor = 0.10; planning_speed = 0.15',('WRS',.25)),ws(.05)],'major_war','WAR_SUPPORT'),
+'to_warsaw':([tidea('to_warsaw',180,'army_speed_factor = 0.20; supply_consumption_factor = 0.10',('POL',.20)),ws(.05)],'major_war','WAR_SUPPORT'),
+'perekop':([tidea('perekop',180,'army_attack_factor = 0.10',('WRS',.25)),xp(25)],'territory_or_war','WAR_SUPPORT'),
 }
 assert set(R)==set(F),set(F)^set(R)
 assert set(COND)<=set(F),set(COND)-set(F)
@@ -302,7 +342,7 @@ set_variable = {{ nd_rus_army_trust = 65 }}
 set_variable = {{ nd_rus_war_months = 0 }}
 add_ideas = {{ {P}autocracy {P}slow_mobilization {P}shell_hunger_1 {P}rail_crisis_1 }}
 }}
-{chr(10).join(f"# days are counted from {start}{chr(10)}nd_rus_schedule_{start.year} = {{{chr(10)}" + chr(10).join(f"{ev(n,days(y,m,d,start))} # {d}.{m}.{y}" for n,y,m,d in sched) + chr(10)+"}" for start in (date(1914,8,6),date(1916,1,1)))}
+{chr(10).join(f"# days are counted from {start}{chr(10)}nd_rus_schedule_{start.year} = {{{chr(10)}" + chr(10).join(f"{ev(n,days(y,m,d,start))} # {d}.{m}.{y}" for n,y,m,d in sched) + chr(10)+"}" for start in (date(1914,8,6),date(1916,1,1),date(1917,3,1)))}
 
 # Input: temp variables nd_tension_change and nd_trust_change
 nd_rus_change_crisis = {{
@@ -337,6 +377,7 @@ set_temp_variable = {{ nd_trust_change = -2 }}
 if = {{
 limit = {{ has_country_flag = nd_rus_october_happened }}
 set_temp_variable = {{ nd_tension_change = 0 }}
+add_to_variable = {{ nd_rus_soviet_months = 1 }}
 }}
 else_if = {{
 limit = {{ has_country_flag = nd_rus_february_happened }}
@@ -413,6 +454,15 @@ nd_rus_raise_shock_battalions = {{
 {unit(PETROGRAD,'Strelkovyi Polk',4,.5)}
 }}
 
+# The capital and the towns behind the southern front; a lost town sends nobody.
+nd_rus_raise_red_army = {{
+{chr(10).join(f"if = {{ limit = {{ controls_state = {city(n)} }} {chr(10)}{unit(city(n),'Krasnoarmeyskiy Polk',k,.25)}{chr(10)}}}" for n,k in (('Москва',12),('Курск',10),('Тула',8)))}
+}}
+
+nd_rus_raise_red_cavalry = {{
+{chr(10).join(f"if = {{ limit = {{ controls_state = {city(n)} }} {chr(10)}{unit(city(n),'Krasnaya Konnaya Brigada',k,.4)}{chr(10)}}}" for n,k in (('Елец',6),('Старый Оскол',4)))}
+}}
+
 nd_rus_february = {{
 set_country_flag = nd_rus_february_happened
 {rem('autocracy','constitutional_monarchy','tsar_stavka_idea','grand_duke_stavka_idea','okhrana_idea')}
@@ -453,33 +503,18 @@ start_civil_war = {{ ideology = communism size = 0.5 }}
 
 nd_rus_october = {{
 set_country_flag = nd_rus_october_happened
+set_variable = {{ nd_rus_soviet_months = 0 }}
 {rem('dual_power')}
 promote_character = ND_lenin
 add_popularity = {{ ideology = communism popularity = 0.20 }}
 set_politics = {{ ruling_party = communism elections_allowed = no }}
 set_cosmetic_tag = ND_RUS_SOVIET
+nd_civ_start = yes
 }}
 
 nd_rus_leave_war = {{
-if = {{
-limit = {{ is_faction_leader = yes }}
-if = {{ limit = {{ SER = {{ is_in_faction_with = SOV }} }} SER = {{ set_faction_leader = yes }} }}
-}}
-if = {{
-limit = {{ is_in_faction = yes }}
-leave_faction = yes
-}}
+nd_civ_leave_entente = yes
 {chr(10).join(f"if = {{ limit = {{ has_war_with = {t} }} white_peace = {t} }}" for t in('GER','AUS','TUR','BUL'))}
-}}
-
-# Poland and the Baltic go to Germany, Finland and Ukraine become independent.
-nd_rus_brest_borders = {{
-every_owned_state = {{
-limit = {{ OR = {{ is_core_of = POL is_core_of = LIT is_core_of = LAT is_core_of = EST }} }}
-GER = {{ transfer_state = PREV }}
-}}
-release = FIN
-release = UKR
 }}'''
 w('common/scripted_effects/nd_rus_effects.txt',pretty(eff))
 w('common/on_actions/nd_rus_on_actions.txt',pretty('''on_actions = {
@@ -542,10 +577,10 @@ cev(16,'Вопрос о Верховном командовании','Неуда
 cev(17,'Дума требует перемен','Снарядов нет, потери растут, и думское большинство требует созвать заседания, допустить общество к снабжению армии и сменить министров.',[('Депутатов придётся выслушать',C(2,0),1)])
 cev(18,'Сарыкамыш','Энвер-паша повёл армию через заснеженные перевалы и потерял её в горах. Кавказская армия может наступать.',[('Путь на Эрзерум открыт','set_country_flag = nd_rus_sarikamish\n'+xp(10),1)])
 cev(30,'Предложение из Петрограда','Русский двор тайно предлагает выйти из войны на прежних границах. Освободятся десятки дивизий.',[('Принять мир',"FROM = { nd_rus_leave_war = yes country_event = { id = nd_rus.32 } }",80),('Отказать',"FROM = { country_event = { id = nd_rus.33 } }",20)])
-cev(31,'Мир в Брест-Литовске','Советская делегация готова подписать мир и уступить западные губернии.',[('Продиктовать условия',"FROM = { nd_rus_leave_war = yes nd_rus_brest_borders = yes country_event = { id = nd_rus.34 } }",95),('Продолжать наступление',"FROM = { country_event = { id = nd_rus.33 } }",5)])
+cev(31,'Мир в Брест-Литовске','Советская делегация готова подписать мир и уступить западные губернии.',[('Продиктовать условия',"FROM = { nd_rus_leave_war = yes nd_civ_brest_borders = yes country_event = { id = nd_rus.34 } }",95),('Продолжать наступление',"FROM = { country_event = { id = nd_rus.33 } }",5)])
 cev(32,'Сепаратный мир подписан','Берлин принял условия. Для России война окончена, для союзников это измена.',[('Мир любой ценой',opin('ENG FRA',-50),1)])
 cev(33,'Берлин отвергает мир','Германия считает, что возьмёт больше силой.',[('Война продолжается',pp(50),1)])
-cev(34,'Мир подписан','Польша, Литва, Прибалтика, Финляндия и Украина потеряны. Взамен получена передышка.',[('Нам нужна передышка',pp(50),1)])
+cev(34,'Мир подписан','Польша, Литва, Прибалтика, Финляндия и Украина потеряны. Взамен получена передышка.',[('Нам нужна передышка',pp(50)+'\ncountry_event = { id = nd_civ.7 days = 10 }',1)])
 w('events/nd_rus_events.txt',pretty('add_namespace = nd_rus\n\n'+'\n\n'.join(E)))
 # characters
 s='characters = {\n'
@@ -572,14 +607,14 @@ cost = 25
 fire_only_once = yes
 ai_will_do = {{ base = 10 }}
 complete_effect = {{
-add_timed_idea = {{ idea = {P}armistice days = 90 }}
-GER = {{ add_timed_idea = {{ idea = ND_GER_armistice days = 90 }} }}
+nd_civ_armistice = yes
 }}
 }}
 }}'''))
 loc.update({'nd_rus_crisis_category':'Положение империи','nd_rus_crisis_category_desc':'Революционное напряжение: [?nd_rus_tension|0] из 100\\nДоверие армии: [?nd_rus_army_trust|0] из 100\\n\\n8 марта 1917 года при напряжении 50 и выше начнётся революция. Доверие ниже 40 разлагает армию.',
 'nd_rus_armistice':'Перемирие','nd_rus_armistice_desc':'Остановить бои на 90 дней, пока идут переговоры.','nd_rus_armistice_tt':'Открывается решение §Y«Перемирие»§!',
-'nd_rus_foreign_orders_tt':'Каждые 90 дней, всего четыре раза, приходит ещё 3000 винтовок','nd_rus_june_tt':'Через 45 дней наступление выдохнется: организация −15% на 90 дней',
+'nd_rus_foreign_orders_tt':'Каждые 90 дней, всего четыре раза, приходит ещё 3000 винтовок','nd_rus_red_regiments_tt':'Появляются до 30 красных полков у Москвы, Курска и Тулы','nd_rus_red_cavalry_tt':'Появляются до 10 бригад красной конницы',
+'nd_rus_june_tt':'Через 45 дней наступление выдохнется: организация −15% на 90 дней',
 'ND_KORNILOV_PARTY':'Ставка','nd_rus_opinion_plus_25':'Союзнический долг','nd_rus_opinion_plus_50':'Братья по оружию','nd_rus_opinion_minus_25':'Сомнения в союзнике','nd_rus_opinion_minus_50':'Измена союзникам',
 'nd_rus_historical_plan':'Российская империя, исторический путь','nd_rus_historical_plan_desc':'Порядок фокусов для исторической партии.'})
 for k,a,adj in(('PROVISIONAL','Россия','Российский'),('REPUBLIC','Российская республика','Российский'),('SOVIET','Советская Россия','Советский')):
