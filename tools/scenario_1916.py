@@ -91,6 +91,9 @@ ESTIMATES = [
     ('BUL', '@SER', 'Pehoten Polk', .35, 6), ('BUL', 'Приштина', 'Pehoten Polk', .35, 10), ('BUL', 'Ниш', 'Pehoten Polk', .35, 6),
     ('BUL', 'София', 'Pehoten Polk', .3, 10), ('BUL', 'София', 'Konna Brigada', .3, 2), ('BUL', 'Пловдив', 'Pehoten Polk', .3, 10),
     ('BUL', 'Русе', 'Pehoten Polk', .3, 8), ('BUL', 'Варна', 'Pehoten Polk', .3, 6), ('BUL', 'Видин', 'Pehoten Polk', .3, 4), ('BUL', 'Бургас', 'Pehoten Polk', .3, 4),
+    # Neutral until August 1916: the frontier with Hungary and with Bulgaria, two divisions towards the Prut.
+    ('ROM', '@AUS', 'Regiment de Infanterie', .1, 32), ('ROM', '@BUL', 'Regiment de Infanterie', .1, 20), ('ROM', 'Бухарест', 'Regiment de Infanterie', .1, 12),
+    ('ROM', 'Бухарест', 'Brigada de Cavalerie', .1, 4), ('ROM', 'Яссы', 'Regiment de Infanterie', .1, 8), ('ROM', 'Плоешти', 'Regiment de Infanterie', .1, 8),
     ('TUR', 'Странджа', 'Piyade Alayi', .3, 9), ('TUR', 'Странджа', 'Suvari Tugayi', .3, 1), ('TUR', 'Синоп', 'Piyade Alayi', .2, 3),
     ('MNT', '@AUS', 'Pesadijski Puk', .3, 12), ('SER', 'Шкодер', 'Pesadijski Puk', .5, 10)]
 EQUIPMENT = {'SOV': .85, 'AUS': .95, 'SER': .35, 'MNT': .5}  # share of the weapons in the regiments, 1 for the others
@@ -130,15 +133,23 @@ FOCUSES = {
               war_service_law rule_by_decree skoda_works isonzo_line black_yellow_offensive landsturm steyr_rifles fourth_invasion serbian_government alpine_troops''',
     'SER': '''third_call cer government_in_nish kragujevac french_shells raid_srem abandon_belgrade nish_declaration foreign_hospitals danube_convoys coalition_cabinet
               yugoslav_committee trust_allies danube_line ox_carts albanian_golgotha''',
+    'ITA': '''neutrality sacred_egoism empty_depots terni_steel talks_with_london talks_with_vienna fiat_ansaldo radiant_days national_loan treaty_of_london
+              war_on_austria isonzo industrial_mobilisation cadorna_hammer censorship white_war english_coal heavy_guns''',
+    'BUL': '''strict_neutrality personal_rule tobacco berlin_loan sofia_arsenal radoslavov_majority entente_notes pernik_coal two_auctions macedonian_volunteers
+              danube_road secret_convention strike_serbia jail_the_tribune morava nation_in_greatcoats''',
+    'ROM': '''crown_council bratianu_cabinet russian_accord prahova_oil new_king watchful_waiting grain_to_berlin bucharest_arsenal latin_sisters national_action
+              czernin_offers new_regiments cultural_league landlords_first moldavian_railways''',
 }
-TREE = {'SOV': 'nd_rus', 'GER': 'nd_ger', 'AUS': 'nd_aus', 'SER': 'nd_ser'}
-PREFIX = {'SOV': 'ND_RUS_', 'GER': 'ND_GER_', 'AUS': 'ND_AUS_', 'SER': 'ND_SER_'}
+TREE = {'SOV': 'nd_rus', 'GER': 'nd_ger', 'AUS': 'nd_aus', 'SER': 'nd_ser', 'ITA': 'nd_ita', 'BUL': 'nd_bul', 'ROM': 'nd_rom'}
+PREFIX = {'SOV': 'ND_RUS_'} | {t: f'ND_{t}_' for t in TREE if t != 'SOV'}
 # Events that have already happened.
 FLAGS = {'SOV': 'lvov_taken shell_crisis sarikamish salient_broken duma_crisis warsaw_lost rail_crisis command_crisis', 'GER': 'front_dispute shell_crisis',
-         'AUS': 'galicia_lost food_crisis', 'SER': 'kolubara typhus sofia retreat army_lives'}
-MONTHS = 16  # full months of war, counted by the trees
+         'AUS': 'galicia_lost food_crisis', 'SER': 'kolubara typhus sofia retreat army_lives', 'ITA': 'chosen mobilised', 'BUL': 'chosen mobilised', 'ROM': 'new_king_crowned'}
+MONTHS = {'ITA': 7, 'BUL': 2, 'ROM': 0}  # full months of war, counted by the trees; 16 for the others
 # Values of the national scales. check_1916.py compares them with a historical game that starts in 1914.
-SCALES = {'SOV': {'nd_rus_tension': 45, 'nd_rus_army_trust': 38}, 'GER': {'nd_ger_exhaustion': 15}, 'AUS': {'nd_aus_discord': 50}, 'SER': {'nd_ser_spirit': 50}}
+SCALES = {'SOV': {'nd_rus_tension': 45, 'nd_rus_army_trust': 38}, 'GER': {'nd_ger_exhaustion': 15}, 'AUS': {'nd_aus_discord': 50}, 'SER': {'nd_ser_spirit': 50},
+          'ITA': {'nd_ita_weariness': 39, 'nd_ita_europe_months': 16}, 'BUL': {'nd_bul_hardship': 34, 'nd_bul_europe_months': 16},
+          'ROM': {'nd_rom_resolve': 65, 'nd_rom_europe_months': 16}}
 CHRONICLE_TOLD = (2, 8, 13)  # undated chronicle events of 1914 and 1915
 
 LOC = {
@@ -407,7 +418,7 @@ def show(items, depth=1):
 
 
 SIMPLE = {'add_ideas', 'remove_ideas', 'swap_ideas', 'add_popularity', 'set_country_flag'}
-IN_STATE = {'add_extra_state_shared_building_slots', 'add_building_construction'}
+IN_STATE = {'add_extra_state_shared_building_slots', 'add_building_construction', 'add_claim_by', 'add_core_of'}
 
 
 def lasting(items):
@@ -453,7 +464,9 @@ def focuses(tag):
                 f'\tswap_ideas = {{ remove_idea = {p}rail_crisis_1 add_idea = {p}rail_crisis_2 }}\n\tnd_rus_schedule_1916 = yes\n\tnd_staff_setup_1916 = yes\n')
     if tag == 'SER':
         out += f'\tadd_ideas = {p}scutari\n'
-    out += ''.join(f'\tset_variable = {{ {name} = {value} }}\n' for name, value in {**SCALES[tag], f'{low}_war_months': MONTHS}.items())
+    if tag == 'ROM':
+        out += '\tpromote_character = ND_ferdinand_of_romania # King Carol died in October 1914\n'
+    out += ''.join(f'\tset_variable = {{ {name} = {value} }}\n' for name, value in {**SCALES[tag], f'{low}_war_months': MONTHS.get(tag, 16)}.items())
     zero = ('nd_tension_change', 'nd_trust_change') if tag == 'SOV' else (f'{low}_change',)
     out += ''.join(f'\tset_temp_variable = {{ {name} = 0 }}\n' for name in zero) + f'\t{low}_change_crisis = yes\n'
     return out + '}\n\n'

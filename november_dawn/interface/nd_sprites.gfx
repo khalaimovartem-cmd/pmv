@@ -152,6 +152,14 @@ spriteTypes = {
 		texturefile = "gfx/leaders/ND/nd_boletini_small.dds"
 	}
 	spriteType = {
+		name = "GFX_nd_portrait_boris_iii"
+		texturefile = "gfx/leaders/ND/nd_boris_iii.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_boris_iii_small"
+		texturefile = "gfx/leaders/ND/nd_boris_iii_small.dds"
+	}
+	spriteType = {
 		name = "GFX_nd_portrait_boroevic"
 		texturefile = "gfx/leaders/ND/nd_boroevic.dds"
 	}
@@ -344,6 +352,14 @@ spriteTypes = {
 		texturefile = "gfx/leaders/ND/nd_draganov_small.dds"
 	}
 	spriteType = {
+		name = "GFX_nd_portrait_ebert"
+		texturefile = "gfx/leaders/ND/nd_ebert.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_ebert_small"
+		texturefile = "gfx/leaders/ND/nd_ebert_small.dds"
+	}
+	spriteType = {
 		name = "GFX_nd_portrait_eichhorn"
 		texturefile = "gfx/leaders/ND/nd_eichhorn.dds"
 	}
@@ -358,6 +374,14 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_nd_portrait_emmich_small"
 		texturefile = "gfx/leaders/ND/nd_emmich_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_emperor_karl"
+		texturefile = "gfx/leaders/ND/nd_emperor_karl.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_emperor_karl_small"
+		texturefile = "gfx/leaders/ND/nd_emperor_karl_small.dds"
 	}
 	spriteType = {
 		name = "GFX_nd_portrait_enver"
@@ -430,6 +454,14 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_nd_portrait_ferdinand_i_small"
 		texturefile = "gfx/leaders/ND/nd_ferdinand_i_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_ferdinand_of_romania"
+		texturefile = "gfx/leaders/ND/nd_ferdinand_of_romania.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_ferdinand_of_romania_small"
+		texturefile = "gfx/leaders/ND/nd_ferdinand_of_romania_small.dds"
 	}
 	spriteType = {
 		name = "GFX_nd_portrait_fevzi"
@@ -1240,6 +1272,14 @@ spriteTypes = {
 		texturefile = "gfx/leaders/ND/nd_seeckt_small.dds"
 	}
 	spriteType = {
+		name = "GFX_nd_portrait_stamboliyski"
+		texturefile = "gfx/leaders/ND/nd_stamboliyski.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_stamboliyski_small"
+		texturefile = "gfx/leaders/ND/nd_stamboliyski_small.dds"
+	}
+	spriteType = {
 		name = "GFX_nd_portrait_stepanovic"
 		texturefile = "gfx/leaders/ND/nd_stepanovic.dds"
 	}
@@ -1302,6 +1342,14 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_nd_portrait_tsurikov_small"
 		texturefile = "gfx/leaders/ND/nd_tsurikov_small.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_turati"
+		texturefile = "gfx/leaders/ND/nd_turati.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_portrait_turati_small"
+		texturefile = "gfx/leaders/ND/nd_turati_small.dds"
 	}
 	spriteType = {
 		name = "GFX_nd_portrait_vaitoianu"

@@ -39,13 +39,13 @@ nd_load_focus_trees = {
 	if = { limit = { country_exists = SOV } SOV = { load_focus_tree = nd_rus_focus_tree } }
 	if = { limit = { country_exists = GER } GER = { load_focus_tree = nd_ger_focus_tree } }
 	if = { limit = { country_exists = AUS } AUS = { load_focus_tree = nd_aus_focus_tree } }
-	if = { limit = { country_exists = ROM } ROM = { load_focus_tree = generic_focus } }
+	if = { limit = { country_exists = ROM } ROM = { load_focus_tree = nd_rom_focus_tree } }
 	if = { limit = { country_exists = SER } SER = { load_focus_tree = nd_ser_focus_tree } }
 	if = { limit = { country_exists = MNT } MNT = { load_focus_tree = generic_focus } }
-	if = { limit = { country_exists = BUL } BUL = { load_focus_tree = generic_focus } }
+	if = { limit = { country_exists = BUL } BUL = { load_focus_tree = nd_bul_focus_tree } }
 	if = { limit = { country_exists = SWE } SWE = { load_focus_tree = generic_focus } }
 	if = { limit = { country_exists = DEN } DEN = { load_focus_tree = generic_focus } }
-	if = { limit = { country_exists = ITA } ITA = { load_focus_tree = generic_focus } }
+	if = { limit = { country_exists = ITA } ITA = { load_focus_tree = nd_ita_focus_tree } }
 	if = { limit = { country_exists = ALB } ALB = { load_focus_tree = generic_focus } }
 	if = { limit = { country_exists = NOR } NOR = { load_focus_tree = generic_focus } }
 	if = { limit = { country_exists = TUR } TUR = { load_focus_tree = generic_focus } }
@@ -56,6 +56,9 @@ nd_1914_focus_trees = {
 	GER = { nd_ger_setup = yes }
 	AUS = { nd_aus_setup = yes }
 	SER = { nd_ser_setup = yes }
+	ROM = { nd_rom_setup = yes }
+	BUL = { nd_bul_setup = yes }
+	ITA = { nd_ita_setup = yes }
 }
 
 nd_1914_factions = {
@@ -68,7 +71,7 @@ nd_1914_factions = {
 		create_faction_from_template = faction_template_nd_central_powers
 		add_to_faction = AUS
 	}
-	# Ottoman Empire (joins in autumn 1914) and Romania (1916) start neutral.
+	# Ottoman Empire (joins in autumn 1914), Italy, Bulgaria (1915) and Romania (1916) start neutral.
 }
 
 nd_1914_wars = {

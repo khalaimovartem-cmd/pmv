@@ -48,6 +48,8 @@ recruit_character = ND_adv_bratianu
 recruit_character = ND_adv_take_ionescu
 recruit_character = ND_adv_marghiloman
 recruit_character = ND_adv_costinescu
+recruit_character = ND_ferdinand_of_romania
+promote_character = ND_carol_i
 
 set_popularities = {
 	democratic = 40

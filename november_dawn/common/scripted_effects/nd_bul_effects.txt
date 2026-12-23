@@ -1,0 +1,163 @@
+# Народная усталость: monthly change and the events that open focuses.
+# nd_bul_setup is called once from nd_1914_focus_trees (scope: BUL).
+nd_bul_setup = {
+	set_variable = { nd_bul_hardship = 23 }
+	set_variable = { nd_bul_war_months = 0 }
+	set_variable = { nd_bul_europe_months = 0 }
+	add_ideas = { ND_BUL_wound_of_1913 ND_BUL_empty_treasury }
+}
+
+# Input: temp variable nd_bul_change
+nd_bul_change_crisis = {
+	add_to_variable = { nd_bul_hardship = nd_bul_change }
+	clamp_variable = { var = nd_bul_hardship min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { nd_bul_hardship > 69 } }
+		if = { limit = { has_idea = ND_BUL_hungry_front } remove_ideas = ND_BUL_hungry_front }
+		if = { limit = { NOT = { has_idea = ND_BUL_mutiny } } add_ideas = ND_BUL_mutiny }
+	}
+	else_if = {
+		limit = { check_variable = { nd_bul_hardship > 44 } }
+		if = { limit = { has_idea = ND_BUL_mutiny } remove_ideas = ND_BUL_mutiny }
+		if = { limit = { NOT = { has_idea = ND_BUL_hungry_front } } add_ideas = ND_BUL_hungry_front }
+	}
+	else = {
+		if = { limit = { has_idea = ND_BUL_hungry_front } remove_ideas = ND_BUL_hungry_front }
+		if = { limit = { has_idea = ND_BUL_mutiny } remove_ideas = ND_BUL_mutiny }
+	}
+}
+
+nd_bul_monthly = {
+	add_to_variable = { nd_bul_europe_months = 1 }
+	if = {
+		limit = { has_war = yes }
+		add_to_variable = { nd_bul_war_months = 1 }
+		set_temp_variable = { nd_bul_change = 1 }
+		if = {
+			limit = {
+				check_variable = { nd_bul_war_months > 12 }
+			}
+			add_to_temp_variable = { nd_bul_change = 1 }
+		}
+		nd_bul_change_crisis = yes
+	}
+	nd_bul_check_events = yes
+}
+
+# Called every month and when a state changes hands on this country's fronts.
+nd_bul_check_events = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_bul_womens_revolt }
+			NOT = { has_country_flag = nd_bul_uprising }
+			has_war = yes
+			OR = {
+				check_variable = { nd_bul_war_months > 17 }
+				AND = {
+					check_variable = { nd_bul_war_months > 9 }
+					check_variable = { nd_bul_hardship > 49 }
+				}
+			}
+		}
+		set_country_flag = nd_bul_womens_revolt
+		country_event = { id = nd_bul.1 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_bul_front_unrest }
+			NOT = { has_country_flag = nd_bul_uprising }
+			has_war = yes
+			OR = {
+				check_variable = { nd_bul_war_months > 27 }
+				AND = {
+					check_variable = { nd_bul_war_months > 19 }
+					check_variable = { nd_bul_hardship > 64 }
+				}
+			}
+		}
+		set_country_flag = nd_bul_front_unrest
+		country_event = { id = nd_bul.2 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_bul_uprising }
+			check_variable = { nd_bul_war_months > 30 }
+			check_variable = { nd_bul_hardship > 84 }
+		}
+		set_country_flag = nd_bul_uprising
+		country_event = { id = nd_bul.3 }
+	}
+}
+
+# Everything the choice of a side needs. Called by the focuses and by nd_1914.5 and nd_1914.7.
+nd_bul_mobilise = {
+	if = {
+		limit = { NOT = { has_country_flag = nd_bul_mobilised } }
+		set_country_flag = nd_bul_mobilised
+		nd_1914_mobilise_bulgaria = yes
+	}
+}
+
+nd_bul_enter_central = {
+	if = {
+		limit = { NOT = { has_country_flag = nd_bul_chosen } }
+		set_country_flag = nd_bul_chosen
+		nd_bul_mobilise = yes
+		GER = { add_to_faction = BUL }
+		if = {
+			limit = { NOT = { has_war_with = SER } }
+			declare_war_on = { target = SER type = annex_everything }
+		}
+		unlock_national_focus = ND_BUL_strike_serbia
+	}
+}
+
+nd_bul_enter_entente = {
+	if = {
+		limit = { NOT = { has_country_flag = nd_bul_chosen } }
+		set_country_flag = nd_bul_chosen
+		nd_bul_mobilise = yes
+		SOV = { add_to_faction = BUL }
+		if = {
+			limit = { NOT = { has_war_with = TUR } }
+			declare_war_on = { target = TUR type = annex_everything }
+		}
+		unlock_national_focus = ND_BUL_march_on_edirne
+	}
+}
+
+nd_bul_leave_war = {
+	if = { limit = { is_in_faction = yes } leave_faction = yes }
+	if = { limit = { has_war_with = SOV } white_peace = SOV }
+	if = { limit = { has_war_with = SER } white_peace = SER }
+	if = { limit = { has_war_with = MNT } white_peace = MNT }
+	if = { limit = { has_war_with = ROM } white_peace = ROM }
+	if = { limit = { has_war_with = ITA } white_peace = ITA }
+	if = { limit = { has_war_with = GER } white_peace = GER }
+	if = { limit = { has_war_with = AUS } white_peace = AUS }
+	if = { limit = { has_war_with = TUR } white_peace = TUR }
+}
+
+nd_bul_defeat = {
+	if = { limit = { has_idea = ND_BUL_wound_of_1913 } remove_ideas = ND_BUL_wound_of_1913 }
+	if = { limit = { has_idea = ND_BUL_empty_treasury } remove_ideas = ND_BUL_empty_treasury }
+	if = { limit = { has_idea = ND_BUL_jail_the_tribune_idea } remove_ideas = ND_BUL_jail_the_tribune_idea }
+	if = { limit = { NOT = { has_idea = ND_BUL_after_defeat } } add_ideas = ND_BUL_after_defeat }
+	set_variable = { nd_bul_hardship = 55 }
+}
+
+nd_bul_abdication = {
+	set_country_flag = nd_bul_boris
+	promote_character = ND_boris_iii
+	nd_bul_defeat = yes
+}
+
+nd_bul_start_republic = {
+	set_country_flag = nd_bul_republic
+	promote_character = ND_stamboliyski
+	nd_bul_defeat = yes
+	set_politics = { ruling_party = democratic elections_allowed = no }
+	add_popularity = { ideology = democratic popularity = 0.3 }
+	set_cosmetic_tag = ND_BUL_REPUBLIC
+}
+

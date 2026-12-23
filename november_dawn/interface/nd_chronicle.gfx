@@ -108,6 +108,30 @@ spriteTypes = {
 		texturefile = "gfx/event_pictures/ND/nd_report_bulgaria.dds"
 	}
 	spriteType = {
+		name = "GFX_nd_report_bulgarian_gunners"
+		texturefile = "gfx/event_pictures/ND/nd_report_bulgarian_gunners.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_bulgarian_prisoners"
+		texturefile = "gfx/event_pictures/ND/nd_report_bulgarian_prisoners.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_bulgarian_women"
+		texturefile = "gfx/event_pictures/ND/nd_report_bulgarian_women.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_caporetto"
+		texturefile = "gfx/event_pictures/ND/nd_report_caporetto.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_chisinau_guard"
+		texturefile = "gfx/event_pictures/ND/nd_report_chisinau_guard.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_dannunzio"
+		texturefile = "gfx/event_pictures/ND/nd_report_dannunzio.dds"
+	}
+	spriteType = {
 		name = "GFX_nd_report_duma"
 		texturefile = "gfx/event_pictures/ND/nd_report_duma.dds"
 	}
@@ -140,6 +164,10 @@ spriteTypes = {
 		texturefile = "gfx/event_pictures/ND/nd_report_italy.dds"
 	}
 	spriteType = {
+		name = "GFX_nd_report_jassy"
+		texturefile = "gfx/event_pictures/ND/nd_report_jassy.dds"
+	}
+	spriteType = {
 		name = "GFX_nd_report_june_1917"
 		texturefile = "gfx/event_pictures/ND/nd_report_june_1917.dds"
 	}
@@ -150,6 +178,10 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_nd_report_kerensky"
 		texturefile = "gfx/event_pictures/ND/nd_report_kerensky.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_king_carol"
+		texturefile = "gfx/event_pictures/ND/nd_report_king_carol.dds"
 	}
 	spriteType = {
 		name = "GFX_nd_report_kolubara"
@@ -168,8 +200,16 @@ spriteTypes = {
 		texturefile = "gfx/event_pictures/ND/nd_report_lvov.dds"
 	}
 	spriteType = {
+		name = "GFX_nd_report_marasesti_veterans"
+		texturefile = "gfx/event_pictures/ND/nd_report_marasesti_veterans.dds"
+	}
+	spriteType = {
 		name = "GFX_nd_report_marne"
 		texturefile = "gfx/event_pictures/ND/nd_report_marne.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_milan_crowd"
+		texturefile = "gfx/event_pictures/ND/nd_report_milan_crowd.dds"
 	}
 	spriteType = {
 		name = "GFX_nd_report_muromets"

@@ -1,14 +1,18 @@
-"""Writes the focus trees of Germany, Austria-Hungary and Serbia to build/focus. Run after gen.py, before build.py."""
+"""Writes the focus trees of all countries except Russia to build/focus. Run after gen.py, before build.py."""
 import os, struct
 from focus_lib import OUT, pretty, write
-import focus_ger, focus_aus, focus_ser
+import focus_ger, focus_aus, focus_ser, focus_rom, focus_bul, focus_ita
 
-TREES = [m.T for m in (focus_ger, focus_aus, focus_ser)]
+TREES = [m.T for m in (focus_ger, focus_aus, focus_ser, focus_rom, focus_bul, focus_ita)]
 
 
-def flag(name, bands):  # uncompressed 32-bit TGA, bottom-up, BGRA
+def flag(name, bands):
+    """Uncompressed 32-bit TGA, bottom-up, BGRA. A list of bands goes from top to bottom, a tuple from left to right."""
     for sub, w, h in (('', 82, 52), ('medium/', 41, 26), ('small/', 10, 7)):
-        rows = b''.join(bytes((*bands[(h - 1 - r) * len(bands) // h][::-1], 255)) * w for r in range(h))
+        if isinstance(bands, tuple):
+            rows = b''.join(bytes((*bands[x * len(bands) // w][::-1], 255)) for x in range(w)) * h
+        else:
+            rows = b''.join(bytes((*bands[(h - 1 - r) * len(bands) // h][::-1], 255)) * w for r in range(h))
         path = f'{OUT}/gfx/flags/{sub}{name}.tga'
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'wb') as f:

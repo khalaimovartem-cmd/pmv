@@ -2,7 +2,7 @@ characters = {
 	ND_ebert = {
 		name = ND_ebert
 		portraits = {
-			civilian = { large = GFX_nd_portrait_placeholder }
+			civilian = { large = GFX_nd_portrait_ebert }
 		}
 		country_leader = {
 			ideology = socialism

@@ -1,0 +1,304 @@
+ideas = {
+	country = {
+		ND_ROM_treaty_of_1883 = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.10
+				stability_factor = -0.03
+			}
+		}
+		ND_ROM_untried_army = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -0.10
+				planning_speed = -0.10
+				army_artillery_attack_factor = -0.10
+			}
+		}
+		ND_ROM_weary = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = -0.08
+				stability_factor = -0.05
+			}
+		}
+		ND_ROM_broken = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = -0.18
+				army_org_factor = -0.12
+				stability_factor = -0.10
+			}
+		}
+		ND_ROM_oil_fires = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = 0.05
+				army_speed_factor = -0.05
+			}
+		}
+		ND_ROM_watchful_waiting_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.05
+				stability_factor = 0.03
+			}
+		}
+		ND_ROM_grain_to_berlin_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.02
+			}
+		}
+		ND_ROM_granary_of_europe_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				industrial_capacity_factory = 0.05
+				stability_factor = 0.05
+			}
+		}
+		ND_ROM_bessarabian_front_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.20
+			}
+			targeted_modifier = { tag = SOV attack_bonus_against = 0.20 }
+		}
+		ND_ROM_hypothesis_z_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.20
+				army_speed_factor = 0.10
+			}
+			targeted_modifier = { tag = AUS attack_bonus_against = 0.20 }
+		}
+		ND_ROM_danube_first_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.15
+			}
+			targeted_modifier = { tag = BUL attack_bonus_against = 0.20 }
+		}
+		ND_ROM_mountain_passes_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.15
+			}
+		}
+		ND_ROM_flamanda_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 0.10
+			}
+			targeted_modifier = { tag = BUL attack_bonus_against = 0.15 }
+		}
+		ND_ROM_battle_of_arges_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.10
+				army_core_defence_factor = 0.15
+			}
+		}
+		ND_ROM_gold_to_moscow_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.02
+				supply_consumption_factor = -0.05
+			}
+		}
+		ND_ROM_land_for_soldiers_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.10
+				army_core_defence_factor = 0.05
+				conscription_factor = 0.02
+			}
+		}
+		ND_ROM_marasti_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.20
+				breakthrough_factor = 0.10
+			}
+			targeted_modifier = { tag = AUS attack_bonus_against = 0.20 }
+		}
+		ND_ROM_marasesti_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.20
+			}
+			targeted_modifier = { tag = GER attack_bonus_against = 0.10 }
+		}
+		ND_ROM_oituz_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				winter_attrition_factor = -0.10
+				army_core_defence_factor = 0.03
+			}
+		}
+		ND_ROM_focsani_armistice_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.05
+			}
+		}
+		ND_ROM_triangle_of_death_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.20
+				army_morale_factor = 0.05
+				stability_factor = -0.05
+			}
+		}
+		ND_ROM_moldavian_railways_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_rail_way_factor = 0.15
+				supply_consumption_factor = -0.03
+			}
+		}
+		ND_ROM_new_regiments_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.03
+				training_time_army_factor = -0.10
+			}
+		}
+		ND_ROM_french_manuals_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.05
+				max_dig_in_factor = 0.05
+			}
+		}
+		ND_ROM_war_orders_idea = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.03
+			}
+		}
+		ND_ROM_landlords_first_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.05
+				stability_factor = -0.02
+			}
+		}
+		ND_ROM_queen_marie_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.05
+			}
+		}
+		ND_ROM_cultural_league_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.02
+			}
+		}
+		ND_ROM_reforms_of_1917_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+			}
+		}
+		ND_ROM_greater_romania_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				conscription_factor = 0.02
+			}
+		}
+	}
+}

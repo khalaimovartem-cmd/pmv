@@ -49,6 +49,9 @@ recruit_character = ND_adv_radoslavov
 recruit_character = ND_adv_tonchev
 recruit_character = ND_adv_malinov
 recruit_character = ND_adv_stamboliyski
+recruit_character = ND_boris_iii
+recruit_character = ND_stamboliyski
+promote_character = ND_ferdinand_i
 
 set_popularities = {
 	democratic = 30
