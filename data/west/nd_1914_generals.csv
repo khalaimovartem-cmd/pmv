@@ -1,0 +1,101 @@
+﻿tag,key,name,role,skill,attack,defense,planning,logistics,traits,post
+FRA,ND_poincare,Раймон Пуанкаре,lead,,,,,,,президент Республики
+FRA,ND_joffre,Жозеф Жоффр,fm,4,3,4,3,4,organizer,главнокомандующий
+FRA,ND_gallieni,Жозеф Галлиени,fm,4,4,4,4,2,old_guard war_hero,военный губернатор Парижа
+FRA,ND_foch,Фердинанд Фош,fm,4,5,3,4,2,career_officer,"XX корпус, с конца августа 1914 года 9-я армия"
+FRA,ND_castelnau,Эдуар де Кастельно,fm,4,3,5,3,3,old_guard,2-я армия
+FRA,ND_franchet,Луи Франше д’Эспере,fm,4,5,3,3,3,harsh_leader,"I корпус, с сентября 1914 года 5-я армия"
+FRA,ND_dubail,Огюст Дюбай,gen,3,3,3,2,2,old_guard,1-я армия
+FRA,ND_ruffey,Пьер Рюффе,gen,2,2,2,2,2,career_officer,3-я армия до 30 августа 1914 года
+FRA,ND_langle,Фернан де Лангль де Кари,gen,3,3,3,2,2,old_guard,4-я армия
+FRA,ND_lanrezac,Шарль Ланрезак,gen,3,1,4,3,2,trait_cautious,5-я армия до 3 сентября 1914 года
+FRA,ND_maunoury,Мишель Монури,gen,3,4,2,3,1,old_guard war_hero,6-я армия с конца августа 1914 года
+FRA,ND_petain,Филипп Петен,gen,4,2,5,4,2,infantry_officer trait_cautious,"4-я бригада, 6-я дивизия, позже Верден"
+FRA,ND_sarrail,Морис Саррай,gen,3,3,4,2,1,politically_connected,"VI корпус, с 30 августа 1914 года 3-я армия"
+FRA,ND_maudhuy,Луи де Модюи,gen,3,4,3,2,1,infantry_officer,"XVIII корпус на Марне, 10-я армия"
+FRA,ND_fayolle,Эмиль Файоль,gen,4,3,4,4,2,career_officer,70-я резервная дивизия
+FRA,ND_mangin,Шарль Манжен,gen,4,5,2,3,3,trait_reckless harsh_leader,"8-я бригада, 5-я дивизия"
+FRA,ND_nivelle,Робер Нивель,gen,3,4,2,3,1,trait_reckless,"5-й артиллерийский полк, 61-я дивизия"
+FRA,ND_gouraud,Анри Гуро,gen,4,4,4,3,2,war_hero,4-я марокканская бригада
+FRA,ND_humbert,Жорж Юмбер,gen,3,3,4,2,1,war_hero,Марокканская дивизия
+FRA,ND_grossetti,Поль Гроссетти,gen,3,3,4,1,2,infantry_officer war_hero,42-я дивизия
+FRA,ND_bonneau,Луи Бонно,gen,1,1,1,1,1,trait_cautious,"VII корпус, Мюльхаузен в августе 1914 года"
+FRA,ND_pau,Поль По,gen,3,3,2,3,2,old_guard war_hero,Эльзасская армия в августе 1914 года
+FRA,ND_dubois,Пьер Дюбуа,gen,3,3,3,2,2,cavalry_officer,IX корпус
+FRA,ND_eydoux,Жозеф-Поль Эйду,gen,2,2,2,2,1,old_guard,XI корпус
+FRA,ND_roques,Пьер Рок,gen,3,2,3,2,3,engineer_officer,XII корпус
+FRA,ND_gerard,Огюстен Жерар,gen,2,2,2,1,2,career_officer,II корпус
+FRA,ND_sordet,Андре Сорде,gen,2,2,2,1,2,cavalry_officer,конный корпус
+FRA,ND_conneau,Луи Конно,gen,3,3,2,2,3,cavalry_officer cavalry_leader,"10-я кавалерийская дивизия, конный корпус"
+FRA,ND_amade,Альбер д’Амад,gen,2,2,2,2,1,politically_connected,"Альпийская армия, группа территориальных дивизий"
+FRA,ND_legrand_girarde,Эмиль Легран-Жирард,gen,2,2,2,2,1,engineer_officer,XXI корпус
+FRA,ND_boelle,Виктор Боэль,gen,2,2,2,1,2,old_guard,IV корпус
+FRA,ND_debeney,Мари-Эжен Дебене,gen,3,3,3,3,1,career_officer,"начальник штаба 38-й дивизии, позже 1-я армия"
+ENG,ND_george_v,Георг V,lead,,,,,,,король
+ENG,ND_french,Джон Френч,fm,3,3,2,2,3,cavalry_officer old_guard,главнокомандующий экспедиционным корпусом
+ENG,ND_kitchener,Герберт Китченер,fm,4,2,4,3,4,organizer war_hero,военный министр
+ENG,ND_haig,Дуглас Хейг,fm,3,3,2,3,2,cavalry_officer inflexible_strategist,I корпус
+ENG,ND_smith_dorrien,Хорас Смит-Дорриен,gen,4,2,5,3,3,infantry_officer,II корпус с 21 августа 1914 года
+ENG,ND_pulteney,Уильям Палтни,gen,2,2,2,1,2,career_officer,III корпус
+ENG,ND_rawlinson,Генри Роулинсон,gen,3,3,2,3,2,career_officer,IV корпус
+ENG,ND_allenby,Эдмунд Алленби,gen,4,4,3,3,3,cavalry_officer cavalry_leader,кавалерийская дивизия
+ENG,ND_gough,Хьюберт Гоф,gen,3,4,2,2,2,cavalry_officer trait_reckless,3-я кавалерийская бригада
+ENG,ND_willcocks,Джеймс Уилкокс,gen,3,3,3,2,2,harsh_leader,Индийский корпус
+ENG,ND_lomax,Сэмюэл Ломакс,gen,3,3,4,2,1,infantry_officer,1-я дивизия
+ENG,ND_monro,Чарльз Монро,gen,3,2,3,2,3,infantry_officer,2-я дивизия
+ENG,ND_capper,Томпсон Каппер,gen,3,4,3,2,1,trait_reckless war_hero,7-я дивизия
+ENG,ND_byng,Джулиан Бинг,gen,4,4,3,4,2,cavalry_officer,3-я кавалерийская дивизия
+BEL,ND_albert_i,Альберт I,lead,,,,,,,"король, главнокомандующий"
+BEL,ND_selliers,Антонен де Селлье де Моранвиль,fm,2,1,2,2,2,trait_cautious,начальник Генерального штаба
+BEL,ND_leman,Жерар Леман,gen,3,1,5,2,2,engineer_officer war_hero,3-я дивизия и крепость Льеж
+BEL,ND_michel,Огюстен Мишель,gen,2,1,3,1,2,old_guard,4-я дивизия и крепость Намюр
+BEL,ND_de_witte,Леон де Витте,gen,3,2,4,2,2,cavalry_officer war_hero,"кавалерийская дивизия, Халенский бой"
+BEL,ND_jacques,Жюль Жак де Диксмюде,gen,3,2,5,1,2,infantry_officer war_hero,"12-й линейный полк, оборона Диксмюда"
+BEL,ND_deguise,Виктор Дегиз,gen,2,1,3,1,2,engineer_officer,крепость Антверпен
+BEL,ND_wielemans,Феликс Вилеманс,gen,3,2,3,3,2,career_officer,"заместитель начальника штаба, с сентября 1914 года начальник штаба"
+BEL,ND_bertrand,Матьё Бертран,gen,2,2,3,1,1,infantry_officer,"11-я смешанная бригада, Льеж"
+GER,ND_wilhelm_ii,Вильгельм II,lead,,,,,,,император
+GER,ND_moltke,Гельмут фон Мольтке Младший,fm,3,3,2,3,2,politically_connected,начальник Генерального штаба
+GER,ND_falkenhayn,Эрих фон Фалькенхайн,fm,4,3,4,3,3,politically_connected,"военный министр, с сентября 1914 года начальник Генерального штаба"
+GER,ND_kluck,Александр фон Клук,fm,4,5,2,3,3,trait_reckless infantry_officer,1-я армия
+GER,ND_buelow_karl,Карл фон Бюлов,fm,3,2,3,3,2,old_guard trait_cautious,2-я армия
+GER,ND_rupprecht,Рупрехт Баварский,fm,4,4,3,3,3,politically_connected career_officer,6-я армия
+GER,ND_crown_prince,Кронпринц Вильгельм,fm,3,3,3,2,2,politically_connected,5-я армия
+GER,ND_albrecht,Альбрехт Вюртембергский,fm,3,3,3,2,2,politically_connected career_officer,4-я армия
+GER,ND_hausen,Макс фон Хаузен,gen,2,2,2,1,2,old_guard,3-я армия
+GER,ND_heeringen,Йозиас фон Хееринген,gen,3,3,3,2,2,old_guard,7-я армия
+GER,ND_ludendorff,Эрих Людендорф,gen,5,5,3,5,4,brilliant_strategist war_hero,"обер-квартирмейстер 2-й армии, взятие Льежа"
+GER,ND_emmich,Отто фон Эммих,gen,3,4,2,2,2,infantry_officer war_hero,"X корпус, штурм Льежа"
+GER,ND_beseler,Ганс фон Безелер,gen,4,4,3,3,3,engineer_officer fortress_buster,"III резервный корпус, взятие Антверпена"
+GER,ND_linsingen,Александр фон Линзинген,gen,3,3,3,2,2,infantry_officer,II корпус
+GER,ND_marwitz,Георг фон дер Марвиц,gen,3,4,2,2,2,cavalry_officer cavalry_leader,II конный корпус
+GER,ND_gallwitz,Макс фон Гальвиц,gen,4,4,3,3,3,career_officer,"Гвардейский резервный корпус, взятие Намюра"
+GER,ND_plettenberg,Карл фон Плеттенберг,gen,3,3,3,2,2,politically_connected,Гвардейский корпус
+GER,ND_fabeck,Макс фон Фабек,gen,3,3,3,2,2,career_officer,"XIII корпус, наступление под Ипром"
+GER,ND_hutier,Оскар фон Гутьер,gen,4,5,2,4,2,infantry_officer trickster,1-я гвардейская дивизия
+GER,ND_krafft,Конрад Крафт фон Дельмензинген,gen,4,4,3,4,2,trait_mountaineer,начальник штаба 6-й армии
+GER,ND_lochow,Эвальд фон Лохов,gen,4,4,4,2,3,infantry_officer,III корпус
+GER,ND_quast,Фердинанд фон Кваст,gen,4,4,3,3,3,infantry_officer,IX корпус
+GER,ND_sixt_armin,Фридрих Сикст фон Армин,gen,4,3,5,3,2,infantry_officer,IV корпус
+GER,ND_gronau,Ханс фон Гронау,gen,3,2,4,2,2,old_guard,"IV резервный корпус, бой на Урке"
+GER,ND_boehn,Макс фон Бён,gen,3,2,4,2,2,infantry_officer,IX резервный корпус
+GER,ND_einem,Карл фон Айнем,gen,4,2,5,3,3,cavalry_officer,"VII корпус, с сентября 1914 года 3-я армия"
+GER,ND_zwehl,Ханс фон Цвель,gen,4,4,4,2,3,fortress_buster,"VII резервный корпус, взятие Мобёжа"
+GER,ND_elsa,Карл д’Эльза,gen,3,3,3,2,2,career_officer,XII корпус
+GER,ND_mudra,Бруно фон Мудра,gen,4,4,3,3,3,trait_engineer engineer_officer,"XVI корпус, Аргонны"
+GER,ND_strantz,Герман фон Штранц,gen,3,3,3,2,2,infantry_officer,"V корпус, Сен-Мийель"
+GER,ND_below_fritz,Фриц фон Белов,gen,4,3,4,3,3,infantry_officer,XXI корпус
+GER,ND_xylander,Оскар фон Ксиландер,gen,3,4,2,2,2,infantry_officer,I баварский корпус
+GER,ND_gebsattel,Людвиг фон Гебзаттель,gen,3,3,3,2,2,cavalry_officer,III баварский корпус
+GER,ND_fasbender,Карл фон Фасбендер,gen,3,3,3,2,2,infantry_officer,I баварский резервный корпус
+GER,ND_deimling,Бертольд фон Даймлинг,gen,3,4,2,2,2,trait_reckless harsh_leader,XV корпус
+GER,ND_huene,Эрнст фон Хёнинген-Хюне,gen,3,3,3,2,2,old_guard,"XIV корпус, Мюльхаузен"
+GER,ND_tappen,Герхард Таппен,gen,3,2,2,4,2,career_officer,оперативный отдел Верховного командования
+HOL,ND_wilhelmina,Вильгельмина,lead,,,,,,,королева
+HOL,ND_snijders,Корнелис Снейдерс,fm,3,1,3,3,3,organizer,главнокомандующий армией и флотом
+HOL,ND_buhlman,Виллем Бюлман,gen,2,1,3,1,2,old_guard,командующий полевой армией
+SWI,ND_hoffmann_arthur,Артур Хоффман,lead,,,,,,,президент Конфедерации
+SWI,ND_wille,Ульрих Вилле,fm,3,2,3,3,2,career_officer,"генерал, главнокомандующий"
+SWI,ND_sprecher,Теофил Шпрехер фон Бернегг,gen,3,1,4,3,2,trait_mountaineer,начальник Генерального штаба
+SWI,ND_audeoud,Альфред Одеу,gen,2,2,2,2,1,infantry_officer,I корпус
+LUX,ND_marie_adelaide,Мария-Аделаида,lead,,,,,,,великая герцогиня
