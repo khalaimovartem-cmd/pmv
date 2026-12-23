@@ -230,11 +230,11 @@ FOCUSES = {
     'ROM': base.FOCUSES['ROM'] + ''' rifles_abroad transylvanian_refugees turtucaia queen_marie french_manuals treaty_of_bucharest constanta_port cross_carpathians
               mountain_batteries flying_corps hypothesis_z mountain_passes flamanda battle_of_arges burn_the_oil capital_in_jassy''',
 }
-FLAGS = {'SOV': base.FLAGS['SOV'] + ' bread_crisis', 'GER': base.FLAGS['GER'], 'AUS': base.FLAGS['AUS'],
-         'ITA': base.FLAGS['ITA'], 'BUL': base.FLAGS['BUL'], 'ROM': base.FLAGS['ROM'] + ' chosen jassy'}
+FLAGS = {'SOV': base.FLAGS['SOV'] + ' bread_crisis', 'GER': base.FLAGS['GER'] + ' command_crisis uboat_dispute turnip_winter',
+         'AUS': base.FLAGS['AUS'] + ' emperor_dead peace_voices', 'ITA': base.FLAGS['ITA'], 'BUL': base.FLAGS['BUL'], 'ROM': base.FLAGS['ROM'] + ' chosen jassy'}
 IDEAS = {'SOV': 'ND_RUS_food_crisis'}  # bread queues: the revolution of March grows out of them
 MONTHS = {'SOV': 30, 'GER': 30, 'AUS': 30, 'ITA': 21, 'BUL': 16, 'ROM': 6}  # full months of war, counted by the trees
-SCALES = {'SOV': {'nd_rus_tension': 88, 'nd_rus_army_trust': 37}, 'GER': {'nd_ger_exhaustion': 45}, 'AUS': {'nd_aus_discord': 60},
+SCALES = {'SOV': {'nd_rus_tension': 94, 'nd_rus_army_trust': 37}, 'GER': {'nd_ger_exhaustion': 36}, 'AUS': {'nd_aus_discord': 60},
           'ITA': {'nd_ita_weariness': 33, 'nd_ita_europe_months': 30}, 'BUL': {'nd_bul_hardship': 40, 'nd_bul_europe_months': 30},
           'ROM': {'nd_rom_resolve': 56, 'nd_rom_europe_months': 30}}
 CHRONICLE_TOLD = (2, 8, 13, 15, 18, 20, 21)  # undated chronicle events of 1914-1916
@@ -269,6 +269,7 @@ def focuses(tag):
 
 
 EXTRA = {'SOV': '\tnd_rus_schedule_1917 = yes\n\tnd_staff_setup_1917 = yes\n',
+         'GER': '\tcountry_event = { id = nd_ger.8 days = 36 } # the United States declare war on 6 April 1917\n',
          'AUS': '\tpromote_character = ND_emperor_karl # Franz Joseph died in November 1916\n',
          'ROM': '\tpromote_character = ND_ferdinand_of_romania\n'}
 

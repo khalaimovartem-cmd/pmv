@@ -10,6 +10,7 @@ from skimage.measure import label
 
 from scipy import ndimage as ndi
 
+import civil_war
 from map_grid import DATA, WIDTH, HEIGHT, borders, cities, crosses
 
 
@@ -75,7 +76,8 @@ def check(mod):
         assert len({region[p] for p in state if state[p] == sid}) == 1
     for path in (mod / 'history/countries').glob('*.txt'):
         capital = int(re.search(r'capital\s*=\s*(\d+)', path.read_text(encoding='utf8'))[1])
-        assert towns[capital].tag == path.name[:3], path
+        # the countries of civil_war.py own nothing at the start of a game
+        assert towns[capital].tag == path.name[:3] or path.name[:3] in civil_war.COUNTRIES, path
     # A wider country is measured around the back of the map: its name lands
     # on the seam instead of its territory.
     columns = [cols for _, cols in ndi.find_objects(grid)]

@@ -46,7 +46,7 @@ EFFECT = {k: v for k, _, v in load('common/scripted_effects/*.txt')}
 EVENT = {get(e, 'id'): e for k, _, e in load('events/*.txt') if k == 'country_event'}
 PLAN = [k[len(P):] for k, _, _ in get(get(load('common/ai_strategy_plans/nd_rus_plans.txt'), 'nd_rus_historical_plan'), 'ai_national_focuses')]
 STATES = {get(s, 'id') for k, _, s in load('history/states/*.txt') if k == 'state'}
-DAY0, DAY1916 = datetime.date(1914, 8, 6), datetime.date(1916, 1, 1)
+DAY0, DAY1916, DAY1917 = datetime.date(1914, 8, 6), datetime.date(1916, 1, 1), datetime.date(1917, 3, 1)
 
 
 class Game:
@@ -55,13 +55,14 @@ class Game:
         self.day, self.flags, self.ideas, self.done, self.vars = start, set(), set(), {}, {}
         self.course, self.plan, self.queue, self.log = course, plan, [], []
         self.lost, self.taken, self.wars, self.casualties = set(), set(), {'GER', 'AUS'}, 0
-        self.current, self.left = None, 0
+        self.current, self.left, self.world = None, 0, set()
         if start == DAY0:
             self.run([('nd_rus_setup', '=', 'yes'), ('nd_rus_schedule_1914', '=', 'yes')])
-        else:  # the second scenario
-            self.lost, self.taken = ({s for s in STATES if (OWNER[s] == 'SOV') == mine and (HOLDER[s] == 'SOV') != mine} for mine in (True, False))
+        else:  # the later scenarios
+            held = holders(start)
+            self.lost, self.taken = ({s for s in STATES if (OWNER[s] == 'SOV') == mine and (held[s] == 'SOV') != mine} for mine in (True, False))
             self.wars, self.casualties = {'GER', 'AUS', 'TUR', 'BUL'}, 2 * (start - DAY0).days
-            self.run([('nd_scenario_1916_sov', '=', 'yes')])
+            self.run([(f'nd_scenario_{start.year}_sov', '=', 'yes')])
 
     def owns(self, s):
         owner = OWNER[s]
@@ -93,6 +94,11 @@ class Game:
         if k == 'is_historical_focus_on': return True
         if k == 'check_variable': return all(self.cmp(self.num(a), o, self.num(c)) for a, o, c in v)
         if k == 'ROM': return 'ROM' in self.flags
+        if k == 'has_global_flag': return v in self.world
+        # The countries of civil_war.py do not exist here, check_1917.py plays them.
+        if k == 'country_exists' or k in NEW: return False
+        if k in ('is_in_faction', 'is_faction_leader'): return ('nd_civ_left' not in self.world) == (v == 'yes')
+        if k in ('SER', 'ITA', 'GER', 'AUS', 'TUR', 'BUL', 'POL'): return False
         if k in STATES: return False  # building checks inside a state
         raise ValueError(f'unknown trigger {k}')
 
@@ -107,6 +113,8 @@ class Game:
             elif k == 'hidden_effect': self.run(v)
             elif k == 'unlock_national_focus': self.done[v[len(P):]] = self.day
             elif k == 'set_country_flag': self.flags.add(v)
+            elif k == 'leave_faction': self.world.add('nd_civ_left')
+            elif k == 'set_global_flag': self.world.add(v)
             elif k == 'add_ideas': self.ideas |= {v} if isinstance(v, str) else {x for x, _, _ in v}
             elif k == 'remove_ideas': self.ideas.discard(v)
             elif k == 'swap_ideas': self.ideas.discard(get(v, 'remove_idea')); self.ideas.add(get(v, 'add_idea'))
@@ -173,10 +181,24 @@ class Game:
 
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import civil_war
 from conditions import CITIES
 ID = {n: str(i) for n, i in CITIES.items()}
 OWNER = {get(s, 'id'): get(get(s, 'history'), 'owner') for k, _, s in load('history/states/*.txt') if k == 'state'}
-HOLDER = {get(s, 'id'): get(get(get(s, 'history'), '1915.12.31', []), 'controller', OWNER[get(s, 'id')]) for k, _, s in load('history/states/*.txt') if k == 'state'}
+HISTORY = {get(s, 'id'): get(s, 'history') for k, _, s in load('history/states/*.txt') if k == 'state'}
+NEW = set(civil_war.COUNTRIES)
+
+
+def holders(start):
+    """Who holds the states on this day: the dated blocks of the state files add up."""
+    held = dict(OWNER)
+    for sid, body in HISTORY.items():
+        for key, _, dated in body:
+            if re.fullmatch(r'\d+\.\d+\.\d+', key) and datetime.date(*map(int, key.split('.'))) < start:
+                held[sid] = get(dated, 'controller', get(dated, 'owner', held[sid]))
+    return held
+
+
 err = []
 raw = open(R + 'common/national_focus/nd_rus_focus.txt', encoding='utf-8-sig').read()
 if re.search(r'\bdate\b', raw): err.append('a focus still depends on a date')
@@ -238,20 +260,26 @@ for name in ('historical', 'victorious', 'static front'):
     print(f'saving the empire, {name}: tension {early.before_march[0]:.0f} from 1914, {late.before_march[0]:.0f} from March 1916')
     if 'nd_rus_february_averted' not in early.flags: err.append(f'{name}: the revolution cannot be averted')
     if 'nd_rus_february_averted' in late.flags: err.append(f'{name}: the revolution is averted without preparation')
-# The scenario of 1916 begins where the historical course arrives, and goes on without a halt.
-told, made = Game(COURSES['historical']).play(DAY1916), Game([], start=DAY1916)
-for what in ('flags', 'ideas'):
-    odd = {x for x in getattr(told, what) ^ getattr(made, what) if not x.startswith('ND_staff_')}  # officers are not part of the tree
-    if odd: err.append(f'1916: {what} {odd}')
-if set(told.done) != set(made.done): err.append(f'1916: focuses {set(told.done) ^ set(made.done)}')
-for name in ('nd_rus_tension', 'nd_rus_army_trust', 'nd_rus_war_months'):
-    if abs(told.vars[name] - made.vars[name]) > 5: err.append(f'1916: {name} {made.vars[name]}, history {told.vars[name]}')
-g = Game([ROMANIA, (D(1917, 9, 3), 'lose', ['Рига'])], start=DAY1916).play()
-later = [d for d in g.done.values() if d > DAY1916]
-print(f'\n1916: {len(later)} more focuses, tension and trust before March 1917:', *g.before_march)
-print('  events:', ', '.join(f'{e[7:]} {d:%m.%Y}' for d, e in g.log))
-if len([d for d in later if d < D(1917, 3, 1)]) < 8: err.append('1916: AI stops')
-if 'nd_rus_february_happened' not in g.flags: err.append('1916: no revolution')
-if any(d < D(1916, 1, 10) for d, _ in g.log): err.append('1916: events of the past fire again')
+# The later scenarios begin where the historical course arrives, and go on without a halt.
+RIGA = (D(1917, 9, 3), 'lose', ['Рига'])
+for start, ahead in ((DAY1916, [ROMANIA, RIGA]), (DAY1917, [RIGA])):
+    year = start.year
+    told, made = Game(COURSES['historical']).play(start), Game([], start=start)
+    for what in ('flags', 'ideas'):
+        odd = {x for x in getattr(told, what) ^ getattr(made, what) if not x.startswith('ND_staff_') and x != 'ROM'}  # officers are not part of the tree
+        if odd: err.append(f'{year}: {what} {odd}')
+    if set(told.done) != set(made.done): err.append(f'{year}: focuses {set(told.done) ^ set(made.done)}')
+    for name in ('nd_rus_tension', 'nd_rus_army_trust', 'nd_rus_war_months'):
+        if abs(told.vars[name] - made.vars[name]) > 5: err.append(f'{year}: {name} {made.vars[name]}, history {told.vars[name]}')
+    g = Game(ahead, start=start).play()
+    later = [d for d in g.done.values() if d > start]
+    print(f'\n{year}: {len(later)} more focuses, tension and trust before March 1917:', *g.before_march)
+    print('  events:', ', '.join(f'{e[3:]} {d:%m.%Y}' for d, e in g.log))
+    if year == 1917: print('  focuses:', ', '.join(f'{k} {d:%d.%m.%Y}' for k, d in g.done.items() if d > start))
+    if year == 1916 and len([d for d in later if d < D(1917, 3, 1)]) < 8: err.append('1916: AI stops')
+    if year == 1917 and len(later) < 8: err.append('1917: AI stops')
+    for flag in ('february', 'october'):
+        if f'nd_rus_{flag}_happened' not in g.flags: err.append(f'{year}: no {flag} revolution')
+    if any(d < start + datetime.timedelta(5) for d, _ in g.log): err.append(f'{year}: events of the past fire again')
 print('\nerrors:', err)
 sys.exit(bool(err))
