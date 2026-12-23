@@ -1,0 +1,18 @@
+state = {
+    id = 12
+    name = "ND_DISTRICT_12"
+    manpower = 1689200
+    state_category = metropolis
+    provinces = { 1017 1028 1096 1104 1108 1119 1190 1197 1201 1207 1244 1249 1289 1318 1328 1333 1373 }
+    history = {
+        owner = ENG
+        add_core_of = ENG
+        victory_points = { 1289 50 }
+        buildings = {
+            infrastructure = 5
+            arms_factory = 3
+            industrial_complex = 3
+            1318 = { naval_base = 8 }
+        }
+    }
+}

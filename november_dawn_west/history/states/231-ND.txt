@@ -1,0 +1,17 @@
+state = {
+    id = 231
+    name = "ND_DISTRICT_231"
+    manpower = 448200
+    state_category = city
+    provinces = { 706 707 738 739 743 748 752 772 793 797 801 802 806 807 814 832 838 839 847 850 871 873 886 888 889 902 911 912 914 933 979 1003 }
+    history = {
+        owner = HOL
+        add_core_of = HOL
+        victory_points = { 814 10 }
+        buildings = {
+            infrastructure = 3
+            arms_factory = 1
+            industrial_complex = 1
+        }
+    }
+}

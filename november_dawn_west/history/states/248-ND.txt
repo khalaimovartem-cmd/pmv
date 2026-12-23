@@ -1,0 +1,17 @@
+state = {
+    id = 248
+    name = "ND_DISTRICT_248"
+    manpower = 338400
+    state_category = town
+    provinces = { 13291 13311 13328 13336 13337 13353 13365 13367 13374 13379 13383 13384 13385 13386 13392 13396 13422 13438 13441 13446 13453 13454 13457 13458 13465 13475 13496 13512 13517 13524 13530 13539 13566 13567 13579 13605 13609 13660 13670 }
+    history = {
+        owner = SWI
+        add_core_of = SWI
+        victory_points = { 13475 6 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+        }
+    }
+}

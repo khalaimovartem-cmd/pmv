@@ -1,0 +1,19 @@
+state = {
+    id = 131
+    name = "ND_DISTRICT_131"
+    manpower = 280400
+    state_category = town
+    provinces = { 1859 1879 1906 1945 1947 1951 1955 1957 1980 1989 1999 2011 2023 2034 2038 2039 2040 2053 2068 2099 2118 2134 2139 2141 2157 2177 2190 2232 2242 }
+    history = {
+        owner = BEL
+        add_core_of = BEL
+        victory_points = { 1957 5 }
+        victory_points = { 2118 1 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+            1879 = { naval_base = 1 }
+        }
+    }
+}
