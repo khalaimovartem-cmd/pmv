@@ -755,7 +755,9 @@ focus_tree = {
 		y = 1
 		cost = 5
 		prerequisite = { focus = ND_AUS_war_service_law }
+		cancel_if_invalid = yes
 		available = {
+			controls_state = 170
 			NOT = { has_country_flag = nd_aus_collapse }
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }

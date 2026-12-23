@@ -836,7 +836,9 @@ focus_tree = {
 		y = 1
 		cost = 5
 		prerequisite = { focus = ND_BUL_tobacco }
+		cancel_if_invalid = yes
 		available = {
+			controls_state = 7
 			NOT = { has_country_flag = nd_bul_uprising }
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }

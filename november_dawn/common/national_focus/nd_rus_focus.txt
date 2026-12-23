@@ -2024,6 +2024,7 @@ focus_tree = {
 		prerequisite = { focus = ND_RUS_shock_battalions }
 		mutually_exclusive = { focus = ND_RUS_proclaim_republic }
 		available = {
+			NOT = { has_country_flag = nd_rus_october_pending }
 			has_country_flag = nd_rus_february_happened
 			NOT = { has_country_flag = nd_rus_october_happened }
 			OR = {
@@ -2325,6 +2326,7 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
+			nd_civ_end_armistice = yes
 			add_ideas = ND_RUS_revolutionary_war_idea
 			GER = { add_popularity = { ideology = communism popularity = 0.05 } }
 			custom_effect_tooltip = nd_rus_tension_up_10
@@ -2593,7 +2595,7 @@ focus_tree = {
 
 	focus = {
 		id = ND_RUS_goelro
-		icon = GFX_goal_generic_electrification
+		icon = GFX_goal_generic_construction
 		x = 52
 		y = 4
 		cost = 7

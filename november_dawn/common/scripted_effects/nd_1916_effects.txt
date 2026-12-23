@@ -23,6 +23,9 @@ nd_setup_1916 = {
 			SER = { transfer_state = 14 }
 			log = "ND 1916: Scutari given to Serbia"
 		}
+		if = { limit = { 14 = { is_owned_by = SER is_controlled_by = SER } SER = { NOT = { controls_province = 15591 } } } SER = { set_province_controller = 15591 } }
+		if = { limit = { 14 = { is_owned_by = SER is_controlled_by = SER } SER = { NOT = { controls_province = 15535 } } } SER = { set_province_controller = 15535 } }
+		if = { limit = { 14 = { is_owned_by = SER is_controlled_by = SER } SER = { NOT = { controls_province = 15570 } } } SER = { set_province_controller = 15570 } }
 		if = { limit = { SER = { has_capitulated = yes } } log = "ND 1916: Serbia has capitulated already" }
 		log = "ND 1916: control"
 		set_global_flag = nd_scenario_1914

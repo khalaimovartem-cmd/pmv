@@ -190,8 +190,7 @@ nd_civ_leave_entente = {
 nd_civ_ukraine = {
 	if = {
 		limit = {
-			NOT = { country_exists = UKR }
-			91 = { is_owned_by = SOV is_controlled_by = SOV }
+			nd_civ_can_form_UKR = yes
 		}
 		if = {
 			limit = {
@@ -355,18 +354,23 @@ nd_civ_ukraine = {
 		}
 		if = {
 			limit = {
-				91 = { is_owned_by = UKR }
+				UKR = { any_owned_state = { is_controlled_by = UKR } }
 			}
-			set_global_flag = nd_civ_created_UKR
 			UKR = {
 				inherit_technology = SOV
-				set_capital = { state = 91 }
+				if = {
+					limit = { owns_state = 91 controls_state = 91 }
+					set_capital = { state = 91 }
+				}
+				else = {
+					random_owned_controlled_state = { UKR = { set_capital = { state = PREV } } }
+				}
 				load_focus_tree = nd_ukr_focus_tree
 				nd_ukr_setup = yes
-				91 = {
+				capital_scope = {
 					UKR = { nd_template_UKR_1 = yes } create_unit = { division = "division_template = \"Pikhotnyi Polk\" start_experience_factor = 0.2 start_equipment_factor = 0.8" owner = UKR count = 14 }
 				}
-				91 = {
+				capital_scope = {
 					UKR = { nd_template_UKR_2 = yes } create_unit = { division = "division_template = \"Kinna Brigada\" start_experience_factor = 0.2 start_equipment_factor = 0.8" owner = UKR count = 3 }
 				}
 				give_military_access = SOV
@@ -385,6 +389,9 @@ nd_civ_ukraine = {
 					give_military_access = TUR
 				}
 			}
+			set_global_flag = nd_civ_created_UKR
+			clr_global_flag = nd_civ_ukraine_lost
+			clr_country_flag = nd_civ_waiting_UKR
 		}
 	}
 }
@@ -392,8 +399,7 @@ nd_civ_ukraine = {
 nd_civ_whites = {
 	if = {
 		limit = {
-			NOT = { country_exists = WRS }
-			260 = { is_owned_by = SOV is_controlled_by = SOV }
+			nd_civ_can_form_WRS = yes
 		}
 		every_state = {
 			limit = { is_core_of = SOV NOT = { OR = { is_core_of = UKR is_core_of = POL is_core_of = LIT is_core_of = LAT is_core_of = EST is_core_of = FIN } } }
@@ -441,9 +447,8 @@ nd_civ_whites = {
 		}
 		if = {
 			limit = {
-				260 = { is_owned_by = WRS }
+				WRS = { any_owned_state = { is_controlled_by = WRS } }
 			}
-			set_global_flag = nd_civ_created_WRS
 			if = {
 				limit = {
 					SOV = { has_character = ND_kornilov }
@@ -476,13 +481,19 @@ nd_civ_whites = {
 			}
 			WRS = {
 				inherit_technology = SOV
-				set_capital = { state = 260 }
+				if = {
+					limit = { owns_state = 260 controls_state = 260 }
+					set_capital = { state = 260 }
+				}
+				else = {
+					random_owned_controlled_state = { WRS = { set_capital = { state = PREV } } }
+				}
 				load_focus_tree = nd_wrs_focus_tree
 				nd_wrs_setup = yes
-				260 = {
+				capital_scope = {
 					WRS = { nd_template_WRS_1 = yes } create_unit = { division = "division_template = \"Dobrovolcheskiy Polk\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = WRS count = 14 }
 				}
-				260 = {
+				capital_scope = {
 					WRS = { nd_template_WRS_2 = yes } create_unit = { division = "division_template = \"Kazachya Brigada\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = WRS count = 6 }
 				}
 				add_timed_idea = { idea = nd_civ_ice_march days = 210 }
@@ -490,6 +501,7 @@ nd_civ_whites = {
 				add_offsite_building = { type = arms_factory level = 5 }
 				add_offsite_building = { type = industrial_complex level = 5 }
 			}
+			set_global_flag = nd_civ_created_WRS
 		}
 		add_timed_idea = { idea = nd_civ_no_army days = 200 }
 		if = {
@@ -534,9 +546,8 @@ nd_civ_finland = {
 		}
 		if = {
 			limit = {
-				22 = { is_owned_by = FIN }
+				FIN = { any_owned_state = { is_controlled_by = FIN } }
 			}
-			set_global_flag = nd_civ_created_FIN
 			if = {
 				limit = {
 					SOV = { has_character = ND_mannerheim }
@@ -545,53 +556,81 @@ nd_civ_finland = {
 			}
 			FIN = {
 				inherit_technology = SOV
-				set_capital = { state = 22 }
+				if = {
+					limit = { owns_state = 22 controls_state = 22 }
+					set_capital = { state = 22 }
+				}
+				else = {
+					random_owned_controlled_state = { FIN = { set_capital = { state = PREV } } }
+				}
 				load_focus_tree = generic_focus
-				22 = {
+				capital_scope = {
 					FIN = { nd_template_FIN_1 = yes } create_unit = { division = "division_template = \"Jaakarirykmentti\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = FIN count = 9 }
 				}
 			}
+			set_global_flag = nd_civ_created_FIN
 		}
 	}
 }
 # Both sides stop shooting. Scope: SOV.
 nd_civ_armistice = {
-	add_timed_idea = { idea = nd_civ_armistice days = 90 }
 	if = {
-		limit = {
-			GER = { has_war_with = SOV }
-		}
-		GER = { add_timed_idea = { idea = nd_civ_armistice days = 90 } }
+		limit = { has_war_with = ROM ROM = { is_in_faction_with = GER } }
+		add_timed_idea = { idea = nd_civ_truce_ROM days = 90 }
+		ROM = { add_timed_idea = { idea = nd_civ_armistice days = 90 } }
 	}
 	if = {
-		limit = {
-			AUS = { has_war_with = SOV }
-		}
-		AUS = { add_timed_idea = { idea = nd_civ_armistice days = 90 } }
+		limit = { has_war_with = ITA ITA = { is_in_faction_with = GER } }
+		add_timed_idea = { idea = nd_civ_truce_ITA days = 90 }
+		ITA = { add_timed_idea = { idea = nd_civ_armistice days = 90 } }
 	}
 	if = {
-		limit = {
-			TUR = { has_war_with = SOV }
-		}
+		limit = { has_war_with = BUL BUL = { is_in_faction_with = GER } }
+		add_timed_idea = { idea = nd_civ_truce_BUL days = 90 }
+		BUL = { add_timed_idea = { idea = nd_civ_armistice days = 90 } }
+	}
+	if = {
+		limit = { has_war_with = TUR }
+		add_timed_idea = { idea = nd_civ_truce_TUR days = 90 }
 		TUR = { add_timed_idea = { idea = nd_civ_armistice days = 90 } }
 	}
 	if = {
-		limit = {
-			BUL = { has_war_with = SOV }
-		}
-		BUL = { add_timed_idea = { idea = nd_civ_armistice days = 90 } }
+		limit = { has_war_with = AUS }
+		add_timed_idea = { idea = nd_civ_truce_AUS days = 90 }
+		AUS = { add_timed_idea = { idea = nd_civ_armistice days = 90 } }
+	}
+	if = {
+		limit = { has_war_with = GER }
+		add_timed_idea = { idea = nd_civ_truce_GER days = 90 }
+		GER = { add_timed_idea = { idea = nd_civ_armistice days = 90 } }
 	}
 }
+
+nd_civ_end_armistice = {
+	if = { limit = { has_idea = nd_civ_truce_ROM } remove_ideas = nd_civ_truce_ROM }
+	if = { limit = { ROM = { has_idea = nd_civ_armistice } } ROM = { remove_ideas = nd_civ_armistice } }
+	if = { limit = { has_idea = nd_civ_truce_ITA } remove_ideas = nd_civ_truce_ITA }
+	if = { limit = { ITA = { has_idea = nd_civ_armistice } } ITA = { remove_ideas = nd_civ_armistice } }
+	if = { limit = { has_idea = nd_civ_truce_BUL } remove_ideas = nd_civ_truce_BUL }
+	if = { limit = { BUL = { has_idea = nd_civ_armistice } } BUL = { remove_ideas = nd_civ_armistice } }
+	if = { limit = { has_idea = nd_civ_truce_TUR } remove_ideas = nd_civ_truce_TUR }
+	if = { limit = { TUR = { has_idea = nd_civ_armistice } } TUR = { remove_ideas = nd_civ_armistice } }
+	if = { limit = { has_idea = nd_civ_truce_AUS } remove_ideas = nd_civ_truce_AUS }
+	if = { limit = { AUS = { has_idea = nd_civ_armistice } } AUS = { remove_ideas = nd_civ_armistice } }
+	if = { limit = { has_idea = nd_civ_truce_GER } remove_ideas = nd_civ_truce_GER }
+	if = { limit = { GER = { has_idea = nd_civ_armistice } } GER = { remove_ideas = nd_civ_armistice } }
+	if = { limit = { has_idea = nd_civ_armistice } remove_ideas = nd_civ_armistice }
+}
+
 # The armistice is over. Scope: SOV.
 nd_civ_faustschlag = {
-	if = { limit = { has_idea = nd_civ_armistice } remove_ideas = nd_civ_armistice }
+	nd_civ_end_armistice = yes
 	add_timed_idea = { idea = nd_civ_collapse days = 45 }
 	if = {
 		limit = {
 			GER = { has_war_with = SOV }
 		}
 		GER = {
-			if = { limit = { has_idea = nd_civ_armistice } remove_ideas = nd_civ_armistice }
 			add_timed_idea = { idea = nd_civ_faustschlag days = 45 }
 		}
 	}
@@ -600,13 +639,13 @@ nd_civ_faustschlag = {
 			AUS = { has_war_with = SOV }
 		}
 		AUS = {
-			if = { limit = { has_idea = nd_civ_armistice } remove_ideas = nd_civ_armistice }
 			add_timed_idea = { idea = nd_civ_faustschlag days = 45 }
 		}
 	}
 }
 # The treaty of 3 March 1918. Called when the war is over. Scope: SOV.
 nd_civ_brest_borders = {
+	set_global_flag = nd_civ_brest_signed
 	if = {
 		limit = {
 			10 = { OR = { AND = { is_owned_by = SOV is_controlled_by = SOV } AND = { is_owned_by = SOV is_controlled_by = GER } AND = { is_owned_by = SOV is_controlled_by = AUS } } }
@@ -1060,59 +1099,80 @@ nd_civ_brest_borders = {
 }
 # The old regiments go home, Red ones take their place. Scope: SOV.
 nd_civ_demobilise = {
-	if = { limit = { has_template = "Pekhotnyi Polk" } delete_units = { division_template = "Pekhotnyi Polk" disband = yes } }
-	if = { limit = { has_template = "Pekhotnyi Polk 1917" } delete_units = { division_template = "Pekhotnyi Polk 1917" disband = yes } }
-	if = { limit = { has_template = "Strelkovyi Polk" } delete_units = { division_template = "Strelkovyi Polk" disband = yes } }
-	if = { limit = { has_template = "Strelkovyi Polk 1916" } delete_units = { division_template = "Strelkovyi Polk 1916" disband = yes } }
-	if = { limit = { has_template = "Kavaleriyskaya Brigada" } delete_units = { division_template = "Kavaleriyskaya Brigada" disband = yes } }
-	add_timed_idea = { idea = nd_civ_demobilised days = 180 }
 	if = {
-		limit = {
-			controls_state = 241
+		limit = { any_owned_state = { is_controlled_by = SOV } }
+		if = {
+			limit = { controls_state = 241 }
+			241 = {
+				SOV = { nd_template_SOV_6 = yes } create_unit = { division = "division_template = \"Krasnoarmeyskiy Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 14 }
+			}
 		}
-		241 = {
-			SOV = { nd_template_SOV_6 = yes } create_unit = { division = "division_template = \"Krasnoarmeyskiy Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 14 }
+		else = {
+			random_owned_controlled_state = {
+				SOV = { nd_template_SOV_6 = yes } create_unit = { division = "division_template = \"Krasnoarmeyskiy Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 14 }
+			}
 		}
-	}
-	if = {
-		limit = {
-			controls_state = 18
+		if = {
+			limit = { controls_state = 18 }
+			18 = {
+				SOV = { nd_template_SOV_6 = yes } create_unit = { division = "division_template = \"Krasnoarmeyskiy Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 10 }
+			}
 		}
-		18 = {
-			SOV = { nd_template_SOV_6 = yes } create_unit = { division = "division_template = \"Krasnoarmeyskiy Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 10 }
+		else = {
+			random_owned_controlled_state = {
+				SOV = { nd_template_SOV_6 = yes } create_unit = { division = "division_template = \"Krasnoarmeyskiy Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 10 }
+			}
 		}
-	}
-	if = {
-		limit = {
-			controls_state = 100
+		if = {
+			limit = { controls_state = 100 }
+			100 = {
+				SOV = { nd_template_SOV_6 = yes } create_unit = { division = "division_template = \"Krasnoarmeyskiy Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 14 }
+			}
 		}
-		100 = {
-			SOV = { nd_template_SOV_6 = yes } create_unit = { division = "division_template = \"Krasnoarmeyskiy Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 14 }
+		else = {
+			random_owned_controlled_state = {
+				SOV = { nd_template_SOV_6 = yes } create_unit = { division = "division_template = \"Krasnoarmeyskiy Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 14 }
+			}
 		}
-	}
-	if = {
-		limit = {
-			controls_state = 258
+		if = {
+			limit = { controls_state = 258 }
+			258 = {
+				SOV = { nd_template_SOV_6 = yes } create_unit = { division = "division_template = \"Krasnoarmeyskiy Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 10 }
+			}
 		}
-		258 = {
-			SOV = { nd_template_SOV_6 = yes } create_unit = { division = "division_template = \"Krasnoarmeyskiy Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 10 }
+		else = {
+			random_owned_controlled_state = {
+				SOV = { nd_template_SOV_6 = yes } create_unit = { division = "division_template = \"Krasnoarmeyskiy Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 10 }
+			}
 		}
-	}
-	if = {
-		limit = {
-			controls_state = 20
+		if = {
+			limit = { controls_state = 20 }
+			20 = {
+				SOV = { nd_template_SOV_6 = yes } create_unit = { division = "division_template = \"Krasnoarmeyskiy Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 6 }
+			}
 		}
-		20 = {
-			SOV = { nd_template_SOV_6 = yes } create_unit = { division = "division_template = \"Krasnoarmeyskiy Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 6 }
+		else = {
+			random_owned_controlled_state = {
+				SOV = { nd_template_SOV_6 = yes } create_unit = { division = "division_template = \"Krasnoarmeyskiy Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 6 }
+			}
 		}
-	}
-	if = {
-		limit = {
-			controls_state = 241
+		if = {
+			limit = { controls_state = 241 }
+			241 = {
+				SOV = { nd_template_SOV_7 = yes } create_unit = { division = "division_template = \"Krasnaya Konnaya Brigada\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = SOV count = 4 }
+			}
 		}
-		241 = {
-			SOV = { nd_template_SOV_7 = yes } create_unit = { division = "division_template = \"Krasnaya Konnaya Brigada\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = SOV count = 4 }
+		else = {
+			random_owned_controlled_state = {
+				SOV = { nd_template_SOV_7 = yes } create_unit = { division = "division_template = \"Krasnaya Konnaya Brigada\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = SOV count = 4 }
+			}
 		}
+		if = { limit = { has_template = "Pekhotnyi Polk" } delete_units = { division_template = "Pekhotnyi Polk" disband = yes } }
+		if = { limit = { has_template = "Pekhotnyi Polk 1917" } delete_units = { division_template = "Pekhotnyi Polk 1917" disband = yes } }
+		if = { limit = { has_template = "Strelkovyi Polk" } delete_units = { division_template = "Strelkovyi Polk" disband = yes } }
+		if = { limit = { has_template = "Strelkovyi Polk 1916" } delete_units = { division_template = "Strelkovyi Polk 1916" disband = yes } }
+		if = { limit = { has_template = "Kavaleriyskaya Brigada" } delete_units = { division_template = "Kavaleriyskaya Brigada" disband = yes } }
+		add_timed_idea = { idea = nd_civ_demobilised days = 180 }
 	}
 }
 # Germany has fallen: the countries between it and Russia. Scope: any.
@@ -1350,21 +1410,27 @@ nd_civ_new_states = {
 			}
 			if = {
 				limit = {
-					10 = { is_owned_by = POL }
+					POL = { any_owned_state = { is_controlled_by = POL } }
 				}
-				set_global_flag = nd_civ_created_POL
 				POL = {
 					inherit_technology = SOV
-					set_capital = { state = 10 }
+					if = {
+						limit = { owns_state = 10 controls_state = 10 }
+						set_capital = { state = 10 }
+					}
+					else = {
+						random_owned_controlled_state = { POL = { set_capital = { state = PREV } } }
+					}
 					load_focus_tree = generic_focus
-					10 = {
+					capital_scope = {
 						POL = { nd_template_POL_1 = yes } create_unit = { division = "division_template = \"Pulk Piechoty\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = POL count = 24 }
 					}
-					10 = {
+					capital_scope = {
 						POL = { nd_template_POL_2 = yes } create_unit = { division = "division_template = \"Brygada Kawalerii\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = POL count = 5 }
 					}
 					add_timed_idea = { idea = nd_civ_young_state days = 730 }
 				}
+				set_global_flag = nd_civ_created_POL
 			}
 		}
 		if = {
@@ -1409,18 +1475,24 @@ nd_civ_new_states = {
 			}
 			if = {
 				limit = {
-					11 = { is_owned_by = LIT }
+					LIT = { any_owned_state = { is_controlled_by = LIT } }
 				}
-				set_global_flag = nd_civ_created_LIT
 				LIT = {
 					inherit_technology = SOV
-					set_capital = { state = 11 }
+					if = {
+						limit = { owns_state = 11 controls_state = 11 }
+						set_capital = { state = 11 }
+					}
+					else = {
+						random_owned_controlled_state = { LIT = { set_capital = { state = PREV } } }
+					}
 					load_focus_tree = generic_focus
-					11 = {
+					capital_scope = {
 						LIT = { nd_template_LIT_1 = yes } create_unit = { division = "division_template = \"Pestininku Pulkas\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = LIT count = 7 }
 					}
 					add_timed_idea = { idea = nd_civ_young_state days = 730 }
 				}
+				set_global_flag = nd_civ_created_LIT
 			}
 		}
 		if = {
@@ -1483,18 +1555,24 @@ nd_civ_new_states = {
 			}
 			if = {
 				limit = {
-					12 = { is_owned_by = LAT }
+					LAT = { any_owned_state = { is_controlled_by = LAT } }
 				}
-				set_global_flag = nd_civ_created_LAT
 				LAT = {
 					inherit_technology = SOV
-					set_capital = { state = 12 }
+					if = {
+						limit = { owns_state = 12 controls_state = 12 }
+						set_capital = { state = 12 }
+					}
+					else = {
+						random_owned_controlled_state = { LAT = { set_capital = { state = PREV } } }
+					}
 					load_focus_tree = generic_focus
-					12 = {
+					capital_scope = {
 						LAT = { nd_template_LAT_1 = yes } create_unit = { division = "division_template = \"Kajnieku Pulks\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = LAT count = 7 }
 					}
 					add_timed_idea = { idea = nd_civ_young_state days = 730 }
 				}
+				set_global_flag = nd_civ_created_LAT
 			}
 		}
 		if = {
@@ -1533,18 +1611,24 @@ nd_civ_new_states = {
 			}
 			if = {
 				limit = {
-					26 = { is_owned_by = EST }
+					EST = { any_owned_state = { is_controlled_by = EST } }
 				}
-				set_global_flag = nd_civ_created_EST
 				EST = {
 					inherit_technology = SOV
-					set_capital = { state = 26 }
+					if = {
+						limit = { owns_state = 26 controls_state = 26 }
+						set_capital = { state = 26 }
+					}
+					else = {
+						random_owned_controlled_state = { EST = { set_capital = { state = PREV } } }
+					}
 					load_focus_tree = generic_focus
-					26 = {
+					capital_scope = {
 						EST = { nd_template_EST_1 = yes } create_unit = { division = "division_template = \"Jalavaepolk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = EST count = 8 }
 					}
 					add_timed_idea = { idea = nd_civ_young_state days = 730 }
 				}
+				set_global_flag = nd_civ_created_EST
 			}
 		}
 		if = {
@@ -1620,46 +1704,48 @@ nd_civ_new_states = {
 nd_civ_check = {
 	if = {
 		limit = {
-			NOT = { has_global_flag = nd_civ_reds_won }
-			SOV = { has_war_with = WRS }
-			SOV = { controls_state = 260 }
-			SOV = { controls_state = 261 }
-			NOT = { WRS = { controls_state = 245 } }
-			NOT = { WRS = { controls_state = 258 } }
-			NOT = { WRS = { controls_state = 259 } }
-			NOT = { WRS = { controls_state = 109 } }
-			NOT = { WRS = { controls_state = 110 } }
-			NOT = { WRS = { controls_state = 263 } }
+			country_exists = SOV
+			NOT = { has_global_flag = nd_civ_resolving }
+			OR = { nd_civ_whites_victory_ready = yes nd_civ_reds_victory_ready = yes nd_civ_ukraine_victory_ready = yes }
 		}
-		set_global_flag = nd_civ_reds_won
-		SOV = {
-			country_event = { id = nd_civ.41 }
+		set_global_flag = { flag = nd_civ_resolving days = 1 value = 1 }
+		SOV = { country_event = { id = nd_civ.43 hours = 1 } }
+	}
+}
+
+nd_civ_check_german_exit = {
+	if = {
+		limit = {
+			has_global_flag = nd_scenario_1914
+			NOT = { has_global_flag = nd_civ_borderlands }
+			nd_civ_germany_out = yes
 		}
+		set_global_flag = nd_ger_war_ended
+		nd_civ_new_states = yes
+	}
+}
+
+nd_civ_check_ukraine = {
+	if = {
+		limit = {
+			has_country_flag = nd_civ_due_112
+			has_country_flag = nd_rus_october_happened
+			nd_civ_germany_out = yes
+			country_exists = UKR
+			UKR = { has_country_flag = nd_ukr_hetman }
+		}
+		clr_country_flag = nd_civ_due_112
+		UKR = { country_event = { id = nd_civ.12 } }
 	}
 	if = {
 		limit = {
-			NOT = { has_global_flag = nd_civ_whites_won }
-			WRS = { has_war_with = SOV }
-			WRS = { controls_state = 241 }
-			WRS = { controls_state = 18 }
+			has_country_flag = nd_civ_due_113
+			has_country_flag = nd_rus_october_happened
+			nd_civ_germany_out = yes
+			country_exists = UKR
+			has_global_flag = nd_civ_brest_signed NOT = { has_war_with = UKR }
 		}
-		set_global_flag = nd_civ_whites_won
-		WRS = {
-			country_event = { id = nd_civ.40 }
-		}
-	}
-	if = {
-		limit = {
-			NOT = { has_global_flag = nd_civ_ukraine_lost }
-			SOV = { has_war_with = UKR }
-			SOV = { controls_state = 91 }
-			SOV = { controls_state = 95 }
-			SOV = { controls_state = 101 }
-			SOV = { controls_state = 103 }
-		}
-		set_global_flag = nd_civ_ukraine_lost
-		SOV = {
-			country_event = { id = nd_civ.42 }
-		}
+		clr_country_flag = nd_civ_due_113
+		SOV = { country_event = { id = nd_civ.13 } }
 	}
 }

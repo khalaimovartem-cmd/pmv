@@ -106,7 +106,7 @@ country_event = {
 	immediate = {
 		if = {
 			limit = { has_country_flag = nd_rus_february_happened NOT = { has_country_flag = nd_rus_kornilov_victory } }
-			if = { limit = { check_variable = { nd_rus_tension > 49 } } country_event = { id = nd_rus.22 } }
+			if = { limit = { check_variable = { nd_rus_tension > 49 } } set_country_flag = nd_rus_october_pending country_event = { id = nd_rus.22 } }
 			else = { country_event = { id = nd_rus.23 } }
 		}
 	}
@@ -122,7 +122,15 @@ country_event = {
 	option = {
 		name = nd_rus.22.a
 		ai_chance = { base = 1 }
-		nd_rus_october = yes
+		clr_country_flag = nd_rus_october_pending
+		if = {
+			limit = {
+				has_country_flag = nd_rus_february_happened
+				NOT = { has_country_flag = nd_rus_kornilov_victory }
+				NOT = { has_country_flag = nd_rus_october_happened }
+			}
+			nd_rus_october = yes
+		}
 	}
 }
 
@@ -334,13 +342,16 @@ country_event = {
 	option = {
 		name = nd_rus.31.a
 		ai_chance = { base = 95 }
-		FROM = { nd_rus_leave_war = yes nd_civ_brest_borders = yes country_event = { id = nd_rus.34 } }
+		if = {
+			limit = { has_war_with = SOV NOT = { has_global_flag = nd_civ_brest_signed } }
+			FROM = { nd_rus_leave_war = yes nd_civ_brest_borders = yes country_event = { id = nd_rus.34 } }
+		}
 	}
 
 	option = {
 		name = nd_rus.31.b
 		ai_chance = { base = 5 }
-		FROM = { country_event = { id = nd_rus.33 } }
+		FROM = { nd_civ_end_armistice = yes country_event = { id = nd_rus.33 } }
 	}
 }
 

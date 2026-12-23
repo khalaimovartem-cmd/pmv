@@ -1047,6 +1047,8 @@ focus_tree = {
 		x = 21
 		y = 0
 		cost = 5
+		cancel_if_invalid = yes
+		available = { controls_state = 213 }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
 			base = 10

@@ -299,9 +299,12 @@ nd_rus_october = {
 }
 
 nd_rus_leave_war = {
+	nd_civ_end_armistice = yes
 	nd_civ_leave_entente = yes
-	if = { limit = { has_war_with = GER } white_peace = GER }
-	if = { limit = { has_war_with = AUS } white_peace = AUS }
+	if = { limit = { has_war_with = ROM ROM = { is_in_faction_with = GER } } white_peace = ROM }
+	if = { limit = { has_war_with = ITA ITA = { is_in_faction_with = GER } } white_peace = ITA }
+	if = { limit = { has_war_with = BUL BUL = { is_in_faction_with = GER } } white_peace = BUL }
 	if = { limit = { has_war_with = TUR } white_peace = TUR }
-	if = { limit = { has_war_with = BUL } white_peace = BUL }
+	if = { limit = { has_war_with = AUS } white_peace = AUS }
+	if = { limit = { has_war_with = GER } white_peace = GER }
 }

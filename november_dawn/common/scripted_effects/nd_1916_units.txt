@@ -1126,90 +1126,596 @@ nd_1916_units = {
 	202 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15519 count = 1 } }
 	202 = { create_unit = { division = "division_template = \"Pehoten Polk\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = BUL prioritize_location = 15519 count = 1 } }
 	log = "ND 1916: regiments of ROM"
-	210 = { ROM = { nd_template_ROM_1 = yes } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12417 count = 1 } }
-	210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12444 count = 1 } }
-	210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12488 count = 1 } }
-	210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12605 count = 1 } }
-	210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12612 count = 1 } }
-	210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12700 count = 1 } }
-	210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12773 count = 1 } }
-	210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12808 count = 1 } }
-	210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12811 count = 1 } }
-	210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12833 count = 1 } }
-	211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12836 count = 1 } }
-	211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12858 count = 1 } }
-	211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12860 count = 1 } }
-	211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12881 count = 1 } }
-	211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12897 count = 1 } }
-	211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12904 count = 1 } }
-	211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12935 count = 1 } }
-	211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12963 count = 1 } }
-	211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12987 count = 1 } }
-	211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13037 count = 1 } }
-	211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13099 count = 1 } }
-	211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13105 count = 1 } }
-	211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13177 count = 1 } }
-	211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13237 count = 1 } }
-	211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13271 count = 1 } }
-	211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13339 count = 1 } }
-	211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13404 count = 1 } }
-	211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13428 count = 1 } }
-	211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13455 count = 1 } }
-	211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13474 count = 1 } }
-	211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13523 count = 1 } }
-	211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13595 count = 1 } }
-	215 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14675 count = 1 } }
-	215 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14723 count = 1 } }
-	215 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14730 count = 1 } }
-	215 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14780 count = 1 } }
-	215 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14781 count = 1 } }
-	214 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14843 count = 1 } }
-	3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14879 count = 1 } }
-	214 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14884 count = 1 } }
-	3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14899 count = 1 } }
-	3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14922 count = 1 } }
-	3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14927 count = 1 } }
-	214 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14933 count = 1 } }
-	3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14938 count = 1 } }
-	214 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14970 count = 1 } }
-	208 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14973 count = 1 } }
-	3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14983 count = 1 } }
-	208 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14986 count = 1 } }
-	3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14993 count = 1 } }
-	214 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 15013 count = 1 } }
-	214 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 15014 count = 1 } }
-	3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14682 count = 1 } }
-	3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14682 count = 1 } }
-	3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14682 count = 1 } }
-	3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14682 count = 1 } }
-	3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14648 count = 1 } }
-	3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14648 count = 1 } }
-	3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14648 count = 1 } }
-	3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14648 count = 1 } }
-	3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14609 count = 1 } }
-	3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14609 count = 1 } }
-	3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14609 count = 1 } }
-	3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14609 count = 1 } }
-	3 = { ROM = { nd_template_ROM_2 = yes } create_unit = { division = "division_template = \"Brigada de Cavalerie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14647 count = 1 } }
-	3 = { create_unit = { division = "division_template = \"Brigada de Cavalerie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14647 count = 1 } }
-	3 = { create_unit = { division = "division_template = \"Brigada de Cavalerie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14647 count = 1 } }
-	3 = { create_unit = { division = "division_template = \"Brigada de Cavalerie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14647 count = 1 } }
-	210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12973 count = 1 } }
-	210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12973 count = 1 } }
-	210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12973 count = 1 } }
-	210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12973 count = 1 } }
-	210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12938 count = 1 } }
-	210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12938 count = 1 } }
-	210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12938 count = 1 } }
-	210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12938 count = 1 } }
-	213 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14340 count = 1 } }
-	213 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14340 count = 1 } }
-	213 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14340 count = 1 } }
-	213 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14340 count = 1 } }
-	213 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14299 count = 1 } }
-	213 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14299 count = 1 } }
-	213 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14299 count = 1 } }
-	213 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14299 count = 1 } }
+	ROM = { nd_template_ROM_1 = yes }
+	if = {
+		limit = { ROM = { controls_province = 12417 } }
+		210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12417 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 210 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12444 } }
+		210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12444 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 210 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12488 } }
+		210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12488 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 210 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12605 } }
+		210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12605 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 210 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12612 } }
+		210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12612 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 210 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12700 } }
+		210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12700 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 210 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12773 } }
+		210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12773 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 210 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12808 } }
+		210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12808 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 210 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12811 } }
+		210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12811 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 210 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12833 } }
+		210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12833 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 210 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12836 } }
+		211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12836 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 211 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12858 } }
+		211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12858 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 211 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12860 } }
+		211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12860 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 211 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12881 } }
+		211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12881 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 211 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12897 } }
+		211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12897 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 211 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12904 } }
+		211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12904 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 211 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12935 } }
+		211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12935 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 211 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12963 } }
+		211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12963 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 211 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12987 } }
+		211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12987 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 211 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 13037 } }
+		211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13037 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 211 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 13099 } }
+		211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13099 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 211 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 13105 } }
+		211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13105 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 211 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 13177 } }
+		211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13177 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 211 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 13237 } }
+		211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13237 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 211 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 13271 } }
+		211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13271 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 211 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 13339 } }
+		211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13339 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 211 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 13404 } }
+		211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13404 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 211 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 13428 } }
+		211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13428 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 211 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 13455 } }
+		211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13455 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 211 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 13474 } }
+		211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13474 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 211 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 13523 } }
+		211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13523 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 211 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 13595 } }
+		211 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 13595 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 211 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14675 } }
+		215 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14675 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 215 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14723 } }
+		215 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14723 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 215 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14730 } }
+		215 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14730 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 215 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14780 } }
+		215 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14780 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 215 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14781 } }
+		215 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14781 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 215 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14843 } }
+		214 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14843 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 214 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14879 } }
+		3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14879 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14884 } }
+		214 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14884 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 214 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14899 } }
+		3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14899 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14922 } }
+		3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14922 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14927 } }
+		3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14927 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14933 } }
+		214 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14933 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 214 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14938 } }
+		3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14938 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14970 } }
+		214 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14970 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 214 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14973 } }
+		208 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14973 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 208 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14983 } }
+		3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14983 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14986 } }
+		208 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14986 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 208 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14993 } }
+		3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14993 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 15013 } }
+		214 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 15013 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 214 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 15014 } }
+		214 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 15014 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 214 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14682 } }
+		3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14682 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14682 } }
+		3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14682 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14682 } }
+		3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14682 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14682 } }
+		3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14682 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14648 } }
+		3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14648 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14648 } }
+		3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14648 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14648 } }
+		3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14648 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14648 } }
+		3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14648 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14609 } }
+		3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14609 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14609 } }
+		3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14609 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14609 } }
+		3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14609 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14609 } }
+		3 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14609 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	ROM = { nd_template_ROM_2 = yes }
+	if = {
+		limit = { ROM = { controls_province = 14647 } }
+		3 = { create_unit = { division = "division_template = \"Brigada de Cavalerie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14647 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Brigada de Cavalerie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14647 } }
+		3 = { create_unit = { division = "division_template = \"Brigada de Cavalerie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14647 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Brigada de Cavalerie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14647 } }
+		3 = { create_unit = { division = "division_template = \"Brigada de Cavalerie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14647 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Brigada de Cavalerie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14647 } }
+		3 = { create_unit = { division = "division_template = \"Brigada de Cavalerie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14647 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 3 } create_unit = { division = "division_template = \"Brigada de Cavalerie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12973 } }
+		210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12973 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 210 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12973 } }
+		210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12973 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 210 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12973 } }
+		210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12973 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 210 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12973 } }
+		210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12973 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 210 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12938 } }
+		210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12938 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 210 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12938 } }
+		210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12938 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 210 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12938 } }
+		210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12938 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 210 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 12938 } }
+		210 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 12938 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 210 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14340 } }
+		213 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14340 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 213 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14340 } }
+		213 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14340 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 213 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14340 } }
+		213 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14340 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 213 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14340 } }
+		213 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14340 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 213 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14299 } }
+		213 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14299 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 213 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14299 } }
+		213 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14299 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 213 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14299 } }
+		213 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14299 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 213 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
+	if = {
+		limit = { ROM = { controls_province = 14299 } }
+		213 = { create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM prioritize_location = 14299 count = 1 } }
+	}
+	else = {
+		ROM = { random_owned_controlled_state = { prioritize = { 213 } create_unit = { division = "division_template = \"Regiment de Infanterie\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = ROM count = 1 } } }
+	}
 	log = "ND 1916: regiments of TUR"
 	16 = { TUR = { nd_template_TUR_1 = yes } create_unit = { division = "division_template = \"Piyade Alayi\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = TUR prioritize_location = 15612 count = 1 } }
 	16 = { create_unit = { division = "division_template = \"Piyade Alayi\" start_experience_factor = 0.3 start_equipment_factor = 1" owner = TUR prioritize_location = 15612 count = 1 } }
@@ -1238,14 +1744,75 @@ nd_1916_units = {
 	6 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.3 start_equipment_factor = 0.5" owner = MNT prioritize_location = 15355 count = 1 } }
 	6 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.3 start_equipment_factor = 0.5" owner = MNT prioritize_location = 15362 count = 1 } }
 	log = "ND 1916: regiments of SER"
-	14 = { SER = { nd_template_SER_1 = yes } create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15591 count = 1 } }
-	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15591 count = 1 } }
-	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15591 count = 1 } }
-	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15591 count = 1 } }
-	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15535 count = 1 } }
-	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15535 count = 1 } }
-	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15535 count = 1 } }
-	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15535 count = 1 } }
-	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15570 count = 1 } }
-	14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15570 count = 1 } }
+	SER = { nd_template_SER_1 = yes }
+	if = {
+		limit = { SER = { controls_province = 15591 } }
+		14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15591 count = 1 } }
+	}
+	else = {
+		SER = { random_owned_controlled_state = { prioritize = { 14 } create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER count = 1 } } }
+	}
+	if = {
+		limit = { SER = { controls_province = 15591 } }
+		14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15591 count = 1 } }
+	}
+	else = {
+		SER = { random_owned_controlled_state = { prioritize = { 14 } create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER count = 1 } } }
+	}
+	if = {
+		limit = { SER = { controls_province = 15591 } }
+		14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15591 count = 1 } }
+	}
+	else = {
+		SER = { random_owned_controlled_state = { prioritize = { 14 } create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER count = 1 } } }
+	}
+	if = {
+		limit = { SER = { controls_province = 15591 } }
+		14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15591 count = 1 } }
+	}
+	else = {
+		SER = { random_owned_controlled_state = { prioritize = { 14 } create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER count = 1 } } }
+	}
+	if = {
+		limit = { SER = { controls_province = 15535 } }
+		14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15535 count = 1 } }
+	}
+	else = {
+		SER = { random_owned_controlled_state = { prioritize = { 14 } create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER count = 1 } } }
+	}
+	if = {
+		limit = { SER = { controls_province = 15535 } }
+		14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15535 count = 1 } }
+	}
+	else = {
+		SER = { random_owned_controlled_state = { prioritize = { 14 } create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER count = 1 } } }
+	}
+	if = {
+		limit = { SER = { controls_province = 15535 } }
+		14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15535 count = 1 } }
+	}
+	else = {
+		SER = { random_owned_controlled_state = { prioritize = { 14 } create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER count = 1 } } }
+	}
+	if = {
+		limit = { SER = { controls_province = 15535 } }
+		14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15535 count = 1 } }
+	}
+	else = {
+		SER = { random_owned_controlled_state = { prioritize = { 14 } create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER count = 1 } } }
+	}
+	if = {
+		limit = { SER = { controls_province = 15570 } }
+		14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15570 count = 1 } }
+	}
+	else = {
+		SER = { random_owned_controlled_state = { prioritize = { 14 } create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER count = 1 } } }
+	}
+	if = {
+		limit = { SER = { controls_province = 15570 } }
+		14 = { create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER prioritize_location = 15570 count = 1 } }
+	}
+	else = {
+		SER = { random_owned_controlled_state = { prioritize = { 14 } create_unit = { division = "division_template = \"Pesadijski Puk\" start_experience_factor = 0.5 start_equipment_factor = 0.35" owner = SER count = 1 } } }
+	}
 }

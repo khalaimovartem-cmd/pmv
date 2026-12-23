@@ -492,6 +492,8 @@ focus_tree = {
 		y = 2
 		cost = 5
 		prerequisite = { focus = ND_UKR_kiev_arsenal focus = ND_UKR_grain_for_guns }
+		cancel_if_invalid = yes
+		available = { OR = { controls_state = 95 controls_state = 97 } }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		ai_will_do = {
 			base = 10

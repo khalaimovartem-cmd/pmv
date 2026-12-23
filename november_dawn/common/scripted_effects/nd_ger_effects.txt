@@ -150,6 +150,8 @@ nd_ger_start_republic = {
 }
 
 nd_ger_leave_war = {
+	set_country_flag = nd_ger_accepted_armistice
+	if = { limit = { country_exists = SOV } SOV = { nd_civ_end_armistice = yes } }
 	if = {
 		limit = { is_faction_leader = yes AUS = { is_in_faction_with = GER } }
 		AUS = { set_faction_leader = yes }
