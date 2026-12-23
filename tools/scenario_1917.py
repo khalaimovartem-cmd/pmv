@@ -224,11 +224,19 @@ FOCUSES = {
               auxiliary_service ploesti_oil ersatz''',
     'AUS': base.FOCUSES['AUS'] + ''' volhynia_line spring_offensive csepel suspect_regiments skoda_mortars food_office tisza galician_railways transylvania
               german_credit emperor_karl amnesty drohobych_oil''',
+    'ITA': base.FOCUSES['ITA'] + ''' catholics women_at_work altipiani boselli caproni gorizia war_on_germany bread_cards battisti mountain_roads valona neither_support''',
+    'BUL': base.FOCUSES['BUL'] + ''' new_lands greek_border doiran german_batteries food_directorate plovdiv_workshops women_in_fields bor_copper dobruja_revenge
+              tutrakan kolev_cavalry crna_bend flying_school grain_for_ally''',
+    'ROM': base.FOCUSES['ROM'] + ''' rifles_abroad transylvanian_refugees turtucaia queen_marie french_manuals treaty_of_bucharest constanta_port cross_carpathians
+              mountain_batteries flying_corps hypothesis_z mountain_passes flamanda battle_of_arges burn_the_oil capital_in_jassy''',
 }
-FLAGS = {'SOV': base.FLAGS['SOV'] + ' bread_crisis', 'GER': base.FLAGS['GER'], 'AUS': base.FLAGS['AUS']}
+FLAGS = {'SOV': base.FLAGS['SOV'] + ' bread_crisis', 'GER': base.FLAGS['GER'], 'AUS': base.FLAGS['AUS'],
+         'ITA': base.FLAGS['ITA'], 'BUL': base.FLAGS['BUL'], 'ROM': base.FLAGS['ROM'] + ' chosen jassy'}
 IDEAS = {'SOV': 'ND_RUS_food_crisis'}  # bread queues: the revolution of March grows out of them
-MONTHS = {'SOV': 30, 'GER': 30, 'AUS': 30}  # full months of war, counted by the trees
-SCALES = {'SOV': {'nd_rus_tension': 88, 'nd_rus_army_trust': 37}, 'GER': {'nd_ger_exhaustion': 45}, 'AUS': {'nd_aus_discord': 60}}
+MONTHS = {'SOV': 30, 'GER': 30, 'AUS': 30, 'ITA': 21, 'BUL': 16, 'ROM': 6}  # full months of war, counted by the trees
+SCALES = {'SOV': {'nd_rus_tension': 88, 'nd_rus_army_trust': 37}, 'GER': {'nd_ger_exhaustion': 45}, 'AUS': {'nd_aus_discord': 60},
+          'ITA': {'nd_ita_weariness': 33, 'nd_ita_europe_months': 30}, 'BUL': {'nd_bul_hardship': 40, 'nd_bul_europe_months': 30},
+          'ROM': {'nd_rom_resolve': 56, 'nd_rom_europe_months': 30}}
 CHRONICLE_TOLD = (2, 8, 13, 15, 18, 20, 21)  # undated chronicle events of 1914-1916
 
 LOC = {
@@ -260,7 +268,9 @@ def focuses(tag):
     return out + '}\n\n'
 
 
-EXTRA = {'SOV': '\tnd_rus_schedule_1917 = yes\n\tnd_staff_setup_1917 = yes\n'}
+EXTRA = {'SOV': '\tnd_rus_schedule_1917 = yes\n\tnd_staff_setup_1917 = yes\n',
+         'AUS': '\tpromote_character = ND_emperor_karl # Franz Joseph died in November 1916\n',
+         'ROM': '\tpromote_character = ND_ferdinand_of_romania\n'}
 
 
 # ================================================================ files
