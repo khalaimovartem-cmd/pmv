@@ -1,6 +1,48 @@
+# Written by tools/west_build.py
 capital = 16
-set_politics = {
-    ruling_party = democratic
-    elections_allowed = no
+oob = "ND_SWI_1914"
+
+set_research_slots = 3
+set_stability = 0.85
+set_war_support = 0.3
+
+set_technology = {
+	nd_rifles_1914 = 1
+	nd_support_1914 = 1
+	nd_field_guns_1914 = 1
+	nd_cavalry_1914 = 1
+	nd_trains_1914 = 1
+	nd_telegraph_1914 = 1
+	nd_machine_guns_1914 = 1
+	nd_engineers_1914 = 1
+	nd_mountain_troops_1914 = 1
+	nd_fortresses_1914 = 1
+	nd_machine_tools_1914 = 1
 }
-set_popularities = { democratic = 100 }
+
+add_ideas = { limited_conscription civilian_economy }
+
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 5000 producer = SWI }
+add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 120 producer = SWI }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 60 producer = SWI }
+recruit_character = ND_hoffmann_arthur
+recruit_character = ND_wille
+recruit_character = ND_sprecher
+recruit_character = ND_audeoud
+recruit_character = ND_adv_decoppet
+recruit_character = ND_adv_ador
+
+set_popularities = {
+	democratic = 85
+	fascism = 0
+	communism = 5
+	neutrality = 10
+}
+set_politics = {
+	ruling_party = democratic
+	last_election = "1911.10.29"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_cosmetic_tag = ND_SWI_1914

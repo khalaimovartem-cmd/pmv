@@ -1,0 +1,135 @@
+add_namespace = nd_eng
+
+country_event = {
+	id = nd_eng.1
+	title = nd_eng.1.t
+	desc = nd_eng.1.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_british_train
+	option = {
+		name = nd_eng.1.a
+		ai_chance = { base = 1 }
+		add_war_support = 0.02
+	}
+}
+
+country_event = {
+	id = nd_eng.2
+	title = nd_eng.2.t
+	desc = nd_eng.2.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_ypres_gun
+	option = {
+		name = nd_eng.2.a
+		ai_chance = { base = 1 }
+		add_political_power = -25
+		custom_effect_tooltip = nd_eng_strain_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_eng_change = 2 }
+			nd_eng_change_crisis = yes
+		}
+	}
+}
+
+country_event = {
+	id = nd_eng.3
+	title = nd_eng.3.t
+	desc = nd_eng.3.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_london_crowd
+	option = {
+		name = nd_eng.3.a
+		ai_chance = { base = 1 }
+		add_political_power = -15
+	}
+}
+
+country_event = {
+	id = nd_eng.4
+	title = nd_eng.4.t
+	desc = nd_eng.4.d
+	is_triggered_only = yes
+	option = {
+		name = nd_eng.4.a
+		ai_chance = { base = 60 }
+		add_ideas = ND_ENG_ireland
+		custom_effect_tooltip = nd_eng_strain_up_3
+		hidden_effect = {
+			set_temp_variable = { nd_eng_change = 3 }
+			nd_eng_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_eng.4.b
+		ai_chance = { base = 40 }
+		add_stability = -0.03
+		add_political_power = -30
+	}
+}
+
+country_event = {
+	id = nd_eng.5
+	title = nd_eng.5.t
+	desc = nd_eng.5.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_somme_wood
+	option = {
+		name = nd_eng.5.a
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = nd_eng_strain_up_3
+		hidden_effect = {
+			set_temp_variable = { nd_eng_change = 3 }
+			nd_eng_change_crisis = yes
+		}
+		add_manpower = -50000
+		army_experience = 25
+	}
+}
+
+country_event = {
+	id = nd_eng.6
+	title = nd_eng.6.t
+	desc = nd_eng.6.d
+	is_triggered_only = yes
+	option = {
+		name = nd_eng.6.a
+		ai_chance = { base = 1 }
+		add_ideas = ND_ENG_uboats
+	}
+}
+
+country_event = {
+	id = nd_eng.7
+	title = nd_eng.7.t
+	desc = nd_eng.7.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_peronne
+	option = {
+		name = nd_eng.7.a
+		ai_chance = { base = 1 }
+		add_political_power = -20
+	}
+}
+
+country_event = {
+	id = nd_eng.8
+	title = nd_eng.8.t
+	desc = nd_eng.8.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_london_crowd
+	option = {
+		name = nd_eng.8.a
+		ai_chance = { base = 90 }
+		nd_west_britain_peace = yes
+	}
+	option = {
+		name = nd_eng.8.b
+		ai_chance = { base = 10 }
+		custom_effect_tooltip = nd_eng_strain_down_10
+		hidden_effect = {
+			set_temp_variable = { nd_eng_change = -10 }
+			nd_eng_change_crisis = yes
+		}
+		add_stability = -0.1
+	}
+}

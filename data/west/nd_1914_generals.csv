@@ -31,6 +31,10 @@ FRA,ND_amade,Альбер д’Амад,gen,2,2,2,2,1,politically_connected,"А�
 FRA,ND_legrand_girarde,Эмиль Легран-Жирард,gen,2,2,2,2,1,engineer_officer,XXI корпус
 FRA,ND_boelle,Виктор Боэль,gen,2,2,2,1,2,old_guard,IV корпус
 FRA,ND_debeney,Мари-Эжен Дебене,gen,3,3,3,3,1,career_officer,"начальник штаба 38-й дивизии, позже 1-я армия"
+FRA,ND_guillaumat,Адольф Гийома,gen,4,4,4,3,2,trickster,"I корпус под Верденом, позже 2-я армия"
+FRA,ND_degoutte,Жан Дегутт,gen,3,4,2,3,1,trait_reckless,"Марокканская дивизия, позже 6-я армия"
+FRA,ND_maistre,Поль Мэстр,gen,4,4,3,4,2,infantry_officer,"XXI корпус, с 1917 года 6-я армия"
+FRA,ND_berthelot,Анри Бертело,gen,3,2,3,3,3,organizer,"помощник начальника штаба Жоффра, позже 5-я армия"
 ENG,ND_george_v,Георг V,lead,,,,,,,король
 ENG,ND_french,Джон Френч,fm,3,3,2,2,3,cavalry_officer old_guard,главнокомандующий экспедиционным корпусом
 ENG,ND_kitchener,Герберт Китченер,fm,4,2,4,3,4,organizer war_hero,военный министр
@@ -45,6 +49,10 @@ ENG,ND_lomax,Сэмюэл Ломакс,gen,3,3,4,2,1,infantry_officer,1-я ди�
 ENG,ND_monro,Чарльз Монро,gen,3,2,3,2,3,infantry_officer,2-я дивизия
 ENG,ND_capper,Томпсон Каппер,gen,3,4,3,2,1,trait_reckless war_hero,7-я дивизия
 ENG,ND_byng,Джулиан Бинг,gen,4,4,3,4,2,cavalry_officer,3-я кавалерийская дивизия
+ENG,ND_plumer,Герберт Плумер,gen,4,3,4,5,1,trait_cautious,"V корпус, с мая 1915 года 2-я армия"
+ENG,ND_horne,Генри Хорн,gen,3,4,2,3,1,career_officer,"артиллерия I корпуса, позже 1-я армия"
+ENG,ND_currie,Артур Карри,gen,4,4,4,4,1,trickster,"2-я канадская бригада, с 1917 года Канадский корпус"
+ENG,ND_monash,Джон Монаш,gen,4,5,2,4,2,organizer,"4-я австралийская бригада, с 1918 года Австралийский корпус"
 BEL,ND_albert_i,Альберт I,lead,,,,,,,"король, главнокомандующий"
 BEL,ND_selliers,Антонен де Селлье де Моранвиль,fm,2,1,2,2,2,trait_cautious,начальник Генерального штаба
 BEL,ND_leman,Жерар Леман,gen,3,1,5,2,2,engineer_officer war_hero,3-я дивизия и крепость Льеж

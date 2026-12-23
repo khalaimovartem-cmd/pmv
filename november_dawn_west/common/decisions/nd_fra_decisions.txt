@@ -1,0 +1,20 @@
+nd_fra_crisis_category = {
+	nd_fra_leave = {
+		icon = generic_political_discourse
+		allowed = { original_tag = FRA }
+		available = {
+			has_war = yes
+		}
+		cost = 60
+		days_re_enable = 120
+		ai_will_do = { base = 5 }
+		complete_effect = {
+			custom_effect_tooltip = nd_fra_weariness_down_4
+			hidden_effect = {
+				set_temp_variable = { nd_fra_change = -4 }
+				nd_fra_change_crisis = yes
+			}
+			add_manpower = -15000
+		}
+	}
+}

@@ -1,0 +1,1602 @@
+# Leaders and generals of August 1914, from data/west/nd_1914_generals.csv
+characters = {
+	ND_poincare = {
+		name = ND_poincare
+		portraits = {
+			civilian = { large = GFX_nd_portrait_poincare }
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_joffre = {
+		name = ND_joffre
+		portraits = {
+			army = { large = GFX_nd_portrait_joffre small = GFX_nd_portrait_joffre_small }
+		}
+		field_marshal = {
+			traits = { organizer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 4
+			legacy_id = -1
+		}
+	}
+	ND_gallieni = {
+		name = ND_gallieni
+		portraits = {
+			army = { large = GFX_nd_portrait_gallieni small = GFX_nd_portrait_gallieni_small }
+		}
+		field_marshal = {
+			traits = { old_guard war_hero }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_foch = {
+		name = ND_foch
+		portraits = {
+			army = { large = GFX_nd_portrait_foch small = GFX_nd_portrait_foch_small }
+		}
+		field_marshal = {
+			traits = { career_officer }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_castelnau = {
+		name = ND_castelnau
+		portraits = {
+			army = { large = GFX_nd_portrait_castelnau small = GFX_nd_portrait_castelnau_small }
+		}
+		field_marshal = {
+			traits = { old_guard }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 5
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_franchet = {
+		name = ND_franchet
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		field_marshal = {
+			traits = { harsh_leader }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_dubail = {
+		name = ND_dubail
+		portraits = {
+			army = { large = GFX_nd_portrait_dubail small = GFX_nd_portrait_dubail_small }
+		}
+		corps_commander = {
+			traits = { old_guard }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_ruffey = {
+		name = ND_ruffey
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_langle = {
+		name = ND_langle
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { old_guard }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_lanrezac = {
+		name = ND_lanrezac
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { trait_cautious }
+			skill = 3
+			attack_skill = 1
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_maunoury = {
+		name = ND_maunoury
+		portraits = {
+			army = { large = GFX_nd_portrait_maunoury small = GFX_nd_portrait_maunoury_small }
+		}
+		corps_commander = {
+			traits = { old_guard war_hero }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_petain = {
+		name = ND_petain
+		portraits = {
+			army = { large = GFX_nd_portrait_petain small = GFX_nd_portrait_petain_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer trait_cautious }
+			skill = 4
+			attack_skill = 2
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_sarrail = {
+		name = ND_sarrail
+		portraits = {
+			army = { large = GFX_nd_portrait_sarrail small = GFX_nd_portrait_sarrail_small }
+		}
+		corps_commander = {
+			traits = { politically_connected }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_maudhuy = {
+		name = ND_maudhuy
+		portraits = {
+			army = { large = GFX_nd_portrait_maudhuy small = GFX_nd_portrait_maudhuy_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_fayolle = {
+		name = ND_fayolle
+		portraits = {
+			army = { large = GFX_nd_portrait_fayolle small = GFX_nd_portrait_fayolle_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_mangin = {
+		name = ND_mangin
+		portraits = {
+			army = { large = GFX_nd_portrait_mangin small = GFX_nd_portrait_mangin_small }
+		}
+		corps_commander = {
+			traits = { trait_reckless harsh_leader }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_nivelle = {
+		name = ND_nivelle
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { trait_reckless }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_gouraud = {
+		name = ND_gouraud
+		portraits = {
+			army = { large = GFX_nd_portrait_gouraud small = GFX_nd_portrait_gouraud_small }
+		}
+		corps_commander = {
+			traits = { war_hero }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_humbert = {
+		name = ND_humbert
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { war_hero }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_grossetti = {
+		name = ND_grossetti
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer war_hero }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_bonneau = {
+		name = ND_bonneau
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { trait_cautious }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_pau = {
+		name = ND_pau
+		portraits = {
+			army = { large = GFX_nd_portrait_pau small = GFX_nd_portrait_pau_small }
+		}
+		corps_commander = {
+			traits = { old_guard war_hero }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_dubois = {
+		name = ND_dubois
+		portraits = {
+			army = { large = GFX_nd_portrait_dubois small = GFX_nd_portrait_dubois_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_eydoux = {
+		name = ND_eydoux
+		portraits = {
+			army = { large = GFX_nd_portrait_eydoux small = GFX_nd_portrait_eydoux_small }
+		}
+		corps_commander = {
+			traits = { old_guard }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_roques = {
+		name = ND_roques
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { engineer_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_gerard = {
+		name = ND_gerard
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_sordet = {
+		name = ND_sordet
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_conneau = {
+		name = ND_conneau
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer cavalry_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_amade = {
+		name = ND_amade
+		portraits = {
+			army = { large = GFX_nd_portrait_amade small = GFX_nd_portrait_amade_small }
+		}
+		corps_commander = {
+			traits = { politically_connected }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_legrand_girarde = {
+		name = ND_legrand_girarde
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { engineer_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_boelle = {
+		name = ND_boelle
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { old_guard }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_debeney = {
+		name = ND_debeney
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_guillaumat = {
+		name = ND_guillaumat
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { trickster }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_degoutte = {
+		name = ND_degoutte
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { trait_reckless }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_maistre = {
+		name = ND_maistre
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_berthelot = {
+		name = ND_berthelot
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { organizer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_george_v = {
+		name = ND_george_v
+		portraits = {
+			civilian = { large = GFX_nd_portrait_george_v }
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_french = {
+		name = ND_french
+		portraits = {
+			army = { large = GFX_nd_portrait_french small = GFX_nd_portrait_french_small }
+		}
+		field_marshal = {
+			traits = { cavalry_officer old_guard }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_kitchener = {
+		name = ND_kitchener
+		portraits = {
+			army = { large = GFX_nd_portrait_kitchener small = GFX_nd_portrait_kitchener_small }
+		}
+		field_marshal = {
+			traits = { organizer war_hero }
+			skill = 4
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 4
+			legacy_id = -1
+		}
+	}
+	ND_haig = {
+		name = ND_haig
+		portraits = {
+			army = { large = GFX_nd_portrait_haig small = GFX_nd_portrait_haig_small }
+		}
+		field_marshal = {
+			traits = { cavalry_officer inflexible_strategist }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_smith_dorrien = {
+		name = ND_smith_dorrien
+		portraits = {
+			army = { large = GFX_nd_portrait_smith_dorrien small = GFX_nd_portrait_smith_dorrien_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 4
+			attack_skill = 2
+			defense_skill = 5
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_pulteney = {
+		name = ND_pulteney
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_rawlinson = {
+		name = ND_rawlinson
+		portraits = {
+			army = { large = GFX_nd_portrait_rawlinson small = GFX_nd_portrait_rawlinson_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_allenby = {
+		name = ND_allenby
+		portraits = {
+			army = { large = GFX_nd_portrait_allenby small = GFX_nd_portrait_allenby_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer cavalry_leader }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_gough = {
+		name = ND_gough
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer trait_reckless }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_willcocks = {
+		name = ND_willcocks
+		portraits = {
+			army = { large = GFX_nd_portrait_willcocks small = GFX_nd_portrait_willcocks_small }
+		}
+		corps_commander = {
+			traits = { harsh_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_lomax = {
+		name = ND_lomax
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_monro = {
+		name = ND_monro
+		portraits = {
+			army = { large = GFX_nd_portrait_monro small = GFX_nd_portrait_monro_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_capper = {
+		name = ND_capper
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { trait_reckless war_hero }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_byng = {
+		name = ND_byng
+		portraits = {
+			army = { large = GFX_nd_portrait_byng small = GFX_nd_portrait_byng_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_plumer = {
+		name = ND_plumer
+		portraits = {
+			army = { large = GFX_nd_portrait_plumer small = GFX_nd_portrait_plumer_small }
+		}
+		corps_commander = {
+			traits = { trait_cautious }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 5
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_horne = {
+		name = ND_horne
+		portraits = {
+			army = { large = GFX_nd_portrait_horne small = GFX_nd_portrait_horne_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_currie = {
+		name = ND_currie
+		portraits = {
+			army = { large = GFX_nd_portrait_currie small = GFX_nd_portrait_currie_small }
+		}
+		corps_commander = {
+			traits = { trickster }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_monash = {
+		name = ND_monash
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { organizer }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_albert_i = {
+		name = ND_albert_i
+		portraits = {
+			civilian = { large = GFX_nd_portrait_albert_i }
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_selliers = {
+		name = ND_selliers
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		field_marshal = {
+			traits = { trait_cautious }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_leman = {
+		name = ND_leman
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { engineer_officer war_hero }
+			skill = 3
+			attack_skill = 1
+			defense_skill = 5
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_michel = {
+		name = ND_michel
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { old_guard }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_de_witte = {
+		name = ND_de_witte
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer war_hero }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_jacques = {
+		name = ND_jacques
+		portraits = {
+			army = { large = GFX_nd_portrait_jacques small = GFX_nd_portrait_jacques_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer war_hero }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 5
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_deguise = {
+		name = ND_deguise
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { engineer_officer }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_wielemans = {
+		name = ND_wielemans
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_bertrand = {
+		name = ND_bertrand
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_wilhelm_ii = {
+		name = ND_wilhelm_ii
+		portraits = {
+			civilian = { large = GFX_nd_portrait_wilhelm_ii }
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_moltke = {
+		name = ND_moltke
+		portraits = {
+			army = { large = GFX_nd_portrait_moltke small = GFX_nd_portrait_moltke_small }
+		}
+		field_marshal = {
+			traits = { politically_connected }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_falkenhayn = {
+		name = ND_falkenhayn
+		portraits = {
+			army = { large = GFX_nd_portrait_falkenhayn small = GFX_nd_portrait_falkenhayn_small }
+		}
+		field_marshal = {
+			traits = { politically_connected }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_kluck = {
+		name = ND_kluck
+		portraits = {
+			army = { large = GFX_nd_portrait_kluck small = GFX_nd_portrait_kluck_small }
+		}
+		field_marshal = {
+			traits = { trait_reckless infantry_officer }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_buelow_karl = {
+		name = ND_buelow_karl
+		portraits = {
+			army = { large = GFX_nd_portrait_buelow_karl small = GFX_nd_portrait_buelow_karl_small }
+		}
+		field_marshal = {
+			traits = { old_guard trait_cautious }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_rupprecht = {
+		name = ND_rupprecht
+		portraits = {
+			army = { large = GFX_nd_portrait_rupprecht small = GFX_nd_portrait_rupprecht_small }
+		}
+		field_marshal = {
+			traits = { politically_connected career_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_crown_prince = {
+		name = ND_crown_prince
+		portraits = {
+			army = { large = GFX_nd_portrait_crown_prince small = GFX_nd_portrait_crown_prince_small }
+		}
+		field_marshal = {
+			traits = { politically_connected }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_albrecht = {
+		name = ND_albrecht
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		field_marshal = {
+			traits = { politically_connected career_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_hausen = {
+		name = ND_hausen
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { old_guard }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_heeringen = {
+		name = ND_heeringen
+		portraits = {
+			army = { large = GFX_nd_portrait_heeringen small = GFX_nd_portrait_heeringen_small }
+		}
+		corps_commander = {
+			traits = { old_guard }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_ludendorff = {
+		name = ND_ludendorff
+		portraits = {
+			army = { large = GFX_nd_portrait_ludendorff small = GFX_nd_portrait_ludendorff_small }
+		}
+		corps_commander = {
+			traits = { brilliant_strategist war_hero }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 3
+			planning_skill = 5
+			logistics_skill = 4
+			legacy_id = -1
+		}
+	}
+	ND_emmich = {
+		name = ND_emmich
+		portraits = {
+			army = { large = GFX_nd_portrait_emmich small = GFX_nd_portrait_emmich_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer war_hero }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_beseler = {
+		name = ND_beseler
+		portraits = {
+			army = { large = GFX_nd_portrait_beseler small = GFX_nd_portrait_beseler_small }
+		}
+		corps_commander = {
+			traits = { engineer_officer fortress_buster }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_linsingen = {
+		name = ND_linsingen
+		portraits = {
+			army = { large = GFX_nd_portrait_linsingen small = GFX_nd_portrait_linsingen_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_marwitz = {
+		name = ND_marwitz
+		portraits = {
+			army = { large = GFX_nd_portrait_marwitz small = GFX_nd_portrait_marwitz_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer cavalry_leader }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_gallwitz = {
+		name = ND_gallwitz
+		portraits = {
+			army = { large = GFX_nd_portrait_gallwitz small = GFX_nd_portrait_gallwitz_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_plettenberg = {
+		name = ND_plettenberg
+		portraits = {
+			army = { large = GFX_nd_portrait_plettenberg small = GFX_nd_portrait_plettenberg_small }
+		}
+		corps_commander = {
+			traits = { politically_connected }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_fabeck = {
+		name = ND_fabeck
+		portraits = {
+			army = { large = GFX_nd_portrait_fabeck small = GFX_nd_portrait_fabeck_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_hutier = {
+		name = ND_hutier
+		portraits = {
+			army = { large = GFX_nd_portrait_hutier small = GFX_nd_portrait_hutier_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer trickster }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_krafft = {
+		name = ND_krafft
+		portraits = {
+			army = { large = GFX_nd_portrait_krafft small = GFX_nd_portrait_krafft_small }
+		}
+		corps_commander = {
+			traits = { trait_mountaineer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_lochow = {
+		name = ND_lochow
+		portraits = {
+			army = { large = GFX_nd_portrait_lochow small = GFX_nd_portrait_lochow_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_quast = {
+		name = ND_quast
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_sixt_armin = {
+		name = ND_sixt_armin
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 5
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_gronau = {
+		name = ND_gronau
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { old_guard }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_boehn = {
+		name = ND_boehn
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_einem = {
+		name = ND_einem
+		portraits = {
+			army = { large = GFX_nd_portrait_einem small = GFX_nd_portrait_einem_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 4
+			attack_skill = 2
+			defense_skill = 5
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_zwehl = {
+		name = ND_zwehl
+		portraits = {
+			army = { large = GFX_nd_portrait_zwehl small = GFX_nd_portrait_zwehl_small }
+		}
+		corps_commander = {
+			traits = { fortress_buster }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_elsa = {
+		name = ND_elsa
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_mudra = {
+		name = ND_mudra
+		portraits = {
+			army = { large = GFX_nd_portrait_mudra small = GFX_nd_portrait_mudra_small }
+		}
+		corps_commander = {
+			traits = { trait_engineer engineer_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_strantz = {
+		name = ND_strantz
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_below_fritz = {
+		name = ND_below_fritz
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_xylander = {
+		name = ND_xylander
+		portraits = {
+			army = { large = GFX_nd_portrait_xylander small = GFX_nd_portrait_xylander_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_gebsattel = {
+		name = ND_gebsattel
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_fasbender = {
+		name = ND_fasbender
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_deimling = {
+		name = ND_deimling
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { trait_reckless harsh_leader }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_huene = {
+		name = ND_huene
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { old_guard }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_tappen = {
+		name = ND_tappen
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_wilhelmina = {
+		name = ND_wilhelmina
+		portraits = {
+			civilian = { large = GFX_nd_portrait_wilhelmina }
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_snijders = {
+		name = ND_snijders
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		field_marshal = {
+			traits = { organizer }
+			skill = 3
+			attack_skill = 1
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_buhlman = {
+		name = ND_buhlman
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { old_guard }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_hoffmann_arthur = {
+		name = ND_hoffmann_arthur
+		portraits = {
+			civilian = { large = GFX_nd_portrait_placeholder }
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_wille = {
+		name = ND_wille
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		field_marshal = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_sprecher = {
+		name = ND_sprecher
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { trait_mountaineer }
+			skill = 3
+			attack_skill = 1
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_audeoud = {
+		name = ND_audeoud
+		portraits = {
+			army = { large = GFX_nd_portrait_placeholder small = GFX_nd_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_marie_adelaide = {
+		name = ND_marie_adelaide
+		portraits = {
+			civilian = { large = GFX_nd_portrait_marie_adelaide }
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

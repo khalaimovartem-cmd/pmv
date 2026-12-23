@@ -1,0 +1,31 @@
+# Templates and production. Regiments are placed in common/scripted_effects/nd_1914_units.txt
+
+division_template = {
+	name = "Infanterieregiment"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+	}
+	support = {
+		artillery = { x = 0 y = 0 }
+	}
+}
+
+units = {
+}
+
+instant_effect = {
+	add_equipment_production = {
+		equipment = { type = infantry_equipment_0 creator = "SWI" }
+		requested_factories = 2
+		progress = 0.1
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = { type = artillery_equipment_1 creator = "SWI" }
+		requested_factories = 1
+		progress = 0.1
+		efficiency = 50
+	}
+}

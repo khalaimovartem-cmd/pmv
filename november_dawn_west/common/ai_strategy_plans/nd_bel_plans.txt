@@ -1,0 +1,40 @@
+nd_bel_historical_plan = {
+	name = nd_bel_historical_plan
+	desc = nd_bel_historical_plan_desc
+	enable = {
+		original_tag = BEL
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+	}
+	ai_national_focuses = {
+		ND_BEL_mobilisation
+		ND_BEL_no_to_the_ultimatum
+		ND_BEL_hold_the_meuse
+		ND_BEL_take_the_gold
+		ND_BEL_sorties
+		ND_BEL_silver_helmets
+		ND_BEL_independent_war
+		ND_BEL_retreat_to_the_yser
+		ND_BEL_open_the_sluices
+		ND_BEL_fabrique_nationale
+		ND_BEL_government_in_exile
+		ND_BEL_sainte_adresse
+		ND_BEL_trench_of_death
+		ND_BEL_new_uniform
+		ND_BEL_hoover
+		ND_BEL_armoured_minervas
+		ND_BEL_la_libre_belgique
+		ND_BEL_white_lady
+		ND_BEL_young_king_aviators
+		ND_BEL_congo
+		ND_BEL_reform_of_1917
+		ND_BEL_flemish_companies
+		ND_BEL_no_separate_peace
+		ND_BEL_houthulst
+		ND_BEL_universal_suffrage
+		ND_BEL_joyous_entry
+	}
+	weight = {
+		factor = 1.0
+	}
+}

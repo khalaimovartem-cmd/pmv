@@ -1,0 +1,14 @@
+characters = {
+	ND_lloyd_george = {
+		name = ND_lloyd_george
+		portraits = {
+			civilian = { large = GFX_nd_portrait_lloyd_george }
+		}
+		country_leader = {
+			ideology = liberalism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

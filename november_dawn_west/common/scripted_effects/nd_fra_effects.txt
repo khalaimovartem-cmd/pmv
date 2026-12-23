@@ -1,0 +1,168 @@
+# Усталость страны: monthly change and the events that open focuses.
+# nd_fra_setup is called once from nd_1914_focus_trees (scope: FRA).
+nd_fra_setup = {
+	set_variable = { nd_fra_weariness = 5 }
+	set_variable = { nd_fra_war_months = 0 }
+	add_ideas = { ND_FRA_offensive_spirit ND_FRA_seventy_five ND_FRA_interior_lines }
+}
+
+# Input: temp variable nd_fra_change
+nd_fra_change_crisis = {
+	add_to_variable = { nd_fra_weariness = nd_fra_change }
+	clamp_variable = { var = nd_fra_weariness min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { nd_fra_weariness > 69 } }
+		if = { limit = { has_idea = ND_FRA_murmur } remove_ideas = ND_FRA_murmur }
+		if = { limit = { NOT = { has_idea = ND_FRA_exhausted } } add_ideas = ND_FRA_exhausted }
+	}
+	else_if = {
+		limit = { check_variable = { nd_fra_weariness > 44 } }
+		if = { limit = { has_idea = ND_FRA_exhausted } remove_ideas = ND_FRA_exhausted }
+		if = { limit = { NOT = { has_idea = ND_FRA_murmur } } add_ideas = ND_FRA_murmur }
+	}
+	else = {
+		if = { limit = { has_idea = ND_FRA_murmur } remove_ideas = ND_FRA_murmur }
+		if = { limit = { has_idea = ND_FRA_exhausted } remove_ideas = ND_FRA_exhausted }
+	}
+}
+
+nd_fra_monthly = {
+	if = {
+		limit = { has_war = yes }
+		add_to_variable = { nd_fra_war_months = 1 }
+		set_temp_variable = { nd_fra_change = 1 }
+		if = {
+			limit = {
+				check_variable = { nd_fra_war_months > 12 }
+			}
+			add_to_temp_variable = { nd_fra_change = 1 }
+		}
+		if = {
+			limit = {
+				check_variable = { nd_fra_war_months > 42 }
+			}
+			add_to_temp_variable = { nd_fra_change = 1 }
+		}
+		if = {
+			limit = {
+				NOT = { controls_state = 11 }
+			}
+			add_to_temp_variable = { nd_fra_change = 2 }
+		}
+		nd_fra_change_crisis = yes
+	}
+	nd_fra_check_events = yes
+}
+
+# Called every month and when a state changes hands on this country's fronts.
+nd_fra_check_events = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_fra_frontiers }
+			NOT = { has_country_flag = nd_fra_armistice }
+			OR = {
+				check_variable = { nd_fra_war_months > 0 }
+				OR = {
+					NOT = { controls_state = 58 }
+					NOT = { controls_state = 4 }
+					NOT = { controls_state = 64 }
+					NOT = { controls_state = 34 }
+					NOT = { controls_state = 29 }
+					NOT = { controls_state = 60 }
+				}
+			}
+		}
+		set_country_flag = nd_fra_frontiers
+		country_event = { id = nd_fra.1 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_fra_paris_threat }
+			NOT = { has_country_flag = nd_fra_armistice }
+			OR = {
+				check_variable = { nd_fra_war_months > 1 }
+				OR = {
+					NOT = { controls_state = 22 }
+					NOT = { controls_state = 53 }
+					NOT = { controls_state = 54 }
+					NOT = { controls_state = 49 }
+					NOT = { controls_state = 74 }
+					NOT = { controls_state = 73 }
+					NOT = { controls_state = 42 }
+				}
+			}
+		}
+		set_country_flag = nd_fra_paris_threat
+		country_event = { id = nd_fra.2 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_fra_shells }
+			NOT = { has_country_flag = nd_fra_armistice }
+			check_variable = { nd_fra_war_months > 2 }
+		}
+		set_country_flag = nd_fra_shells
+		country_event = { id = nd_fra.3 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_fra_verdun }
+			NOT = { has_country_flag = nd_fra_armistice }
+			OR = {
+				check_variable = { nd_fra_war_months > 17 }
+				NOT = { controls_state = 5 }
+			}
+		}
+		set_country_flag = nd_fra_verdun
+		country_event = { id = nd_fra.4 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_fra_command }
+			NOT = { has_country_flag = nd_fra_armistice }
+			check_variable = { nd_fra_war_months > 26 }
+		}
+		set_country_flag = nd_fra_command
+		country_event = { id = nd_fra.5 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_fra_mutinies }
+			NOT = { has_country_flag = nd_fra_armistice }
+			OR = {
+				check_variable = { nd_fra_war_months > 32 }
+				AND = {
+					check_variable = { nd_fra_war_months > 23 }
+					check_variable = { nd_fra_weariness > 64 }
+				}
+			}
+		}
+		set_country_flag = nd_fra_mutinies
+		country_event = { id = nd_fra.6 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_fra_tiger }
+			NOT = { has_country_flag = nd_fra_armistice }
+			OR = {
+				check_variable = { nd_fra_war_months > 37 }
+				AND = {
+					check_variable = { nd_fra_war_months > 29 }
+					check_variable = { nd_fra_weariness > 74 }
+				}
+			}
+		}
+		set_country_flag = nd_fra_tiger
+		country_event = { id = nd_fra.7 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_fra_armistice }
+			check_variable = { nd_fra_war_months > 36 }
+			check_variable = { nd_fra_weariness > 87 }
+		}
+		set_country_flag = nd_fra_armistice
+		country_event = { id = nd_fra.8 }
+	}
+}
+

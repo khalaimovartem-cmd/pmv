@@ -1,0 +1,37 @@
+nd_bel_crisis_category = {
+	nd_bel_kings_visit = {
+		icon = generic_political_discourse
+		allowed = { original_tag = BEL }
+		available = {
+			has_war = yes
+		}
+		cost = 40
+		days_re_enable = 120
+		ai_will_do = { base = 5 }
+		complete_effect = {
+			custom_effect_tooltip = nd_bel_spirit_up_5
+			hidden_effect = {
+				set_temp_variable = { nd_bel_change = 5 }
+				nd_bel_change_crisis = yes
+			}
+		}
+	}
+	nd_bel_queens_nurses = {
+		icon = generic_political_discourse
+		allowed = { original_tag = BEL }
+		available = {
+			has_war = yes
+		}
+		cost = 40
+		days_re_enable = 150
+		ai_will_do = { base = 5 }
+		complete_effect = {
+			custom_effect_tooltip = nd_bel_spirit_up_4
+			hidden_effect = {
+				set_temp_variable = { nd_bel_change = 4 }
+				nd_bel_change_crisis = yes
+			}
+			add_manpower = 4000
+		}
+	}
+}

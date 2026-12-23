@@ -39,7 +39,7 @@ for tag, count in units.items():
     if count > generals * CAP / (1 if tag in ('HOL', 'SWI') else 2):
         errors.append(f'{tag}: {generals} generals for {count} units')
 
-keys = {p['key'] for p in people}
+keys = {p['key'] for p in people} | {'ND_clemenceau', 'ND_lloyd_george'}  # these two come with the focus trees
 found = set()
 for kind, column in (('portraits', 'key'), ('chronicle', 'file')):
     folder = f'{west_oob.DATA}/{kind}'

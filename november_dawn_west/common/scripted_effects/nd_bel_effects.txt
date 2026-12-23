@@ -1,0 +1,124 @@
+# Стойкость: monthly change and the events that open focuses.
+# nd_bel_setup is called once from nd_1914_focus_trees (scope: BEL).
+nd_bel_setup = {
+	set_variable = { nd_bel_spirit = 75 }
+	set_variable = { nd_bel_war_months = 0 }
+	add_ideas = { ND_BEL_brave_little_belgium ND_BEL_unfinished_reform }
+}
+
+# Input: temp variable nd_bel_change
+nd_bel_change_crisis = {
+	add_to_variable = { nd_bel_spirit = nd_bel_change }
+	clamp_variable = { var = nd_bel_spirit min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { nd_bel_spirit < 20 } }
+		if = { limit = { has_idea = ND_BEL_weary } remove_ideas = ND_BEL_weary }
+		if = { limit = { NOT = { has_idea = ND_BEL_broken } } add_ideas = ND_BEL_broken }
+	}
+	else_if = {
+		limit = { check_variable = { nd_bel_spirit < 40 } }
+		if = { limit = { has_idea = ND_BEL_broken } remove_ideas = ND_BEL_broken }
+		if = { limit = { NOT = { has_idea = ND_BEL_weary } } add_ideas = ND_BEL_weary }
+	}
+	else = {
+		if = { limit = { has_idea = ND_BEL_weary } remove_ideas = ND_BEL_weary }
+		if = { limit = { has_idea = ND_BEL_broken } remove_ideas = ND_BEL_broken }
+	}
+}
+
+nd_bel_monthly = {
+	if = {
+		limit = { has_war = yes }
+		add_to_variable = { nd_bel_war_months = 1 }
+		set_temp_variable = { nd_bel_change = -1 }
+		if = {
+			limit = {
+				NOT = { controls_state = 13 }
+			}
+			add_to_temp_variable = { nd_bel_change = -1 }
+		}
+		nd_bel_change_crisis = yes
+	}
+	nd_bel_check_events = yes
+}
+
+# Called every month and when a state changes hands on this country's fronts.
+nd_bel_check_events = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_bel_liege }
+			OR = {
+				NOT = { controls_state = 1 }
+				check_variable = { nd_bel_war_months > 0 }
+			}
+		}
+		set_country_flag = nd_bel_liege
+		country_event = { id = nd_bel.1 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_bel_occupied }
+			NOT = { controls_state = 13 }
+		}
+		set_country_flag = nd_bel_occupied
+		country_event = { id = nd_bel.2 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_bel_antwerp }
+			OR = {
+				NOT = { controls_state = 3 }
+				check_variable = { nd_bel_war_months > 1 }
+			}
+		}
+		set_country_flag = nd_bel_antwerp
+		country_event = { id = nd_bel.3 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_bel_yser }
+			OR = {
+				check_variable = { nd_bel_war_months > 2 }
+				AND = {
+					NOT = { controls_state = 13 }
+					NOT = { controls_state = 136 }
+				}
+			}
+		}
+		set_country_flag = nd_bel_yser
+		country_event = { id = nd_bel.4 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_bel_front_movement }
+			check_variable = { nd_bel_war_months > 28 }
+		}
+		set_country_flag = nd_bel_front_movement
+		country_event = { id = nd_bel.5 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_bel_deportations }
+			check_variable = { nd_bel_war_months > 25 }
+			NOT = { controls_state = 13 }
+		}
+		set_country_flag = nd_bel_deportations
+		country_event = { id = nd_bel.6 }
+	}
+}
+
+nd_bel_open_sluices = {
+	if = {
+		limit = {
+			controls_state = 131
+		}
+		131 = { add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } }
+	}
+	if = {
+		limit = {
+			controls_state = 132
+		}
+		132 = { add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } }
+	}
+}
+

@@ -1,0 +1,14 @@
+characters = {
+	ND_ebert = {
+		name = ND_ebert
+		portraits = {
+			civilian = { large = GFX_nd_portrait_ebert }
+		}
+		country_leader = {
+			ideology = socialism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

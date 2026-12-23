@@ -1,0 +1,32 @@
+# Written by tools/west_events.py. Switzerland keeps the clock: it stays on the map in any course of the war.
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = nd_chronicle_started } }
+				set_global_flag = nd_chronicle_started
+				SWI = { nd_chronicle_schedule = yes }
+				SWI = { country_event = { id = nd_front.110 days = 3 } }
+			}
+		}
+	}
+	on_monthly_SWI = {
+		effect = {
+			nd_chronicle_check = yes
+			nd_front_start = yes
+		}
+	}
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					has_war = yes
+					has_global_flag = nd_front_started
+					has_capitulated = no
+					NOT = { has_country_flag = nd_front_rest }
+				}
+				nd_front_monthly = yes
+			}
+		}
+	}
+}

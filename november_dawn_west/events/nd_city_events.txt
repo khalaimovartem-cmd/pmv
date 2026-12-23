@@ -1,0 +1,2746 @@
+# Written by tools/city_events.py
+add_namespace = nd_city
+# Льеж
+news_event = {
+	id = nd_city.1
+	title = nd_city.1.t
+	desc = nd_city.1.d
+	picture = GFX_nd_news_liege_road
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 1 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 1 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_small = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 1 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		1 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = BEL 1 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_small = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = BEL 1 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.01
+		nd_city_retreat_small = yes
+	}
+	option = {
+		name = nd_city.glad_1
+		trigger = { NOT = { 1 = { is_controlled_by = ROOT } } 1 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_1
+		trigger = { NOT = { tag = BEL } 1 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_1
+		trigger = { NOT = { 1 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 1 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Льеж
+news_event = {
+	id = nd_city.301
+	title = nd_city.301.t
+	desc = nd_city.301.d
+	picture = GFX_nd_news_liege_road
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 1 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 1 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 3000
+	}
+	option = {
+		name = nd_city.glad_1
+		trigger = { NOT = { 1 = { is_controlled_by = ROOT } } 1 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_1
+		trigger = { 1 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_1
+		trigger = { NOT = { 1 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 1 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Намюр
+news_event = {
+	id = nd_city.2
+	title = nd_city.2.t
+	desc = nd_city.2.d
+	picture = GFX_nd_news_namur
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 2 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 2 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_small = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 2 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		2 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = BEL 2 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_small = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = BEL 2 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.01
+		nd_city_retreat_small = yes
+	}
+	option = {
+		name = nd_city.glad_2
+		trigger = { NOT = { 2 = { is_controlled_by = ROOT } } 2 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_2
+		trigger = { NOT = { tag = BEL } 2 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_2
+		trigger = { NOT = { 2 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 2 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Намюр
+news_event = {
+	id = nd_city.302
+	title = nd_city.302.t
+	desc = nd_city.302.d
+	picture = GFX_nd_news_namur
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 2 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 2 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 2000
+	}
+	option = {
+		name = nd_city.glad_2
+		trigger = { NOT = { 2 = { is_controlled_by = ROOT } } 2 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_2
+		trigger = { 2 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_2
+		trigger = { NOT = { 2 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 2 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Антверпен
+news_event = {
+	id = nd_city.3
+	title = nd_city.3.t
+	desc = nd_city.3.d
+	picture = GFX_nd_news_antwerp_refugees
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 3 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.02
+		nd_city_success_big = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 3 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_big = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 3 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		3 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = BEL 3 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_big = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = BEL 3 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.02
+		nd_city_retreat_big = yes
+	}
+	option = {
+		name = nd_city.glad_3
+		trigger = { NOT = { 3 = { is_controlled_by = ROOT } } 3 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+		add_war_support = 0.01
+	}
+	option = {
+		name = nd_city.sad_3
+		trigger = { NOT = { tag = BEL } 3 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+		add_war_support = -0.01
+	}
+	option = {
+		name = nd_city.calm_3
+		trigger = { NOT = { 3 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 3 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Антверпен
+news_event = {
+	id = nd_city.303
+	title = nd_city.303.t
+	desc = nd_city.303.d
+	picture = GFX_nd_news_antwerp_refugees
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 3 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.02
+		nd_city_success_big = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 3 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 4000
+	}
+	option = {
+		name = nd_city.glad_3
+		trigger = { NOT = { 3 = { is_controlled_by = ROOT } } 3 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+		add_war_support = 0.01
+	}
+	option = {
+		name = nd_city.sad_3
+		trigger = { 3 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+		add_war_support = -0.01
+	}
+	option = {
+		name = nd_city.calm_3
+		trigger = { NOT = { 3 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 3 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Брюссель
+news_event = {
+	id = nd_city.13
+	title = nd_city.13.t
+	desc = nd_city.13.d
+	picture = GFX_nd_news_brussels
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 13 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.03
+		nd_city_success_big = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 13 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_big = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 13 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		13 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = BEL 13 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_big = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = BEL 13 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.03
+		nd_city_retreat_big = yes
+	}
+	option = {
+		name = nd_city.glad_3
+		trigger = { NOT = { 13 = { is_controlled_by = ROOT } } 13 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+		add_war_support = 0.01
+	}
+	option = {
+		name = nd_city.sad_3
+		trigger = { NOT = { tag = BEL } 13 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+		add_war_support = -0.01
+	}
+	option = {
+		name = nd_city.calm_3
+		trigger = { NOT = { 13 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 13 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Брюссель
+news_event = {
+	id = nd_city.313
+	title = nd_city.313.t
+	desc = nd_city.313.d
+	picture = GFX_nd_news_brussels
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 13 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.03
+		nd_city_success_big = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 13 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 6000
+	}
+	option = {
+		name = nd_city.glad_3
+		trigger = { NOT = { 13 = { is_controlled_by = ROOT } } 13 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+		add_war_support = 0.01
+	}
+	option = {
+		name = nd_city.sad_3
+		trigger = { 13 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+		add_war_support = -0.01
+	}
+	option = {
+		name = nd_city.calm_3
+		trigger = { NOT = { 13 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 13 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Лёвен
+news_event = {
+	id = nd_city.140
+	title = nd_city.140.t
+	desc = nd_city.140.d
+	picture = GFX_nd_news_louvain_church
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 140 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 140 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_small = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 140 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		140 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = BEL 140 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_small = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = BEL 140 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.01
+		nd_city_retreat_small = yes
+	}
+	option = {
+		name = nd_city.glad_0
+		trigger = { NOT = { 140 = { is_controlled_by = ROOT } } 140 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_0
+		trigger = { NOT = { tag = BEL } 140 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_0
+		trigger = { NOT = { 140 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 140 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Лёвен
+news_event = {
+	id = nd_city.440
+	title = nd_city.440.t
+	desc = nd_city.440.d
+	picture = GFX_nd_news_louvain_church
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 140 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 140 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 1800
+	}
+	option = {
+		name = nd_city.glad_0
+		trigger = { NOT = { 140 = { is_controlled_by = ROOT } } 140 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_0
+		trigger = { 140 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_0
+		trigger = { NOT = { 140 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 140 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Гент
+news_event = {
+	id = nd_city.136
+	title = nd_city.136.t
+	desc = nd_city.136.d
+	picture = GFX_nd_news_belgian_refugees
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 136 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 136 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_small = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 136 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		136 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = BEL 136 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_small = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = BEL 136 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.01
+		nd_city_retreat_small = yes
+	}
+	option = {
+		name = nd_city.glad_1
+		trigger = { NOT = { 136 = { is_controlled_by = ROOT } } 136 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_1
+		trigger = { NOT = { tag = BEL } 136 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_1
+		trigger = { NOT = { 136 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 136 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Гент
+news_event = {
+	id = nd_city.436
+	title = nd_city.436.t
+	desc = nd_city.436.d
+	picture = GFX_nd_news_belgian_refugees
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 136 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 136 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 3000
+	}
+	option = {
+		name = nd_city.glad_1
+		trigger = { NOT = { 136 = { is_controlled_by = ROOT } } 136 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_1
+		trigger = { 136 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_1
+		trigger = { NOT = { 136 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 136 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Остенде
+news_event = {
+	id = nd_city.129
+	title = nd_city.129.t
+	desc = nd_city.129.d
+	picture = GFX_nd_news_ostend
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 129 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 129 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_small = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 129 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		129 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = BEL 129 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_small = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = BEL 129 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.01
+		nd_city_retreat_small = yes
+	}
+	option = {
+		name = nd_city.glad_4
+		trigger = { NOT = { 129 = { is_controlled_by = ROOT } } 129 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_4
+		trigger = { NOT = { tag = BEL } 129 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_4
+		trigger = { NOT = { 129 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 129 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Остенде
+news_event = {
+	id = nd_city.429
+	title = nd_city.429.t
+	desc = nd_city.429.d
+	picture = GFX_nd_news_ostend
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 129 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 129 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 2000
+	}
+	option = {
+		name = nd_city.glad_4
+		trigger = { NOT = { 129 = { is_controlled_by = ROOT } } 129 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_4
+		trigger = { 129 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_4
+		trigger = { NOT = { 129 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 129 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Ипр
+news_event = {
+	id = nd_city.18
+	title = nd_city.18.t
+	desc = nd_city.18.d
+	picture = GFX_nd_news_ypres_gun
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 18 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 18 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_small = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 18 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		18 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = BEL 18 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_small = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = BEL 18 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.01
+		nd_city_retreat_small = yes
+	}
+	option = {
+		name = nd_city.glad_3
+		trigger = { NOT = { 18 = { is_controlled_by = ROOT } } 18 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_3
+		trigger = { NOT = { tag = BEL } 18 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_3
+		trigger = { NOT = { 18 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 18 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Ипр
+news_event = {
+	id = nd_city.318
+	title = nd_city.318.t
+	desc = nd_city.318.d
+	picture = GFX_nd_news_ypres_gun
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 18 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 18 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 1600
+	}
+	option = {
+		name = nd_city.glad_3
+		trigger = { NOT = { 18 = { is_controlled_by = ROOT } } 18 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_3
+		trigger = { 18 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_3
+		trigger = { NOT = { 18 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 18 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Диксмёйде
+news_event = {
+	id = nd_city.132
+	title = nd_city.132.t
+	desc = nd_city.132.d
+	picture = GFX_nd_news_dixmude
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 132 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 132 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_small = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 132 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		132 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = BEL 132 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_small = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = BEL 132 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.01
+		nd_city_retreat_small = yes
+	}
+	option = {
+		name = nd_city.glad_2
+		trigger = { NOT = { 132 = { is_controlled_by = ROOT } } 132 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_2
+		trigger = { NOT = { tag = BEL } 132 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_2
+		trigger = { NOT = { 132 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 132 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Диксмёйде
+news_event = {
+	id = nd_city.432
+	title = nd_city.432.t
+	desc = nd_city.432.d
+	picture = GFX_nd_news_dixmude
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 132 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 132 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 1000
+	}
+	option = {
+		name = nd_city.glad_2
+		trigger = { NOT = { 132 = { is_controlled_by = ROOT } } 132 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_2
+		trigger = { 132 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_2
+		trigger = { NOT = { 132 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 132 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Мобёж
+news_event = {
+	id = nd_city.4
+	title = nd_city.4.t
+	desc = nd_city.4.d
+	picture = GFX_nd_news_maubeuge
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 4 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 4 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_small = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 4 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		4 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = FRA 4 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_small = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = FRA 4 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.01
+		nd_city_retreat_small = yes
+	}
+	option = {
+		name = nd_city.glad_4
+		trigger = { NOT = { 4 = { is_controlled_by = ROOT } } 4 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_4
+		trigger = { NOT = { tag = FRA } 4 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_4
+		trigger = { NOT = { 4 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 4 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Мобёж
+news_event = {
+	id = nd_city.304
+	title = nd_city.304.t
+	desc = nd_city.304.d
+	picture = GFX_nd_news_maubeuge
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 4 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 4 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 2000
+	}
+	option = {
+		name = nd_city.glad_4
+		trigger = { NOT = { 4 = { is_controlled_by = ROOT } } 4 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_4
+		trigger = { 4 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_4
+		trigger = { NOT = { 4 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 4 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Лонгви
+news_event = {
+	id = nd_city.64
+	title = nd_city.64.t
+	desc = nd_city.64.d
+	picture = GFX_nd_news_longwy
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 64 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 64 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_small = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 64 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		64 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = FRA 64 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_small = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = FRA 64 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.01
+		nd_city_retreat_small = yes
+	}
+	option = {
+		name = nd_city.glad_4
+		trigger = { NOT = { 64 = { is_controlled_by = ROOT } } 64 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_4
+		trigger = { NOT = { tag = FRA } 64 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_4
+		trigger = { NOT = { 64 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 64 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Лонгви
+news_event = {
+	id = nd_city.364
+	title = nd_city.364.t
+	desc = nd_city.364.d
+	picture = GFX_nd_news_longwy
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 64 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 64 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 1600
+	}
+	option = {
+		name = nd_city.glad_4
+		trigger = { NOT = { 64 = { is_controlled_by = ROOT } } 64 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_4
+		trigger = { 64 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_4
+		trigger = { NOT = { 64 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 64 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Лилль
+news_event = {
+	id = nd_city.29
+	title = nd_city.29.t
+	desc = nd_city.29.d
+	picture = GFX_nd_news_soissons
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 29 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.02
+		nd_city_success_big = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 29 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_big = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 29 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		29 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = FRA 29 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_big = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = FRA 29 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.02
+		nd_city_retreat_big = yes
+	}
+	option = {
+		name = nd_city.glad_4
+		trigger = { NOT = { 29 = { is_controlled_by = ROOT } } 29 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+		add_war_support = 0.01
+	}
+	option = {
+		name = nd_city.sad_4
+		trigger = { NOT = { tag = FRA } 29 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+		add_war_support = -0.01
+	}
+	option = {
+		name = nd_city.calm_4
+		trigger = { NOT = { 29 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 29 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Лилль
+news_event = {
+	id = nd_city.329
+	title = nd_city.329.t
+	desc = nd_city.329.d
+	picture = GFX_nd_news_soissons
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 29 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.02
+		nd_city_success_big = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 29 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 4000
+	}
+	option = {
+		name = nd_city.glad_4
+		trigger = { NOT = { 29 = { is_controlled_by = ROOT } } 29 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+		add_war_support = 0.01
+	}
+	option = {
+		name = nd_city.sad_4
+		trigger = { 29 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+		add_war_support = -0.01
+	}
+	option = {
+		name = nd_city.calm_4
+		trigger = { NOT = { 29 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 29 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Аррас
+news_event = {
+	id = nd_city.19
+	title = nd_city.19.t
+	desc = nd_city.19.d
+	picture = GFX_nd_news_arras
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 19 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 19 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_small = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 19 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		19 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = FRA 19 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_small = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = FRA 19 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.01
+		nd_city_retreat_small = yes
+	}
+	option = {
+		name = nd_city.glad_4
+		trigger = { NOT = { 19 = { is_controlled_by = ROOT } } 19 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_4
+		trigger = { NOT = { tag = FRA } 19 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_4
+		trigger = { NOT = { 19 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 19 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Аррас
+news_event = {
+	id = nd_city.319
+	title = nd_city.319.t
+	desc = nd_city.319.d
+	picture = GFX_nd_news_arras
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 19 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 19 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 2000
+	}
+	option = {
+		name = nd_city.glad_4
+		trigger = { NOT = { 19 = { is_controlled_by = ROOT } } 19 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_4
+		trigger = { 19 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_4
+		trigger = { NOT = { 19 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 19 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Амьен
+news_event = {
+	id = nd_city.39
+	title = nd_city.39.t
+	desc = nd_city.39.d
+	picture = GFX_nd_news_french_firing
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 39 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 39 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_small = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 39 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		39 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = FRA 39 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_small = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = FRA 39 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.01
+		nd_city_retreat_small = yes
+	}
+	option = {
+		name = nd_city.glad_4
+		trigger = { NOT = { 39 = { is_controlled_by = ROOT } } 39 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_4
+		trigger = { NOT = { tag = FRA } 39 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_4
+		trigger = { NOT = { 39 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 39 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Амьен
+news_event = {
+	id = nd_city.339
+	title = nd_city.339.t
+	desc = nd_city.339.d
+	picture = GFX_nd_news_french_firing
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 39 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 39 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 3000
+	}
+	option = {
+		name = nd_city.glad_4
+		trigger = { NOT = { 39 = { is_controlled_by = ROOT } } 39 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_4
+		trigger = { 39 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_4
+		trigger = { NOT = { 39 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 39 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Перонн
+news_event = {
+	id = nd_city.21
+	title = nd_city.21.t
+	desc = nd_city.21.d
+	picture = GFX_nd_news_peronne
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 21 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 21 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_small = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 21 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		21 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = FRA 21 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_small = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = FRA 21 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.01
+		nd_city_retreat_small = yes
+	}
+	option = {
+		name = nd_city.glad_1
+		trigger = { NOT = { 21 = { is_controlled_by = ROOT } } 21 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_1
+		trigger = { NOT = { tag = FRA } 21 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_1
+		trigger = { NOT = { 21 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 21 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Перонн
+news_event = {
+	id = nd_city.321
+	title = nd_city.321.t
+	desc = nd_city.321.d
+	picture = GFX_nd_news_peronne
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 21 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 21 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 1200
+	}
+	option = {
+		name = nd_city.glad_1
+		trigger = { NOT = { 21 = { is_controlled_by = ROOT } } 21 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_1
+		trigger = { 21 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_1
+		trigger = { NOT = { 21 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 21 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Реймс
+news_event = {
+	id = nd_city.22
+	title = nd_city.22.t
+	desc = nd_city.22.d
+	picture = GFX_nd_news_reims
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 22 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 22 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_small = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 22 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		22 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = FRA 22 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_small = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = FRA 22 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.01
+		nd_city_retreat_small = yes
+	}
+	option = {
+		name = nd_city.glad_2
+		trigger = { NOT = { 22 = { is_controlled_by = ROOT } } 22 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_2
+		trigger = { NOT = { tag = FRA } 22 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_2
+		trigger = { NOT = { 22 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 22 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Реймс
+news_event = {
+	id = nd_city.322
+	title = nd_city.322.t
+	desc = nd_city.322.d
+	picture = GFX_nd_news_reims
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 22 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 22 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 3000
+	}
+	option = {
+		name = nd_city.glad_2
+		trigger = { NOT = { 22 = { is_controlled_by = ROOT } } 22 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_2
+		trigger = { 22 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_2
+		trigger = { NOT = { 22 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 22 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Суассон
+news_event = {
+	id = nd_city.53
+	title = nd_city.53.t
+	desc = nd_city.53.d
+	picture = GFX_nd_news_soissons
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 53 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 53 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_small = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 53 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		53 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = FRA 53 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_small = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = FRA 53 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.01
+		nd_city_retreat_small = yes
+	}
+	option = {
+		name = nd_city.glad_3
+		trigger = { NOT = { 53 = { is_controlled_by = ROOT } } 53 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_3
+		trigger = { NOT = { tag = FRA } 53 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_3
+		trigger = { NOT = { 53 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 53 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Суассон
+news_event = {
+	id = nd_city.353
+	title = nd_city.353.t
+	desc = nd_city.353.d
+	picture = GFX_nd_news_soissons
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 53 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 53 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 1800
+	}
+	option = {
+		name = nd_city.glad_3
+		trigger = { NOT = { 53 = { is_controlled_by = ROOT } } 53 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_3
+		trigger = { 53 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_3
+		trigger = { NOT = { 53 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 53 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Мо
+news_event = {
+	id = nd_city.74
+	title = nd_city.74.t
+	desc = nd_city.74.d
+	picture = GFX_nd_news_meaux
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 74 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 74 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_small = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 74 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		74 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = FRA 74 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_small = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = FRA 74 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.01
+		nd_city_retreat_small = yes
+	}
+	option = {
+		name = nd_city.glad_4
+		trigger = { NOT = { 74 = { is_controlled_by = ROOT } } 74 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_4
+		trigger = { NOT = { tag = FRA } 74 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_4
+		trigger = { NOT = { 74 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 74 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Мо
+news_event = {
+	id = nd_city.374
+	title = nd_city.374.t
+	desc = nd_city.374.d
+	picture = GFX_nd_news_meaux
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 74 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 74 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 1800
+	}
+	option = {
+		name = nd_city.glad_4
+		trigger = { NOT = { 74 = { is_controlled_by = ROOT } } 74 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_4
+		trigger = { 74 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_4
+		trigger = { NOT = { 74 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 74 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Париж
+news_event = {
+	id = nd_city.11
+	title = nd_city.11.t
+	desc = nd_city.11.d
+	picture = GFX_nd_news_senlis
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 11 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.03
+		nd_city_success_big = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 11 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_big = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 11 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		11 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = FRA 11 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_big = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = FRA 11 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.03
+		nd_city_retreat_big = yes
+	}
+	option = {
+		name = nd_city.glad_1
+		trigger = { NOT = { 11 = { is_controlled_by = ROOT } } 11 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+		add_war_support = 0.01
+	}
+	option = {
+		name = nd_city.sad_1
+		trigger = { NOT = { tag = FRA } 11 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+		add_war_support = -0.01
+	}
+	option = {
+		name = nd_city.calm_1
+		trigger = { NOT = { 11 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 11 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Париж
+news_event = {
+	id = nd_city.311
+	title = nd_city.311.t
+	desc = nd_city.311.d
+	picture = GFX_nd_news_senlis
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 11 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.03
+		nd_city_success_big = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 11 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 10000
+	}
+	option = {
+		name = nd_city.glad_1
+		trigger = { NOT = { 11 = { is_controlled_by = ROOT } } 11 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+		add_war_support = 0.01
+	}
+	option = {
+		name = nd_city.sad_1
+		trigger = { 11 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+		add_war_support = -0.01
+	}
+	option = {
+		name = nd_city.calm_1
+		trigger = { NOT = { 11 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 11 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Верден
+news_event = {
+	id = nd_city.5
+	title = nd_city.5.t
+	desc = nd_city.5.d
+	picture = GFX_nd_news_verdun_ruins
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 5 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 5 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_small = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 5 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		5 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = FRA 5 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_small = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = FRA 5 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.01
+		nd_city_retreat_small = yes
+	}
+	option = {
+		name = nd_city.glad_0
+		trigger = { NOT = { 5 = { is_controlled_by = ROOT } } 5 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_0
+		trigger = { NOT = { tag = FRA } 5 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_0
+		trigger = { NOT = { 5 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 5 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Верден
+news_event = {
+	id = nd_city.305
+	title = nd_city.305.t
+	desc = nd_city.305.d
+	picture = GFX_nd_news_verdun_ruins
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 5 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 5 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 3000
+	}
+	option = {
+		name = nd_city.glad_0
+		trigger = { NOT = { 5 = { is_controlled_by = ROOT } } 5 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_0
+		trigger = { 5 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_0
+		trigger = { NOT = { 5 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 5 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Нанси
+news_event = {
+	id = nd_city.23
+	title = nd_city.23.t
+	desc = nd_city.23.d
+	picture = GFX_nd_news_french_march
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 23 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 23 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_small = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 23 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		23 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = FRA 23 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_small = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = FRA 23 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.01
+		nd_city_retreat_small = yes
+	}
+	option = {
+		name = nd_city.glad_3
+		trigger = { NOT = { 23 = { is_controlled_by = ROOT } } 23 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_3
+		trigger = { NOT = { tag = FRA } 23 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_3
+		trigger = { NOT = { 23 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 23 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Нанси
+news_event = {
+	id = nd_city.323
+	title = nd_city.323.t
+	desc = nd_city.323.d
+	picture = GFX_nd_news_french_march
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 23 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 23 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 3000
+	}
+	option = {
+		name = nd_city.glad_3
+		trigger = { NOT = { 23 = { is_controlled_by = ROOT } } 23 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_3
+		trigger = { 23 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_3
+		trigger = { NOT = { 23 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 23 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Кале
+news_event = {
+	id = nd_city.24
+	title = nd_city.24.t
+	desc = nd_city.24.d
+	picture = GFX_nd_news_british_train
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 24 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 24 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_small = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 24 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		24 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = FRA 24 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_small = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = FRA 24 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.01
+		nd_city_retreat_small = yes
+	}
+	option = {
+		name = nd_city.glad_4
+		trigger = { NOT = { 24 = { is_controlled_by = ROOT } } 24 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_4
+		trigger = { NOT = { tag = FRA } 24 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_4
+		trigger = { NOT = { 24 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 24 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Кале
+news_event = {
+	id = nd_city.324
+	title = nd_city.324.t
+	desc = nd_city.324.d
+	picture = GFX_nd_news_british_train
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 24 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 24 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 2400
+	}
+	option = {
+		name = nd_city.glad_4
+		trigger = { NOT = { 24 = { is_controlled_by = ROOT } } 24 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_4
+		trigger = { 24 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_4
+		trigger = { NOT = { 24 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 24 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Мюлуз
+news_event = {
+	id = nd_city.180
+	title = nd_city.180.t
+	desc = nd_city.180.d
+	picture = GFX_nd_news_alsace_post
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 180 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 180 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_small = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 180 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		180 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = GER 180 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_small = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = GER 180 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.01
+		nd_city_retreat_small = yes
+	}
+	option = {
+		name = nd_city.glad_0
+		trigger = { NOT = { 180 = { is_controlled_by = ROOT } } 180 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_0
+		trigger = { NOT = { tag = GER } 180 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_0
+		trigger = { NOT = { 180 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 180 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Мюлуз
+news_event = {
+	id = nd_city.480
+	title = nd_city.480.t
+	desc = nd_city.480.d
+	picture = GFX_nd_news_alsace_post
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 180 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 180 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 2400
+	}
+	option = {
+		name = nd_city.glad_0
+		trigger = { NOT = { 180 = { is_controlled_by = ROOT } } 180 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_0
+		trigger = { 180 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_0
+		trigger = { NOT = { 180 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 180 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Страсбург
+news_event = {
+	id = nd_city.10
+	title = nd_city.10.t
+	desc = nd_city.10.d
+	picture = GFX_nd_news_alsace_post
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 10 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.02
+		nd_city_success_big = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 10 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_big = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 10 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		10 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = GER 10 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_big = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = GER 10 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.02
+		nd_city_retreat_big = yes
+	}
+	option = {
+		name = nd_city.glad_0
+		trigger = { NOT = { 10 = { is_controlled_by = ROOT } } 10 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+		add_war_support = 0.01
+	}
+	option = {
+		name = nd_city.sad_0
+		trigger = { NOT = { tag = GER } 10 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+		add_war_support = -0.01
+	}
+	option = {
+		name = nd_city.calm_0
+		trigger = { NOT = { 10 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 10 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Страсбург
+news_event = {
+	id = nd_city.310
+	title = nd_city.310.t
+	desc = nd_city.310.d
+	picture = GFX_nd_news_alsace_post
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 10 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.02
+		nd_city_success_big = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 10 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 4000
+	}
+	option = {
+		name = nd_city.glad_0
+		trigger = { NOT = { 10 = { is_controlled_by = ROOT } } 10 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+		add_war_support = 0.01
+	}
+	option = {
+		name = nd_city.sad_0
+		trigger = { 10 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+		add_war_support = -0.01
+	}
+	option = {
+		name = nd_city.calm_0
+		trigger = { NOT = { 10 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 10 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Мец
+news_event = {
+	id = nd_city.9
+	title = nd_city.9.t
+	desc = nd_city.9.d
+	picture = GFX_nd_news_kaiser_front
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 9 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.02
+		nd_city_success_big = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 9 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_big = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 9 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		9 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = GER 9 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_big = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = GER 9 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.02
+		nd_city_retreat_big = yes
+	}
+	option = {
+		name = nd_city.glad_4
+		trigger = { NOT = { 9 = { is_controlled_by = ROOT } } 9 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+		add_war_support = 0.01
+	}
+	option = {
+		name = nd_city.sad_4
+		trigger = { NOT = { tag = GER } 9 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+		add_war_support = -0.01
+	}
+	option = {
+		name = nd_city.calm_4
+		trigger = { NOT = { 9 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 9 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Мец
+news_event = {
+	id = nd_city.309
+	title = nd_city.309.t
+	desc = nd_city.309.d
+	picture = GFX_nd_news_kaiser_front
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 9 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.02
+		nd_city_success_big = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 9 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 4000
+	}
+	option = {
+		name = nd_city.glad_4
+		trigger = { NOT = { 9 = { is_controlled_by = ROOT } } 9 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+		add_war_support = 0.01
+	}
+	option = {
+		name = nd_city.sad_4
+		trigger = { 9 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+		add_war_support = -0.01
+	}
+	option = {
+		name = nd_city.calm_4
+		trigger = { NOT = { 9 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 9 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Саарбрюккен
+news_event = {
+	id = nd_city.183
+	title = nd_city.183.t
+	desc = nd_city.183.d
+	picture = GFX_nd_news_french_march
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 183 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 183 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_small = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 183 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		183 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = GER 183 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_small = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = GER 183 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.01
+		nd_city_retreat_small = yes
+	}
+	option = {
+		name = nd_city.glad_3
+		trigger = { NOT = { 183 = { is_controlled_by = ROOT } } 183 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_3
+		trigger = { NOT = { tag = GER } 183 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_3
+		trigger = { NOT = { 183 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 183 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Саарбрюккен
+news_event = {
+	id = nd_city.483
+	title = nd_city.483.t
+	desc = nd_city.483.d
+	picture = GFX_nd_news_french_march
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 183 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 183 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 3000
+	}
+	option = {
+		name = nd_city.glad_3
+		trigger = { NOT = { 183 = { is_controlled_by = ROOT } } 183 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_3
+		trigger = { 183 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_3
+		trigger = { NOT = { 183 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 183 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Ахен
+news_event = {
+	id = nd_city.190
+	title = nd_city.190.t
+	desc = nd_city.190.d
+	picture = GFX_nd_news_vise_meuse
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 190 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 190 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_small = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 190 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		190 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = GER 190 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_small = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = GER 190 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.01
+		nd_city_retreat_small = yes
+	}
+	option = {
+		name = nd_city.glad_0
+		trigger = { NOT = { 190 = { is_controlled_by = ROOT } } 190 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_0
+		trigger = { NOT = { tag = GER } 190 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_0
+		trigger = { NOT = { 190 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 190 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Ахен
+news_event = {
+	id = nd_city.490
+	title = nd_city.490.t
+	desc = nd_city.490.d
+	picture = GFX_nd_news_vise_meuse
+	is_triggered_only = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 190 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.01
+		nd_city_success_small = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 190 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 2400
+	}
+	option = {
+		name = nd_city.glad_0
+		trigger = { NOT = { 190 = { is_controlled_by = ROOT } } 190 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.sad_0
+		trigger = { 190 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = nd_city.calm_0
+		trigger = { NOT = { 190 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 190 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Кёльн
+news_event = {
+	id = nd_city.17
+	title = nd_city.17.t
+	desc = nd_city.17.d
+	picture = GFX_nd_news_lille_1918
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 17 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 45 }
+		add_war_support = 0.03
+		nd_city_success_big = yes
+	}
+	option = {
+		name = nd_city.stores
+		trigger = { 17 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 30 }
+		nd_city_rifles_big = yes
+	}
+	option = {
+		name = nd_city.order
+		trigger = { 17 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 25 }
+		add_political_power = -10
+		17 = { add_compliance = 10 }
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_city.counterattack
+		trigger = { tag = GER 17 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_counterattack } } add_timed_idea = { idea = ND_FRONT_counterattack days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_counterattack days = 45 } }
+		nd_city_assault_big = yes
+	}
+	option = {
+		name = nd_city.new_line
+		trigger = { tag = GER 17 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 55 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_new_line } } add_timed_idea = { idea = ND_FRONT_new_line days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_new_line days = 45 } }
+		add_war_support = -0.03
+		nd_city_retreat_big = yes
+	}
+	option = {
+		name = nd_city.glad_2
+		trigger = { NOT = { 17 = { is_controlled_by = ROOT } } 17 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+		add_war_support = 0.01
+	}
+	option = {
+		name = nd_city.sad_2
+		trigger = { NOT = { tag = GER } 17 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+		add_war_support = -0.01
+	}
+	option = {
+		name = nd_city.calm_2
+		trigger = { NOT = { 17 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 17 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}
+# Кёльн
+news_event = {
+	id = nd_city.317
+	title = nd_city.317.t
+	desc = nd_city.317.d
+	picture = GFX_nd_news_lille_1918
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = nd_city.parade
+		trigger = { 17 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 60 }
+		add_war_support = 0.03
+		nd_city_success_big = yes
+	}
+	option = {
+		name = nd_city.refugees
+		trigger = { 17 = { is_controlled_by = ROOT } }
+		ai_chance = { base = 40 }
+		add_stability = 0.01
+		add_manpower = 7000
+	}
+	option = {
+		name = nd_city.glad_2
+		trigger = { NOT = { 17 = { is_controlled_by = ROOT } } 17 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } }
+		ai_chance = { base = 1 }
+		add_war_support = 0.01
+	}
+	option = {
+		name = nd_city.sad_2
+		trigger = { 17 = { CONTROLLER = { has_war_with = ROOT } } }
+		ai_chance = { base = 1 }
+		add_war_support = -0.01
+	}
+	option = {
+		name = nd_city.calm_2
+		trigger = { NOT = { 17 = { OR = { is_controlled_by = ROOT CONTROLLER = { is_in_faction_with = ROOT } } } } NOT = { 17 = { CONTROLLER = { has_war_with = ROOT } } } }
+		ai_chance = { base = 1 }
+	}
+}

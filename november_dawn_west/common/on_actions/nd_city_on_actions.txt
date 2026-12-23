@@ -1,0 +1,12 @@
+# Written by tools/city_events.py
+# The file name must stay before nd_rus and nd_trees: their events set the flags that nd_city_check looks at.
+on_actions = {
+	on_state_control_changed = {
+		effect = {
+			if = {
+				limit = { has_global_flag = nd_front_started }
+				nd_city_check = yes
+			}
+		}
+	}
+}

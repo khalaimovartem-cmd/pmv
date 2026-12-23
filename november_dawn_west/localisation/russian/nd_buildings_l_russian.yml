@@ -1,0 +1,9 @@
+﻿l_russian:
+ nd_trench: "Траншеи"
+ nd_trench_plural: "Траншеи"
+ nd_trench_desc: "Окопы, ходы сообщения и проволока. Каждый уровень накладывает на атакующую сторону в сухопутном бою штраф §Y5%§!. Траншеи строятся намного быстрее укреплений, их эффект складывается с укреплениями."
+ modifier_production_speed_nd_trench_factor: "Скорость строительства §Yтраншей§!"
+ modifier_state_production_speed_nd_trench_factor: "Скорость строительства §Yтраншей§!"
+ modifier_repair_speed_nd_trench_factor: "Скорость восстановления траншей"
+ modifier_state_repair_speed_nd_trench_factor: "Скорость ремонта местных §Yтраншей§!"
+ production_speed_nd_trench_factor_tt: " $modifier_production_speed_nd_trench_factor$: $RIGHT|+=%1$"

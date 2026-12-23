@@ -1,0 +1,233 @@
+# Written by tools/abilities.py
+ability = {
+	nd_gas_attack = {
+		name = ND_GAS_ATTACK
+		desc = ND_GAS_ATTACK_DESC
+		sound_effect = command_power_ability_offensive
+		type = army_leader
+
+		allowed = {
+			is_leading_army_group = no
+			is_border_war = no
+			OWNER = { has_tech = nd_gas_1915 }
+			OR = {
+				has_character_flag = nd_gas_attack_active
+				OWNER = { has_equipment = { nd_gas_equipment > 99 } }
+			}
+		}
+
+		cost = 0.18
+		duration = 96
+		cooldown = 336
+
+		unit_modifiers = {
+			offence = 0.15
+			breakthrough_factor = 0.15
+			str_damage_multiplier = 0.15
+			plains = { attack = 0.1 }
+			fort = { attack = 0.15 }
+			forest = { attack = -0.1 }
+			marsh = { attack = -0.1 }
+		}
+
+		one_time_effect = {
+			hidden_effect = { set_character_flag = { flag = nd_gas_attack_active days = 5 value = 1 } }
+			OWNER = { add_equipment_to_stockpile = { type = nd_gas_equipment amount = -100 } }
+		}
+
+		ai_will_do = {
+			factor = -1
+			modifier = {
+				FROM = { command_power > 15 }
+				check_variable = { num_units_offensive_combats > 6 }
+				set_temp_variable = { temp = avg_offensive_combat_status }
+				check_variable = { temp > 0.35 }
+				check_variable = { temp < 0.75 }
+				add = 2
+			}
+		}
+	}
+
+	nd_hurricane_fire = {
+		name = ND_HURRICANE_FIRE
+		desc = ND_HURRICANE_FIRE_DESC
+		sound_effect = command_power_ability_offensive
+		type = army_leader
+
+		allowed = {
+			is_leading_army_group = no
+			is_border_war = no
+			OWNER = { has_tech = nd_drumfire_1916 }
+		}
+
+		cost = 0.18
+		duration = 120
+		cooldown = 240
+
+		unit_modifiers = {
+			army_artillery_attack_factor = 0.3
+			fortification_damage = 1.0
+			supply_consumption_factor = 0.3
+			fort = { attack = 0.1 }
+		}
+
+		ai_will_do = {
+			factor = -1
+			modifier = {
+				FROM = { command_power > 20 }
+				check_variable = { num_units_offensive_combats > 6 }
+				set_temp_variable = { temp = avg_offensive_combat_status }
+				check_variable = { temp > 0.35 }
+				check_variable = { temp < 0.75 }
+				add = 2
+			}
+		}
+	}
+
+	nd_storm_groups = {
+		name = ND_STORM_GROUPS
+		desc = ND_STORM_GROUPS_DESC
+		sound_effect = command_power_ability_offensive
+		type = army_leader
+
+		allowed = {
+			is_leading_army_group = no
+			is_border_war = no
+			OWNER = { has_tech = nd_assault_troops_1916 }
+			OR = {
+				has_character_flag = nd_storm_groups_active
+				OWNER = { has_equipment = { nd_assault_equipment > 99 } }
+			}
+		}
+
+		cost = 0.2
+		duration = 120
+		cooldown = 240
+
+		unit_modifiers = {
+			breakthrough_factor = 0.3
+			org_loss_when_moving = -0.15
+			str_damage_multiplier = 0.3
+			fort = { attack = 0.1 }
+			urban = { attack = 0.1 }
+		}
+
+		one_time_effect = {
+			hidden_effect = { set_character_flag = { flag = nd_storm_groups_active days = 6 value = 1 } }
+			OWNER = { add_equipment_to_stockpile = { type = nd_assault_equipment amount = -100 } }
+		}
+
+		ai_will_do = {
+			factor = -1
+			modifier = {
+				FROM = { command_power > 20 }
+				check_variable = { num_units_offensive_combats > 6 }
+				set_temp_variable = { temp = avg_offensive_combat_status }
+				check_variable = { temp > 0.5 }
+				add = 2
+			}
+		}
+	}
+
+	nd_night_raids = {
+		name = ND_NIGHT_RAIDS
+		desc = ND_NIGHT_RAIDS_DESC
+		sound_effect = command_power_ability_defensive
+		type = army_leader
+
+		allowed = {
+			is_leading_army_group = no
+			is_border_war = no
+			OWNER = { has_tech = nd_trench_raids_1915 }
+		}
+
+		cost = 0.08
+		duration = 168
+
+		unit_modifiers = {
+			land_night_attack = 0.25
+			recon_factor = 0.25
+			dont_lose_dig_in_on_attack = 1.0
+			breakthrough_factor = -0.15
+		}
+
+		ai_will_do = {
+			factor = -1
+			modifier = {
+				FROM = { command_power > 30 }
+				check_variable = { num_units_offensive_combats > 6 }
+				set_temp_variable = { temp = avg_offensive_combat_status }
+				check_variable = { temp < 0.45 }
+				add = 2
+			}
+		}
+	}
+
+	nd_cavalry_raid = {
+		name = ND_CAVALRY_RAID
+		desc = ND_CAVALRY_RAID_DESC
+		sound_effect = command_power_ability_offensive
+		type = army_leader
+
+		allowed = {
+			is_leading_army_group = no
+			is_border_war = no
+			OWNER = { has_tech = nd_cavalry_1914 }
+		}
+
+		cost = 0.1
+		duration = 168
+		cooldown = 168
+
+		unit_modifiers = {
+			modifier_army_sub_unit_cavalry_speed_factor = 0.2
+			cavalry_attack_factor = 0.2
+			recon_factor = 0.15
+			supply_consumption_factor = 0.1
+		}
+
+		ai_will_do = {
+			factor = -1
+			modifier = {
+				FROM = { command_power > 30 }
+				check_variable = { num_units_offensive_combats > 6 }
+				set_temp_variable = { temp = avg_offensive_combat_status }
+				check_variable = { temp > 0.65 }
+				add = 2
+			}
+		}
+	}
+
+	nd_planned_withdrawal = {
+		name = ND_PLANNED_WITHDRAWAL
+		desc = ND_PLANNED_WITHDRAWAL_DESC
+		sound_effect = command_power_ability_defensive
+		type = army_leader
+
+		allowed = {
+			is_leading_army_group = no
+			is_border_war = no
+		}
+
+		cost = 0.1
+		duration = 168
+
+		unit_modifiers = {
+			army_retreat_speed_factor = 0.3
+			org_loss_when_moving = -0.2
+			casualty_trickleback = 0.04
+			offence = -0.25
+		}
+
+		ai_will_do = {
+			factor = -1
+			modifier = {
+				FROM = { command_power > 20 }
+				check_variable = { num_units_defensive_combats > 6 }
+				set_temp_variable = { temp = avg_defensive_combat_status }
+				check_variable = { temp < 0.25 }
+				add = 2
+			}
+		}
+	}
+}

@@ -1,0 +1,342 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_nd_news_alsace_post"
+		texturefile = "gfx/event_pictures/ND/nd_news_alsace_post.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_america"
+		texturefile = "gfx/event_pictures/ND/nd_news_america.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_antwerp_refugees"
+		texturefile = "gfx/event_pictures/ND/nd_news_antwerp_refugees.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_arras"
+		texturefile = "gfx/event_pictures/ND/nd_news_arras.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_belgian_refugees"
+		texturefile = "gfx/event_pictures/ND/nd_news_belgian_refugees.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_british_tank"
+		texturefile = "gfx/event_pictures/ND/nd_news_british_tank.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_british_train"
+		texturefile = "gfx/event_pictures/ND/nd_news_british_train.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_brussels"
+		texturefile = "gfx/event_pictures/ND/nd_news_brussels.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_dixmude"
+		texturefile = "gfx/event_pictures/ND/nd_news_dixmude.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_french_firing"
+		texturefile = "gfx/event_pictures/ND/nd_news_french_firing.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_french_march"
+		texturefile = "gfx/event_pictures/ND/nd_news_french_march.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_gas_mask"
+		texturefile = "gfx/event_pictures/ND/nd_news_gas_mask.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_influenza"
+		texturefile = "gfx/event_pictures/ND/nd_news_influenza.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_jutland"
+		texturefile = "gfx/event_pictures/ND/nd_news_jutland.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_kaiser_front"
+		texturefile = "gfx/event_pictures/ND/nd_news_kaiser_front.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_liege_road"
+		texturefile = "gfx/event_pictures/ND/nd_news_liege_road.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_lille_1918"
+		texturefile = "gfx/event_pictures/ND/nd_news_lille_1918.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_longwy"
+		texturefile = "gfx/event_pictures/ND/nd_news_longwy.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_louvain"
+		texturefile = "gfx/event_pictures/ND/nd_news_louvain.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_louvain_church"
+		texturefile = "gfx/event_pictures/ND/nd_news_louvain_church.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_lusitania"
+		texturefile = "gfx/event_pictures/ND/nd_news_lusitania.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_marne"
+		texturefile = "gfx/event_pictures/ND/nd_news_marne.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_maubeuge"
+		texturefile = "gfx/event_pictures/ND/nd_news_maubeuge.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_meaux"
+		texturefile = "gfx/event_pictures/ND/nd_news_meaux.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_namur"
+		texturefile = "gfx/event_pictures/ND/nd_news_namur.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_november_1918"
+		texturefile = "gfx/event_pictures/ND/nd_news_november_1918.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_ostend"
+		texturefile = "gfx/event_pictures/ND/nd_news_ostend.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_peronne"
+		texturefile = "gfx/event_pictures/ND/nd_news_peronne.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_reims"
+		texturefile = "gfx/event_pictures/ND/nd_news_reims.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_senlis"
+		texturefile = "gfx/event_pictures/ND/nd_news_senlis.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_soissons"
+		texturefile = "gfx/event_pictures/ND/nd_news_soissons.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_somme_ruins"
+		texturefile = "gfx/event_pictures/ND/nd_news_somme_ruins.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_somme_wood"
+		texturefile = "gfx/event_pictures/ND/nd_news_somme_wood.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_truce"
+		texturefile = "gfx/event_pictures/ND/nd_news_truce.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_verdun"
+		texturefile = "gfx/event_pictures/ND/nd_news_verdun.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_verdun_mass"
+		texturefile = "gfx/event_pictures/ND/nd_news_verdun_mass.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_verdun_ruins"
+		texturefile = "gfx/event_pictures/ND/nd_news_verdun_ruins.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_vise"
+		texturefile = "gfx/event_pictures/ND/nd_news_vise.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_vise_meuse"
+		texturefile = "gfx/event_pictures/ND/nd_news_vise_meuse.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_ypres"
+		texturefile = "gfx/event_pictures/ND/nd_news_ypres.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_ypres_gun"
+		texturefile = "gfx/event_pictures/ND/nd_news_ypres_gun.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_news_zeebrugge"
+		texturefile = "gfx/event_pictures/ND/nd_news_zeebrugge.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_aisne_trench"
+		texturefile = "gfx/event_pictures/ND/nd_report_aisne_trench.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_antwerp_fallen"
+		texturefile = "gfx/event_pictures/ND/nd_report_antwerp_fallen.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_antwerp_guns"
+		texturefile = "gfx/event_pictures/ND/nd_report_antwerp_guns.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_antwerp_refugees"
+		texturefile = "gfx/event_pictures/ND/nd_report_antwerp_refugees.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_belgian_refugees"
+		texturefile = "gfx/event_pictures/ND/nd_report_belgian_refugees.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_berlin_bank"
+		texturefile = "gfx/event_pictures/ND/nd_report_berlin_bank.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_brest"
+		texturefile = "gfx/event_pictures/ND/nd_report_brest.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_british_tank"
+		texturefile = "gfx/event_pictures/ND/nd_report_british_tank.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_british_train"
+		texturefile = "gfx/event_pictures/ND/nd_report_british_train.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_brussels"
+		texturefile = "gfx/event_pictures/ND/nd_report_brussels.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_charleroi"
+		texturefile = "gfx/event_pictures/ND/nd_report_charleroi.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_deserters_ger"
+		texturefile = "gfx/event_pictures/ND/nd_report_deserters_ger.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_dixmude"
+		texturefile = "gfx/event_pictures/ND/nd_report_dixmude.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_epidemic_ger"
+		texturefile = "gfx/event_pictures/ND/nd_report_epidemic_ger.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_epidemic_rus"
+		texturefile = "gfx/event_pictures/ND/nd_report_epidemic_rus.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_french_firing"
+		texturefile = "gfx/event_pictures/ND/nd_report_french_firing.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_french_march"
+		texturefile = "gfx/event_pictures/ND/nd_report_french_march.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_furnes"
+		texturefile = "gfx/event_pictures/ND/nd_report_furnes.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_gare_de_lest"
+		texturefile = "gfx/event_pictures/ND/nd_report_gare_de_lest.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_gas_mask"
+		texturefile = "gfx/event_pictures/ND/nd_report_gas_mask.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_german_dugout"
+		texturefile = "gfx/event_pictures/ND/nd_report_german_dugout.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_haelen"
+		texturefile = "gfx/event_pictures/ND/nd_report_haelen.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_hospital_train"
+		texturefile = "gfx/event_pictures/ND/nd_report_hospital_train.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_kaiser_front"
+		texturefile = "gfx/event_pictures/ND/nd_report_kaiser_front.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_liege_road"
+		texturefile = "gfx/event_pictures/ND/nd_report_liege_road.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_london_crowd"
+		texturefile = "gfx/event_pictures/ND/nd_report_london_crowd.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_marne"
+		texturefile = "gfx/event_pictures/ND/nd_report_marne.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_marne_shells"
+		texturefile = "gfx/event_pictures/ND/nd_report_marne_shells.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_november_1918"
+		texturefile = "gfx/event_pictures/ND/nd_report_november_1918.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_ostend"
+		texturefile = "gfx/event_pictures/ND/nd_report_ostend.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_peronne"
+		texturefile = "gfx/event_pictures/ND/nd_report_peronne.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_reichstag"
+		texturefile = "gfx/event_pictures/ND/nd_report_reichstag.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_senlis"
+		texturefile = "gfx/event_pictures/ND/nd_report_senlis.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_siege_gun"
+		texturefile = "gfx/event_pictures/ND/nd_report_siege_gun.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_somme_ruins"
+		texturefile = "gfx/event_pictures/ND/nd_report_somme_ruins.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_somme_wood"
+		texturefile = "gfx/event_pictures/ND/nd_report_somme_wood.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_strike"
+		texturefile = "gfx/event_pictures/ND/nd_report_strike.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_termonde"
+		texturefile = "gfx/event_pictures/ND/nd_report_termonde.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_truce"
+		texturefile = "gfx/event_pictures/ND/nd_report_truce.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_turnip_winter"
+		texturefile = "gfx/event_pictures/ND/nd_report_turnip_winter.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_verdun_battery"
+		texturefile = "gfx/event_pictures/ND/nd_report_verdun_battery.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_verdun_ruins"
+		texturefile = "gfx/event_pictures/ND/nd_report_verdun_ruins.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_report_ypres_gun"
+		texturefile = "gfx/event_pictures/ND/nd_report_ypres_gun.dds"
+	}
+}

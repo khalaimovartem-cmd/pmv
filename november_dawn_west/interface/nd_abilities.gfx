@@ -1,0 +1,134 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_ability_nd_gas_attack"
+		texturefile = "gfx/interface/abilitylist/nd_gas_attack.dds"
+	}
+	SpriteType = {
+		name = "GFX_ability_nd_gas_attack_animated"
+		texturefile = "gfx/interface/abilitylist/nd_gas_attack.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/abilitylist/nd_gas_attack.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_completed_texture.dds"
+			animationrotation = 0.0
+			animationlooping = yes
+			animationtime = 26.0
+			animationdelay = 0.0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ability_nd_hurricane_fire"
+		texturefile = "gfx/interface/abilitylist/nd_hurricane_fire.dds"
+	}
+	SpriteType = {
+		name = "GFX_ability_nd_hurricane_fire_animated"
+		texturefile = "gfx/interface/abilitylist/nd_hurricane_fire.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/abilitylist/nd_hurricane_fire.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_completed_texture.dds"
+			animationrotation = 0.0
+			animationlooping = yes
+			animationtime = 26.0
+			animationdelay = 0.0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ability_nd_storm_groups"
+		texturefile = "gfx/interface/abilitylist/nd_storm_groups.dds"
+	}
+	SpriteType = {
+		name = "GFX_ability_nd_storm_groups_animated"
+		texturefile = "gfx/interface/abilitylist/nd_storm_groups.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/abilitylist/nd_storm_groups.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_completed_texture.dds"
+			animationrotation = 0.0
+			animationlooping = yes
+			animationtime = 26.0
+			animationdelay = 0.0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ability_nd_night_raids"
+		texturefile = "gfx/interface/abilitylist/nd_night_raids.dds"
+	}
+	SpriteType = {
+		name = "GFX_ability_nd_night_raids_animated"
+		texturefile = "gfx/interface/abilitylist/nd_night_raids.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/abilitylist/nd_night_raids.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_completed_texture.dds"
+			animationrotation = 0.0
+			animationlooping = yes
+			animationtime = 26.0
+			animationdelay = 0.0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ability_nd_cavalry_raid"
+		texturefile = "gfx/interface/abilitylist/nd_cavalry_raid.dds"
+	}
+	SpriteType = {
+		name = "GFX_ability_nd_cavalry_raid_animated"
+		texturefile = "gfx/interface/abilitylist/nd_cavalry_raid.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/abilitylist/nd_cavalry_raid.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_completed_texture.dds"
+			animationrotation = 0.0
+			animationlooping = yes
+			animationtime = 26.0
+			animationdelay = 0.0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ability_nd_planned_withdrawal"
+		texturefile = "gfx/interface/abilitylist/nd_planned_withdrawal.dds"
+	}
+	SpriteType = {
+		name = "GFX_ability_nd_planned_withdrawal_animated"
+		texturefile = "gfx/interface/abilitylist/nd_planned_withdrawal.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/abilitylist/nd_planned_withdrawal.dds"
+			animationtexturefile = "gfx/interface/focusview/titlebar/focus_completed_texture.dds"
+			animationrotation = 0.0
+			animationlooping = yes
+			animationtime = 26.0
+			animationdelay = 0.0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+}

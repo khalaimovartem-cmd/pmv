@@ -1,6 +1,77 @@
+# Written by tools/west_build.py
 capital = 12
-set_politics = {
-    ruling_party = democratic
-    elections_allowed = no
+oob = "ND_ENG_1914"
+
+set_research_slots = 4
+set_stability = 0.7
+set_war_support = 0.55
+
+set_technology = {
+	nd_rifles_1914 = 1
+	nd_support_1914 = 1
+	nd_field_guns_1914 = 1
+	nd_cavalry_1914 = 1
+	nd_trains_1914 = 1
+	nd_telegraph_1914 = 1
+	nd_machine_guns_1914 = 1
+	nd_engineers_1914 = 1
+	nd_recon_1914 = 1
+	nd_hospital_1914 = 1
+	nd_heavy_howitzers_1914 = 1
+	nd_recon_plane_1914 = 1
+	nd_trucks_1914 = 1
+	nd_armoured_car_1914 = 1
+	nd_war_science_1914 = 1
+	nd_machine_tools_1914 = 1
+	nd_mining_1914 = 1
 }
-set_popularities = { democratic = 100 }
+
+add_ideas = { volunteer_only partial_economic_mobilisation }
+
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 12000 producer = ENG }
+add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 500 producer = ENG }
+set_convoys = 200
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 400 producer = ENG }
+recruit_character = ND_george_v
+recruit_character = ND_french
+recruit_character = ND_kitchener
+recruit_character = ND_haig
+recruit_character = ND_smith_dorrien
+recruit_character = ND_pulteney
+recruit_character = ND_rawlinson
+recruit_character = ND_allenby
+recruit_character = ND_gough
+recruit_character = ND_willcocks
+recruit_character = ND_lomax
+recruit_character = ND_monro
+recruit_character = ND_capper
+recruit_character = ND_byng
+recruit_character = ND_plumer
+recruit_character = ND_horne
+recruit_character = ND_currie
+recruit_character = ND_monash
+recruit_character = ND_adv_asquith
+recruit_character = ND_adv_grey
+recruit_character = ND_adv_lloyd
+recruit_character = ND_adv_churchill
+recruit_character = ND_adv_derby
+recruit_character = ND_adv_geddes
+recruit_character = ND_adv_northcliffe
+recruit_character = ND_adv_henderson
+recruit_character = ND_lloyd_george
+promote_character = ND_george_v
+
+set_popularities = {
+	democratic = 88
+	fascism = 0
+	communism = 2
+	neutrality = 10
+}
+set_politics = {
+	ruling_party = democratic
+	last_election = "1910.12.19"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_cosmetic_tag = ND_ENG_1914

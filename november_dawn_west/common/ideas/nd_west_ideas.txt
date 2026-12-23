@@ -1,0 +1,14 @@
+ideas = {
+	country = {
+		ND_WEST_right_wing = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+				army_speed_factor = 0.05
+			}
+		}
+	}
+}

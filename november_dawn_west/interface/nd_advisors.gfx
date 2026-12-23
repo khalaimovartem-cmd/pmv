@@ -1,0 +1,38 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_nd_adv_placeholder"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_placeholder.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_bethmann"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_bethmann.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_jagow"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_jagow.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_delbrueck"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_delbrueck.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_rathenau"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_rathenau.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_helfferich"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_helfferich.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_krupp"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_krupp.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_tirpitz"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_tirpitz.dds"
+	}
+	spriteType = {
+		name = "GFX_nd_adv_erzberger"
+		texturefile = "gfx/interface/ideas/ND/nd_adv_erzberger.dds"
+	}
+}

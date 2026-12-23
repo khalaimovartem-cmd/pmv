@@ -1,0 +1,54 @@
+nd_ger_historical_plan = {
+	name = nd_ger_historical_plan
+	desc = nd_ger_historical_plan_desc
+	enable = {
+		original_tag = GER
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+	}
+	ai_national_focuses = {
+		ND_GER_mobilisation
+		ND_GER_strong_right_wing
+		ND_GER_burgfrieden
+		ND_GER_big_bertha
+		ND_GER_raw_materials
+		ND_GER_race_to_the_sea
+		ND_GER_haber_bosch
+		ND_GER_war_loans
+		ND_GER_young_regiments
+		ND_GER_ruhr
+		ND_GER_gas_at_ypres
+		ND_GER_bread_cards
+		ND_GER_east_first
+		ND_GER_krupp_artillery
+		ND_GER_government_general
+		ND_GER_siege_law
+		ND_GER_rhine_bridges
+		ND_GER_fokker
+		ND_GER_verdun
+		ND_GER_briey_iron
+		ND_GER_unrestricted_uboats
+		ND_GER_third_ohl
+		ND_GER_hindenburg_programme
+		ND_GER_siegfried_line
+		ND_GER_deport_workers
+		ND_GER_ersatz
+		ND_GER_easter_message
+		ND_GER_auxiliary_service
+		ND_GER_stormtroops
+		ND_GER_fatherland_party
+		ND_GER_anti_tank_rifle
+		ND_GER_war_aims
+		ND_GER_military_dictatorship
+		ND_GER_michael
+		ND_GER_bread_peace
+		ND_GER_paris_gun
+		ND_GER_council_of_deputies
+		ND_GER_groener_pact
+		ND_GER_national_assembly
+		ND_GER_march_home
+	}
+	weight = {
+		factor = 1.0
+	}
+}

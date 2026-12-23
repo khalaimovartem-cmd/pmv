@@ -1,6 +1,35 @@
+# Written by tools/west_build.py
 capital = 15
-set_politics = {
-    ruling_party = neutrality
-    elections_allowed = no
+oob = "ND_LUX_1914"
+
+set_research_slots = 2
+set_stability = 0.7
+set_war_support = 0.2
+
+set_technology = {
+	nd_rifles_1914 = 1
+	nd_support_1914 = 1
+	nd_field_guns_1914 = 1
+	nd_trains_1914 = 1
 }
-set_popularities = { neutrality = 100 }
+
+add_ideas = { volunteer_only civilian_economy }
+
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 300 producer = LUX }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 10 producer = LUX }
+recruit_character = ND_marie_adelaide
+
+set_popularities = {
+	democratic = 45
+	fascism = 0
+	communism = 5
+	neutrality = 50
+}
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1914.6.9"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_cosmetic_tag = ND_LUX_1914

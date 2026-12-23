@@ -1,4 +1,4 @@
-version="0.13.0-west.1"
+version="0.13.0-west.2"
 tags={
 	"Historical"
 	"Map"
@@ -8,6 +8,7 @@ supported_version="1.20.*"
 replace_path="events"
 replace_path="common/bookmarks"
 replace_path="common/on_actions"
+replace_path="common/technologies"
 replace_path="common/decisions"
 replace_path="history/states"
 replace_path="history/countries"

@@ -1,0 +1,96 @@
+add_namespace = nd_bel
+
+country_event = {
+	id = nd_bel.1
+	title = nd_bel.1.t
+	desc = nd_bel.1.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_siege_gun
+	option = {
+		name = nd_bel.1.a
+		ai_chance = { base = 1 }
+		add_war_support = 0.05
+		custom_effect_tooltip = nd_bel_spirit_up_3
+		hidden_effect = {
+			set_temp_variable = { nd_bel_change = 3 }
+			nd_bel_change_crisis = yes
+		}
+	}
+}
+
+country_event = {
+	id = nd_bel.2
+	title = nd_bel.2.t
+	desc = nd_bel.2.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_brussels
+	option = {
+		name = nd_bel.2.a
+		ai_chance = { base = 1 }
+		set_country_flag = nd_bel_in_exile
+		custom_effect_tooltip = nd_bel_spirit_down_3
+		hidden_effect = {
+			set_temp_variable = { nd_bel_change = -3 }
+			nd_bel_change_crisis = yes
+		}
+	}
+}
+
+country_event = {
+	id = nd_bel.3
+	title = nd_bel.3.t
+	desc = nd_bel.3.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_antwerp_guns
+	option = {
+		name = nd_bel.3.a
+		ai_chance = { base = 1 }
+		add_political_power = 20
+	}
+}
+
+country_event = {
+	id = nd_bel.4
+	title = nd_bel.4.t
+	desc = nd_bel.4.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_dixmude
+	option = {
+		name = nd_bel.4.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = nd_bel.5
+	title = nd_bel.5.t
+	desc = nd_bel.5.d
+	is_triggered_only = yes
+	option = {
+		name = nd_bel.5.a
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = nd_bel_spirit_down_3
+		hidden_effect = {
+			set_temp_variable = { nd_bel_change = -3 }
+			nd_bel_change_crisis = yes
+		}
+	}
+}
+
+country_event = {
+	id = nd_bel.6
+	title = nd_bel.6.t
+	desc = nd_bel.6.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_belgian_refugees
+	option = {
+		name = nd_bel.6.a
+		ai_chance = { base = 1 }
+		add_war_support = 0.05
+		custom_effect_tooltip = nd_bel_spirit_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_bel_change = 2 }
+			nd_bel_change_crisis = yes
+		}
+	}
+}
