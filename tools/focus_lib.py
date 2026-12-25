@@ -29,11 +29,6 @@ def pretty(text):
     return '\n'.join(out) + '\n'
 
 
-# Sprites of the event pictures come from the chronicle; an event names one only if it exists.
-_gfx = ROOT + '/november_dawn/interface/nd_chronicle.gfx'
-SPRITES = set(re.findall(r'"(GFX_\w+)"', open(_gfx, encoding='utf-8-sig').read())) if os.path.exists(_gfx) else set()
-
-
 def write(path, text, bom=False):
     path = f'{OUT}/{path}'
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -182,7 +177,7 @@ class Tree:
         self.focuses[id] = dict(x=x, y=y, weeks=weeks, pre=[g.split('|') for g in pre.split(';') if g], ex=set(excl.split()), title=title, desc=desc,
                                 rewards=body, icon=icon, filter=filter, cond=list(cond), v=v, branch=branch, ai=ai, exile=exile)
 
-    def event(self, n, title, desc, options, immediate='', hidden=False, picture=''):
+    def event(self, n, title, desc, options, immediate='', hidden=False):
         """options: (text, effect, ai weight)."""
         id = f'{self.low}.{n}'
         text = f'country_event = {{\nid = {id}\n'
@@ -191,16 +186,15 @@ class Tree:
             return
         self.loc[id + '.t'], self.loc[id + '.d'] = title, desc
         text += f'title = {id}.t\ndesc = {id}.d\nis_triggered_only = yes\n'
-        if f'GFX_nd_report_{picture}' in SPRITES: text += f'picture = GFX_nd_report_{picture}\n'
         if immediate: text += 'immediate = {\n' + immediate + '\n}\n'
         for letter, (name, effect, ai) in zip('abc', options):
             self.loc[f'{id}.{letter}'] = name
             text += f'option = {{\nname = {id}.{letter}\nai_chance = {{ base = {ai} }}\n{effect}\n}}\n'
         self.events.append(text + '}')
 
-    def once(self, flag, n, limit, title, desc, options, picture=''):
+    def once(self, flag, n, limit, title, desc, options):
         """An event that comes one time, as soon as the course of the war meets the limit."""
-        self.event(n, title, desc, options, picture=picture)
+        self.event(n, title, desc, options)
         guard = none_of(f'has_country_flag = {self.closed_by}') if self.closed_by and self.closed_by != f'{self.low}_{flag}' else ''
         self.onces.append(when(lines(none_of(f'has_country_flag = {self.low}_{flag}'), guard, limit), self.flag(flag), self.fire(n)))
         return self.happened(flag, title)

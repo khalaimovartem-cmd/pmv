@@ -31,10 +31,10 @@ JANUARY = T.once('peace_voices', 3, lines('has_country_flag = nd_aus_emperor_dea
     [('Император слушает молча', pp(25), 1)])
 DEATH = T.once('emperor_dead', 4, T.after(27), 'Смерть Франца Иосифа',
     'Император, правивший шестьдесят восемь лет, умер за рабочим столом. Трон переходит к двадцатидевятилетнему Карлу.',
-    [('Да здравствует император Карл', lines(T.leader('ND_emperor_karl', 'Карл I', 'despotism'), stab(-.05), T.change(3)), 1)], picture='franz_joseph')
+    [('Да здравствует император Карл', lines(T.leader('ND_emperor_karl', 'Карл I', 'despotism'), stab(-.05), T.change(3)), 1)])
 T.once('collapse', 5, lines(T.after(37), T.level(85)), 'Распад монархии',
     'Прага, Загреб и Будапешт объявили о независимости в течение одной недели. Император просит перемирия.',
-    [('Конец старой Европы', 'nd_aus_dissolve = yes\nnd_aus_leave_war = yes', 1)], picture='emperor_karl')
+    [('Конец старой Европы', 'nd_aus_dissolve = yes\nnd_aus_leave_war = yes', 1)])
 # separate peace: 30 is shown to Russia, 31 and 32 to Austria-Hungary
 T.event(30, 'Письмо из Вены', 'Император Карл через родственников жены предлагает мир на прежних границах отдельно от Берлина.',
         [('Принять мир', 'AUS = { nd_aus_leave_war = yes country_event = { id = nd_aus.31 } }', 60),
