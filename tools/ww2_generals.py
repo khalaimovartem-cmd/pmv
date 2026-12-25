@@ -26,7 +26,7 @@ harsh_leader infantry_leader infantry_officer inflexible_strategist old_guard or
 politically_connected ranger sick trait_cautious trait_engineer trait_mountaineer trait_reckless trickster
 unyielding_defender war_hero winter_specialist'''.split())
 OPPOSITE = [{'trait_cautious', 'trait_reckless'}, {'brilliant_strategist', 'inflexible_strategist'}]
-LICENCES = r'Public domain|CC0|No restrictions|No known (copyright )?restrictions|CC BY(-SA)? \d'
+LICENCES = r'Public domain|CC0|No restrictions|No known (copyright )?restrictions|CC BY(-SA)? \d|Attribution'
 CAP = 36  # units of one general
 
 
@@ -125,7 +125,7 @@ def check():
     for key, row in SOURCES.items():
         if key not in keys or not row['page'].startswith('https://') or not re.match(LICENCES, row['status']):
             errors.append(f'{key}: portrait source')
-        if row['status'].startswith('CC BY') and not row['author']:
+        if row['status'].startswith(('CC BY', 'Attribution')) and not row['author']:
             errors.append(f'{key}: the licence needs an author')
         if key in files and Image.open(f'{FOLDER}/{key}.jpg').size != SOURCE:
             errors.append(f'{key}: portrait size')
