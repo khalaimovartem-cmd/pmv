@@ -186,8 +186,8 @@ ROM,4-я армия,III,Atanasiu,Divizia 35 Infanterie,Бырлад,1941-06-22,0
 ROM,4-я армия,III,Atanasiu,Divizia 11 Infanterie,Бакэу,1941-06-22,0.1,1.0,B,C,"Regiment de Infanterie=Divizia 11 Infanterie, regimentul 1; Regiment de Infanterie=Divizia 11 Infanterie, regimentul 2; Regiment de Infanterie=Divizia 11 Infanterie, regimentul 3",номера полков условные
 ROM,4-я армия,V,Leventi,Divizia de Grăniceri,Фэлчиу,1941-06-22,0.1,1.0,B,C,"Regiment de Infanterie=Divizia de Grăniceri, regimentul 1; Regiment de Infanterie=Divizia de Grăniceri, regimentul 2; Regiment de Infanterie=Divizia de Grăniceri, regimentul 3",номера полков условные
 ROM,4-я армия,V,Leventi,Divizia 21 Infanterie,Оанча,1941-06-22,0.1,1.0,B,C,"Regiment de Infanterie=Divizia 21 Infanterie, regimentul 1; Regiment de Infanterie=Divizia 21 Infanterie, regimentul 2; Regiment de Infanterie=Divizia 21 Infanterie, regimentul 3",номера полков условные
-ROM,4-я армия,XI,Aurelian,Brigada 1 Fortificații,Оанча,1941-06-22,0.1,1.0,A,C,Brigada de Fortificatii=Brigada 1 Fortificații,
-ROM,4-я армия,XI,Aurelian,Brigada 2 Fortificații,Галац,1941-06-22,0.1,1.0,A,C,Brigada de Fortificatii=Brigada 2 Fortificații,
+ROM,4-я армия,XI,Son,Brigada 1 Fortificații,Оанча,1941-06-22,0.1,1.0,A,C,Brigada de Fortificatii=Brigada 1 Fortificații,
+ROM,4-я армия,XI,Son,Brigada 2 Fortificații,Галац,1941-06-22,0.1,1.0,A,C,Brigada de Fortificatii=Brigada 2 Fortificații,
 ROM,Группа Антонеску,II,Macici,Divizia 9 Infanterie,Тулча,1941-06-22,0.1,1.0,B,C,"Regiment de Infanterie=Divizia 9 Infanterie, regimentul 1; Regiment de Infanterie=Divizia 9 Infanterie, regimentul 2; Regiment de Infanterie=Divizia 9 Infanterie, regimentul 3",номера полков условные
 ROM,Группа Антонеску,II,Macici,Divizia 10 Infanterie,Тулча,1941-06-22,0.1,1.0,B,C,"Regiment de Infanterie=Divizia 10 Infanterie, regimentul 1; Regiment de Infanterie=Divizia 10 Infanterie, regimentul 2; Regiment de Infanterie=Divizia 10 Infanterie, regimentul 3",номера полков условные
 ROM,Группа Антонеску,II,Macici,Brigada 7 Cavalerie,Галац,1941-06-22,0.25,1.0,A,C,Brigada de Cavalerie=Brigada 7 Cavalerie,
