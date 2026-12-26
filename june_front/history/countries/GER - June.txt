@@ -93,6 +93,9 @@ recruit_character = ND41_dietrich
 recruit_character = ND41_steiner
 recruit_character = ND41_eicke
 # generals: end
+# vanilla characters: begin
+recruit_character = GER_vincenz_muller
+# vanilla characters: end
 set_politics = { ruling_party = fascism elections_allowed = no }
 set_popularities = { fascism = 100 }
 add_ideas = { war_economy limited_exports }

@@ -1,4 +1,11 @@
 capital = 369
+# vanilla characters: begin
+recruit_character = AFG_mohammed_zahir_shah
+recruit_character = AFG_mohammad_hashim_khan
+recruit_character = AFG_mohammed_daoud_khan
+recruit_character = AFG_sardar_shah_wali_khan
+recruit_character = AFG_provisional_government
+# vanilla characters: end
 set_politics = { ruling_party = neutrality elections_allowed = no }
 set_popularities = { neutrality = 100 }
 add_ideas = { civilian_economy export_focus }

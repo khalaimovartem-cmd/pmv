@@ -1,4 +1,9 @@
 capital = 8
+# vanilla characters: begin
+recruit_character = SWE_per_albin_hansson
+recruit_character = SWE_nordic_defense_council_leader
+recruit_character = SWE_king_gustaf_v
+# vanilla characters: end
 set_politics = { ruling_party = democratic elections_allowed = no }
 set_popularities = { democratic = 100 }
 add_ideas = { partial_economic_mobilisation export_focus }
