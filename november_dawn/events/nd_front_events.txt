@@ -1,0 +1,1695 @@
+# Written by tools/front_events.py
+add_namespace = nd_front
+country_event = {
+	id = nd_front.1
+	title = nd_front.1.t
+	desc = nd_front.1.d
+	picture = GFX_nd_report_guns_rus
+	is_triggered_only = yes
+	option = {
+		name = nd_front.1.a
+		ai_chance = { base = 50 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_shell_ration } } add_timed_idea = { idea = ND_FRONT_shell_ration days = 120 } } else = { modify_timed_idea = { idea = ND_FRONT_shell_ration days = 120 } }
+		custom_effect_tooltip = nd_front_trust_down_3
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = -3 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.1.b
+		ai_chance = { base = 25 }
+		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 120 producer = SOV }
+		if = { limit = { NOT = { has_idea = ND_FRONT_bare_forts } } add_timed_idea = { idea = ND_FRONT_bare_forts days = 180 } } else = { modify_timed_idea = { idea = ND_FRONT_bare_forts days = 180 } }
+	}
+	option = {
+		name = nd_front.1.c
+		ai_chance = { base = 25 }
+		add_political_power = -60
+		if = { limit = { NOT = { has_idea = ND_FRONT_foreign_shells } } add_timed_idea = { idea = ND_FRONT_foreign_shells days = 150 } } else = { modify_timed_idea = { idea = ND_FRONT_foreign_shells days = 150 } }
+	}
+}
+country_event = {
+	id = nd_front.2
+	title = nd_front.2.t
+	desc = nd_front.2.d
+	picture = GFX_nd_report_rifles
+	is_triggered_only = yes
+	option = {
+		name = nd_front.2.a
+		ai_chance = { base = 35 }
+		add_manpower = 30000
+		custom_effect_tooltip = nd_front_trust_down_5
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = -5 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.2.b
+		ai_chance = { base = 30 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_quarantine } } add_timed_idea = { idea = ND_FRONT_quarantine days = 60 } } else = { modify_timed_idea = { idea = ND_FRONT_quarantine days = 60 } }
+		custom_effect_tooltip = nd_front_trust_up_3
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = 3 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.2.c
+		ai_chance = { base = 35 }
+		add_political_power = -50
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 6000 producer = SOV }
+	}
+}
+country_event = {
+	id = nd_front.3
+	title = nd_front.3.t
+	desc = nd_front.3.d
+	picture = GFX_nd_report_ypres
+	is_triggered_only = yes
+	option = {
+		name = nd_front.3.a
+		ai_chance = { base = 60 }
+		add_political_power = -40
+		if = { limit = { NOT = { has_idea = ND_FRONT_zelinsky_mask } } add_timed_idea = { idea = ND_FRONT_zelinsky_mask days = 365 } } else = { modify_timed_idea = { idea = ND_FRONT_zelinsky_mask days = 365 } }
+	}
+	option = {
+		name = nd_front.3.b
+		ai_chance = { base = 30 }
+		add_political_power = -15
+		if = { limit = { NOT = { has_idea = ND_FRONT_mining_mask } } add_timed_idea = { idea = ND_FRONT_mining_mask days = 180 } } else = { modify_timed_idea = { idea = ND_FRONT_mining_mask days = 180 } }
+	}
+	option = {
+		name = nd_front.3.c
+		ai_chance = { base = 10 }
+		add_manpower = -8000
+		custom_effect_tooltip = nd_front_trust_down_3
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = -3 }
+			nd_rus_change_crisis = yes
+		}
+	}
+}
+country_event = {
+	id = nd_front.4
+	title = nd_front.4.t
+	desc = nd_front.4.d
+	picture = GFX_nd_report_epidemic_rus
+	is_triggered_only = yes
+	option = {
+		name = nd_front.4.a
+		ai_chance = { base = 45 }
+		add_political_power = -35
+		if = { limit = { NOT = { has_idea = ND_FRONT_baths } } add_timed_idea = { idea = ND_FRONT_baths days = 120 } } else = { modify_timed_idea = { idea = ND_FRONT_baths days = 120 } }
+		custom_effect_tooltip = nd_front_trust_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = 2 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.4.b
+		ai_chance = { base = 35 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_quarantine } } add_timed_idea = { idea = ND_FRONT_quarantine days = 60 } } else = { modify_timed_idea = { idea = ND_FRONT_quarantine days = 60 } }
+		custom_effect_tooltip = nd_front_tension_up_1
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 1 }
+			set_temp_variable = { nd_trust_change = 0 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.4.c
+		ai_chance = { base = 20 }
+		add_manpower = -25000
+		if = { limit = { NOT = { has_idea = ND_FRONT_epidemic } } add_timed_idea = { idea = ND_FRONT_epidemic days = 75 } } else = { modify_timed_idea = { idea = ND_FRONT_epidemic days = 75 } }
+		custom_effect_tooltip = nd_front_trust_down_3
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = -3 }
+			nd_rus_change_crisis = yes
+		}
+	}
+}
+country_event = {
+	id = nd_front.5
+	title = nd_front.5.t
+	desc = nd_front.5.d
+	picture = GFX_nd_report_deserters
+	is_triggered_only = yes
+	option = {
+		name = nd_front.5.a
+		ai_chance = { base = 40 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_tribunals } } add_timed_idea = { idea = ND_FRONT_tribunals days = 90 } } else = { modify_timed_idea = { idea = ND_FRONT_tribunals days = 90 } }
+		custom_effect_tooltip = nd_front_trust_down_4
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = -4 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.5.b
+		ai_chance = { base = 25 }
+		add_manpower = 15000
+		custom_effect_tooltip = nd_front_tension_up_3
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 3 }
+			set_temp_variable = { nd_trust_change = 0 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.5.c
+		ai_chance = { base = 35 }
+		add_manpower = 25000
+		add_war_support = -0.02
+		custom_effect_tooltip = nd_front_trust_up_3
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = 3 }
+			nd_rus_change_crisis = yes
+		}
+	}
+}
+country_event = {
+	id = nd_front.6
+	title = nd_front.6.t
+	desc = nd_front.6.d
+	picture = GFX_nd_report_rasputin_court
+	is_triggered_only = yes
+	option = {
+		name = nd_front.6.a
+		ai_chance = { base = 60 }
+		add_political_power = 40
+		custom_effect_tooltip = nd_front_tension_up_4
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 4 }
+			set_temp_variable = { nd_trust_change = 0 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.6.b
+		ai_chance = { base = 15 }
+		add_political_power = -40
+		add_stability = -0.02
+		custom_effect_tooltip = nd_front_tension_down_4
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = -4 }
+			set_temp_variable = { nd_trust_change = 0 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.6.c
+		ai_chance = { base = 25 }
+		add_political_power = -15
+		custom_effect_tooltip = nd_front_tension_up_1
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 1 }
+			set_temp_variable = { nd_trust_change = 0 }
+			nd_rus_change_crisis = yes
+		}
+	}
+}
+country_event = {
+	id = nd_front.7
+	title = nd_front.7.t
+	desc = nd_front.7.d
+	picture = GFX_nd_report_bread
+	is_triggered_only = yes
+	option = {
+		name = nd_front.7.a
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_food_trains } } add_timed_idea = { idea = ND_FRONT_food_trains days = 30 } } else = { modify_timed_idea = { idea = ND_FRONT_food_trains days = 30 } }
+		custom_effect_tooltip = nd_front_tension_down_4
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = -4 }
+			set_temp_variable = { nd_trust_change = 0 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.7.b
+		ai_chance = { base = 40 }
+		add_political_power = -10
+		custom_effect_tooltip = nd_front_tension_up_2
+		custom_effect_tooltip = nd_front_trust_up_1
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 2 }
+			set_temp_variable = { nd_trust_change = 1 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.7.c
+		ai_chance = { base = 15 }
+		add_political_power = -35
+		custom_effect_tooltip = nd_front_tension_down_2
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = -2 }
+			set_temp_variable = { nd_trust_change = 0 }
+			nd_rus_change_crisis = yes
+		}
+	}
+}
+country_event = {
+	id = nd_front.8
+	title = nd_front.8.t
+	desc = nd_front.8.d
+	picture = GFX_nd_report_tsaritsa
+	is_triggered_only = yes
+	option = {
+		name = nd_front.8.a
+		ai_chance = { base = 45 }
+		add_manpower = 15000
+		if = { limit = { NOT = { has_idea = ND_FRONT_halted_offensive } } add_timed_idea = { idea = ND_FRONT_halted_offensive days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_halted_offensive days = 45 } }
+		custom_effect_tooltip = nd_front_trust_down_4
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = -4 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.8.b
+		ai_chance = { base = 45 }
+		add_war_support = 0.01
+		army_experience = 10
+		custom_effect_tooltip = nd_front_tension_up_1
+		custom_effect_tooltip = nd_front_trust_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 1 }
+			set_temp_variable = { nd_trust_change = 2 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.8.c
+		ai_chance = { base = 10 }
+		add_political_power = -30
+		custom_effect_tooltip = nd_front_tension_down_2
+		custom_effect_tooltip = nd_front_trust_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = -2 }
+			set_temp_variable = { nd_trust_change = 2 }
+			nd_rus_change_crisis = yes
+		}
+	}
+}
+country_event = {
+	id = nd_front.9
+	title = nd_front.9.t
+	desc = nd_front.9.d
+	picture = GFX_nd_report_spies
+	is_triggered_only = yes
+	option = {
+		name = nd_front.9.a
+		ai_chance = { base = 60 }
+		add_war_support = 0.03
+		custom_effect_tooltip = nd_front_trust_down_3
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = -3 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.9.b
+		ai_chance = { base = 20 }
+		add_political_power = -25
+		add_war_support = -0.01
+		custom_effect_tooltip = nd_front_trust_up_3
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = 3 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.9.c
+		ai_chance = { base = 20 }
+		add_political_power = 30
+		add_stability = -0.03
+	}
+}
+country_event = {
+	id = nd_front.10
+	title = nd_front.10.t
+	desc = nd_front.10.d
+	picture = GFX_nd_report_burned_village
+	is_triggered_only = yes
+	option = {
+		name = nd_front.10.a
+		ai_chance = { base = 55 }
+		custom_effect_tooltip = nd_front_tension_up_4
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 4 }
+			set_temp_variable = { nd_trust_change = 0 }
+			nd_rus_change_crisis = yes
+		}
+		GER = { if = { limit = { NOT = { has_idea = ND_FRONT_scorched_land } } add_timed_idea = { idea = ND_FRONT_scorched_land days = 120 } } else = { modify_timed_idea = { idea = ND_FRONT_scorched_land days = 120 } } }
+	}
+	option = {
+		name = nd_front.10.b
+		ai_chance = { base = 25 }
+		add_stability = 0.02
+		GER = { add_political_power = 40 }
+	}
+	option = {
+		name = nd_front.10.c
+		ai_chance = { base = 20 }
+		add_political_power = -30
+		if = { limit = { NOT = { has_idea = ND_FRONT_evacuated_goods } } add_timed_idea = { idea = ND_FRONT_evacuated_goods days = 120 } } else = { modify_timed_idea = { idea = ND_FRONT_evacuated_goods days = 120 } }
+	}
+}
+country_event = {
+	id = nd_front.11
+	title = nd_front.11.t
+	desc = nd_front.11.d
+	picture = GFX_nd_report_pow_work
+	is_triggered_only = yes
+	option = {
+		name = nd_front.11.a
+		ai_chance = { base = 45 }
+		custom_effect_tooltip = nd_front_tension_down_3
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = -3 }
+			set_temp_variable = { nd_trust_change = 0 }
+			nd_rus_change_crisis = yes
+		}
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_front.11.b
+		ai_chance = { base = 30 }
+		add_stability = -0.01
+		if = { limit = { NOT = { has_idea = ND_FRONT_pow_railway } } add_timed_idea = { idea = ND_FRONT_pow_railway days = 240 } } else = { modify_timed_idea = { idea = ND_FRONT_pow_railway days = 240 } }
+	}
+	option = {
+		name = nd_front.11.c
+		ai_chance = { base = 25 }
+		add_manpower = 12000
+		army_experience = 5
+		AUS = { custom_effect_tooltip = nd_front_discord_up_2 hidden_effect = { set_temp_variable = { nd_aus_change = 2 } nd_aus_change_crisis = yes } }
+	}
+}
+country_event = {
+	id = nd_front.12
+	title = nd_front.12.t
+	desc = nd_front.12.d
+	picture = GFX_nd_report_harvest
+	is_triggered_only = yes
+	option = {
+		name = nd_front.12.a
+		ai_chance = { base = 40 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_home_leave } } add_timed_idea = { idea = ND_FRONT_home_leave days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_home_leave days = 45 } }
+		custom_effect_tooltip = nd_front_tension_down_4
+		custom_effect_tooltip = nd_front_trust_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = -4 }
+			set_temp_variable = { nd_trust_change = 2 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.12.b
+		ai_chance = { base = 35 }
+		army_experience = 5
+		custom_effect_tooltip = nd_front_tension_up_2
+		custom_effect_tooltip = nd_front_trust_down_3
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 2 }
+			set_temp_variable = { nd_trust_change = -3 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.12.c
+		ai_chance = { base = 25 }
+		add_war_support = 0.01
+		custom_effect_tooltip = nd_front_tension_down_1
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = -1 }
+			set_temp_variable = { nd_trust_change = 0 }
+			nd_rus_change_crisis = yes
+		}
+	}
+}
+country_event = {
+	id = nd_front.13
+	title = nd_front.13.t
+	desc = nd_front.13.d
+	picture = GFX_nd_report_committees
+	is_triggered_only = yes
+	option = {
+		name = nd_front.13.a
+		ai_chance = { base = 45 }
+		add_political_power = -25
+		add_war_support = 0.02
+		custom_effect_tooltip = nd_front_trust_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = 2 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.13.b
+		ai_chance = { base = 20 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_tribunals } } add_timed_idea = { idea = ND_FRONT_tribunals days = 90 } } else = { modify_timed_idea = { idea = ND_FRONT_tribunals days = 90 } }
+		custom_effect_tooltip = nd_front_tension_up_4
+		custom_effect_tooltip = nd_front_trust_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 4 }
+			set_temp_variable = { nd_trust_change = 2 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.13.c
+		ai_chance = { base = 35 }
+		add_command_power = -10
+		custom_effect_tooltip = nd_front_trust_down_3
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = -3 }
+			nd_rus_change_crisis = yes
+		}
+	}
+}
+country_event = {
+	id = nd_front.14
+	title = nd_front.14.t
+	desc = nd_front.14.d
+	picture = GFX_nd_report_hospital_train
+	is_triggered_only = yes
+	option = {
+		name = nd_front.14.a
+		ai_chance = { base = 50 }
+		add_political_power = -20
+		add_manpower = 12000
+		custom_effect_tooltip = nd_front_trust_up_3
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = 3 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.14.b
+		ai_chance = { base = 35 }
+		add_political_power = 10
+		add_manpower = -8000
+		custom_effect_tooltip = nd_front_trust_down_3
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = -3 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.14.c
+		ai_chance = { base = 15 }
+		add_stability = -0.01
+		add_manpower = 8000
+		custom_effect_tooltip = nd_front_trust_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = 2 }
+			nd_rus_change_crisis = yes
+		}
+	}
+}
+country_event = {
+	id = nd_front.30
+	title = nd_front.30.t
+	desc = nd_front.30.d
+	picture = GFX_nd_report_guns_ger
+	is_triggered_only = yes
+	option = {
+		name = nd_front.30.a
+		ai_chance = { base = 45 }
+		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 150 producer = GER }
+		custom_effect_tooltip = nd_front_exhaustion_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = 2 }
+			nd_ger_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.30.b
+		ai_chance = { base = 30 }
+		add_stability = -0.02
+		if = { limit = { NOT = { has_idea = ND_FRONT_melted_bells } } add_timed_idea = { idea = ND_FRONT_melted_bells days = 180 } } else = { modify_timed_idea = { idea = ND_FRONT_melted_bells days = 180 } }
+	}
+	option = {
+		name = nd_front.30.c
+		ai_chance = { base = 25 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_shell_ration } } add_timed_idea = { idea = ND_FRONT_shell_ration days = 120 } } else = { modify_timed_idea = { idea = ND_FRONT_shell_ration days = 120 } }
+	}
+}
+country_event = {
+	id = nd_front.31
+	title = nd_front.31.t
+	desc = nd_front.31.d
+	picture = GFX_nd_report_epidemic_ger
+	is_triggered_only = yes
+	option = {
+		name = nd_front.31.a
+		ai_chance = { base = 60 }
+		add_political_power = -30
+		if = { limit = { NOT = { has_idea = ND_FRONT_baths } } add_timed_idea = { idea = ND_FRONT_baths days = 120 } } else = { modify_timed_idea = { idea = ND_FRONT_baths days = 120 } }
+		custom_effect_tooltip = nd_front_exhaustion_down_1
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = -1 }
+			nd_ger_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.31.b
+		ai_chance = { base = 25 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_quarantine } } add_timed_idea = { idea = ND_FRONT_quarantine days = 60 } } else = { modify_timed_idea = { idea = ND_FRONT_quarantine days = 60 } }
+		custom_effect_tooltip = nd_front_exhaustion_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = 2 }
+			nd_ger_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.31.c
+		ai_chance = { base = 15 }
+		add_manpower = -20000
+		if = { limit = { NOT = { has_idea = ND_FRONT_epidemic } } add_timed_idea = { idea = ND_FRONT_epidemic days = 75 } } else = { modify_timed_idea = { idea = ND_FRONT_epidemic days = 75 } }
+	}
+}
+country_event = {
+	id = nd_front.32
+	title = nd_front.32.t
+	desc = nd_front.32.d
+	picture = GFX_nd_report_alsatians
+	is_triggered_only = yes
+	option = {
+		name = nd_front.32.a
+		ai_chance = { base = 45 }
+		add_manpower = 12000
+		army_experience = 3
+	}
+	option = {
+		name = nd_front.32.b
+		ai_chance = { base = 30 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_labour_battalions } } add_timed_idea = { idea = ND_FRONT_labour_battalions days = 120 } } else = { modify_timed_idea = { idea = ND_FRONT_labour_battalions days = 120 } }
+	}
+	option = {
+		name = nd_front.32.c
+		ai_chance = { base = 25 }
+		add_stability = 0.01
+		add_manpower = 8000
+		custom_effect_tooltip = nd_front_exhaustion_down_1
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = -1 }
+			nd_ger_change_crisis = yes
+		}
+	}
+}
+country_event = {
+	id = nd_front.33
+	title = nd_front.33.t
+	desc = nd_front.33.d
+	picture = GFX_nd_report_food_parcel
+	is_triggered_only = yes
+	option = {
+		name = nd_front.33.a
+		ai_chance = { base = 50 }
+		custom_effect_tooltip = nd_front_exhaustion_down_3
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = -3 }
+			nd_ger_change_crisis = yes
+		}
+		if = { limit = { NOT = { has_idea = ND_FRONT_food_parcels } } add_timed_idea = { idea = ND_FRONT_food_parcels days = 90 } } else = { modify_timed_idea = { idea = ND_FRONT_food_parcels days = 90 } }
+	}
+	option = {
+		name = nd_front.33.b
+		ai_chance = { base = 25 }
+		add_war_support = -0.02
+		custom_effect_tooltip = nd_front_exhaustion_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = 2 }
+			nd_ger_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.33.c
+		ai_chance = { base = 25 }
+		add_political_power = -25
+		custom_effect_tooltip = nd_front_exhaustion_down_2
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = -2 }
+			nd_ger_change_crisis = yes
+		}
+	}
+}
+country_event = {
+	id = nd_front.34
+	title = nd_front.34.t
+	desc = nd_front.34.d
+	picture = GFX_nd_report_winter_ger
+	is_triggered_only = yes
+	option = {
+		name = nd_front.34.a
+		ai_chance = { base = 50 }
+		add_war_support = 0.01
+		custom_effect_tooltip = nd_front_exhaustion_up_1
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = 1 }
+			nd_ger_change_crisis = yes
+		}
+		if = { limit = { NOT = { has_idea = ND_FRONT_wool_drive } } add_timed_idea = { idea = ND_FRONT_wool_drive days = 100 } } else = { modify_timed_idea = { idea = ND_FRONT_wool_drive days = 100 } }
+	}
+	option = {
+		name = nd_front.34.b
+		ai_chance = { base = 30 }
+		add_stability = -0.01
+		if = { limit = { NOT = { has_idea = ND_FRONT_sheepskins } } add_timed_idea = { idea = ND_FRONT_sheepskins days = 100 } } else = { modify_timed_idea = { idea = ND_FRONT_sheepskins days = 100 } }
+	}
+	option = {
+		name = nd_front.34.c
+		ai_chance = { base = 20 }
+		add_manpower = -12000
+		add_war_support = -0.01
+	}
+}
+country_event = {
+	id = nd_front.35
+	title = nd_front.35.t
+	desc = nd_front.35.d
+	picture = GFX_nd_report_kowno
+	is_triggered_only = yes
+	option = {
+		name = nd_front.35.a
+		ai_chance = { base = 50 }
+		custom_effect_tooltip = nd_front_exhaustion_down_2
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = -2 }
+			nd_ger_change_crisis = yes
+		}
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1500 producer = GER }
+		add_stability = -0.01
+	}
+	option = {
+		name = nd_front.35.b
+		ai_chance = { base = 25 }
+		add_political_power = -35
+		custom_effect_tooltip = nd_front_exhaustion_down_1
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = -1 }
+			nd_ger_change_crisis = yes
+		}
+		add_stability = 0.01
+	}
+	option = {
+		name = nd_front.35.c
+		ai_chance = { base = 25 }
+		army_experience = 8
+		add_manpower = -2000
+	}
+}
+country_event = {
+	id = nd_front.36
+	title = nd_front.36.t
+	desc = nd_front.36.d
+	picture = GFX_nd_report_deserters_ger
+	is_triggered_only = yes
+	option = {
+		name = nd_front.36.a
+		ai_chance = { base = 45 }
+		add_manpower = 10000
+		custom_effect_tooltip = nd_front_exhaustion_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = 2 }
+			nd_ger_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.36.b
+		ai_chance = { base = 30 }
+		add_manpower = -10000
+		if = { limit = { NOT = { has_idea = ND_FRONT_reclaimed_workers } } add_timed_idea = { idea = ND_FRONT_reclaimed_workers days = 120 } } else = { modify_timed_idea = { idea = ND_FRONT_reclaimed_workers days = 120 } }
+	}
+	option = {
+		name = nd_front.36.c
+		ai_chance = { base = 25 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_home_leave } } add_timed_idea = { idea = ND_FRONT_home_leave days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_home_leave days = 45 } }
+		custom_effect_tooltip = nd_front_exhaustion_down_2
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = -2 }
+			nd_ger_change_crisis = yes
+		}
+	}
+}
+country_event = {
+	id = nd_front.37
+	title = nd_front.37.t
+	desc = nd_front.37.d
+	picture = GFX_nd_report_strike
+	is_triggered_only = yes
+	option = {
+		name = nd_front.37.a
+		ai_chance = { base = 40 }
+		custom_effect_tooltip = nd_front_exhaustion_down_4
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = -4 }
+			nd_ger_change_crisis = yes
+		}
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = -100 producer = GER }
+		add_war_support = 0.01
+	}
+	option = {
+		name = nd_front.37.b
+		ai_chance = { base = 40 }
+		add_political_power = 15
+		add_stability = -0.02
+		custom_effect_tooltip = nd_front_exhaustion_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = 2 }
+			nd_ger_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.37.c
+		ai_chance = { base = 20 }
+		add_political_power = -40
+		custom_effect_tooltip = nd_front_exhaustion_down_3
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = -3 }
+			nd_ger_change_crisis = yes
+		}
+	}
+}
+country_event = {
+	id = nd_front.50
+	title = nd_front.50.t
+	desc = nd_front.50.d
+	picture = GFX_nd_report_guns_aus
+	is_triggered_only = yes
+	option = {
+		name = nd_front.50.a
+		ai_chance = { base = 45 }
+		add_political_power = -40
+		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 120 producer = AUS }
+	}
+	option = {
+		name = nd_front.50.b
+		ai_chance = { base = 30 }
+		GER = { add_political_power = 20 }
+		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 80 producer = AUS }
+		custom_effect_tooltip = nd_front_discord_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 2 }
+			nd_aus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.50.c
+		ai_chance = { base = 25 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_shell_ration } } add_timed_idea = { idea = ND_FRONT_shell_ration days = 120 } } else = { modify_timed_idea = { idea = ND_FRONT_shell_ration days = 120 } }
+		army_experience = 3
+	}
+}
+country_event = {
+	id = nd_front.51
+	title = nd_front.51.t
+	desc = nd_front.51.d
+	picture = GFX_nd_report_epidemic_ger
+	is_triggered_only = yes
+	option = {
+		name = nd_front.51.a
+		ai_chance = { base = 45 }
+		add_political_power = -35
+		if = { limit = { NOT = { has_idea = ND_FRONT_baths } } add_timed_idea = { idea = ND_FRONT_baths days = 120 } } else = { modify_timed_idea = { idea = ND_FRONT_baths days = 120 } }
+	}
+	option = {
+		name = nd_front.51.b
+		ai_chance = { base = 35 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_quarantine } } add_timed_idea = { idea = ND_FRONT_quarantine days = 60 } } else = { modify_timed_idea = { idea = ND_FRONT_quarantine days = 60 } }
+		custom_effect_tooltip = nd_front_discord_up_1
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 1 }
+			nd_aus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.51.c
+		ai_chance = { base = 20 }
+		add_manpower = -25000
+		if = { limit = { NOT = { has_idea = ND_FRONT_epidemic } } add_timed_idea = { idea = ND_FRONT_epidemic days = 75 } } else = { modify_timed_idea = { idea = ND_FRONT_epidemic days = 75 } }
+		custom_effect_tooltip = nd_front_discord_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 2 }
+			nd_aus_change_crisis = yes
+		}
+	}
+}
+country_event = {
+	id = nd_front.52
+	title = nd_front.52.t
+	desc = nd_front.52.d
+	picture = GFX_nd_report_prague_regiment
+	is_triggered_only = yes
+	option = {
+		name = nd_front.52.a
+		ai_chance = { base = 60 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_tribunals } } add_timed_idea = { idea = ND_FRONT_tribunals days = 90 } } else = { modify_timed_idea = { idea = ND_FRONT_tribunals days = 90 } }
+		custom_effect_tooltip = nd_front_discord_up_4
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 4 }
+			nd_aus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.52.b
+		ai_chance = { base = 20 }
+		add_political_power = -25
+		custom_effect_tooltip = nd_front_discord_down_2
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = -2 }
+			nd_aus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.52.c
+		ai_chance = { base = 20 }
+		army_experience = 5
+		custom_effect_tooltip = nd_front_discord_up_1
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 1 }
+			nd_aus_change_crisis = yes
+		}
+	}
+}
+country_event = {
+	id = nd_front.53
+	title = nd_front.53.t
+	desc = nd_front.53.d
+	picture = GFX_nd_report_carpathians
+	is_triggered_only = yes
+	option = {
+		name = nd_front.53.a
+		ai_chance = { base = 50 }
+		add_manpower = -30000
+		army_experience = 15
+		custom_effect_tooltip = nd_front_discord_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 2 }
+			nd_aus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.53.b
+		ai_chance = { base = 30 }
+		add_war_support = -0.02
+		custom_effect_tooltip = nd_front_discord_down_2
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = -2 }
+			nd_aus_change_crisis = yes
+		}
+		if = { limit = { NOT = { has_idea = ND_FRONT_winter_quarters } } add_timed_idea = { idea = ND_FRONT_winter_quarters days = 60 } } else = { modify_timed_idea = { idea = ND_FRONT_winter_quarters days = 60 } }
+	}
+	option = {
+		name = nd_front.53.c
+		ai_chance = { base = 20 }
+		add_political_power = -25
+		army_experience = 8
+		add_manpower = -8000
+	}
+}
+country_event = {
+	id = nd_front.54
+	title = nd_front.54.t
+	desc = nd_front.54.d
+	picture = GFX_nd_report_languages
+	is_triggered_only = yes
+	option = {
+		name = nd_front.54.a
+		ai_chance = { base = 45 }
+		custom_effect_tooltip = nd_front_discord_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 2 }
+			nd_aus_change_crisis = yes
+		}
+		if = { limit = { NOT = { has_idea = ND_FRONT_german_commands } } add_timed_idea = { idea = ND_FRONT_german_commands days = 180 } } else = { modify_timed_idea = { idea = ND_FRONT_german_commands days = 180 } }
+	}
+	option = {
+		name = nd_front.54.b
+		ai_chance = { base = 35 }
+		add_command_power = -10
+		custom_effect_tooltip = nd_front_discord_down_2
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = -2 }
+			nd_aus_change_crisis = yes
+		}
+		army_experience = 5
+	}
+	option = {
+		name = nd_front.54.c
+		ai_chance = { base = 20 }
+		custom_effect_tooltip = nd_front_discord_up_1
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 1 }
+			nd_aus_change_crisis = yes
+		}
+		if = { limit = { NOT = { has_idea = ND_FRONT_one_language } } add_timed_idea = { idea = ND_FRONT_one_language days = 180 } } else = { modify_timed_idea = { idea = ND_FRONT_one_language days = 180 } }
+	}
+}
+country_event = {
+	id = nd_front.55
+	title = nd_front.55.t
+	desc = nd_front.55.d
+	picture = GFX_nd_report_deserters_aus
+	is_triggered_only = yes
+	option = {
+		name = nd_front.55.a
+		ai_chance = { base = 45 }
+		add_command_power = -10
+		add_manpower = 8000
+		custom_effect_tooltip = nd_front_discord_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 2 }
+			nd_aus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.55.b
+		ai_chance = { base = 35 }
+		add_manpower = 15000
+		add_war_support = -0.02
+		custom_effect_tooltip = nd_front_discord_down_1
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = -1 }
+			nd_aus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.55.c
+		ai_chance = { base = 20 }
+		add_stability = -0.02
+		custom_effect_tooltip = nd_front_discord_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 2 }
+			nd_aus_change_crisis = yes
+		}
+	}
+}
+country_event = {
+	id = nd_front.56
+	title = nd_front.56.t
+	desc = nd_front.56.d
+	picture = GFX_nd_report_heimkehrer
+	is_triggered_only = yes
+	option = {
+		name = nd_front.56.a
+		ai_chance = { base = 50 }
+		add_manpower = 40000
+		custom_effect_tooltip = nd_front_discord_up_4
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 4 }
+			nd_aus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.56.b
+		ai_chance = { base = 25 }
+		add_stability = 0.02
+		custom_effect_tooltip = nd_front_discord_down_3
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = -3 }
+			nd_aus_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.56.c
+		ai_chance = { base = 25 }
+		add_manpower = 25000
+		add_political_power = -30
+		custom_effect_tooltip = nd_front_discord_up_1
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 1 }
+			nd_aus_change_crisis = yes
+		}
+	}
+}
+country_event = {
+	id = nd_front.70
+	title = nd_front.70.t
+	desc = nd_front.70.d
+	picture = GFX_nd_report_corporals
+	is_triggered_only = yes
+	option = {
+		name = nd_front.70.a
+		ai_chance = { base = 70 }
+		army_experience = 20
+		custom_effect_tooltip = nd_front_spirit_up_4
+		hidden_effect = {
+			set_temp_variable = { nd_ser_change = 4 }
+			nd_ser_change_crisis = yes
+		}
+		if = { limit = { NOT = { has_idea = ND_FRONT_student_corporals } } add_timed_idea = { idea = ND_FRONT_student_corporals days = 150 } } else = { modify_timed_idea = { idea = ND_FRONT_student_corporals days = 150 } }
+	}
+	option = {
+		name = nd_front.70.b
+		ai_chance = { base = 20 }
+		army_experience = 5
+		custom_effect_tooltip = nd_front_spirit_down_2
+		hidden_effect = {
+			set_temp_variable = { nd_ser_change = -2 }
+			nd_ser_change_crisis = yes
+		}
+		if = { limit = { NOT = { has_idea = ND_FRONT_student_officers } } add_timed_idea = { idea = ND_FRONT_student_officers days = 365 } } else = { modify_timed_idea = { idea = ND_FRONT_student_officers days = 365 } }
+	}
+	option = {
+		name = nd_front.70.c
+		ai_chance = { base = 10 }
+		add_stability = 0.03
+		custom_effect_tooltip = nd_front_spirit_down_3
+		hidden_effect = {
+			set_temp_variable = { nd_ser_change = -3 }
+			nd_ser_change_crisis = yes
+		}
+	}
+}
+country_event = {
+	id = nd_front.71
+	title = nd_front.71.t
+	desc = nd_front.71.d
+	picture = GFX_nd_report_typhus
+	is_triggered_only = yes
+	option = {
+		name = nd_front.71.a
+		ai_chance = { base = 65 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_baths } } add_timed_idea = { idea = ND_FRONT_baths days = 120 } } else = { modify_timed_idea = { idea = ND_FRONT_baths days = 120 } }
+		custom_effect_tooltip = nd_front_spirit_up_4
+		hidden_effect = {
+			set_temp_variable = { nd_ser_change = 4 }
+			nd_ser_change_crisis = yes
+		}
+		add_political_power = -20
+	}
+	option = {
+		name = nd_front.71.b
+		ai_chance = { base = 35 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_epidemic } } add_timed_idea = { idea = ND_FRONT_epidemic days = 75 } } else = { modify_timed_idea = { idea = ND_FRONT_epidemic days = 75 } }
+		custom_effect_tooltip = nd_front_spirit_down_3
+		hidden_effect = {
+			set_temp_variable = { nd_ser_change = -3 }
+			nd_ser_change_crisis = yes
+		}
+	}
+}
+country_event = {
+	id = nd_front.72
+	title = nd_front.72.t
+	desc = nd_front.72.d
+	picture = GFX_nd_report_serbian_boys
+	is_triggered_only = yes
+	option = {
+		name = nd_front.72.a
+		ai_chance = { base = 55 }
+		custom_effect_tooltip = nd_front_spirit_up_4
+		hidden_effect = {
+			set_temp_variable = { nd_ser_change = 4 }
+			nd_ser_change_crisis = yes
+		}
+		add_political_power = -15
+	}
+	option = {
+		name = nd_front.72.b
+		ai_chance = { base = 30 }
+		add_manpower = 5000
+		custom_effect_tooltip = nd_front_spirit_down_2
+		hidden_effect = {
+			set_temp_variable = { nd_ser_change = -2 }
+			nd_ser_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.72.c
+		ai_chance = { base = 15 }
+		add_stability = 0.01
+		custom_effect_tooltip = nd_front_spirit_down_3
+		hidden_effect = {
+			set_temp_variable = { nd_ser_change = -3 }
+			nd_ser_change_crisis = yes
+		}
+	}
+}
+country_event = {
+	id = nd_front.73
+	title = nd_front.73.t
+	desc = nd_front.73.d
+	picture = GFX_nd_report_serbian_mail
+	is_triggered_only = yes
+	option = {
+		name = nd_front.73.a
+		ai_chance = { base = 45 }
+		add_war_support = 0.03
+		custom_effect_tooltip = nd_front_spirit_down_1
+		hidden_effect = {
+			set_temp_variable = { nd_ser_change = -1 }
+			nd_ser_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.73.b
+		ai_chance = { base = 35 }
+		add_political_power = 25
+		custom_effect_tooltip = nd_front_spirit_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_ser_change = 2 }
+			nd_ser_change_crisis = yes
+		}
+	}
+	option = {
+		name = nd_front.73.c
+		ai_chance = { base = 20 }
+		custom_effect_tooltip = nd_front_spirit_down_2
+		hidden_effect = {
+			set_temp_variable = { nd_ser_change = -2 }
+			nd_ser_change_crisis = yes
+		}
+	}
+}
+country_event = {
+	id = nd_front.80
+	title = nd_front.80.t
+	desc = nd_front.80.d
+	picture = GFX_nd_report_deserters_other
+	is_triggered_only = yes
+	option = {
+		name = nd_front.80.a
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_tribunals } } add_timed_idea = { idea = ND_FRONT_tribunals days = 90 } } else = { modify_timed_idea = { idea = ND_FRONT_tribunals days = 90 } }
+		add_war_support = -0.01
+	}
+	option = {
+		name = nd_front.80.b
+		ai_chance = { base = 35 }
+		add_manpower = 6000
+		add_stability = -0.01
+	}
+	option = {
+		name = nd_front.80.c
+		ai_chance = { base = 20 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_home_leave } } add_timed_idea = { idea = ND_FRONT_home_leave days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_home_leave days = 45 } }
+	}
+}
+country_event = {
+	id = nd_front.81
+	title = nd_front.81.t
+	desc = nd_front.81.d
+	picture = GFX_nd_report_typhus
+	is_triggered_only = yes
+	option = {
+		name = nd_front.81.a
+		ai_chance = { base = 50 }
+		add_political_power = -30
+		if = { limit = { NOT = { has_idea = ND_FRONT_baths } } add_timed_idea = { idea = ND_FRONT_baths days = 120 } } else = { modify_timed_idea = { idea = ND_FRONT_baths days = 120 } }
+	}
+	option = {
+		name = nd_front.81.b
+		ai_chance = { base = 30 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_quarantine } } add_timed_idea = { idea = ND_FRONT_quarantine days = 60 } } else = { modify_timed_idea = { idea = ND_FRONT_quarantine days = 60 } }
+	}
+	option = {
+		name = nd_front.81.c
+		ai_chance = { base = 20 }
+		add_manpower = -10000
+		if = { limit = { NOT = { has_idea = ND_FRONT_epidemic } } add_timed_idea = { idea = ND_FRONT_epidemic days = 75 } } else = { modify_timed_idea = { idea = ND_FRONT_epidemic days = 75 } }
+	}
+}
+country_event = {
+	id = nd_front.82
+	title = nd_front.82.t
+	desc = nd_front.82.d
+	picture = GFX_nd_report_truce_kept
+	is_triggered_only = yes
+	option = {
+		name = nd_front.82.a
+		ai_chance = { base = 50 }
+		add_war_support = -0.01
+		if = { limit = { NOT = { has_idea = ND_FRONT_letters_from_home } } add_timed_idea = { idea = ND_FRONT_letters_from_home days = 60 } } else = { modify_timed_idea = { idea = ND_FRONT_letters_from_home days = 60 } }
+	}
+	option = {
+		name = nd_front.82.b
+		ai_chance = { base = 35 }
+		add_political_power = -15
+	}
+	option = {
+		name = nd_front.82.c
+		ai_chance = { base = 15 }
+		add_stability = -0.02
+		add_war_support = 0.01
+	}
+}
+country_event = {
+	id = nd_front.83
+	title = nd_front.83.t
+	desc = nd_front.83.d
+	picture = GFX_nd_report_guns_other
+	is_triggered_only = yes
+	option = {
+		name = nd_front.83.a
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_shell_ration } } add_timed_idea = { idea = ND_FRONT_shell_ration days = 120 } } else = { modify_timed_idea = { idea = ND_FRONT_shell_ration days = 120 } }
+	}
+	option = {
+		name = nd_front.83.b
+		ai_chance = { base = 40 }
+		add_political_power = -45
+		if = { limit = { NOT = { has_idea = ND_FRONT_shells_on_credit } } add_timed_idea = { idea = ND_FRONT_shells_on_credit days = 150 } } else = { modify_timed_idea = { idea = ND_FRONT_shells_on_credit days = 150 } }
+	}
+	option = {
+		name = nd_front.83.c
+		ai_chance = { base = 15 }
+		add_political_power = -10
+		army_experience = 5
+	}
+}
+country_event = {
+	id = nd_front.20
+	title = nd_front.20.t
+	desc = nd_front.20.d
+	picture = GFX_nd_report_xmas
+	is_triggered_only = yes
+	option = {
+		name = nd_front.20.a
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_quiet_front } } add_timed_idea = { idea = ND_FRONT_quiet_front days = 20 } } else = { modify_timed_idea = { idea = ND_FRONT_quiet_front days = 20 } }
+		custom_effect_tooltip = nd_front_trust_up_3
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = 3 }
+			nd_rus_change_crisis = yes
+		}
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_kept days = 15 value = 1 } }
+	}
+	option = {
+		name = nd_front.20.b
+		ai_chance = { base = 35 }
+		army_experience = 5
+		add_war_support = 0.01
+		custom_effect_tooltip = nd_front_trust_down_2
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = -2 }
+			nd_rus_change_crisis = yes
+		}
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_broken days = 15 value = 1 } }
+	}
+	option = {
+		name = nd_front.20.c
+		ai_chance = { base = 20 }
+		add_command_power = 10
+		army_experience = 3
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_kept days = 15 value = 1 } }
+	}
+}
+country_event = {
+	id = nd_front.40
+	title = nd_front.40.t
+	desc = nd_front.40.d
+	picture = GFX_nd_report_xmas
+	is_triggered_only = yes
+	option = {
+		name = nd_front.40.a
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_quiet_front } } add_timed_idea = { idea = ND_FRONT_quiet_front days = 20 } } else = { modify_timed_idea = { idea = ND_FRONT_quiet_front days = 20 } }
+		custom_effect_tooltip = nd_front_exhaustion_down_1
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = -1 }
+			nd_ger_change_crisis = yes
+		}
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_kept days = 15 value = 1 } }
+	}
+	option = {
+		name = nd_front.40.b
+		ai_chance = { base = 35 }
+		army_experience = 5
+		add_war_support = 0.01
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_broken days = 15 value = 1 } }
+	}
+	option = {
+		name = nd_front.40.c
+		ai_chance = { base = 20 }
+		add_command_power = 10
+		army_experience = 3
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_kept days = 15 value = 1 } }
+	}
+}
+country_event = {
+	id = nd_front.60
+	title = nd_front.60.t
+	desc = nd_front.60.d
+	picture = GFX_nd_report_xmas_aus
+	is_triggered_only = yes
+	option = {
+		name = nd_front.60.a
+		ai_chance = { base = 50 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_quiet_front } } add_timed_idea = { idea = ND_FRONT_quiet_front days = 20 } } else = { modify_timed_idea = { idea = ND_FRONT_quiet_front days = 20 } }
+		custom_effect_tooltip = nd_front_discord_down_1
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = -1 }
+			nd_aus_change_crisis = yes
+		}
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_kept days = 15 value = 1 } }
+	}
+	option = {
+		name = nd_front.60.b
+		ai_chance = { base = 30 }
+		army_experience = 5
+		custom_effect_tooltip = nd_front_discord_up_1
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 1 }
+			nd_aus_change_crisis = yes
+		}
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_broken days = 15 value = 1 } }
+	}
+	option = {
+		name = nd_front.60.c
+		ai_chance = { base = 20 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_quiet_front } } add_timed_idea = { idea = ND_FRONT_quiet_front days = 20 } } else = { modify_timed_idea = { idea = ND_FRONT_quiet_front days = 20 } }
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_kept days = 15 value = 1 } }
+	}
+}
+country_event = {
+	id = nd_front.21
+	title = nd_front.21.t
+	desc = nd_front.21.d
+	picture = GFX_nd_report_truce
+	is_triggered_only = yes
+	option = {
+		name = nd_front.21.a
+		ai_chance = { base = 40 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_quiet_front } } add_timed_idea = { idea = ND_FRONT_quiet_front days = 20 } } else = { modify_timed_idea = { idea = ND_FRONT_quiet_front days = 20 } }
+		custom_effect_tooltip = nd_front_tension_up_1
+		custom_effect_tooltip = nd_front_trust_up_3
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 1 }
+			set_temp_variable = { nd_trust_change = 3 }
+			nd_rus_change_crisis = yes
+		}
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_kept days = 15 value = 1 } }
+	}
+	option = {
+		name = nd_front.21.b
+		ai_chance = { base = 35 }
+		army_experience = 5
+		custom_effect_tooltip = nd_front_trust_down_4
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = -4 }
+			nd_rus_change_crisis = yes
+		}
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_broken days = 15 value = 1 } }
+	}
+	option = {
+		name = nd_front.21.c
+		ai_chance = { base = 25 }
+		add_command_power = 10
+		add_war_support = 0.01
+		custom_effect_tooltip = nd_front_trust_down_1
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = -1 }
+			nd_rus_change_crisis = yes
+		}
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_broken days = 15 value = 1 } }
+	}
+}
+country_event = {
+	id = nd_front.41
+	title = nd_front.41.t
+	desc = nd_front.41.d
+	picture = GFX_nd_report_truce
+	is_triggered_only = yes
+	option = {
+		name = nd_front.41.a
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_quiet_front } } add_timed_idea = { idea = ND_FRONT_quiet_front days = 20 } } else = { modify_timed_idea = { idea = ND_FRONT_quiet_front days = 20 } }
+		custom_effect_tooltip = nd_front_exhaustion_down_1
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = -1 }
+			nd_ger_change_crisis = yes
+		}
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_kept days = 15 value = 1 } }
+	}
+	option = {
+		name = nd_front.41.b
+		ai_chance = { base = 35 }
+		add_command_power = 10
+		army_experience = 5
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_kept days = 15 value = 1 } }
+	}
+	option = {
+		name = nd_front.41.c
+		ai_chance = { base = 20 }
+		army_experience = 5
+		add_war_support = 0.01
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_broken days = 15 value = 1 } }
+	}
+}
+country_event = {
+	id = nd_front.61
+	title = nd_front.61.t
+	desc = nd_front.61.d
+	picture = GFX_nd_report_truce_kept
+	is_triggered_only = yes
+	option = {
+		name = nd_front.61.a
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_quiet_front } } add_timed_idea = { idea = ND_FRONT_quiet_front days = 20 } } else = { modify_timed_idea = { idea = ND_FRONT_quiet_front days = 20 } }
+		custom_effect_tooltip = nd_front_discord_down_1
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = -1 }
+			nd_aus_change_crisis = yes
+		}
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_kept days = 15 value = 1 } }
+	}
+	option = {
+		name = nd_front.61.b
+		ai_chance = { base = 30 }
+		add_command_power = 10
+		custom_effect_tooltip = nd_front_discord_up_1
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 1 }
+			nd_aus_change_crisis = yes
+		}
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_broken days = 15 value = 1 } }
+	}
+	option = {
+		name = nd_front.61.c
+		ai_chance = { base = 25 }
+		army_experience = 3
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_broken days = 15 value = 1 } }
+	}
+}
+country_event = {
+	id = nd_front.22
+	title = nd_front.22.t
+	desc = nd_front.22.d
+	picture = GFX_nd_report_truce
+	is_triggered_only = yes
+	option = {
+		name = nd_front.22.a
+		ai_chance = { base = 45 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_fraternization } } add_timed_idea = { idea = ND_FRONT_fraternization days = 60 } } else = { modify_timed_idea = { idea = ND_FRONT_fraternization days = 60 } }
+		custom_effect_tooltip = nd_front_tension_up_2
+		custom_effect_tooltip = nd_front_trust_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 2 }
+			set_temp_variable = { nd_trust_change = 2 }
+			nd_rus_change_crisis = yes
+		}
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_kept days = 15 value = 1 } }
+	}
+	option = {
+		name = nd_front.22.b
+		ai_chance = { base = 20 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_tribunals } } add_timed_idea = { idea = ND_FRONT_tribunals days = 90 } } else = { modify_timed_idea = { idea = ND_FRONT_tribunals days = 90 } }
+		custom_effect_tooltip = nd_front_tension_up_4
+		custom_effect_tooltip = nd_front_trust_down_8
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 4 }
+			set_temp_variable = { nd_trust_change = -8 }
+			nd_rus_change_crisis = yes
+		}
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_broken days = 15 value = 1 } }
+	}
+	option = {
+		name = nd_front.22.c
+		ai_chance = { base = 35 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_fraternization } } add_timed_idea = { idea = ND_FRONT_fraternization days = 60 } } else = { modify_timed_idea = { idea = ND_FRONT_fraternization days = 60 } }
+		add_stability = 0.01
+		custom_effect_tooltip = nd_front_tension_up_3
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 3 }
+			set_temp_variable = { nd_trust_change = 0 }
+			nd_rus_change_crisis = yes
+		}
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_kept days = 15 value = 1 } }
+	}
+}
+country_event = {
+	id = nd_front.42
+	title = nd_front.42.t
+	desc = nd_front.42.d
+	picture = GFX_nd_report_truce
+	is_triggered_only = yes
+	option = {
+		name = nd_front.42.a
+		ai_chance = { base = 65 }
+		add_political_power = -20
+		custom_effect_tooltip = nd_front_exhaustion_up_1
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = 1 }
+			nd_ger_change_crisis = yes
+		}
+		SOV = { custom_effect_tooltip = nd_front_tension_up_4 custom_effect_tooltip = nd_front_trust_down_3 hidden_effect = { set_temp_variable = { nd_tension_change = 4 } set_temp_variable = { nd_trust_change = -3 } nd_rus_change_crisis = yes } }
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_kept days = 15 value = 1 } }
+	}
+	option = {
+		name = nd_front.42.b
+		ai_chance = { base = 15 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_spring_blow } } add_timed_idea = { idea = ND_FRONT_spring_blow days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_spring_blow days = 45 } }
+		custom_effect_tooltip = nd_front_exhaustion_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = 2 }
+			nd_ger_change_crisis = yes
+		}
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_broken days = 15 value = 1 } }
+	}
+	option = {
+		name = nd_front.42.c
+		ai_chance = { base = 20 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_tribunals } } add_timed_idea = { idea = ND_FRONT_tribunals days = 90 } } else = { modify_timed_idea = { idea = ND_FRONT_tribunals days = 90 } }
+		custom_effect_tooltip = nd_front_exhaustion_down_1
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = -1 }
+			nd_ger_change_crisis = yes
+		}
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_kept days = 15 value = 1 } }
+	}
+}
+country_event = {
+	id = nd_front.62
+	title = nd_front.62.t
+	desc = nd_front.62.d
+	picture = GFX_nd_report_truce_kept
+	is_triggered_only = yes
+	option = {
+		name = nd_front.62.a
+		ai_chance = { base = 50 }
+		add_political_power = -15
+		SOV = { custom_effect_tooltip = nd_front_tension_up_2 custom_effect_tooltip = nd_front_trust_down_2 hidden_effect = { set_temp_variable = { nd_tension_change = 2 } set_temp_variable = { nd_trust_change = -2 } nd_rus_change_crisis = yes } }
+		custom_effect_tooltip = nd_front_discord_up_1
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 1 }
+			nd_aus_change_crisis = yes
+		}
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_kept days = 15 value = 1 } }
+	}
+	option = {
+		name = nd_front.62.b
+		ai_chance = { base = 30 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_tribunals } } add_timed_idea = { idea = ND_FRONT_tribunals days = 90 } } else = { modify_timed_idea = { idea = ND_FRONT_tribunals days = 90 } }
+		custom_effect_tooltip = nd_front_discord_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 2 }
+			nd_aus_change_crisis = yes
+		}
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_broken days = 15 value = 1 } }
+	}
+	option = {
+		name = nd_front.62.c
+		ai_chance = { base = 20 }
+		if = { limit = { NOT = { has_idea = ND_FRONT_quiet_front } } add_timed_idea = { idea = ND_FRONT_quiet_front days = 20 } } else = { modify_timed_idea = { idea = ND_FRONT_quiet_front days = 20 } }
+		custom_effect_tooltip = nd_front_discord_up_1
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 1 }
+			nd_aus_change_crisis = yes
+		}
+		hidden_effect = { set_country_flag = { flag = nd_front_truce_kept days = 15 value = 1 } }
+	}
+}
+country_event = {
+	id = nd_front.101
+	title = nd_front.101.t
+	desc = nd_front.101.d
+	picture = GFX_nd_report_truce_kept
+	is_triggered_only = yes
+	option = {
+		name = nd_front.101.a
+		ai_chance = { base = 1 }
+		add_manpower = 3000
+		add_war_support = -0.01
+	}
+}
+country_event = {
+	id = nd_front.102
+	title = nd_front.102.t
+	desc = nd_front.102.d
+	picture = GFX_nd_report_truce_broken
+	is_triggered_only = yes
+	option = {
+		name = nd_front.102.a
+		ai_chance = { base = 1 }
+		add_war_support = 0.02
+		add_manpower = -1000
+		if = { limit = { NOT = { has_idea = ND_FRONT_revenge } } add_timed_idea = { idea = ND_FRONT_revenge days = 45 } } else = { modify_timed_idea = { idea = ND_FRONT_revenge days = 45 } }
+	}
+}
+country_event = {
+	id = nd_front.100
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_country_flag = nd_front_truce_broken GER = { has_country_flag = nd_front_truce_kept } }
+			GER = { country_event = { id = nd_front.102 } }
+		}
+		if = {
+			limit = { has_country_flag = nd_front_truce_kept GER = { has_country_flag = nd_front_truce_kept } }
+			GER = { country_event = { id = nd_front.101 } }
+		}
+		if = {
+			limit = { has_country_flag = nd_front_truce_broken AUS = { has_country_flag = nd_front_truce_kept } }
+			AUS = { country_event = { id = nd_front.102 } }
+		}
+		if = {
+			limit = { has_country_flag = nd_front_truce_kept AUS = { has_country_flag = nd_front_truce_kept } }
+			AUS = { country_event = { id = nd_front.101 } }
+		}
+		if = {
+			limit = { has_country_flag = nd_front_truce_kept OR = { GER = { has_country_flag = nd_front_truce_broken } AUS = { has_country_flag = nd_front_truce_broken } } }
+			country_event = { id = nd_front.102 }
+		}
+		else_if = {
+			limit = { has_country_flag = nd_front_truce_kept OR = { GER = { has_country_flag = nd_front_truce_kept } AUS = { has_country_flag = nd_front_truce_kept } } }
+			country_event = { id = nd_front.101 }
+		}
+	}
+}
+country_event = {
+	id = nd_front.110
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		nd_front_start = yes
+	}
+}

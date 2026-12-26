@@ -1,0 +1,7 @@
+nd_ger_crisis_category = {
+	icon = generic_political_actions
+	allowed = { original_tag = GER }
+	visible = { has_global_flag = nd_scenario_1914 }
+	visible_when_empty = yes
+	priority = 100
+}

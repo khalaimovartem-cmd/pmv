@@ -1,0 +1,25 @@
+capital = 15
+
+recruit_character = ND_haakon_vii
+recruit_character = ND_krohn
+recruit_character = ND_raeder
+recruit_character = ND_holtfodt
+recruit_character = ND_adv_knudsen
+recruit_character = ND_adv_ihlen
+
+set_politics = { ruling_party = neutrality elections_allowed = no }
+set_popularities = { neutrality = 100 }
+set_stability = 0.6
+set_war_support = 0.4
+
+set_technology = {
+	nd_rifles_1914 = 1
+	nd_support_1914 = 1
+	nd_field_guns_1914 = 1
+	nd_cavalry_1914 = 1
+	nd_trains_1914 = 1
+	nd_telegraph_1914 = 1
+	nd_machine_guns_1914 = 1
+	nd_fortresses_1914 = 1
+}
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 40 producer = NOR }

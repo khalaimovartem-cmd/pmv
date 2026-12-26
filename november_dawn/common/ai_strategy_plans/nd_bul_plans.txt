@@ -1,0 +1,59 @@
+nd_bul_historical_plan = {
+	name = nd_bul_historical_plan
+	desc = nd_bul_historical_plan_desc
+	enable = {
+		original_tag = BUL
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+	}
+	ai_national_focuses = {
+		ND_BUL_strict_neutrality
+		ND_BUL_personal_rule
+		ND_BUL_tobacco
+		ND_BUL_berlin_loan
+		ND_BUL_sofia_arsenal
+		ND_BUL_radoslavov_majority
+		ND_BUL_entente_notes
+		ND_BUL_pernik_coal
+		ND_BUL_two_auctions
+		ND_BUL_macedonian_volunteers
+		ND_BUL_danube_road
+		ND_BUL_secret_convention
+		ND_BUL_jail_the_tribune
+		ND_BUL_morava
+		ND_BUL_nation_in_greatcoats
+		ND_BUL_greek_border
+		ND_BUL_new_lands
+		ND_BUL_doiran
+		ND_BUL_german_batteries
+		ND_BUL_crna_bend
+		ND_BUL_bor_copper
+		ND_BUL_food_directorate
+		ND_BUL_plovdiv_workshops
+		ND_BUL_dobruja_revenge
+		ND_BUL_tutrakan
+		ND_BUL_kolev_cavalry
+		ND_BUL_women_in_fields
+		ND_BUL_flying_school
+		ND_BUL_grain_for_ally
+		ND_BUL_condominium
+		ND_BUL_field_courts
+		ND_BUL_soldiers_families
+		ND_BUL_malinov_cabinet
+		ND_BUL_dobro_pole
+		ND_BUL_last_stand
+		ND_BUL_united_bulgaria
+		ND_BUL_young_tsar
+		ND_BUL_refugees
+		ND_BUL_labour_service
+		ND_BUL_quiet_tsar
+		ND_BUL_radomir
+		ND_BUL_land_to_ploughmen
+		ND_BUL_orange_guard
+		ND_BUL_green_international
+		ND_BUL_peace_with_neighbours
+	}
+	weight = {
+		factor = 1.0
+	}
+}

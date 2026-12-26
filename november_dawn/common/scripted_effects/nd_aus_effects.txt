@@ -1,0 +1,158 @@
+# Национальный раздор: monthly change and the events that open focuses.
+# nd_aus_setup is called once from nd_1914_focus_trees (scope: AUS).
+nd_aus_setup = {
+	set_variable = { nd_aus_discord = 25 }
+	set_variable = { nd_aus_war_months = 0 }
+	add_ideas = { ND_AUS_ten_languages ND_AUS_dual_monarchy }
+}
+
+# Input: temp variable nd_aus_change
+nd_aus_change_crisis = {
+	add_to_variable = { nd_aus_discord = nd_aus_change }
+	clamp_variable = { var = nd_aus_discord min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { nd_aus_discord > 69 } }
+		if = { limit = { has_idea = ND_AUS_discord_1 } remove_ideas = ND_AUS_discord_1 }
+		if = { limit = { NOT = { has_idea = ND_AUS_discord_2 } } add_ideas = ND_AUS_discord_2 }
+	}
+	else_if = {
+		limit = { check_variable = { nd_aus_discord > 44 } }
+		if = { limit = { has_idea = ND_AUS_discord_2 } remove_ideas = ND_AUS_discord_2 }
+		if = { limit = { NOT = { has_idea = ND_AUS_discord_1 } } add_ideas = ND_AUS_discord_1 }
+	}
+	else = {
+		if = { limit = { has_idea = ND_AUS_discord_1 } remove_ideas = ND_AUS_discord_1 }
+		if = { limit = { has_idea = ND_AUS_discord_2 } remove_ideas = ND_AUS_discord_2 }
+	}
+}
+
+nd_aus_monthly = {
+	if = {
+		limit = { has_war = yes }
+		add_to_variable = { nd_aus_war_months = 1 }
+		set_temp_variable = { nd_aus_change = 1 }
+		if = {
+			limit = {
+				check_variable = { nd_aus_war_months > 37 }
+			}
+			add_to_temp_variable = { nd_aus_change = 1 }
+		}
+		if = {
+			limit = {
+				NOT = { controls_state = 158 }
+			}
+			add_to_temp_variable = { nd_aus_change = 1 }
+		}
+		nd_aus_change_crisis = yes
+	}
+	nd_aus_check_events = yes
+}
+
+# Called every month and when a state changes hands on this country's fronts.
+nd_aus_check_events = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_aus_galicia_lost }
+			NOT = { has_country_flag = nd_aus_collapse }
+			NOT = { controls_state = 158 }
+		}
+		set_country_flag = nd_aus_galicia_lost
+		country_event = { id = nd_aus.1 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_aus_food_crisis }
+			NOT = { has_country_flag = nd_aus_collapse }
+			OR = {
+				check_variable = { nd_aus_war_months > 16 }
+				AND = {
+					check_variable = { nd_aus_war_months > 7 }
+					NOT = { controls_state = 158 }
+				}
+			}
+		}
+		set_country_flag = nd_aus_food_crisis
+		country_event = { id = nd_aus.2 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_aus_peace_voices }
+			NOT = { has_country_flag = nd_aus_collapse }
+			has_country_flag = nd_aus_emperor_dead
+			check_variable = { nd_aus_war_months > 29 }
+		}
+		set_country_flag = nd_aus_peace_voices
+		country_event = { id = nd_aus.3 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_aus_emperor_dead }
+			NOT = { has_country_flag = nd_aus_collapse }
+			check_variable = { nd_aus_war_months > 26 }
+		}
+		set_country_flag = nd_aus_emperor_dead
+		country_event = { id = nd_aus.4 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_aus_collapse }
+			check_variable = { nd_aus_war_months > 36 }
+			check_variable = { nd_aus_discord > 84 }
+		}
+		set_country_flag = nd_aus_collapse
+		country_event = { id = nd_aus.5 }
+	}
+}
+
+nd_aus_leave_war = {
+	if = {
+		limit = { is_faction_leader = yes }
+		if = { limit = { TUR = { is_in_faction_with = AUS } } TUR = { set_faction_leader = yes } }
+		if = { limit = { BUL = { is_in_faction_with = AUS } } BUL = { set_faction_leader = yes } }
+	}
+	if = { limit = { is_in_faction = yes } leave_faction = yes }
+	if = { limit = { has_war_with = SOV } white_peace = SOV }
+	if = { limit = { has_war_with = SER } white_peace = SER }
+	if = { limit = { has_war_with = MNT } white_peace = MNT }
+	if = { limit = { has_war_with = ROM } white_peace = ROM }
+	if = { limit = { has_war_with = ITA } white_peace = ITA }
+}
+
+# Bohemia with Moravia and Hungary leave, as after October 1918. The other borders are for later scenarios.
+nd_aus_dissolve = {
+	if = { limit = { has_idea = ND_AUS_ten_languages } remove_ideas = ND_AUS_ten_languages }
+	if = { limit = { has_idea = ND_AUS_dual_monarchy } remove_ideas = ND_AUS_dual_monarchy }
+	if = { limit = { has_idea = ND_AUS_federation } remove_ideas = ND_AUS_federation }
+	if = { limit = { NOT = { has_idea = ND_AUS_dissolution } } add_ideas = ND_AUS_dissolution }
+	144 = { add_core_of = CZE }
+	145 = { add_core_of = CZE }
+	146 = { add_core_of = CZE }
+	147 = { add_core_of = CZE }
+	148 = { add_core_of = CZE }
+	149 = { add_core_of = CZE }
+	150 = { add_core_of = CZE }
+	170 = { add_core_of = HUN }
+	171 = { add_core_of = HUN }
+	172 = { add_core_of = HUN }
+	173 = { add_core_of = HUN }
+	169 = { add_core_of = HUN }
+	167 = { add_core_of = HUN }
+	168 = { add_core_of = HUN }
+	177 = { add_core_of = HUN }
+	release = CZE
+	release = HUN
+	set_cosmetic_tag = ND_AUS_REPUBLIC
+	set_politics = { ruling_party = democratic elections_allowed = no }
+}
+
+nd_aus_raise_legions = {
+	if = {
+		limit = { controls_state = 151 }
+		151 = {
+			AUS = { nd_template_AUS_6 = yes } create_unit = { division = "name = \"1. Regiment der Polnischen Legion\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = AUS count = 1 }
+			create_unit = { division = "name = \"2. Regiment der Polnischen Legion\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = AUS count = 1 }
+			create_unit = { division = "name = \"3. Regiment der Polnischen Legion\" division_template = \"Landwehr-Honved-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = AUS count = 1 }
+		}
+	}
+}
+

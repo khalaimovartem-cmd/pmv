@@ -1,0 +1,240 @@
+﻿tag,key,name,role,skill,attack,defense,planning,logistics,traits,post
+SOV,ND_nicholas_ii,Николай II,lead,,,,,,,император
+SOV,ND_grand_duke_nicholas,Великий князь Николай Николаевич,fm,3,2,3,2,3,politically_connected cavalry_officer,Верховный главнокомандующий
+SOV,ND_ivanov,Николай Иванов,fm,3,2,3,2,3,old_guard trait_cautious,Юго-Западный фронт
+SOV,ND_zhilinsky,Яков Жилинский,fm,1,1,1,1,1,politically_connected inflexible_strategist,Северо-Западный фронт
+SOV,ND_alekseev,Михаил Алексеев,fm,4,2,4,4,4,organizer,"начальник штаба Юго-Западного фронта, с 1915 года начальник штаба Ставки"
+SOV,ND_ruzsky,Николай Рузский,fm,3,3,3,2,2,trait_cautious politically_connected,"3-я армия, с сентября 1914 года Северо-Западный фронт"
+SOV,ND_evert,Алексей Эверт,fm,3,2,4,2,2,trait_cautious,"4-я армия с конца августа 1914 года, затем Западный фронт"
+SOV,ND_brusilov,Алексей Брусилов,gen,5,5,3,5,3,brilliant_strategist cavalry_officer,8-я армия
+SOV,ND_rennenkampf,Павел фон Ренненкампф,gen,2,3,1,2,1,cavalry_officer politically_connected,1-я армия
+SOV,ND_samsonov,Александр Самсонов,gen,2,2,2,1,1,cavalry_officer,2-я армия
+SOV,ND_plehve,Павел Плеве,gen,4,3,4,4,2,harsh_leader,5-я армия
+SOV,ND_salza,Антон Зальца,gen,2,2,2,1,2,old_guard,4-я армия до конца августа 1914 года
+SOV,ND_lechitsky,Платон Лечицкий,gen,4,4,4,3,2,infantry_officer war_hero,9-я армия
+SOV,ND_fan_der_fleet,Константин Фан-дер-Флит,gen,1,1,1,1,1,old_guard,"6-я армия, Петроград"
+SOV,ND_nikitin,Владимир Никитин,gen,1,1,1,1,1,old_guard,"7-я армия, Одесса"
+SOV,ND_gurko,Василий Гурко,gen,4,4,3,3,3,cavalry_officer,1-я кавалерийская дивизия
+SOV,ND_khan_nakhichevansky,Гусейн Хан Нахичеванский,gen,2,2,2,1,1,cavalry_officer politically_connected,конница 1-й армии
+SOV,ND_epanchin,Николай Епанчин,gen,2,2,2,2,1,career_officer,III корпус
+SOV,ND_aliev,Эрис Хан Алиев,gen,2,2,2,1,2,career_officer,IV корпус
+SOV,ND_smirnov,Владимир Смирнов,gen,2,1,3,1,2,old_guard trait_cautious,XX корпус
+SOV,ND_scheideman,Сергей Шейдеман,gen,3,3,3,2,2,career_officer,II корпус
+SOV,ND_blagoveshchensky,Александр Благовещенский,gen,1,1,1,1,1,old_guard,VI корпус
+SOV,ND_klyuev,Николай Клюев,gen,2,2,2,2,1,career_officer,XIII корпус
+SOV,ND_martos,Николай Мартос,gen,3,4,2,2,2,infantry_officer harsh_leader,XV корпус
+SOV,ND_kondratovich,Киприан Кондратович,gen,1,1,1,1,1,trait_cautious,XXIII корпус
+SOV,ND_artamonov,Леонид Артамонов,gen,1,1,1,1,1,politically_connected,I корпус
+SOV,ND_voyshin,Ипполит Войшин-Мурдас-Жилинский,gen,2,2,2,2,1,career_officer,XIV корпус
+SOV,ND_geisman,Платон Гейсман,gen,2,2,2,2,1,old_guard,XVI корпус
+SOV,ND_mrozovsky,Иосиф Мрозовский,gen,3,3,3,2,2,career_officer,Гренадерский корпус
+SOV,ND_tumanov,Георгий Туманов,gen,2,2,2,1,2,cavalry_officer,конница 4-й армии
+SOV,ND_zuev,Дмитрий Зуев,gen,2,2,2,1,2,old_guard,XXV корпус
+SOV,ND_gorbatovsky,Владимир Горбатовский,gen,3,3,4,2,2,infantry_officer war_hero,XIX корпус
+SOV,ND_litvinov,Александр Литвинов,gen,2,2,2,1,2,career_officer,V корпус
+SOV,ND_yakovlev,Пётр Яковлев,gen,2,2,2,1,2,career_officer,XVII корпус
+SOV,ND_shkinsky,Яков Шкинский,gen,2,2,2,1,2,career_officer,XXI корпус
+SOV,ND_sakharov,Владимир Сахаров,gen,3,4,2,2,2,career_officer,XI корпус
+SOV,ND_shcherbachev,Дмитрий Щербачёв,gen,4,4,3,3,3,career_officer,IX корпус
+SOV,ND_sievers,Фаддей Сиверс,gen,2,2,2,1,2,old_guard,X корпус
+SOV,ND_keller,Фёдор Келлер,gen,3,5,2,2,1,cavalry_officer cavalry_leader,10-я кавалерийская дивизия
+SOV,ND_eck,Эдуард Экк,gen,3,2,4,2,2,infantry_officer,VII корпус
+SOV,ND_radko_dmitriev,Радко-Дмитриев,gen,3,4,2,3,1,trait_reckless war_hero,"VIII корпус, болгарский генерал на русской службе"
+SOV,ND_lesh,Леонид Леш,gen,4,4,3,3,3,infantry_officer,XII корпус
+SOV,ND_tsurikov,Афанасий Цуриков,gen,2,2,2,2,1,cavalry_officer,XXIV корпус
+SOV,ND_brinken,Александр Бринкен,gen,2,2,2,1,2,career_officer,"XXII корпус, Финляндия"
+SOV,ND_bezobrazov,Владимир Безобразов,gen,2,3,1,1,2,cavalry_officer politically_connected,Гвардейский корпус
+SOV,ND_irmanov,Владимир Ирманов,gen,4,5,3,3,2,trait_mountaineer war_hero,III Кавказский корпус
+SOV,ND_kaledin,Алексей Каледин,gen,4,4,3,3,3,cavalry_officer cavalry_leader,12-я кавалерийская дивизия
+SOV,ND_kornilov,Лавр Корнилов,gen,3,4,2,2,2,infantry_officer trait_reckless,48-я пехотная дивизия
+SOV,ND_denikin,Антон Деникин,gen,4,4,4,3,2,infantry_officer infantry_leader,4-я стрелковая «Железная» бригада с сентября 1914 года
+SOV,ND_mannerheim,Карл Густав Маннергейм,gen,4,3,4,3,3,cavalry_officer trait_cautious,Отдельная гвардейская кавалерийская бригада
+SOV,ND_yudenich,Николай Юденич,gen,5,5,4,4,3,brilliant_strategist trait_mountaineer,"Кавказская армия, фронт за рамкой карты"
+GER,ND_wilhelm_ii,Вильгельм II,lead,,,,,,,император
+GER,ND_moltke,Гельмут фон Мольтке Младший,fm,3,3,2,3,2,politically_connected,начальник Генерального штаба
+GER,ND_hindenburg,Пауль фон Гинденбург,fm,4,3,4,4,3,old_guard war_hero,"8-я армия с 23 августа 1914 года, затем Верховное командование на Востоке"
+GER,ND_falkenhayn,Эрих фон Фалькенхайн,fm,4,3,4,3,3,politically_connected,"военный министр, с сентября 1914 года начальник Генерального штаба"
+GER,ND_leopold_bayern,Леопольд Баварский,fm,3,3,3,2,2,old_guard,"9-я армия с 1915 года, главнокомандующий на Востоке с 1916 года"
+GER,ND_eichhorn,Герман фон Эйхгорн,fm,3,3,3,3,2,career_officer,10-я армия с января 1915 года
+GER,ND_ludendorff,Эрих Людендорф,gen,5,5,3,5,4,brilliant_strategist war_hero,начальник штаба 8-й армии с 23 августа 1914 года
+GER,ND_prittwitz,Максимилиан фон Притвиц,gen,2,1,3,1,2,politically_connected trait_cautious,8-я армия до 22 августа 1914 года
+GER,ND_mackensen,Август фон Макензен,gen,4,4,3,4,3,cavalry_officer,"XVII корпус, с 1915 года 11-я армия"
+GER,ND_francois,Герман фон Франсуа,gen,4,5,2,4,2,trait_reckless infantry_officer,I корпус
+GER,ND_below_otto,Отто фон Белов,gen,4,4,3,4,3,infantry_officer,I резервный корпус
+GER,ND_scholtz,Фридрих фон Шольц,gen,3,2,4,2,2,trait_cautious,XX корпус
+GER,ND_woyrsch,Ремус фон Войрш,gen,3,3,3,2,2,old_guard,Ландверный корпус
+GER,ND_goltz_georg,Георг фон дер Гольц,gen,2,2,2,1,2,old_guard,1-я ландверная дивизия
+GER,ND_morgen,Курт фон Морген,gen,3,4,2,2,2,infantry_officer,3-я резервная дивизия
+GER,ND_hoffmann,Макс Гофман,gen,4,3,3,5,2,brilliant_strategist,оперативный отдел штаба 8-й армии
+GER,ND_seeckt,Ханс фон Сект,gen,4,3,3,4,3,organizer,начальник штаба 11-й армии с 1915 года
+GER,ND_linsingen,Александр фон Линзинген,gen,3,3,3,2,2,infantry_officer,"II корпус, Южная армия с 1915 года"
+GER,ND_gallwitz,Макс фон Гальвиц,gen,4,4,3,3,3,career_officer,"Гвардейский резервный корпус, 12-я армия с 1915 года"
+GER,ND_litzmann,Карл Лицман,gen,4,5,3,3,2,infantry_officer war_hero,"3-я гвардейская дивизия, прорыв у Брезин в ноябре 1914 года"
+GER,ND_scheffer,Рейнхард фон Шеффер-Бояделль,gen,4,4,3,3,3,trickster,"XXV резервный корпус, Лодзь в ноябре 1914 года"
+GER,ND_emmich,Отто фон Эммих,gen,3,4,2,2,2,infantry_officer war_hero,"X корпус, Горлице в 1915 году"
+GER,ND_plettenberg,Карл фон Плеттенберг,gen,3,3,3,2,2,politically_connected,"Гвардейский корпус, Горлице в 1915 году"
+GER,ND_marwitz,Георг фон дер Марвиц,gen,3,4,2,2,2,cavalry_officer cavalry_leader,"конный корпус, Бескидский корпус в 1915 году"
+GER,ND_schmettow,Эберхард фон Шметтов,gen,3,4,2,2,2,cavalry_officer,конный корпус в Румынии в 1916 году
+GER,ND_bothmer,Феликс фон Ботмер,gen,3,2,4,2,2,hill_fighter,Южная армия с 1915 года
+GER,ND_krafft,Конрад Крафт фон Дельмензинген,gen,4,4,3,4,2,trait_mountaineer,"Альпийский корпус, Румыния в 1916 году"
+GER,ND_beseler,Ганс фон Безелер,gen,4,4,3,3,3,engineer_officer fortress_buster,"III резервный корпус, Новогеоргиевск в 1915 году"
+GER,ND_fabeck,Макс фон Фабек,gen,3,3,3,2,2,career_officer,"XIII корпус, 11-я армия в 1915 году"
+GER,ND_hutier,Оскар фон Гутьер,gen,4,5,2,4,2,infantry_officer trickster,"1-я гвардейская дивизия, Рига в 1917 году"
+GER,ND_kirchbach_g,Гюнтер фон Кирхбах,gen,3,2,3,2,3,old_guard,"X резервный корпус, 8-я армия с декабря 1917 года"
+AUS,ND_franz_joseph,Франц Иосиф I,lead,,,,,,,император и король
+AUS,ND_conrad,Франц Конрад фон Гётцендорф,fm,3,4,1,4,1,inflexible_strategist trait_mountaineer,начальник Генерального штаба
+AUS,ND_friedrich,Эрцгерцог Фридрих,fm,2,1,2,1,3,politically_connected old_guard,главнокомандующий
+AUS,ND_eugen,Эрцгерцог Евгений,fm,3,2,3,2,3,politically_connected,Балканский фронт с декабря 1914 года
+AUS,ND_boehm_ermolli,Эдуард фон Бём-Эрмолли,fm,3,3,3,2,2,cavalry_officer,2-я армия
+AUS,ND_potiorek,Оскар Потиорек,gen,2,2,1,2,1,politically_connected inflexible_strategist,6-я армия и Балканские силы
+AUS,ND_dankl,Виктор Данкль,gen,3,3,2,3,2,cavalry_officer war_hero,1-я армия
+AUS,ND_auffenberg,Мориц фон Ауффенберг,gen,3,3,2,3,2,politically_connected,4-я армия
+AUS,ND_brudermann,Рудольф фон Брудерман,gen,1,1,1,1,1,cavalry_officer politically_connected,3-я армия
+AUS,ND_boroevic,Светозар Бороевич,gen,4,2,5,3,3,harsh_leader inflexible_strategist,"VI корпус, с сентября 1914 года 3-я армия"
+AUS,ND_koevess,Герман Кёвесс,gen,4,3,3,3,4,career_officer,XII корпус и армейская группа
+AUS,ND_pflanzer,Карл фон Пфланцер-Балтин,gen,3,4,2,3,1,harsh_leader trait_reckless,армейская группа в Карпатах с октября 1914 года
+AUS,ND_frank,Либориус фон Франк,gen,2,2,1,2,1,old_guard,5-я армия
+AUS,ND_joseph_ferdinand,Эрцгерцог Иосиф Фердинанд,gen,2,2,2,2,1,politically_connected,XIV корпус
+AUS,ND_joseph_august,Эрцгерцог Иосиф Август,gen,3,3,3,2,2,politically_connected infantry_officer,31-я пехотная дивизия
+AUS,ND_peter_ferdinand,Эрцгерцог Пётр Фердинанд,gen,1,1,1,1,1,politically_connected,25-я пехотная дивизия
+AUS,ND_kirchbach,Карл фон Кирхбах,gen,3,2,3,2,3,career_officer,I корпус
+AUS,ND_schemua,Блазиус Шемуа,gen,2,2,2,2,1,career_officer,II корпус
+AUS,ND_colerus,Эмиль Колерус фон Гельдерн,gen,2,2,2,1,2,old_guard,III корпус
+AUS,ND_tersztyanszky,Карл фон Терстянский,gen,2,3,1,2,1,harsh_leader trait_reckless,IV корпус
+AUS,ND_puhallo,Пауль фон Пухалло,gen,3,3,2,3,2,career_officer,V корпус
+AUS,ND_friedel,Иоганн фон Фридель,gen,1,1,1,1,1,old_guard,IX корпус до конца августа 1914 года
+AUS,ND_meixner,Гуго Мейкснер,gen,2,2,2,1,2,old_guard,X корпус
+AUS,ND_kolossvary,Дежё Колошвари,gen,2,1,2,1,2,old_guard,XI корпус
+AUS,ND_huyn,Карл фон Гуйн,gen,2,2,2,1,2,career_officer,XVII корпус
+AUS,ND_kummer,Генрих фон Куммер,gen,1,1,1,1,1,old_guard,армейская группа у Кракова
+AUS,ND_giesl,Артур Гизль фон Гислинген,gen,2,2,2,1,2,politically_connected,VIII корпус
+AUS,ND_rhemen,Адольф фон Ремен,gen,2,2,2,1,2,career_officer,XIII корпус
+AUS,ND_appel,Михаэль фон Аппель,gen,3,3,3,2,2,hill_fighter,XV корпус
+AUS,ND_wurm,Венцель фон Вурм,gen,3,2,4,2,2,trait_cautious hill_fighter,XVI корпус
+AUS,ND_arz,Артур Арц фон Штрауссенбург,gen,4,3,3,4,3,infantry_officer,"15-я дивизия, с осени 1914 года VI корпус"
+AUS,ND_roth,Йозеф Рот,gen,4,3,4,3,3,trait_mountaineer war_hero,"3-я пехотная дивизия, Лиманова в декабре 1914 года"
+AUS,ND_krauss,Альфред Краус,gen,4,4,3,4,2,trait_mountaineer brilliant_strategist,29-я пехотная дивизия
+AUS,ND_szurmay,Шандор Сурмай,gen,3,2,4,2,2,hill_fighter war_hero,Ужокский перевал с осени 1914 года
+AUS,ND_csanady,Фридрих Чанади,gen,2,2,2,1,2,infantry_officer,20-я гонведная дивизия
+AUS,ND_kestranek,Пауль Кестранек,gen,2,2,2,1,2,infantry_officer,12-я пехотная дивизия
+AUS,ND_zaremba,Эдмунд Заремба,gen,2,3,2,1,1,cavalry_officer,"4-я кавалерийская дивизия, Ярославице"
+AUS,ND_hauer,Леопольд фон Хауэр,gen,3,3,3,2,2,cavalry_officer,конный корпус на Волыни с 1915 года
+TUR,ND_mehmed_v,Мехмед V,lead,,,,,,,султан
+TUR,ND_enver,Энвер-паша,fm,2,3,1,2,1,politically_connected trait_reckless,военный министр
+TUR,ND_djemal,Джемаль-паша,fm,2,1,3,1,3,politically_connected harsh_leader,"2-я армия, с ноября 1914 года 4-я армия"
+TUR,ND_ahmed_izzet,Ахмед Иззет-паша,fm,3,2,3,2,3,old_guard,2-я армия с 1916 года
+TUR,ND_goltz_pasha,Кольмар фон дер Гольц,fm,4,3,4,3,3,old_guard organizer,1-я армия с 1915 года
+TUR,ND_liman,Отто Лиман фон Сандерс,gen,4,2,5,3,3,career_officer,"германская военная миссия, 1-я армия"
+TUR,ND_kemal,Мустафа Кемаль,gen,5,4,5,4,3,brilliant_strategist infantry_leader,19-я дивизия с 1915 года
+TUR,ND_esat,Эсад-паша,gen,4,2,5,3,3,infantry_officer,III корпус
+TUR,ND_vehip,Вехиб-паша,gen,3,3,3,2,2,infantry_officer,"2-я армия в 1915 году, 3-я армия с 1916 года"
+TUR,ND_cevat,Джевад-паша,gen,4,2,5,3,3,trait_cautious,"укреплённый район Дарданелл, XV корпус в Галиции с 1916 года"
+TUR,ND_yakup_sevki,Якуб Шевки-паша,gen,3,2,4,2,2,infantry_officer,XV корпус в Галиции в 1916 году
+TUR,ND_hilmi,Мустафа Хильми-паша,gen,3,3,3,2,2,career_officer,VI корпус в Добрудже в 1916 году
+TUR,ND_fevzi,Февзи-паша,gen,3,2,3,3,2,career_officer,V корпус с 1915 года
+TUR,ND_hasan_izzet,Хасан Иззет-паша,gen,2,1,3,2,1,trait_cautious,3-я армия до декабря 1914 года
+TUR,ND_hafiz_hakki,Хафиз Хаккы-паша,gen,2,3,1,2,1,trait_reckless,X корпус
+TUR,ND_abdulkerim,Абдулкерим-паша,gen,3,3,3,2,2,infantry_officer,XI корпус
+TUR,ND_mahmud_kamil,Махмуд Кямиль-паша,gen,2,1,3,1,2,politically_connected,3-я армия с февраля 1915 года
+TUR,ND_halil,Халиль-паша,gen,3,4,2,2,2,politically_connected,6-я армия с 1916 года
+ROM,ND_carol_i,Кароль I,lead,,,,,,,король
+ROM,ND_averescu,Александру Авереску,fm,4,3,4,3,3,war_hero politically_connected,2-я армия
+ROM,ND_prezan,Константин Презан,gen,3,2,4,3,2,career_officer,Северная (4-я) армия
+ROM,ND_culcer,Иоан Кулчер,gen,2,2,2,1,2,old_guard,1-я армия
+ROM,ND_aslan,Михай Аслан,gen,1,1,1,1,1,politically_connected,3-я армия
+ROM,ND_crainiceanu,Григоре Крэйничану,gen,2,1,2,2,2,engineer_officer,2-я армия с конца августа 1916 года
+ROM,ND_christescu,Константин Кристеску,gen,3,3,2,3,2,career_officer,"Дунайская группа, 1-я армия в 1917 году"
+ROM,ND_grigorescu,Еремия Григореску,gen,4,3,5,3,2,war_hero infantry_officer,"15-я дивизия, Мэрэшешть в 1917 году"
+ROM,ND_dragalina,Ион Драгалина,gen,4,3,4,3,3,war_hero infantry_officer,1-я дивизия
+ROM,ND_vaitoianu,Артур Вэйтояну,gen,3,3,3,2,2,career_officer,10-я дивизия
+ROM,ND_mosoiu,Траян Мошою,gen,3,3,3,2,2,hill_fighter,23-я дивизия
+ROM,ND_popovici,Иоан Попович,gen,1,1,1,1,1,old_guard,I корпус
+ROM,ND_cotescu,Думитру Котеску,gen,2,2,2,1,2,career_officer,II корпус
+ROM,ND_tanasescu,Константин Тэнэсеску,gen,2,2,2,1,2,career_officer,III корпус
+ROM,ND_valeanu,Георге Вэляну,gen,2,2,2,1,2,career_officer,VI корпус
+ROM,ND_petala,Николае Петала,gen,2,2,2,1,2,infantry_officer,"22-я дивизия, затем I корпус"
+ROM,ND_patrascu,Иоан Пэтрашку,gen,2,2,2,1,2,infantry_officer,8-я дивизия
+ROM,ND_cihoski,Анри Чихоски,gen,3,2,3,2,3,engineer_officer,13-я дивизия
+SER,ND_petar_i,Пётр I,lead,,,,,,,король
+SER,ND_putnik,Радомир Путник,fm,5,3,5,4,4,brilliant_strategist war_hero,начальник штаба Верховного командования
+SER,ND_aleksandar,Престолонаследник Александр,fm,2,2,2,1,2,politically_connected,"Верховный главнокомандующий, регент"
+SER,ND_stepanovic,Степа Степанович,gen,4,4,4,3,3,war_hero infantry_officer,"2-я армия, победитель при Цере"
+SER,ND_misic,Живоин Мишич,gen,5,5,4,4,3,brilliant_strategist infantry_leader,"помощник Путника, с ноября 1914 года 1-я армия"
+SER,ND_bojovic,Петар Боевич,gen,4,3,4,3,3,career_officer,1-я армия
+SER,ND_jurisic_sturm,Павле Юришич-Штурм,gen,4,3,4,3,3,infantry_officer,3-я армия
+SER,ND_bozanovic,Милош Божанович,gen,2,2,2,1,2,hill_fighter,Ужицкая армия
+SER,ND_aracic,Вукоман Арачич,gen,3,3,3,2,2,hill_fighter,Ужицкая армия с осени 1914 года
+SER,ND_jankovic,Божидар Янкович,gen,3,3,3,2,2,old_guard,начальник штаба черногорского Верховного командования
+SER,ND_rasic,Михаило Рашич,gen,3,3,3,2,2,infantry_officer,Сводная дивизия 1-й очереди
+SER,ND_gojkovic,Илия Гойкович,gen,3,3,3,2,2,infantry_officer,Моравская дивизия 1-й очереди
+SER,ND_kondic,Владимир Кондич,gen,2,2,2,1,2,infantry_officer,Тимокская дивизия 1-й очереди
+SER,ND_milutinovic,Драгутин Милутинович,gen,3,3,3,2,2,infantry_officer,Шумадийская дивизия 2-й очереди
+SER,ND_jovanovic,Бранко Йованович,gen,2,3,2,1,1,cavalry_officer,Кавалерийская дивизия
+SER,ND_terzic,Божидар Терзич,gen,2,2,2,2,1,career_officer,начальник штаба 1-й армии
+MNT,ND_nikola_i,Никола I,lead,,,,,,,король
+MNT,ND_vukotic,Янко Вукотич,fm,4,3,5,2,3,war_hero trait_mountaineer,Санджакская армия
+MNT,ND_martinovic,Митар Мартинович,gen,2,2,2,1,2,politically_connected,Дринский отряд
+MNT,ND_petrovic_djuro,Джуро Петрович,gen,2,2,2,1,2,hill_fighter,Герцеговинский отряд
+MNT,ND_vesovic,Радомир Вешович,gen,3,3,3,2,2,trait_mountaineer,Старосербский отряд
+MNT,ND_gojnic,Лука Гойнич,gen,2,2,2,1,2,hill_fighter,Санджакская дивизия
+MNT,ND_vucinic,Милутин Вучинич,gen,2,2,2,1,2,hill_fighter,"Дринский отряд, позднее"
+MNT,ND_bozovic,Машан Божович,gen,2,2,2,1,2,trait_mountaineer,4-я дивизия Санджакской армии
+MNT,ND_becir,Йово Бечир,gen,2,2,2,1,2,hill_fighter,дивизия Герцеговинского отряда
+ITA,ND_vittorio_emanuele_iii,Виктор Эммануил III,lead,,,,,,,король
+ITA,ND_cadorna,Луиджи Кадорна,fm,2,3,2,1,2,harsh_leader inflexible_strategist,начальник Генерального штаба
+ITA,ND_aosta,"Эммануил Филиберт, герцог Аостский",gen,3,3,3,3,2,politically_connected,3-я армия
+ITA,ND_frugoni,Пьетро Фругони,gen,2,2,2,1,2,old_guard,2-я армия
+ITA,ND_brusati,Роберто Брусати,gen,2,1,3,1,2,politically_connected,1-я армия
+ITA,ND_nava,Луиджи Нава,gen,1,1,1,1,1,trait_cautious,4-я армия
+ITA,ND_lequio,Клементе Леквио,gen,2,2,2,1,2,trait_mountaineer,Карнийская зона
+ITA,ND_porro,Карло Порро,gen,2,1,2,2,2,politically_connected,помощник начальника Генерального штаба
+ITA,ND_robilant,Марио Николис ди Робилант,gen,3,2,4,2,2,career_officer,IV корпус
+ITA,ND_reisoli,Эцио Рейзоли,gen,2,2,2,1,2,infantry_officer,II корпус
+ITA,ND_ruelle,Карло Руэлле,gen,2,2,2,1,2,career_officer,VI корпус
+ITA,ND_garioni,Винченцо Гариони,gen,2,2,2,1,2,career_officer,VII корпус
+ITA,ND_grandi,Доменико Гранди,gen,2,2,2,1,2,politically_connected,X корпус
+ITA,ND_cigliana,Джорджо Чильяна,gen,2,2,2,1,2,career_officer,XI корпус
+ITA,ND_morrone,Паоло Морроне,gen,2,1,2,2,2,politically_connected,XIV корпус
+ITA,ND_capello,Луиджи Капелло,gen,4,5,2,4,2,harsh_leader infantry_officer,"25-я дивизия, VI корпус с осени 1915 года"
+ITA,ND_diaz,Армандо Диас,gen,4,2,5,3,3,trait_cautious career_officer,оперативный отдел Генерального штаба
+ITA,ND_badoglio,Пьетро Бадольо,gen,3,3,2,3,2,politically_connected,"штаб 2-й армии, Саботино в 1916 году"
+ITA,ND_giardino,Гаэтано Джардино,gen,3,2,3,2,3,career_officer,начальник штаба IV корпуса
+ITA,ND_caviglia,Энрико Кавилья,gen,4,4,3,4,2,infantry_officer,бригада «Бари»
+ITA,ND_pecori,Гульельмо Пекори-Джиральди,gen,3,2,4,2,2,hill_fighter,"27-я дивизия, 1-я армия с 1916 года"
+BUL,ND_ferdinand_i,Фердинанд I,lead,,,,,,,царь
+BUL,ND_zhekov,Никола Жеков,fm,3,3,3,3,2,politically_connected,главнокомандующий
+BUL,ND_boyadzhiev,Климент Бояджиев,gen,3,3,3,2,2,career_officer,1-я армия
+BUL,ND_todorov,Георги Тодоров,gen,4,4,3,3,3,infantry_officer,2-я армия
+BUL,ND_toshev,Стефан Тошев,gen,4,4,3,3,3,infantry_officer,3-я армия
+BUL,ND_zhostov,Константин Жостов,gen,3,2,3,3,2,career_officer,начальник штаба действующей армии
+BUL,ND_kolev,Иван Колев,gen,5,5,3,4,4,cavalry_leader cavalry_officer war_hero,"10-я дивизия, конница в Добрудже в 1916 году"
+BUL,ND_kiselov,Пантелей Киселов,gen,4,5,3,3,2,fortress_buster war_hero,"4-я Преславская дивизия, Тутракан в 1916 году"
+BUL,ND_vazov,Владимир Вазов,gen,4,2,5,3,3,war_hero,"9-я Плевенская дивизия в 1917–1918 годах, Дойран"
+BUL,ND_nerezov,Стефан Нерезов,gen,3,2,4,2,2,career_officer,9-я Плевенская дивизия
+BUL,ND_draganov,Янко Драганов,gen,2,2,2,1,2,infantry_officer,1-я Софийская дивизия
+BUL,ND_geshov,Димитр Гешов,gen,3,3,3,2,2,infantry_officer,2-я Фракийская дивизия
+BUL,ND_ribarov,Никола Рибаров,gen,2,2,2,1,2,infantry_officer,3-я Балканская дивизия
+BUL,ND_barnev,Панайот Бырнев,gen,2,2,2,1,2,infantry_officer,5-я Дунайская дивизия
+BUL,ND_papadopov,Асен Пападопов,gen,2,2,2,1,2,infantry_officer,6-я Бдинская дивизия
+BUL,ND_vasilev,Вылко Василев,gen,2,2,2,1,2,infantry_officer,7-я Рильская дивизия
+BUL,ND_mitov,Тодор Митов,gen,2,2,2,1,2,infantry_officer,8-я Тунджанская дивизия
+BUL,ND_zlatarev,Крыстю Златарев,gen,2,2,2,1,2,hill_fighter,11-я Македонская дивизия
+BUL,ND_tanev,Александр Танев,gen,2,3,2,1,1,cavalry_officer,1-я конная дивизия
+SWE,ND_gustaf_v,Густав V,lead,,,,,,,король
+SWE,ND_bildt,Кнут Гиллис Бильдт,fm,2,1,2,2,2,old_guard politically_connected,начальник Генерального штаба
+SWE,ND_tingsten,Ларс Тингстен,gen,3,2,3,3,2,career_officer,инспектор пехоты
+SWE,ND_matern,Аксель фон Матерн,gen,2,2,2,1,2,old_guard,1-я армейская дивизия
+SWE,ND_platen,Кристофер фон Платен,gen,2,2,2,1,2,career_officer,3-я армейская дивизия
+SWE,ND_malm,Олоф Мальм,gen,2,2,2,1,2,career_officer,5-я армейская дивизия
+DEN,ND_christian_x,Кристиан X,lead,,,,,,,король
+DEN,ND_gortz,Вильгельм Гёрц,fm,2,1,3,1,2,old_guard,командующий армией в 1914–1917 годах
+DEN,ND_tuxen,Аугуст Туксен,gen,2,2,2,1,2,career_officer,командующий армией в 1917–1918 годах
+DEN,ND_wolff,Эллис Вольф,gen,2,2,2,1,2,career_officer,командующий армией в 1918–1919 годах
+NOR,ND_haakon_vii,Хокон VII,lead,,,,,,,король
+NOR,ND_krohn,Эйнар Крон,fm,2,1,3,1,2,old_guard,командующий армией в 1912–1916 годах
+NOR,ND_raeder,Йохан Кристофер Редер,gen,2,2,2,1,2,career_officer,командующий армией с 1916 года
+NOR,ND_holtfodt,Кристиан Теодор Хольтфодт,gen,2,1,2,2,2,politically_connected,министр обороны с августа 1914 года
+ALB,ND_wilhelm_wied,Вильгельм Вид,lead,,,,,,,князь
+ALB,ND_essad,Эссад-паша Топтани,gen,2,2,2,1,2,politically_connected,правитель Дурреса с октября 1914 года
+ALB,ND_prenk_bib_doda,Пренк Биб Дода,gen,2,2,2,1,2,irregulars_officer,вождь Мирдиты
+ALB,ND_boletini,Иса Болетини,gen,3,3,3,2,2,irregulars_officer hill_fighter,командир косовских ополченцев

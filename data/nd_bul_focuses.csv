@@ -1,0 +1,62 @@
+﻿id,title,x,y,cost,days,prerequisite_and_groups,mutually_exclusive,start_condition,variable_change,historical_ai
+ND_BUL_strict_neutrality,Строгий и лояльный нейтралитет,5,0,4,28,,,,0,1
+ND_BUL_berlin_loan,Берлинский заём,3,1,5,35,(ND_BUL_strict_neutrality),,,0,1
+ND_BUL_entente_notes,Ноты Антанты,7,1,5,35,(ND_BUL_strict_neutrality),,,0,1
+ND_BUL_two_auctions,Торг в двух залах,5,2,5,35,(ND_BUL_berlin_loan OR ND_BUL_entente_notes),,Болгария ещё не выбрала сторону; Европа воюет восьмой месяц,0,1
+ND_BUL_secret_convention,Тайная конвенция,2,3,4,28,(ND_BUL_two_auctions),ND_BUL_armed_neutrality ND_BUL_enos_midia,Болгария ещё не выбрала сторону; Европа воюет двенадцатый месяц,0,1
+ND_BUL_armed_neutrality,Не проливать больше крови,5,3,4,28,(ND_BUL_two_auctions),ND_BUL_enos_midia ND_BUL_secret_convention,Болгария ещё не выбрала сторону; Европа воюет двенадцатый месяц,-5,0
+ND_BUL_enos_midia,Линия Энос — Мидия,8,3,4,28,(ND_BUL_two_auctions),ND_BUL_armed_neutrality ND_BUL_secret_convention,Болгария ещё не выбрала сторону; Европа воюет двенадцатый месяц,0,0
+ND_BUL_strike_serbia,Ответный удар,2,4,3,21,(ND_BUL_secret_convention),ND_BUL_march_on_edirne ND_BUL_peasant_state,"Болгария нейтральна, Германия возглавляет союз и воюет с Сербией",0,0
+ND_BUL_peasant_state,Крестьянское государство,5,4,5,35,(ND_BUL_armed_neutrality),ND_BUL_march_on_edirne ND_BUL_strike_serbia,Болгария ещё не выбрала сторону,-10,0
+ND_BUL_march_on_edirne,Снова на Эдирне,8,4,3,21,(ND_BUL_enos_midia),ND_BUL_peasant_state ND_BUL_strike_serbia,"Болгария нейтральна, Россия возглавляет Антанту и воюет с Османской империей",0,0
+ND_BUL_russian_batteries,Русские батареи,8,5,4,28,(ND_BUL_march_on_edirne),,Болгария в союзе с Россией,0,0
+ND_BUL_chataldzha,Чаталджинская линия,8,6,4,28,(ND_BUL_russian_batteries),,война: Османская империя,0,0
+ND_BUL_thrace,Фракия наша,8,7,5,35,(ND_BUL_chataldzha),,Странджа под контролем,-10,0
+ND_BUL_morava,На Мораву и Вардар,2,5,3,21,(ND_BUL_strike_serbia),,война: Сербия,1,1
+ND_BUL_new_lands,Новые земли,0,6,5,35,(ND_BUL_morava),,Приштина под контролем,-5,1
+ND_BUL_greek_border,Остановиться у греческой границы,2,6,3,21,(ND_BUL_morava),ND_BUL_to_salonika,Болгария в союзе с Германией; Идёт третий месяц войны,-2,1
+ND_BUL_to_salonika,На Салоники,4,6,3,21,(ND_BUL_morava),ND_BUL_greek_border,Болгария в союзе с Германией; Идёт третий месяц войны,4,0
+ND_BUL_doiran,Дойранские позиции,1,7,5,35,(ND_BUL_greek_border OR ND_BUL_to_salonika),,Болгария в союзе с Германией,0,1
+ND_BUL_german_batteries,Германские батареи,3,7,5,35,(ND_BUL_greek_border OR ND_BUL_to_salonika),,Болгария в союзе с Германией,0,1
+ND_BUL_dobruja_revenge,Добруджанский поход,5,7,3,21,(ND_BUL_greek_border OR ND_BUL_to_salonika),,война: Румыния,-3,1
+ND_BUL_tutrakan,Тутракан,4,8,3,21,(ND_BUL_dobruja_revenge),,Силистрия под контролем,-5,1
+ND_BUL_kolev_cavalry,Конница Колева,6,8,3,21,(ND_BUL_dobruja_revenge),,война: Румыния,0,1
+ND_BUL_whole_dobruja,Вся Добруджа,3,9,4,28,(ND_BUL_tutrakan),ND_BUL_condominium,"Под контролем хотя бы один город: Констанца, Тулча",-6,0
+ND_BUL_condominium,Кондоминиум,5,9,4,28,(ND_BUL_tutrakan),ND_BUL_whole_dobruja,"Под контролем хотя бы один город: Констанца, Тулча",5,1
+ND_BUL_crna_bend,Излучина Чёрной,1,8,4,28,(ND_BUL_doiran),,Болгария в союзе с Германией; Идёт второй год войны,0,1
+ND_BUL_dobro_pole,Держать Добро-Поле,2,10,4,28,(ND_BUL_doiran),,Произошло событие «Германия уводит свои полки»; Болгария воюет,2,1
+ND_BUL_united_bulgaria,Целокупная Болгария,4,11,5,35,(ND_BUL_whole_dobruja OR ND_BUL_condominium),,Приштина под контролем; Ниш под контролем; Констанца под контролем,-10,1
+ND_BUL_tobacco,Табак и розовое масло,15,0,5,35,,,,0,1
+ND_BUL_pernik_coal,Шахты Перника,13,1,5,35,(ND_BUL_tobacco),,,0,1
+ND_BUL_sofia_arsenal,Софийский арсенал,15,1,5,35,(ND_BUL_tobacco),,,0,1
+ND_BUL_danube_road,Дорога к Дунаю,17,1,5,35,(ND_BUL_tobacco),,,0,1
+ND_BUL_plovdiv_workshops,Мастерские в Пловдиве,13,2,5,35,(ND_BUL_pernik_coal OR ND_BUL_sofia_arsenal),,,0,1
+ND_BUL_flying_school,Школа в Божуриште,15,2,5,35,(ND_BUL_sofia_arsenal OR ND_BUL_danube_road),,,0,1
+ND_BUL_food_directorate,Дирекция продовольствия,17,2,5,35,(ND_BUL_danube_road),ND_BUL_free_grain,Болгария воюет,-5,1
+ND_BUL_free_grain,Не трогать амбары,19,2,5,35,(ND_BUL_danube_road),ND_BUL_food_directorate,Болгария воюет,-2,0
+ND_BUL_women_in_fields,Женщины на пашне,14,3,5,35,(ND_BUL_plovdiv_workshops OR ND_BUL_flying_school),,Болгария воюет,2,1
+ND_BUL_grain_for_ally,Зерно союзнику,16,3,5,35,(ND_BUL_food_directorate OR ND_BUL_free_grain),ND_BUL_close_border,Болгария в союзе с Германией; Идёт второй год войны,6,1
+ND_BUL_close_border,Закрыть вывоз,18,3,5,35,(ND_BUL_food_directorate OR ND_BUL_free_grain),ND_BUL_grain_for_ally,Болгария в союзе с Германией; Идёт второй год войны,-10,0
+ND_BUL_bor_copper,Рельсы через Мораву,15,4,5,35,(ND_BUL_women_in_fields OR ND_BUL_grain_for_ally OR ND_BUL_close_border),,Ниш под контролем,0,1
+ND_BUL_personal_rule,Личный режим Фердинанда,27,0,4,28,,,,0,1
+ND_BUL_radoslavov_majority,Большинство Радославова,25,1,5,35,(ND_BUL_personal_rule),ND_BUL_broad_cabinet,,0,1
+ND_BUL_broad_cabinet,Широкая коалиция,29,1,5,35,(ND_BUL_personal_rule),ND_BUL_radoslavov_majority,,0,0
+ND_BUL_macedonian_volunteers,Македонские четы,23,2,5,35,(ND_BUL_radoslavov_majority OR ND_BUL_broad_cabinet),,,0,1
+ND_BUL_jail_the_tribune,Стамболийский в тюрьме,25,2,4,28,(ND_BUL_radoslavov_majority OR ND_BUL_broad_cabinet),ND_BUL_hear_the_village,Европа воюет двенадцатый месяц,5,1
+ND_BUL_hear_the_village,Услышать село,27,2,4,28,(ND_BUL_radoslavov_majority OR ND_BUL_broad_cabinet),ND_BUL_jail_the_tribune,Европа воюет двенадцатый месяц,-8,0
+ND_BUL_nation_in_greatcoats,Народ в шинелях,26,3,4,28,(ND_BUL_jail_the_tribune OR ND_BUL_hear_the_village),,Болгария воюет,3,1
+ND_BUL_soldiers_families,Помощь семьям солдат,28,4,5,35,(ND_BUL_nation_in_greatcoats),,Произошло событие «Женский бунт»,-8,1
+ND_BUL_field_courts,Полевые суды,24,4,5,35,(ND_BUL_nation_in_greatcoats),,Произошло событие «Женский бунт»,3,1
+ND_BUL_malinov_cabinet,Кабинет Малинова,27,5,4,28,(ND_BUL_field_courts OR ND_BUL_soldiers_families),ND_BUL_keep_radoslavov,Произошло событие «Германия уводит свои полки»,-6,1
+ND_BUL_keep_radoslavov,Курс не меняется,25,5,4,28,(ND_BUL_field_courts OR ND_BUL_soldiers_families),ND_BUL_malinov_cabinet,Произошло событие «Германия уводит свои полки»,5,0
+ND_BUL_last_stand,Ни шагу назад,25,6,4,28,(ND_BUL_malinov_cabinet OR ND_BUL_keep_radoslavov),ND_BUL_letter_to_allies,Болгария воюет; Идёт третий год войны,4,1
+ND_BUL_letter_to_allies,Письмо союзникам,27,6,4,28,(ND_BUL_malinov_cabinet),ND_BUL_last_stand,Болгария в союзе с Германией; Идёт третий год войны,0,0
+ND_BUL_young_tsar,Молодой царь Борис,36,0,3,21,,,,-15,1
+ND_BUL_refugees,Беженцы,35,1,5,35,(ND_BUL_young_tsar),,,0,1
+ND_BUL_labour_service,Трудовая повинность,37,1,5,35,(ND_BUL_young_tsar),,,-5,1
+ND_BUL_quiet_tsar,Тихая дипломатия,36,2,5,35,(ND_BUL_refugees OR ND_BUL_labour_service),,,-10,1
+ND_BUL_radomir,Радомирская республика,42,0,3,21,,,,-10,1
+ND_BUL_orange_guard,Оранжевая гвардия,41,1,5,35,(ND_BUL_radomir),,,0,1
+ND_BUL_land_to_ploughmen,Земля пахарям,43,1,5,35,(ND_BUL_radomir),,,-10,1
+ND_BUL_green_international,Зелёный интернационал,41,2,5,35,(ND_BUL_orange_guard OR ND_BUL_land_to_ploughmen),,,0,1
+ND_BUL_peace_with_neighbours,Рукопожатие в Нише,43,2,5,35,(ND_BUL_orange_guard OR ND_BUL_land_to_ploughmen),,,-5,1

@@ -1,0 +1,21 @@
+state = {
+    id = 170
+    name = "ND_DISTRICT_170"
+    manpower = 1054400
+    state_category = metropolis
+    resources = {
+        aluminium = 18
+    }
+    provinces = { 9937 9973 9998 10065 10072 10108 10122 10164 10217 10227 10248 10334 10335 10355 10376 10413 10465 10523 10535 }
+    history = {
+        owner = HUN
+        add_core_of = HUN
+        victory_points = { 10248 30 }
+        buildings = {
+            air_base = 7
+            infrastructure = 5
+            arms_factory = 3
+            industrial_complex = 3
+        }
+    }
+}

@@ -4,6 +4,7 @@ country_event = {
 	id = nd_rus.1
 	title = nd_rus.1.t
 	desc = nd_rus.1.d
+	picture = GFX_nd_report_shells
 	is_triggered_only = yes
 
 	option = {
@@ -14,18 +15,10 @@ country_event = {
 }
 
 country_event = {
-	id = nd_rus.2
-	hide_window = yes
-	is_triggered_only = yes
-	immediate = {
-		if = { limit = { NOT = { has_country_flag = nd_rus_rail_order } has_idea = ND_RUS_rail_crisis_1 } country_event = { id = nd_rus.7 } }
-	}
-}
-
-country_event = {
 	id = nd_rus.7
 	title = nd_rus.7.t
 	desc = nd_rus.7.d
+	picture = GFX_nd_report_refugees
 	is_triggered_only = yes
 
 	option = {
@@ -39,6 +32,7 @@ country_event = {
 	id = nd_rus.3
 	title = nd_rus.3.t
 	desc = nd_rus.3.d
+	picture = GFX_nd_report_warsaw
 	is_triggered_only = yes
 
 	option = {
@@ -54,18 +48,10 @@ country_event = {
 }
 
 country_event = {
-	id = nd_rus.4
-	hide_window = yes
-	is_triggered_only = yes
-	immediate = {
-		if = { limit = { NOT = { has_country_flag = nd_rus_february_happened } } country_event = { id = nd_rus.8 } }
-	}
-}
-
-country_event = {
 	id = nd_rus.8
 	title = nd_rus.8.t
 	desc = nd_rus.8.d
+	picture = GFX_nd_report_bread
 	is_triggered_only = yes
 
 	option = {
@@ -77,7 +63,7 @@ country_event = {
 
 country_event = {
 	id = nd_rus.5
-	hide_window = yes
+	hidden = yes
 	is_triggered_only = yes
 	immediate = {
 		if = { limit = { check_variable = { nd_rus_tension > 49 } } country_event = { id = nd_rus.20 } }
@@ -89,6 +75,7 @@ country_event = {
 	id = nd_rus.20
 	title = nd_rus.20.t
 	desc = nd_rus.20.d
+	picture = GFX_nd_report_february
 	is_triggered_only = yes
 
 	option = {
@@ -102,6 +89,7 @@ country_event = {
 	id = nd_rus.21
 	title = nd_rus.21.t
 	desc = nd_rus.21.d
+	picture = GFX_nd_report_nevsky
 	is_triggered_only = yes
 
 	option = {
@@ -113,12 +101,12 @@ country_event = {
 
 country_event = {
 	id = nd_rus.6
-	hide_window = yes
+	hidden = yes
 	is_triggered_only = yes
 	immediate = {
 		if = {
 			limit = { has_country_flag = nd_rus_february_happened NOT = { has_country_flag = nd_rus_kornilov_victory } }
-			if = { limit = { check_variable = { nd_rus_tension > 49 } } country_event = { id = nd_rus.22 } }
+			if = { limit = { check_variable = { nd_rus_tension > 49 } } set_country_flag = nd_rus_october_pending country_event = { id = nd_rus.22 } }
 			else = { country_event = { id = nd_rus.23 } }
 		}
 	}
@@ -128,12 +116,21 @@ country_event = {
 	id = nd_rus.22
 	title = nd_rus.22.t
 	desc = nd_rus.22.d
+	picture = GFX_nd_report_october
 	is_triggered_only = yes
 
 	option = {
 		name = nd_rus.22.a
 		ai_chance = { base = 1 }
-		nd_rus_october = yes
+		clr_country_flag = nd_rus_october_pending
+		if = {
+			limit = {
+				has_country_flag = nd_rus_february_happened
+				NOT = { has_country_flag = nd_rus_kornilov_victory }
+				NOT = { has_country_flag = nd_rus_october_happened }
+			}
+			nd_rus_october = yes
+		}
 	}
 }
 
@@ -141,18 +138,20 @@ country_event = {
 	id = nd_rus.23
 	title = nd_rus.23.t
 	desc = nd_rus.23.d
+	picture = GFX_nd_report_kerensky
 	is_triggered_only = yes
 
 	option = {
 		name = nd_rus.23.a
 		ai_chance = { base = 1 }
+		set_country_flag = nd_rus_october_averted
 		add_popularity = { ideology = communism popularity = -0.1 }
 	}
 }
 
 country_event = {
 	id = nd_rus.10
-	hide_window = yes
+	hidden = yes
 	is_triggered_only = yes
 	immediate = {
 		if = { limit = { NOT = { has_country_flag = nd_rus_february_happened } } add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 3000 producer = SOV } }
@@ -161,9 +160,15 @@ country_event = {
 
 country_event = {
 	id = nd_rus.11
-	hide_window = yes
+	title = nd_rus.11.t
+	desc = nd_rus.11.d
+	picture = GFX_nd_report_june_1917
 	is_triggered_only = yes
-	immediate = {
+
+	option = {
+		name = nd_rus.11.a
+		ai_chance = { base = 1 }
+		set_country_flag = nd_rus_june_failed
 		add_timed_idea = { idea = ND_RUS_june_failure days = 90 }
 	}
 }
@@ -172,6 +177,7 @@ country_event = {
 	id = nd_rus.12
 	title = nd_rus.12.t
 	desc = nd_rus.12.d
+	picture = GFX_nd_report_turkestan
 	is_triggered_only = yes
 
 	option = {
@@ -193,7 +199,11 @@ country_event = {
 	id = nd_rus.13
 	title = nd_rus.13.t
 	desc = nd_rus.13.d
+	picture = GFX_nd_report_april_1917
 	is_triggered_only = yes
+	immediate = {
+		set_country_flag = nd_rus_april_crisis
+	}
 
 	option = {
 		name = nd_rus.13.a
@@ -215,9 +225,98 @@ country_event = {
 }
 
 country_event = {
+	id = nd_rus.14
+	title = nd_rus.14.t
+	desc = nd_rus.14.d
+	picture = GFX_nd_report_lvov
+	is_triggered_only = yes
+
+	option = {
+		name = nd_rus.14.a
+		ai_chance = { base = 1 }
+		add_war_support = 0.03
+		custom_effect_tooltip = nd_rus_tension_down_2
+		custom_effect_tooltip = nd_rus_trust_up_3
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = -2 }
+			set_temp_variable = { nd_trust_change = 3 }
+			nd_rus_change_crisis = yes
+		}
+	}
+}
+
+country_event = {
+	id = nd_rus.15
+	title = nd_rus.15.t
+	desc = nd_rus.15.d
+	picture = GFX_nd_report_gorlice
+	is_triggered_only = yes
+
+	option = {
+		name = nd_rus.15.a
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = nd_rus_trust_down_3
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = -3 }
+			nd_rus_change_crisis = yes
+		}
+	}
+}
+
+country_event = {
+	id = nd_rus.16
+	title = nd_rus.16.t
+	desc = nd_rus.16.d
+	picture = GFX_nd_report_stavka
+	is_triggered_only = yes
+
+	option = {
+		name = nd_rus.16.a
+		ai_chance = { base = 1 }
+		add_political_power = -15
+	}
+}
+
+country_event = {
+	id = nd_rus.17
+	title = nd_rus.17.t
+	desc = nd_rus.17.d
+	picture = GFX_nd_report_duma
+	is_triggered_only = yes
+
+	option = {
+		name = nd_rus.17.a
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = nd_rus_tension_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 2 }
+			set_temp_variable = { nd_trust_change = 0 }
+			nd_rus_change_crisis = yes
+		}
+	}
+}
+
+country_event = {
+	id = nd_rus.18
+	title = nd_rus.18.t
+	desc = nd_rus.18.d
+	picture = GFX_nd_report_sarikamish
+	is_triggered_only = yes
+
+	option = {
+		name = nd_rus.18.a
+		ai_chance = { base = 1 }
+		set_country_flag = nd_rus_sarikamish
+		army_experience = 10
+	}
+}
+
+country_event = {
 	id = nd_rus.30
 	title = nd_rus.30.t
 	desc = nd_rus.30.d
+	picture = GFX_nd_report_kaiser
 	is_triggered_only = yes
 
 	option = {
@@ -237,18 +336,22 @@ country_event = {
 	id = nd_rus.31
 	title = nd_rus.31.t
 	desc = nd_rus.31.d
+	picture = GFX_nd_report_brest
 	is_triggered_only = yes
 
 	option = {
 		name = nd_rus.31.a
 		ai_chance = { base = 95 }
-		FROM = { nd_rus_leave_war = yes nd_rus_brest_borders = yes country_event = { id = nd_rus.34 } }
+		if = {
+			limit = { has_war_with = SOV NOT = { has_global_flag = nd_civ_brest_signed } }
+			FROM = { nd_rus_leave_war = yes nd_civ_brest_borders = yes country_event = { id = nd_rus.34 } }
+		}
 	}
 
 	option = {
 		name = nd_rus.31.b
 		ai_chance = { base = 5 }
-		FROM = { country_event = { id = nd_rus.33 } }
+		FROM = { nd_civ_end_armistice = yes country_event = { id = nd_rus.33 } }
 	}
 }
 
@@ -256,6 +359,7 @@ country_event = {
 	id = nd_rus.32
 	title = nd_rus.32.t
 	desc = nd_rus.32.d
+	picture = GFX_nd_report_brest
 	is_triggered_only = yes
 
 	option = {
@@ -270,6 +374,7 @@ country_event = {
 	id = nd_rus.33
 	title = nd_rus.33.t
 	desc = nd_rus.33.d
+	picture = GFX_nd_report_kaiser
 	is_triggered_only = yes
 
 	option = {
@@ -283,11 +388,13 @@ country_event = {
 	id = nd_rus.34
 	title = nd_rus.34.t
 	desc = nd_rus.34.d
+	picture = GFX_nd_report_brest
 	is_triggered_only = yes
 
 	option = {
 		name = nd_rus.34.a
 		ai_chance = { base = 1 }
 		add_political_power = 50
+		country_event = { id = nd_civ.7 days = 10 }
 	}
 }

@@ -1,0 +1,39 @@
+# Templates and production. Divisions are placed in common/scripted_effects/nd_1917_units.txt
+
+division_template = {
+	name = "Reggimento di Fanteria"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+	}
+	support = {
+		artillery = { x = 0 y = 0 }
+	}
+}
+
+division_template = {
+	name = "Brigata di Cavalleria"
+	regiments = {
+		cavalry = { x = 0 y = 0 }
+		cavalry = { x = 0 y = 1 }
+	}
+}
+
+units = {
+}
+
+instant_effect = {
+	add_equipment_production = {
+		equipment = { type = infantry_equipment_0 creator = "ITA" }
+		requested_factories = 6
+		progress = 0.1
+		efficiency = 70
+	}
+	add_equipment_production = {
+		equipment = { type = artillery_equipment_1 creator = "ITA" }
+		requested_factories = 5
+		progress = 0.1
+		efficiency = 70
+	}
+}

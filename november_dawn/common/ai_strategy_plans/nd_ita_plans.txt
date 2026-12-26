@@ -1,0 +1,64 @@
+nd_ita_historical_plan = {
+	name = nd_ita_historical_plan
+	desc = nd_ita_historical_plan_desc
+	enable = {
+		original_tag = ITA
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+	}
+	ai_national_focuses = {
+		ND_ITA_neutrality
+		ND_ITA_sacred_egoism
+		ND_ITA_empty_depots
+		ND_ITA_talks_with_london
+		ND_ITA_terni_steel
+		ND_ITA_talks_with_vienna
+		ND_ITA_fiat_ansaldo
+		ND_ITA_radiant_days
+		ND_ITA_treaty_of_london
+		ND_ITA_isonzo
+		ND_ITA_industrial_mobilisation
+		ND_ITA_cadorna_hammer
+		ND_ITA_national_loan
+		ND_ITA_censorship
+		ND_ITA_white_war
+		ND_ITA_english_coal
+		ND_ITA_heavy_guns
+		ND_ITA_altipiani
+		ND_ITA_boselli
+		ND_ITA_catholics
+		ND_ITA_gorizia
+		ND_ITA_war_on_germany
+		ND_ITA_women_at_work
+		ND_ITA_caproni
+		ND_ITA_bread_cards
+		ND_ITA_battisti
+		ND_ITA_mountain_roads
+		ND_ITA_valona
+		ND_ITA_arditi
+		ND_ITA_bainsizza
+		ND_ITA_machine_guns
+		ND_ITA_diaz
+		ND_ITA_orlando
+		ND_ITA_class_of_99
+		ND_ITA_piave_line
+		ND_ITA_allied_divisions
+		ND_ITA_trench_newspapers
+		ND_ITA_land_for_veterans
+		ND_ITA_oppressed_nations
+		ND_ITA_american_credit
+		ND_ITA_vittorio_veneto
+		ND_ITA_trieste
+		ND_ITA_london_borders
+		ND_ITA_fiume
+		ND_ITA_victory_parade
+		ND_ITA_provisional_government
+		ND_ITA_minimum_programme
+		ND_ITA_constituent_assembly
+		ND_ITA_land_leagues
+		ND_ITA_adriatic_brotherhood
+	}
+	weight = {
+		factor = 1.0
+	}
+}

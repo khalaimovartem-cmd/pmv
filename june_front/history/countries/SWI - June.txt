@@ -1,0 +1,3 @@
+capital = 340
+set_politics = { ruling_party = democratic elections_allowed = no }
+set_popularities = { democratic = 100 }

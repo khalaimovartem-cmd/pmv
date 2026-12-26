@@ -1,0 +1,17 @@
+state = {
+    id = 300
+    name = "ND_DISTRICT_300"
+    manpower = 254400
+    state_category = town
+    provinces = { 10765 10784 10833 10845 10878 10886 10897 10907 10961 10962 10963 10975 10990 11021 11030 11050 11051 11058 11180 }
+    history = {
+        owner = HUN
+        add_core_of = HUN
+        victory_points = { 11050 5 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+        }
+    }
+}

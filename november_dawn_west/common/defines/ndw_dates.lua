@@ -1,0 +1,4 @@
+NDefines.NGame.HANDS_OFF_START_TAG = "SWI"
+NDefines.NGame.START_DATE = "1914.8.1.12"
+NDefines.NGame.END_DATE = "1919.1.1.1"
+NDefines.NDiplomacy.TENSION_TIME_SCALE_START_DATE = "1914.8.1.12"

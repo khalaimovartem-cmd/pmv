@@ -1,0 +1,14 @@
+characters = {
+	ND_ferdinand_of_romania = {
+		name = ND_ferdinand_of_romania
+		portraits = {
+			civilian = { large = GFX_nd_portrait_ferdinand_of_romania }
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

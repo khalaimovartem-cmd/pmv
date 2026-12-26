@@ -1,0 +1,205 @@
+# Усталость страны: monthly change and the events that open focuses.
+# nd_ita_setup is called once from nd_1914_focus_trees (scope: ITA).
+nd_ita_setup = {
+	set_variable = { nd_ita_weariness = 20 }
+	set_variable = { nd_ita_war_months = 0 }
+	set_variable = { nd_ita_europe_months = 0 }
+	add_ideas = { ND_ITA_libyan_war ND_ITA_divided }
+}
+
+# Input: temp variable nd_ita_change
+nd_ita_change_crisis = {
+	add_to_variable = { nd_ita_weariness = nd_ita_change }
+	clamp_variable = { var = nd_ita_weariness min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { nd_ita_weariness > 69 } }
+		if = { limit = { has_idea = ND_ITA_weary_1 } remove_ideas = ND_ITA_weary_1 }
+		if = { limit = { NOT = { has_idea = ND_ITA_weary_2 } } add_ideas = ND_ITA_weary_2 }
+	}
+	else_if = {
+		limit = { check_variable = { nd_ita_weariness > 44 } }
+		if = { limit = { has_idea = ND_ITA_weary_2 } remove_ideas = ND_ITA_weary_2 }
+		if = { limit = { NOT = { has_idea = ND_ITA_weary_1 } } add_ideas = ND_ITA_weary_1 }
+	}
+	else = {
+		if = { limit = { has_idea = ND_ITA_weary_1 } remove_ideas = ND_ITA_weary_1 }
+		if = { limit = { has_idea = ND_ITA_weary_2 } remove_ideas = ND_ITA_weary_2 }
+	}
+}
+
+nd_ita_monthly = {
+	add_to_variable = { nd_ita_europe_months = 1 }
+	if = {
+		limit = { has_war = yes }
+		add_to_variable = { nd_ita_war_months = 1 }
+		set_temp_variable = { nd_ita_change = 1 }
+		if = {
+			limit = {
+				check_variable = { nd_ita_war_months > 24 }
+			}
+			add_to_temp_variable = { nd_ita_change = 1 }
+		}
+		if = {
+			limit = {
+				NOT = { controls_state = 217 }
+			}
+			add_to_temp_variable = { nd_ita_change = 1 }
+		}
+		nd_ita_change_crisis = yes
+	}
+	nd_ita_check_events = yes
+}
+
+# Called every month and when a state changes hands on this country's fronts.
+nd_ita_check_events = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_ita_turin_riot }
+			NOT = { has_country_flag = nd_ita_revolution }
+			has_war = yes
+			OR = {
+				check_variable = { nd_ita_war_months > 25 }
+				AND = {
+					check_variable = { nd_ita_war_months > 17 }
+					check_variable = { nd_ita_weariness > 59 }
+				}
+			}
+		}
+		set_country_flag = nd_ita_turin_riot
+		country_event = { id = nd_ita.1 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_ita_caporetto }
+			NOT = { has_country_flag = nd_ita_revolution }
+			has_war = yes
+			OR = {
+				NOT = { controls_state = 217 }
+				check_variable = { nd_ita_war_months > 29 }
+			}
+		}
+		set_country_flag = nd_ita_caporetto
+		country_event = { id = nd_ita.2 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = nd_ita_revolution }
+			check_variable = { nd_ita_war_months > 30 }
+			check_variable = { nd_ita_weariness > 84 }
+		}
+		set_country_flag = nd_ita_revolution
+		country_event = { id = nd_ita.3 }
+	}
+}
+
+# Everything the choice of a side needs. Called by the focuses and by nd_1914.4 and nd_1914.6.
+nd_ita_mobilise = {
+	if = {
+		limit = { NOT = { has_country_flag = nd_ita_mobilised } }
+		set_country_flag = nd_ita_mobilised
+		nd_1914_mobilise_italy = yes
+	}
+}
+
+nd_ita_enter_entente = {
+	if = {
+		limit = { NOT = { has_country_flag = nd_ita_chosen } }
+		set_country_flag = nd_ita_chosen
+		nd_ita_mobilise = yes
+		SOV = { add_to_faction = ITA }
+		if = {
+			limit = { NOT = { has_war_with = AUS } }
+			declare_war_on = { target = AUS type = annex_everything }
+		}
+		unlock_national_focus = ND_ITA_war_on_austria
+		if = {
+			limit = { has_war_with = AUS }
+			AUS = { nd_1914_austrian_frontier_guard = yes }
+		}
+	}
+}
+
+nd_ita_enter_central = {
+	if = {
+		limit = { NOT = { has_country_flag = nd_ita_chosen } }
+		set_country_flag = nd_ita_chosen
+		nd_ita_mobilise = yes
+		GER = { add_to_faction = ITA }
+		if = {
+			limit = { NOT = { has_war_with = SOV } }
+			declare_war_on = { target = SOV type = annex_everything }
+		}
+		unlock_national_focus = ND_ITA_join_central
+	}
+}
+
+nd_ita_start_republic = {
+	if = { limit = { has_idea = ND_ITA_libyan_war } remove_ideas = ND_ITA_libyan_war }
+	if = { limit = { has_idea = ND_ITA_divided } remove_ideas = ND_ITA_divided }
+	if = { limit = { has_idea = ND_ITA_cadorna_hammer_idea } remove_ideas = ND_ITA_cadorna_hammer_idea }
+	if = { limit = { has_idea = ND_ITA_keep_cadorna_idea } remove_ideas = ND_ITA_keep_cadorna_idea }
+	if = { limit = { has_idea = ND_ITA_censorship_idea } remove_ideas = ND_ITA_censorship_idea }
+	if = { limit = { NOT = { has_idea = ND_ITA_red_years } } add_ideas = ND_ITA_red_years }
+	promote_character = ND_turati
+	set_politics = { ruling_party = democratic elections_allowed = no }
+	add_popularity = { ideology = democratic popularity = 0.2 }
+	add_popularity = { ideology = communism popularity = 0.15 }
+	set_cosmetic_tag = ND_ITA_REPUBLIC
+	set_variable = { nd_ita_weariness = 55 }
+}
+
+nd_ita_leave_war = {
+	if = { limit = { is_in_faction = yes } leave_faction = yes }
+	if = { limit = { has_war_with = AUS } white_peace = AUS }
+	if = { limit = { has_war_with = GER } white_peace = GER }
+	if = { limit = { has_war_with = TUR } white_peace = TUR }
+	if = { limit = { has_war_with = BUL } white_peace = BUL }
+	if = { limit = { has_war_with = SOV } white_peace = SOV }
+	if = { limit = { has_war_with = SER } white_peace = SER }
+	if = { limit = { has_war_with = MNT } white_peace = MNT }
+	if = { limit = { has_war_with = ROM } white_peace = ROM }
+}
+
+# The Adriatic districts that a fallen monarchy can no longer hold.
+nd_ita_take_littoral = {
+	if = {
+		limit = { AUS = { has_country_flag = nd_aus_collapse } }
+		if = {
+			limit = {
+				187 = { OR = {
+						is_owned_by = AUS
+						is_owned_by = HUN
+					} }
+			}
+			transfer_state = 187
+		}
+		if = {
+			limit = {
+				188 = { OR = {
+						is_owned_by = AUS
+						is_owned_by = HUN
+					} }
+			}
+			transfer_state = 188
+		}
+	}
+	187 = { add_core_of = ITA }
+	188 = { add_core_of = ITA }
+}
+
+nd_ita_take_fiume = {
+	if = {
+		limit = { AUS = { has_country_flag = nd_aus_collapse } }
+		if = {
+			limit = {
+				190 = { OR = {
+						is_owned_by = AUS
+						is_owned_by = HUN
+					} }
+			}
+			transfer_state = 190
+		}
+	}
+	190 = { add_core_of = ITA }
+}
+

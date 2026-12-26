@@ -1,0 +1,17 @@
+state = {
+    id = 219
+    name = "ND_DISTRICT_219"
+    manpower = 212800
+    state_category = town
+    provinces = { 11905 11923 11976 }
+    history = {
+        owner = ITA
+        add_core_of = ITA
+        victory_points = { 11905 5 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+        }
+    }
+}

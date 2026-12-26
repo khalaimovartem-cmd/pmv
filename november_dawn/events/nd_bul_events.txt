@@ -1,0 +1,111 @@
+add_namespace = nd_bul
+
+country_event = {
+	id = nd_bul.1
+	title = nd_bul.1.t
+	desc = nd_bul.1.d
+	picture = GFX_nd_report_bulgarian_women
+	is_triggered_only = yes
+	option = {
+		name = nd_bul.1.a
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = nd_bul_hardship_up_3
+		hidden_effect = {
+			set_temp_variable = { nd_bul_change = 3 }
+			nd_bul_change_crisis = yes
+		}
+		add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = nd_bul.2
+	title = nd_bul.2.t
+	desc = nd_bul.2.d
+	picture = GFX_nd_report_bulgarian_gunners
+	is_triggered_only = yes
+	option = {
+		name = nd_bul.2.a
+		ai_chance = { base = 1 }
+		add_war_support = -0.05
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = nd_bul.3
+	title = nd_bul.3.t
+	desc = nd_bul.3.d
+	picture = GFX_nd_report_bulgarian_prisoners
+	is_triggered_only = yes
+	option = {
+		name = nd_bul.3.a
+		ai_chance = { base = 85 }
+		nd_bul_abdication = yes
+		nd_bul_leave_war = yes
+	}
+	option = {
+		name = nd_bul.3.b
+		ai_chance = { base = 15 }
+		nd_bul_start_republic = yes
+		nd_bul_leave_war = yes
+	}
+}
+
+country_event = {
+	id = nd_bul.30
+	title = nd_bul.30.t
+	desc = nd_bul.30.d
+	picture = GFX_nd_report_brest
+	is_triggered_only = yes
+	option = {
+		name = nd_bul.30.a
+		ai_chance = { base = 70 }
+		BUL = { country_event = { id = nd_bul.31 } }
+	}
+	option = {
+		name = nd_bul.30.b
+		ai_chance = { base = 30 }
+		BUL = { country_event = { id = nd_bul.32 } }
+	}
+}
+
+country_event = {
+	id = nd_bul.31
+	title = nd_bul.31.t
+	desc = nd_bul.31.d
+	picture = GFX_nd_report_brest
+	is_triggered_only = yes
+	option = {
+		name = nd_bul.31.a
+		ai_chance = { base = 1 }
+		nd_bul_leave_war = yes
+		custom_effect_tooltip = nd_bul_hardship_down_25
+		hidden_effect = {
+			set_temp_variable = { nd_bul_change = -25 }
+			nd_bul_change_crisis = yes
+		}
+		add_stability = 0.1
+		if = { limit = { country_exists = GER } GER = { add_opinion_modifier = { target = BUL modifier = nd_bul_opinion_minus_75 } } }
+		if = { limit = { country_exists = AUS } AUS = { add_opinion_modifier = { target = BUL modifier = nd_bul_opinion_minus_75 } } }
+		if = { limit = { country_exists = TUR } TUR = { add_opinion_modifier = { target = BUL modifier = nd_bul_opinion_minus_75 } } }
+	}
+}
+
+country_event = {
+	id = nd_bul.32
+	title = nd_bul.32.t
+	desc = nd_bul.32.d
+	picture = GFX_nd_report_bulgarian_gunners
+	is_triggered_only = yes
+	option = {
+		name = nd_bul.32.a
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = nd_bul_hardship_up_4
+		hidden_effect = {
+			set_temp_variable = { nd_bul_change = 4 }
+			nd_bul_change_crisis = yes
+		}
+		if = { limit = { country_exists = GER } GER = { add_opinion_modifier = { target = BUL modifier = nd_bul_opinion_minus_25 } } }
+	}
+}

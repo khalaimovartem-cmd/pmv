@@ -1,0 +1,19 @@
+state = {
+    id = 29
+    name = "ND_DISTRICT_29"
+    manpower = 285600
+    state_category = town
+    provinces = { 506 508 516 519 538 544 553 554 564 565 573 600 615 616 618 619 622 657 660 680 693 695 707 716 735 740 760 783 791 799 822 }
+    history = {
+        owner = SOV
+        add_core_of = SOV
+		add_core_of = EST
+        victory_points = { 622 5 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+            622 = { naval_base = 1 }
+        }
+    }
+}

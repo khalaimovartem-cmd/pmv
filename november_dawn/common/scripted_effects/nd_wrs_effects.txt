@@ -1,0 +1,106 @@
+# Единство белых: monthly change and the events that open focuses.
+# nd_wrs_setup is called once from nd_1914_focus_trees (scope: WRS).
+nd_wrs_setup = {
+	set_variable = { nd_wrs_unity = 55 }
+	set_variable = { nd_wrs_war_months = 0 }
+	add_ideas = { ND_WRS_officers ND_WRS_no_programme }
+}
+
+# Input: temp variable nd_wrs_change
+nd_wrs_change_crisis = {
+	add_to_variable = { nd_wrs_unity = nd_wrs_change }
+	clamp_variable = { var = nd_wrs_unity min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { nd_wrs_unity < 20 } }
+		if = { limit = { has_idea = ND_WRS_grabbing } remove_ideas = ND_WRS_grabbing }
+		if = { limit = { NOT = { has_idea = ND_WRS_falling_apart } } add_ideas = ND_WRS_falling_apart }
+	}
+	else_if = {
+		limit = { check_variable = { nd_wrs_unity < 40 } }
+		if = { limit = { has_idea = ND_WRS_falling_apart } remove_ideas = ND_WRS_falling_apart }
+		if = { limit = { NOT = { has_idea = ND_WRS_grabbing } } add_ideas = ND_WRS_grabbing }
+	}
+	else = {
+		if = { limit = { has_idea = ND_WRS_grabbing } remove_ideas = ND_WRS_grabbing }
+		if = { limit = { has_idea = ND_WRS_falling_apart } remove_ideas = ND_WRS_falling_apart }
+	}
+}
+
+nd_wrs_monthly = {
+	if = {
+		limit = { has_war = yes }
+		add_to_variable = { nd_wrs_war_months = 1 }
+		set_temp_variable = { nd_wrs_change = -1 }
+		nd_wrs_change_crisis = yes
+	}
+	nd_wrs_check_events = yes
+}
+
+# Called every month and when a state changes hands on this country's fronts.
+nd_wrs_check_events = {
+}
+
+# Events of the civil war move the scale through these effects, see tools/civil_war.py
+nd_wrs_unite = {
+	set_temp_variable = { nd_wrs_change = 5 }
+	nd_wrs_change_crisis = yes
+}
+
+nd_wrs_divide = {
+	set_temp_variable = { nd_wrs_change = -15 }
+	nd_wrs_change_crisis = yes
+}
+
+nd_wrs_win = {
+	set_temp_variable = { nd_wrs_change = 10 }
+	nd_wrs_change_crisis = yes
+}
+
+nd_wrs_lose = {
+	set_temp_variable = { nd_wrs_change = -10 }
+	nd_wrs_change_crisis = yes
+}
+
+nd_wrs_raise = {
+	260 = {
+		WRS = { nd_template_WRS_1 = yes } create_unit = { division = "division_template = \"Dobrovolcheskiy Polk\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = WRS count = 8 }
+	}
+}
+
+nd_wrs_raise_cavalry = {
+	260 = {
+		WRS = { nd_template_WRS_2 = yes } create_unit = { division = "division_template = \"Kazachya Brigada\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = WRS count = 6 }
+	}
+}
+
+nd_wrs_accept_borders = {
+	if = {
+		limit = {
+			country_exists = UKR
+		}
+		if = { limit = { has_war_with = UKR } white_peace = UKR }
+		UKR = { add_opinion_modifier = { target = WRS modifier = nd_wrs_opinion_plus_50 } }
+	}
+	if = {
+		limit = {
+			country_exists = POL
+		}
+		if = { limit = { has_war_with = POL } white_peace = POL }
+		POL = { add_opinion_modifier = { target = WRS modifier = nd_wrs_opinion_plus_50 } }
+	}
+	if = {
+		limit = {
+			country_exists = FIN
+		}
+		if = { limit = { has_war_with = FIN } white_peace = FIN }
+		FIN = { add_opinion_modifier = { target = WRS modifier = nd_wrs_opinion_plus_50 } }
+	}
+	if = {
+		limit = {
+			country_exists = EST
+		}
+		if = { limit = { has_war_with = EST } white_peace = EST }
+		EST = { add_opinion_modifier = { target = WRS modifier = nd_wrs_opinion_plus_50 } }
+	}
+}
+

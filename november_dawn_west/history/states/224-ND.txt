@@ -1,0 +1,17 @@
+state = {
+    id = 224
+    name = "ND_DISTRICT_224"
+    manpower = 317600
+    state_category = town
+    provinces = { 367 376 391 402 413 431 457 463 465 471 483 511 524 527 528 545 549 568 573 575 594 595 603 616 622 632 663 670 690 721 764 }
+    history = {
+        owner = GER
+        add_core_of = GER
+        victory_points = { 568 6 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+        }
+    }
+}

@@ -1,0 +1,56 @@
+nd_ger_historical_plan = {
+	name = nd_ger_historical_plan
+	desc = nd_ger_historical_plan_desc
+	enable = {
+		original_tag = GER
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+	}
+	ai_national_focuses = {
+		ND_GER_mobilisation
+		ND_GER_defend_prussia
+		ND_GER_burgfrieden
+		ND_GER_raw_materials
+		ND_GER_ninth_army
+		ND_GER_haber_bosch
+		ND_GER_east_first
+		ND_GER_war_loans
+		ND_GER_gorlice
+		ND_GER_bread_cards
+		ND_GER_vilna_pincers
+		ND_GER_silesian_mines
+		ND_GER_constantinople
+		ND_GER_ober_ost
+		ND_GER_krupp_artillery
+		ND_GER_siege_law
+		ND_GER_gas_regiments
+		ND_GER_eastern_railways
+		ND_GER_flying_corps
+		ND_GER_unrestricted_uboats
+		ND_GER_third_ohl
+		ND_GER_mackensen_romania
+		ND_GER_hindenburg_programme
+		ND_GER_kingdom_of_poland
+		ND_GER_auxiliary_service
+		ND_GER_ploesti_oil
+		ND_GER_ersatz
+		ND_GER_easter_message
+		ND_GER_stormtroops
+		ND_GER_fatherland_party
+		ND_GER_albion
+		ND_GER_military_dictatorship
+		ND_GER_faustschlag
+		ND_GER_bread_peace
+		ND_GER_war_aims
+		ND_GER_spring_offensive
+		ND_GER_council_of_deputies
+		ND_GER_groener_pact
+		ND_GER_national_assembly
+		ND_GER_freikorps
+		ND_GER_eastern_border_guard
+		ND_GER_eight_hour_day
+	}
+	weight = {
+		factor = 1.0
+	}
+}

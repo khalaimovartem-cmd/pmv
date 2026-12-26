@@ -1,0 +1,612 @@
+# Generated from data/nd_civil_war_people.csv
+characters = {
+	ND_krylenko = {
+		name = ND_krylenko
+		portraits = {
+			army = { large = GFX_nd_portrait_krylenko small = GFX_nd_portrait_krylenko_small }
+		}
+	}
+	ND_antonov = {
+		name = ND_antonov
+		portraits = {
+			army = { large = GFX_nd_portrait_antonov small = GFX_nd_portrait_antonov_small }
+		}
+	}
+	ND_vatsetis = {
+		name = ND_vatsetis
+		portraits = {
+			army = { large = GFX_nd_portrait_vatsetis small = GFX_nd_portrait_vatsetis_small }
+		}
+	}
+	ND_kamenev_s = {
+		name = ND_kamenev_s
+		portraits = {
+			army = { large = GFX_nd_portrait_kamenev_s small = GFX_nd_portrait_kamenev_s_small }
+		}
+	}
+	ND_yegorov = {
+		name = ND_yegorov
+		portraits = {
+			army = { large = GFX_nd_portrait_yegorov small = GFX_nd_portrait_yegorov_small }
+		}
+	}
+	ND_frunze = {
+		name = ND_frunze
+		portraits = {
+			army = { large = GFX_nd_portrait_frunze small = GFX_nd_portrait_frunze_small }
+		}
+	}
+	ND_tukhachevsky = {
+		name = ND_tukhachevsky
+		portraits = {
+			army = { large = GFX_nd_portrait_tukhachevsky small = GFX_nd_portrait_tukhachevsky_small }
+		}
+	}
+	ND_budyonny = {
+		name = ND_budyonny
+		portraits = {
+			army = { large = GFX_nd_portrait_budyonny small = GFX_nd_portrait_budyonny_small }
+		}
+	}
+	ND_voroshilov = {
+		name = ND_voroshilov
+		portraits = {
+			army = { large = GFX_nd_portrait_voroshilov small = GFX_nd_portrait_voroshilov_small }
+		}
+	}
+	ND_dybenko = {
+		name = ND_dybenko
+		portraits = {
+			army = { large = GFX_nd_portrait_dybenko small = GFX_nd_portrait_dybenko_small }
+		}
+	}
+	ND_yakir = {
+		name = ND_yakir
+		portraits = {
+			army = { large = GFX_nd_portrait_yakir small = GFX_nd_portrait_yakir_small }
+		}
+	}
+	ND_uborevich = {
+		name = ND_uborevich
+		portraits = {
+			army = { large = GFX_nd_portrait_uborevich small = GFX_nd_portrait_uborevich_small }
+		}
+	}
+	ND_shchors = {
+		name = ND_shchors
+		portraits = {
+			army = { large = GFX_nd_portrait_shchors small = GFX_nd_portrait_shchors_small }
+		}
+	}
+	ND_kotovsky = {
+		name = ND_kotovsky
+		portraits = {
+			army = { large = GFX_nd_portrait_kotovsky small = GFX_nd_portrait_kotovsky_small }
+		}
+	}
+	ND_chapaev = {
+		name = ND_chapaev
+		portraits = {
+			army = { large = GFX_nd_portrait_chapaev small = GFX_nd_portrait_chapaev_small }
+		}
+	}
+	ND_white_alekseev = {
+		name = ND_white_alekseev
+		portraits = {
+			civilian = { large = GFX_nd_portrait_white_alekseev }
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_white_denikin = {
+		name = ND_white_denikin
+		portraits = {
+			civilian = { large = GFX_nd_portrait_white_denikin }
+		}
+		country_leader = {
+			ideology = oligarchism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_white_wrangel = {
+		name = ND_white_wrangel
+		portraits = {
+			civilian = { large = GFX_nd_portrait_white_wrangel }
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_white_kolchak = {
+		name = ND_white_kolchak
+		portraits = {
+			civilian = { large = GFX_nd_portrait_white_kolchak }
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_wrangel = {
+		name = ND_wrangel
+		portraits = {
+			army = { large = GFX_nd_portrait_wrangel small = GFX_nd_portrait_wrangel_small }
+		}
+		field_marshal = {
+			traits = { cavalry_officer cavalry_leader }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_markov = {
+		name = ND_markov
+		portraits = {
+			army = { large = GFX_nd_portrait_markov small = GFX_nd_portrait_markov_small }
+		}
+		corps_commander = {
+			traits = { infantry_leader trait_reckless }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_drozdovsky = {
+		name = ND_drozdovsky
+		portraits = {
+			army = { large = GFX_nd_portrait_drozdovsky small = GFX_nd_portrait_drozdovsky_small }
+		}
+		corps_commander = {
+			traits = { infantry_leader war_hero }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_kutepov = {
+		name = ND_kutepov
+		portraits = {
+			army = { large = GFX_nd_portrait_kutepov small = GFX_nd_portrait_kutepov_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer harsh_leader }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_mai_maevsky = {
+		name = ND_mai_maevsky
+		portraits = {
+			army = { large = GFX_nd_portrait_mai_maevsky small = GFX_nd_portrait_mai_maevsky_small }
+		}
+		corps_commander = {
+			traits = { trait_reckless }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_romanovsky = {
+		name = ND_romanovsky
+		portraits = {
+			army = { large = GFX_nd_portrait_romanovsky small = GFX_nd_portrait_romanovsky_small }
+		}
+		corps_commander = {
+			traits = { organizer }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_shkuro = {
+		name = ND_shkuro
+		portraits = {
+			army = { large = GFX_nd_portrait_shkuro small = GFX_nd_portrait_shkuro_small }
+		}
+		corps_commander = {
+			traits = { cavalry_leader trait_reckless }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_mamontov = {
+		name = ND_mamontov
+		portraits = {
+			army = { large = GFX_nd_portrait_mamontov small = GFX_nd_portrait_mamontov_small }
+		}
+		corps_commander = {
+			traits = { cavalry_leader }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_pokrovsky = {
+		name = ND_pokrovsky
+		portraits = {
+			army = { large = GFX_nd_portrait_pokrovsky small = GFX_nd_portrait_pokrovsky_small }
+		}
+		corps_commander = {
+			traits = { cavalry_leader harsh_leader }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_barbovich = {
+		name = ND_barbovich
+		portraits = {
+			army = { large = GFX_nd_portrait_barbovich small = GFX_nd_portrait_barbovich_small }
+		}
+		corps_commander = {
+			traits = { cavalry_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_slashchov = {
+		name = ND_slashchov
+		portraits = {
+			army = { large = GFX_nd_portrait_slashchov small = GFX_nd_portrait_slashchov_small }
+		}
+		corps_commander = {
+			traits = { trickster trait_reckless }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_sidorin = {
+		name = ND_sidorin
+		portraits = {
+			army = { large = GFX_nd_portrait_sidorin small = GFX_nd_portrait_sidorin_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_hrushevsky = {
+		name = ND_hrushevsky
+		portraits = {
+			civilian = { large = GFX_nd_portrait_hrushevsky }
+		}
+		country_leader = {
+			ideology = socialism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_skoropadsky = {
+		name = ND_skoropadsky
+		portraits = {
+			civilian = { large = GFX_nd_portrait_skoropadsky }
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_petliura = {
+		name = ND_petliura
+		portraits = {
+			civilian = { large = GFX_nd_portrait_petliura }
+		}
+		country_leader = {
+			ideology = socialism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_omelianovych = {
+		name = ND_omelianovych
+		portraits = {
+			army = { large = GFX_nd_portrait_omelianovych small = GFX_nd_portrait_omelianovych_small }
+		}
+		field_marshal = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_bolbochan = {
+		name = ND_bolbochan
+		portraits = {
+			army = { large = GFX_nd_portrait_bolbochan small = GFX_nd_portrait_bolbochan_small }
+		}
+		corps_commander = {
+			traits = { infantry_leader }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_konovalets = {
+		name = ND_konovalets
+		portraits = {
+			army = { large = GFX_nd_portrait_konovalets small = GFX_nd_portrait_konovalets_small }
+		}
+		corps_commander = {
+			traits = { infantry_leader }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_udovychenko = {
+		name = ND_udovychenko
+		portraits = {
+			army = { large = GFX_nd_portrait_udovychenko small = GFX_nd_portrait_udovychenko_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_tiutiunnyk = {
+		name = ND_tiutiunnyk
+		portraits = {
+			army = { large = GFX_nd_portrait_tiutiunnyk small = GFX_nd_portrait_tiutiunnyk_small }
+		}
+		corps_commander = {
+			traits = { trickster }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_svinhufvud = {
+		name = ND_svinhufvud
+		portraits = {
+			civilian = { large = GFX_nd_portrait_svinhufvud }
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_nenonen = {
+		name = ND_nenonen
+		portraits = {
+			army = { large = GFX_nd_portrait_nenonen small = GFX_nd_portrait_nenonen_small }
+		}
+		corps_commander = {
+			traits = { trait_engineer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_pilsudski = {
+		name = ND_pilsudski
+		portraits = {
+			civilian = { large = GFX_nd_portrait_pilsudski }
+		}
+		country_leader = {
+			ideology = socialism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_rydz = {
+		name = ND_rydz
+		portraits = {
+			army = { large = GFX_nd_portrait_rydz small = GFX_nd_portrait_rydz_small }
+		}
+		corps_commander = {
+			traits = { infantry_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND_haller = {
+		name = ND_haller
+		portraits = {
+			army = { large = GFX_nd_portrait_haller small = GFX_nd_portrait_haller_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_sikorski = {
+		name = ND_sikorski
+		portraits = {
+			army = { large = GFX_nd_portrait_sikorski small = GFX_nd_portrait_sikorski_small }
+		}
+		corps_commander = {
+			traits = { brilliant_strategist }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_rozwadowski = {
+		name = ND_rozwadowski
+		portraits = {
+			army = { large = GFX_nd_portrait_rozwadowski small = GFX_nd_portrait_rozwadowski_small }
+		}
+		field_marshal = {
+			traits = { organizer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_pats = {
+		name = ND_pats
+		portraits = {
+			civilian = { large = GFX_nd_portrait_pats }
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_laidoner = {
+		name = ND_laidoner
+		portraits = {
+			army = { large = GFX_nd_portrait_laidoner small = GFX_nd_portrait_laidoner_small }
+		}
+		corps_commander = {
+			traits = { organizer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND_ulmanis = {
+		name = ND_ulmanis
+		portraits = {
+			civilian = { large = GFX_nd_portrait_ulmanis }
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_balodis = {
+		name = ND_balodis
+		portraits = {
+			army = { large = GFX_nd_portrait_balodis small = GFX_nd_portrait_balodis_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND_smetona = {
+		name = ND_smetona
+		portraits = {
+			civilian = { large = GFX_nd_portrait_smetona }
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND_zukauskas = {
+		name = ND_zukauskas
+		portraits = {
+			army = { large = GFX_nd_portrait_zukauskas small = GFX_nd_portrait_zukauskas_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+}

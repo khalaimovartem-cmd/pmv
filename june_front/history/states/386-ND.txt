@@ -1,0 +1,18 @@
+state = {
+    id = 386
+    name = "ND_DISTRICT_386"
+    manpower = 353000
+    state_category = town
+    provinces = { 1683 1693 1709 1800 1806 1819 1872 1881 1909 1953 1957 1961 1970 2009 2019 2104 2105 2206 2234 2252 }
+    history = {
+        owner = FIN
+        add_core_of = FIN
+        victory_points = { 1881 8 }
+        buildings = {
+            air_base = 2
+            infrastructure = 2
+            arms_factory = 1
+            industrial_complex = 1
+        }
+    }
+}

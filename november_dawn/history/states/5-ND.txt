@@ -1,0 +1,19 @@
+state = {
+    id = 5
+    name = "ND_DISTRICT_5"
+    manpower = 544400
+    state_category = city
+    provinces = { 4159 4177 4192 4193 4205 4206 4207 4220 4251 4252 4266 4273 4283 4299 4300 4301 4322 4336 4349 4372 4390 4391 4392 4393 4417 4428 4429 4462 4465 4495 4510 4511 4512 4513 4529 4530 4540 4552 4555 4556 4570 4584 4585 4608 4619 4625 4657 4692 4693 4707 4708 4709 4716 4717 4736 4744 4758 4793 4816 4821 4832 4835 4858 4859 4899 4936 4937 4978 5047 }
+    history = {
+        owner = GER
+        add_core_of = GER
+        victory_points = { 4744 10 }
+        victory_points = { 4585 1 }
+        buildings = {
+            infrastructure = 3
+            arms_factory = 1
+            industrial_complex = 1
+            4744 = { bunker = 1 }
+        }
+    }
+}

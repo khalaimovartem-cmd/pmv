@@ -1,0 +1,19 @@
+nd_wrs_crisis_category = {
+	nd_wrs_order_in_rear = {
+		icon = generic_political_discourse
+		allowed = { original_tag = WRS }
+		available = {
+			has_war = yes
+		}
+		cost = 60
+		days_re_enable = 120
+		ai_will_do = { base = 5 }
+		complete_effect = {
+			custom_effect_tooltip = nd_wrs_unity_up_6
+			hidden_effect = {
+				set_temp_variable = { nd_wrs_change = 6 }
+				nd_wrs_change_crisis = yes
+			}
+		}
+	}
+}

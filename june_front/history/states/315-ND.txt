@@ -1,0 +1,18 @@
+state = {
+    id = 315
+    name = "ND_DISTRICT_315"
+    manpower = 262200
+    state_category = town
+    provinces = { 12142 12187 12217 12233 12260 12276 12310 12320 12331 12334 12341 12401 12406 12414 12424 12450 12468 12472 12502 12513 12559 12590 }
+    history = {
+        owner = ITA
+        add_core_of = ITA
+		add_core_of = GRE
+        victory_points = { 12341 5 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+        }
+    }
+}

@@ -1,0 +1,933 @@
+add_namespace = nd_civ
+
+country_event = {
+	id = nd_civ.101
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = nd_rus_october_happened
+				NOT = { country_exists = UKR }
+			}
+			if = { limit = { nd_civ_can_form_UKR = yes } country_event = { id = nd_civ.1 } }
+			else = { set_country_flag = nd_civ_waiting_UKR }
+		}
+	}
+}
+
+country_event = {
+	id = nd_civ.102
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = nd_rus_october_happened
+				NOT = { country_exists = WRS }
+			}
+			if = { limit = { nd_civ_can_form_WRS = yes } country_event = { id = nd_civ.2 } }
+			else = { set_country_flag = nd_civ_waiting_WRS }
+		}
+	}
+}
+
+country_event = {
+	id = nd_civ.103
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = nd_rus_october_happened
+				has_war = yes
+			}
+			country_event = { id = nd_civ.3 }
+		}
+	}
+}
+
+country_event = {
+	id = nd_civ.104
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = nd_rus_october_happened
+				NOT = { country_exists = FIN }
+			}
+			country_event = { id = nd_civ.4 }
+		}
+	}
+}
+
+country_event = {
+	id = nd_civ.105
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = nd_rus_october_happened
+				country_exists = UKR NOT = { has_war_with = UKR }
+			}
+			country_event = { id = nd_civ.5 }
+		}
+	}
+}
+
+country_event = {
+	id = nd_civ.106
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = nd_rus_october_happened
+			}
+			country_event = { id = nd_civ.6 }
+		}
+	}
+}
+
+country_event = {
+	id = nd_civ.110
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = nd_rus_october_happened
+				country_exists = UKR
+			}
+			UKR = {
+				country_event = { id = nd_civ.10 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = nd_civ.114
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = nd_rus_october_happened
+				country_exists = WRS
+			}
+			WRS = {
+				country_event = { id = nd_civ.14 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = nd_civ.111
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = nd_rus_october_happened
+				country_exists = UKR
+				NOT = { nd_civ_germany_out = yes }
+				GER = { exists = yes }
+			}
+			UKR = {
+				country_event = { id = nd_civ.11 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = nd_civ.108
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = nd_rus_october_happened
+				country_exists = WRS
+			}
+			country_event = { id = nd_civ.8 }
+		}
+	}
+}
+
+country_event = {
+	id = nd_civ.109
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = nd_rus_october_happened
+			}
+			country_event = { id = nd_civ.9 }
+		}
+	}
+}
+
+country_event = {
+	id = nd_civ.116
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = nd_rus_october_happened
+				country_exists = WRS
+			}
+			country_event = { id = nd_civ.16 }
+		}
+	}
+}
+
+country_event = {
+	id = nd_civ.112
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		set_country_flag = nd_civ_due_112
+		nd_civ_check_ukraine = yes
+	}
+}
+
+country_event = {
+	id = nd_civ.113
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		set_country_flag = nd_civ_due_113
+		nd_civ_check_ukraine = yes
+	}
+}
+
+country_event = {
+	id = nd_civ.117
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = nd_rus_october_happened
+				country_exists = WRS
+			}
+			country_event = { id = nd_civ.17 }
+		}
+	}
+}
+
+country_event = {
+	id = nd_civ.118
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = nd_rus_october_happened
+				country_exists = WRS
+			}
+			WRS = {
+				country_event = { id = nd_civ.18 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = nd_civ.1
+	title = nd_civ.1.t
+	desc = nd_civ.1.d
+	is_triggered_only = yes
+	trigger = { nd_civ_can_form_UKR = yes }
+	immediate = {
+		nd_civ_ukraine = yes
+	}
+	option = {
+		name = nd_civ.1.a
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = nd_civ.1.b
+		trigger = {
+			is_ai = no
+			country_exists = UKR
+			has_global_flag = nd_civ_created_UKR
+		}
+		ai_chance = { base = 0 }
+		hidden_effect = { if = { limit = { country_exists = UKR has_global_flag = nd_civ_created_UKR } UKR = { change_tag_from = ROOT } } }
+	}
+}
+
+country_event = {
+	id = nd_civ.2
+	title = nd_civ.2.t
+	desc = nd_civ.2.d
+	is_triggered_only = yes
+	trigger = { nd_civ_can_form_WRS = yes }
+	immediate = {
+		nd_civ_leave_entente = yes
+		nd_civ_whites = yes
+	}
+	picture = GFX_nd_report_october
+	option = {
+		name = nd_civ.2.a
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = nd_civ.2.b
+		trigger = {
+			is_ai = no
+			country_exists = WRS
+			has_global_flag = nd_civ_created_WRS
+		}
+		ai_chance = { base = 0 }
+		hidden_effect = { if = { limit = { country_exists = WRS has_global_flag = nd_civ_created_WRS } WRS = { change_tag_from = ROOT } } }
+	}
+}
+
+country_event = {
+	id = nd_civ.3
+	title = nd_civ.3.t
+	desc = nd_civ.3.d
+	is_triggered_only = yes
+	option = {
+		name = nd_civ.3.a
+		ai_chance = { base = 1 }
+		add_political_power = 25
+		army_experience = -10
+		add_command_power = -15
+	}
+}
+
+country_event = {
+	id = nd_civ.4
+	title = nd_civ.4.t
+	desc = nd_civ.4.d
+	is_triggered_only = yes
+	option = {
+		name = nd_civ.4.a
+		ai_chance = { base = 90 }
+		nd_civ_finland = yes
+		add_stability = 0.02
+		add_political_power = 25
+	}
+	option = {
+		name = nd_civ.4.b
+		ai_chance = { base = 10 }
+		add_stability = -0.05
+		add_political_power = -75
+		custom_effect_tooltip = nd_civ_finland_tt
+	}
+}
+
+country_event = {
+	id = nd_civ.5
+	title = nd_civ.5.t
+	desc = nd_civ.5.d
+	is_triggered_only = yes
+	option = {
+		name = nd_civ.5.a
+		ai_chance = { base = 85 }
+		if = {
+			limit = {
+				country_exists = SOV
+				country_exists = UKR
+				SOV = { NOT = { has_war_with = UKR } }
+			}
+			SOV = { declare_war_on = { target = UKR type = annex_everything } }
+		}
+		add_war_support = 0.02
+	}
+	option = {
+		name = nd_civ.5.b
+		ai_chance = { base = 15 }
+		add_political_power = -50
+		add_stability = 0.02
+	}
+}
+
+country_event = {
+	id = nd_civ.6
+	title = nd_civ.6.t
+	desc = nd_civ.6.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_october
+	option = {
+		name = nd_civ.6.a
+		ai_chance = { base = 95 }
+		add_stability = -0.05
+		add_political_power = 100
+		add_popularity = { ideology = communism popularity = 0.1 }
+		if = {
+			limit = {
+				country_exists = WRS
+			}
+			WRS = { nd_wrs_unite = yes }
+		}
+	}
+	option = {
+		name = nd_civ.6.b
+		ai_chance = { base = 5 }
+		add_stability = 0.08
+		add_political_power = -150
+		add_popularity = { ideology = democratic popularity = 0.2 }
+		add_popularity = { ideology = communism popularity = -0.1 }
+		if = {
+			limit = {
+				country_exists = WRS
+			}
+			WRS = { nd_wrs_divide = yes }
+		}
+	}
+}
+
+country_event = {
+	id = nd_civ.7
+	title = nd_civ.7.t
+	desc = nd_civ.7.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_brest
+	option = {
+		name = nd_civ.7.a
+		trigger = { any_owned_state = { is_controlled_by = SOV } }
+		ai_chance = { base = 100 }
+		custom_effect_tooltip = nd_civ_demobilise_tt
+		hidden_effect = { nd_civ_demobilise = yes }
+		add_stability = 0.05
+	}
+	option = {
+		name = nd_civ.7.b
+		ai_chance = { base = 0 modifier = { add = 100 NOT = { any_owned_state = { is_controlled_by = SOV } } } }
+		add_ideas = nd_civ_soldier_committees
+	}
+}
+
+country_event = {
+	id = nd_civ.8
+	title = nd_civ.8.t
+	desc = nd_civ.8.d
+	is_triggered_only = yes
+	option = {
+		name = nd_civ.8.a
+		ai_chance = { base = 1 }
+		add_stability = -0.02
+		add_war_support = 0.02
+		if = {
+			limit = {
+				country_exists = WRS
+			}
+			WRS = { nd_wrs_unite = yes }
+		}
+	}
+}
+
+country_event = {
+	id = nd_civ.9
+	title = nd_civ.9.t
+	desc = nd_civ.9.d
+	is_triggered_only = yes
+	option = {
+		name = nd_civ.9.a
+		ai_chance = { base = 80 }
+		add_political_power = 75
+		add_stability = 0.03
+		add_war_support = -0.03
+	}
+	option = {
+		name = nd_civ.9.b
+		ai_chance = { base = 20 }
+		add_political_power = -50
+		add_stability = -0.02
+	}
+}
+
+country_event = {
+	id = nd_civ.10
+	title = nd_civ.10.t
+	desc = nd_civ.10.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_brest
+	option = {
+		name = nd_civ.10.a
+		ai_chance = { base = 95 }
+		add_timed_idea = { idea = nd_civ_bread_peace days = 300 }
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 6000 producer = UKR }
+		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 80 producer = UKR }
+		nd_ukr_lose = yes
+		if = {
+			limit = {
+				GER = { has_war_with = SOV }
+			}
+			GER = { add_political_power = 50 }
+		}
+		if = {
+			limit = {
+				AUS = { has_war_with = SOV }
+			}
+			AUS = { add_political_power = 50 }
+		}
+	}
+	option = {
+		name = nd_civ.10.b
+		ai_chance = { base = 5 }
+		add_war_support = 0.05
+		nd_ukr_win = yes
+	}
+}
+
+country_event = {
+	id = nd_civ.11
+	title = nd_civ.11.t
+	desc = nd_civ.11.d
+	is_triggered_only = yes
+	option = {
+		name = nd_civ.11.a
+		ai_chance = { base = 90 }
+		set_country_flag = nd_ukr_hetman
+		promote_character = ND_skoropadsky
+		add_ideas = nd_civ_hetmanate
+		add_popularity = { ideology = neutrality popularity = 0.3 }
+		set_politics = { ruling_party = neutrality elections_allowed = no }
+		set_cosmetic_tag = ND_UKR_HETMANATE
+		nd_ukr_lose = yes
+	}
+	option = {
+		name = nd_civ.11.b
+		ai_chance = { base = 10 }
+		add_stability = -0.1
+		add_political_power = -50
+		nd_ukr_win = yes
+	}
+}
+
+country_event = {
+	id = nd_civ.12
+	title = nd_civ.12.t
+	desc = nd_civ.12.d
+	is_triggered_only = yes
+	trigger = { has_country_flag = nd_ukr_hetman nd_civ_germany_out = yes }
+	option = {
+		name = nd_civ.12.a
+		ai_chance = { base = 1 }
+		clr_country_flag = nd_ukr_hetman
+		if = { limit = { has_idea = nd_civ_hetmanate } remove_ideas = nd_civ_hetmanate }
+		add_ideas = nd_civ_otamans
+		promote_character = ND_petliura
+		add_popularity = { ideology = democratic popularity = 0.3 }
+		set_politics = { ruling_party = democratic elections_allowed = no }
+		drop_cosmetic_tag = yes
+		nd_ukr_win = yes
+		if = {
+			limit = { controls_state = 91 }
+			91 = {
+				UKR = { nd_template_UKR_1 = yes } create_unit = { division = "division_template = \"Pikhotnyi Polk\" start_experience_factor = 0.3 start_equipment_factor = 0.8" owner = UKR count = 8 }
+			}
+		}
+		else = {
+			random_owned_controlled_state = {
+				UKR = { nd_template_UKR_1 = yes } create_unit = { division = "division_template = \"Pikhotnyi Polk\" start_experience_factor = 0.3 start_equipment_factor = 0.8" owner = UKR count = 8 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = nd_civ.13
+	title = nd_civ.13.t
+	desc = nd_civ.13.d
+	is_triggered_only = yes
+	trigger = { country_exists = UKR has_global_flag = nd_civ_brest_signed nd_civ_germany_out = yes NOT = { has_war_with = UKR } }
+	option = {
+		name = nd_civ.13.a
+		ai_chance = { base = 90 }
+		if = {
+			limit = {
+				country_exists = SOV
+				country_exists = UKR
+				SOV = { NOT = { has_war_with = UKR } }
+			}
+			SOV = { declare_war_on = { target = UKR type = annex_everything } }
+		}
+	}
+	option = {
+		name = nd_civ.13.b
+		ai_chance = { base = 10 }
+		add_stability = -0.03
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = nd_civ.14
+	title = nd_civ.14.t
+	desc = nd_civ.14.d
+	is_triggered_only = yes
+	option = {
+		name = nd_civ.14.a
+		ai_chance = { base = 1 }
+		if = { limit = { has_character = ND_kornilov } retire_character = ND_kornilov }
+		promote_character = ND_white_denikin
+		nd_wrs_lose = yes
+		add_timed_idea = { idea = nd_civ_ice_march days = 120 }
+	}
+}
+
+country_event = {
+	id = nd_civ.15
+	title = nd_civ.15.t
+	desc = nd_civ.15.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_november_1918
+	option = {
+		name = nd_civ.15.a
+		ai_chance = { base = 1 }
+		add_ideas = nd_civ_allied_aid
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 25000 producer = WRS }
+		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 500 producer = WRS }
+		add_offsite_building = { type = arms_factory level = 6 }
+		add_manpower = 60000
+		nd_wrs_win = yes
+	}
+}
+
+country_event = {
+	id = nd_civ.16
+	title = nd_civ.16.t
+	desc = nd_civ.16.d
+	is_triggered_only = yes
+	option = {
+		name = nd_civ.16.a
+		ai_chance = { base = 1 }
+		add_timed_idea = { idea = nd_civ_eastern_front days = 330 }
+		if = {
+			limit = {
+				country_exists = WRS
+			}
+			WRS = { nd_wrs_unite = yes }
+		}
+	}
+}
+
+country_event = {
+	id = nd_civ.17
+	title = nd_civ.17.t
+	desc = nd_civ.17.d
+	is_triggered_only = yes
+	option = {
+		name = nd_civ.17.a
+		ai_chance = { base = 1 }
+		add_timed_idea = { idea = nd_civ_yudenich days = 45 }
+		if = {
+			limit = {
+				country_exists = WRS
+			}
+			WRS = { add_war_support = 0.03 }
+		}
+	}
+}
+
+country_event = {
+	id = nd_civ.18
+	title = nd_civ.18.t
+	desc = nd_civ.18.d
+	is_triggered_only = yes
+	option = {
+		name = nd_civ.18.a
+		ai_chance = { base = 90 }
+		promote_character = ND_white_wrangel
+		nd_wrs_win = yes
+		add_timed_idea = { idea = nd_civ_ice_march days = 180 }
+	}
+	option = {
+		name = nd_civ.18.b
+		ai_chance = { base = 10 }
+		nd_wrs_lose = yes
+	}
+}
+
+country_event = {
+	id = nd_civ.20
+	title = nd_civ.20.t
+	desc = nd_civ.20.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_brest
+	option = {
+		name = nd_civ.20.a
+		ai_chance = { base = 80 }
+		nd_civ_faustschlag = yes
+		GER = { country_event = { id = nd_civ.22 } }
+		country_event = { id = nd_civ.21 days = 14 }
+	}
+	option = {
+		name = nd_civ.20.b
+		ai_chance = { base = 20 }
+		add_stability = -0.03
+		GER = { country_event = { id = nd_rus.31 } }
+	}
+}
+
+country_event = {
+	id = nd_civ.21
+	title = nd_civ.21.t
+	desc = nd_civ.21.d
+	is_triggered_only = yes
+	trigger = { has_war_with = GER NOT = { has_global_flag = nd_civ_brest_signed } }
+	picture = GFX_nd_report_brest
+	option = {
+		name = nd_civ.21.a
+		ai_chance = { base = 95 }
+		add_political_power = -50
+		GER = { country_event = { id = nd_rus.31 } }
+	}
+	option = {
+		name = nd_civ.21.b
+		ai_chance = { base = 5 }
+		add_timed_idea = { idea = nd_civ_fatherland_in_danger days = 240 }
+		add_war_support = 0.1
+		add_stability = -0.05
+		if = {
+			limit = { controls_state = 18 }
+			18 = {
+				SOV = { nd_template_SOV_6 = yes } create_unit = { division = "division_template = \"Krasnoarmeyskiy Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 10 }
+			}
+		}
+		else = {
+			random_owned_controlled_state = {
+				SOV = { nd_template_SOV_6 = yes } create_unit = { division = "division_template = \"Krasnoarmeyskiy Polk\" start_experience_factor = 0.2 start_equipment_factor = 1" owner = SOV count = 10 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = nd_civ.22
+	title = nd_civ.22.t
+	desc = nd_civ.22.d
+	is_triggered_only = yes
+	option = {
+		name = nd_civ.22.a
+		ai_chance = { base = 1 }
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = nd_civ.31
+	title = nd_civ.31.t
+	desc = nd_civ.31.d
+	is_triggered_only = yes
+	option = {
+		name = nd_civ.31.a
+		ai_chance = { base = 70 }
+		add_political_power = 25
+		if = {
+			limit = {
+				country_exists = SOV
+				country_exists = EST
+				SOV = { NOT = { has_war_with = EST } }
+			}
+			SOV = { declare_war_on = { target = EST type = annex_everything } }
+		}
+		if = {
+			limit = {
+				country_exists = SOV
+				country_exists = LAT
+				SOV = { NOT = { has_war_with = LAT } }
+			}
+			SOV = { declare_war_on = { target = LAT type = annex_everything } }
+		}
+		if = {
+			limit = {
+				country_exists = SOV
+				country_exists = LIT
+				SOV = { NOT = { has_war_with = LIT } }
+			}
+			SOV = { declare_war_on = { target = LIT type = annex_everything } }
+		}
+	}
+	option = {
+		name = nd_civ.31.b
+		ai_chance = { base = 30 }
+		add_stability = 0.03
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = nd_civ.32
+	title = nd_civ.32.t
+	desc = nd_civ.32.d
+	is_triggered_only = yes
+	trigger = { OR = { has_war_with = EST has_war_with = LAT has_war_with = LIT } }
+	option = {
+		name = nd_civ.32.a
+		ai_chance = { base = 90 }
+		if = {
+			limit = {
+				SOV = { has_war_with = EST }
+			}
+			SOV = { white_peace = EST }
+		}
+		if = {
+			limit = {
+				SOV = { has_war_with = LAT }
+			}
+			SOV = { white_peace = LAT }
+		}
+		if = {
+			limit = {
+				SOV = { has_war_with = LIT }
+			}
+			SOV = { white_peace = LIT }
+		}
+		add_political_power = 50
+	}
+	option = {
+		name = nd_civ.32.b
+		ai_chance = { base = 10 }
+		add_stability = -0.05
+	}
+}
+
+country_event = {
+	id = nd_civ.33
+	title = nd_civ.33.t
+	desc = nd_civ.33.d
+	is_triggered_only = yes
+	option = {
+		name = nd_civ.33.a
+		ai_chance = { base = 85 }
+		if = {
+			limit = {
+				SOV = { has_country_flag = nd_rus_october_happened }
+			}
+			if = {
+				limit = {
+					country_exists = POL
+					country_exists = SOV
+					POL = { NOT = { has_war_with = SOV } }
+				}
+				POL = { declare_war_on = { target = SOV type = annex_everything } }
+			}
+		}
+		add_war_support = 0.05
+	}
+	option = {
+		name = nd_civ.33.b
+		ai_chance = { base = 15 }
+		add_stability = 0.05
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = nd_civ.34
+	title = nd_civ.34.t
+	desc = nd_civ.34.d
+	is_triggered_only = yes
+	trigger = { OR = { has_war_with = SOV has_war_with = UKR } }
+	option = {
+		name = nd_civ.34.a
+		ai_chance = { base = 90 }
+		if = {
+			limit = {
+				POL = { has_war_with = SOV }
+			}
+			POL = { white_peace = SOV }
+		}
+		if = {
+			limit = {
+				POL = { has_war_with = UKR }
+			}
+			POL = { white_peace = UKR }
+		}
+		add_stability = 0.05
+	}
+	option = {
+		name = nd_civ.34.b
+		ai_chance = { base = 10 }
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = nd_civ.40
+	title = nd_civ.40.t
+	desc = nd_civ.40.d
+	is_triggered_only = yes
+	picture = GFX_nd_report_nevsky
+	option = {
+		name = nd_civ.40.a
+		ai_chance = { base = 100 }
+		add_stability = 0.15
+		add_political_power = 150
+	}
+}
+
+country_event = {
+	id = nd_civ.41
+	title = nd_civ.41.t
+	desc = nd_civ.41.d
+	is_triggered_only = yes
+	option = {
+		name = nd_civ.41.a
+		ai_chance = { base = 100 }
+		add_stability = 0.1
+		add_political_power = 100
+	}
+}
+
+country_event = {
+	id = nd_civ.42
+	title = nd_civ.42.t
+	desc = nd_civ.42.d
+	is_triggered_only = yes
+	option = {
+		name = nd_civ.42.a
+		ai_chance = { base = 100 }
+		add_stability = 0.05
+		add_political_power = 75
+	}
+}
+
+# Resolve before notification. Holding both capitals takes precedence over the southern front.
+country_event = {
+	id = nd_civ.43
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { nd_civ_whites_victory_ready = yes }
+			set_global_flag = nd_civ_finished
+			set_global_flag = nd_civ_whites_won
+			WRS = {
+				annex_country = { target = SOV transfer_troops = no }
+				set_cosmetic_tag = ND_WRS_RUSSIA
+				country_event = { id = nd_civ.40 }
+			}
+		}
+		else = {
+			if = {
+				limit = { nd_civ_reds_victory_ready = yes }
+				set_global_flag = nd_civ_finished
+				set_global_flag = nd_civ_reds_won
+				annex_country = { target = WRS transfer_troops = no }
+				country_event = { id = nd_civ.41 }
+			}
+			if = {
+				limit = { nd_civ_ukraine_victory_ready = yes }
+				set_global_flag = nd_civ_ukraine_lost
+				annex_country = { target = UKR transfer_troops = no }
+				country_event = { id = nd_civ.42 }
+			}
+		}
+		clr_global_flag = nd_civ_resolving
+	}
+}

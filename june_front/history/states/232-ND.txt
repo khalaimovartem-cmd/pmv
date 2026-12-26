@@ -1,0 +1,18 @@
+state = {
+    id = 232
+    name = "ND_DISTRICT_232"
+    manpower = 143600
+    state_category = town
+    provinces = { 5191 }
+    history = {
+        owner = DEN
+        add_core_of = DEN
+        victory_points = { 5191 3 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+            5191 = { naval_base = 1 }
+        }
+    }
+}

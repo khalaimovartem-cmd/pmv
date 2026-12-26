@@ -1,0 +1,17 @@
+state = {
+    id = 269
+    name = "ND_DISTRICT_269"
+    manpower = 419600
+    state_category = city
+    provinces = { 396 398 404 418 421 444 476 478 479 492 530 537 543 554 565 581 621 625 635 639 685 }
+    history = {
+        owner = ENG
+        add_core_of = ENG
+        victory_points = { 530 10 }
+        buildings = {
+            infrastructure = 3
+            arms_factory = 1
+            industrial_complex = 1
+        }
+    }
+}

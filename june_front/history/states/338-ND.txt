@@ -1,0 +1,18 @@
+state = {
+    id = 338
+    name = "ND_DISTRICT_338"
+    manpower = 207600
+    state_category = town
+    provinces = { 12888 }
+    history = {
+        owner = ENG
+        add_core_of = ENG
+        victory_points = { 12888 5 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+            12888 = { naval_base = 1 bunker = 6 }
+        }
+    }
+}

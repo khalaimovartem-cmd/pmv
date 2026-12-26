@@ -1,0 +1,25 @@
+state = {
+    id = 144
+    name = "ND_DISTRICT_144"
+    manpower = 878800
+    state_category = metropolis
+    resources = {
+        steel = 20
+        coal = 25
+    }
+    provinces = { 8759 9024 9348 9486 9630 9693 9806 9814 9897 9993 10145 10337 10524 }
+    history = {
+        owner = AUS
+        add_core_of = AUS
+        victory_points = { 9814 25 }
+        victory_points = { 9486 3 }
+        victory_points = { 9806 3 }
+        victory_points = { 9993 3 }
+        victory_points = { 9348 1 }
+        buildings = {
+            infrastructure = 4
+            arms_factory = 3
+            industrial_complex = 3
+        }
+    }
+}

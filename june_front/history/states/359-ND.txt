@@ -1,0 +1,18 @@
+state = {
+    id = 359
+    name = "ND_DISTRICT_359"
+    manpower = 154000
+    state_category = town
+    provinces = { 12906 12921 12929 12942 12971 }
+    history = {
+        owner = SYR
+        add_core_of = SYR
+        victory_points = { 12929 3 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+            12929 = { naval_base = 1 }
+        }
+    }
+}

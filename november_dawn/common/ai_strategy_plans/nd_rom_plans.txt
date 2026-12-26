@@ -1,0 +1,61 @@
+nd_rom_historical_plan = {
+	name = nd_rom_historical_plan
+	desc = nd_rom_historical_plan_desc
+	enable = {
+		original_tag = ROM
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+	}
+	ai_national_focuses = {
+		ND_ROM_treaty_of_bucharest
+		ND_ROM_crown_council
+		ND_ROM_bratianu_cabinet
+		ND_ROM_russian_accord
+		ND_ROM_prahova_oil
+		ND_ROM_new_king
+		ND_ROM_watchful_waiting
+		ND_ROM_grain_to_berlin
+		ND_ROM_bucharest_arsenal
+		ND_ROM_latin_sisters
+		ND_ROM_national_action
+		ND_ROM_czernin_offers
+		ND_ROM_new_regiments
+		ND_ROM_cultural_league
+		ND_ROM_landlords_first
+		ND_ROM_moldavian_railways
+		ND_ROM_rifles_abroad
+		ND_ROM_transylvanian_refugees
+		ND_ROM_turtucaia
+		ND_ROM_queen_marie
+		ND_ROM_french_manuals
+		ND_ROM_constanta_port
+		ND_ROM_mountain_batteries
+		ND_ROM_flying_corps
+		ND_ROM_hypothesis_z
+		ND_ROM_mountain_passes
+		ND_ROM_flamanda
+		ND_ROM_battle_of_arges
+		ND_ROM_burn_the_oil
+		ND_ROM_capital_in_jassy
+		ND_ROM_union_cabinet
+		ND_ROM_berthelot
+		ND_ROM_gold_to_moscow
+		ND_ROM_typhus_wards
+		ND_ROM_land_for_soldiers
+		ND_ROM_marasesti
+		ND_ROM_marasti
+		ND_ROM_oituz
+		ND_ROM_reforms_of_1917
+		ND_ROM_focsani_armistice
+		ND_ROM_bucharest_peace
+		ND_ROM_bessarabia
+		ND_ROM_back_to_war
+		ND_ROM_bukovina
+		ND_ROM_alba_iulia
+		ND_ROM_greater_romania
+		ND_ROM_war_orders
+	}
+	weight = {
+		factor = 1.0
+	}
+}

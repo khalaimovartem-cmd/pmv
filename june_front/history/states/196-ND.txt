@@ -1,0 +1,17 @@
+state = {
+    id = 196
+    name = "ND_DISTRICT_196"
+    manpower = 218000
+    state_category = town
+    provinces = { 11689 11716 11795 11797 11817 }
+    history = {
+        owner = CRO
+        add_core_of = CRO
+        victory_points = { 11689 5 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+        }
+    }
+}

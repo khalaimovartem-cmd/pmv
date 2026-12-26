@@ -1,0 +1,18 @@
+state = {
+    id = 341
+    name = "ND_DISTRICT_341"
+    manpower = 711000
+    state_category = metropolis
+    provinces = { 12077 12185 12193 12239 12277 12289 12329 12351 12367 12381 }
+    history = {
+        owner = TUR
+        add_core_of = TUR
+        victory_points = { 12289 20 }
+        buildings = {
+            air_base = 5
+            infrastructure = 4
+            arms_factory = 3
+            industrial_complex = 3
+        }
+    }
+}

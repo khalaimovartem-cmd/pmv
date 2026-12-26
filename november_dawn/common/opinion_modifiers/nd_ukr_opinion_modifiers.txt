@@ -1,0 +1,3 @@
+opinion_modifiers = {
+	nd_ukr_opinion_plus_50 = { value = 50 }
+}

@@ -1,0 +1,762 @@
+# Written by tools/front_events.py
+# Every month, scope: a country at war.
+nd_front_monthly = {
+	if = {
+		limit = { tag = AUS }
+		random_list = {
+			30 = { }
+			30 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_50
+						NOT = { AND = { NOT = { has_country_flag = nd_aus_collapse } date > 1914.10.15 date < 1916.6.1 } }
+					}
+				}
+				set_country_flag = nd_front_50
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.50 days = 8 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_51
+						NOT = { AND = { NOT = { has_country_flag = nd_aus_collapse } has_war_with = SOV OR = { AND = { date > 1914.11.1 date < 1915.3.20 } AND = { date > 1915.11.1 date < 1916.3.20 } AND = { date > 1916.11.1 date < 1917.3.20 } AND = { date > 1917.11.1 date < 1918.3.20 } AND = { date > 1918.11.1 date < 1919.3.20 } AND = { date > 1919.11.1 date < 1920.3.20 } } } }
+					}
+				}
+				set_country_flag = { flag = nd_front_51 days = 360 value = 1 }
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.51 days = 13 }
+			}
+			60 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_52
+						NOT = { AND = { NOT = { has_country_flag = nd_aus_collapse } has_war_with = SOV date > 1915.3.15 date < 1915.8.1 } }
+					}
+				}
+				set_country_flag = nd_front_52
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.52 days = 18 }
+			}
+			45 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_53
+						NOT = { AND = { NOT = { has_country_flag = nd_aus_collapse } has_war_with = SOV date > 1914.12.1 date < 1915.4.15 } }
+					}
+				}
+				set_country_flag = nd_front_53
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.53 days = 23 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_54
+						NOT = { AND = { NOT = { has_country_flag = nd_aus_collapse } date > 1914.11.1 } }
+					}
+				}
+				set_country_flag = nd_front_54
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.54 days = 7 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_55
+						NOT = { AND = { NOT = { has_country_flag = nd_aus_collapse } check_variable = { nd_aus_war_months > 14 } } }
+					}
+				}
+				set_country_flag = { flag = nd_front_55 days = 420 value = 1 }
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.55 days = 12 }
+			}
+			50 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_56
+						NOT = { AND = { NOT = { has_country_flag = nd_aus_collapse } NOT = { has_war_with = SOV } SOV = { has_country_flag = nd_rus_october_happened } } }
+					}
+				}
+				set_country_flag = nd_front_56
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.56 days = 17 }
+			}
+		}
+	}
+	if = {
+		limit = { tag = BUL }
+		random_list = {
+			30 = { }
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_80
+						NOT = { AND = { date > 1914.10.1 } }
+					}
+				}
+				set_country_flag = { flag = nd_front_80 days = 420 value = 1 }
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.80 days = 21 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_81
+						NOT = { AND = { OR = { AND = { date > 1914.11.1 date < 1915.3.20 } AND = { date > 1915.11.1 date < 1916.3.20 } AND = { date > 1916.11.1 date < 1917.3.20 } AND = { date > 1917.11.1 date < 1918.3.20 } AND = { date > 1918.11.1 date < 1919.3.20 } AND = { date > 1919.11.1 date < 1920.3.20 } } } }
+					}
+				}
+				set_country_flag = { flag = nd_front_81 days = 360 value = 1 }
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.81 days = 5 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_82
+						NOT = { AND = { date > 1914.12.1 } }
+					}
+				}
+				set_country_flag = nd_front_82
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.82 days = 10 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_83
+						NOT = { AND = { date > 1914.12.1 } }
+					}
+				}
+				set_country_flag = nd_front_83
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.83 days = 15 }
+			}
+		}
+	}
+	if = {
+		limit = { tag = GER }
+		random_list = {
+			30 = { }
+			35 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_30
+						NOT = { AND = { NOT = { has_country_flag = nd_ger_revolution } has_country_flag = nd_ger_shell_crisis date > 1914.10.1 date < 1916.6.1 } }
+					}
+				}
+				set_country_flag = nd_front_30
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.30 days = 10 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_31
+						NOT = { AND = { has_war_with = SOV OR = { AND = { date > 1914.11.1 date < 1915.3.20 } AND = { date > 1915.11.1 date < 1916.3.20 } AND = { date > 1916.11.1 date < 1917.3.20 } AND = { date > 1917.11.1 date < 1918.3.20 } AND = { date > 1918.11.1 date < 1919.3.20 } AND = { date > 1919.11.1 date < 1920.3.20 } } } }
+					}
+				}
+				set_country_flag = { flag = nd_front_31 days = 360 value = 1 }
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.31 days = 15 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_32
+						NOT = { AND = { has_war_with = SOV NOT = { has_country_flag = nd_ger_revolution } date > 1915.2.1 } }
+					}
+				}
+				set_country_flag = nd_front_32
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.32 days = 20 }
+			}
+			30 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_33
+						NOT = { AND = { has_war_with = SOV NOT = { has_country_flag = nd_ger_revolution } date > 1915.9.1 } }
+					}
+				}
+				set_country_flag = nd_front_33
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.33 days = 4 }
+			}
+			30 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_34
+						NOT = { AND = { has_war_with = SOV OR = { AND = { date > 1914.10.1 date < 1915.2.1 } AND = { date > 1915.10.1 date < 1916.2.1 } AND = { date > 1916.10.1 date < 1917.2.1 } } } }
+					}
+				}
+				set_country_flag = nd_front_34
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.34 days = 9 }
+			}
+			30 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_35
+						NOT = { AND = { has_war_with = SOV NOT = { has_country_flag = nd_ger_revolution } OR = { controls_state = 11 controls_state = 53 controls_state = 46 } } }
+					}
+				}
+				set_country_flag = nd_front_35
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.35 days = 14 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_36
+						NOT = { AND = { NOT = { has_country_flag = nd_ger_revolution } check_variable = { nd_ger_war_months > 23 } } }
+					}
+				}
+				set_country_flag = { flag = nd_front_36 days = 420 value = 1 }
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.36 days = 19 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_37
+						NOT = { AND = { NOT = { has_country_flag = nd_ger_revolution } check_variable = { nd_ger_exhaustion > 39 } } }
+					}
+				}
+				set_country_flag = nd_front_37
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.37 days = 3 }
+			}
+		}
+	}
+	if = {
+		limit = { tag = ITA }
+		random_list = {
+			30 = { }
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_80
+						NOT = { AND = { date > 1914.10.1 } }
+					}
+				}
+				set_country_flag = { flag = nd_front_80 days = 420 value = 1 }
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.80 days = 21 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_81
+						NOT = { AND = { OR = { AND = { date > 1914.11.1 date < 1915.3.20 } AND = { date > 1915.11.1 date < 1916.3.20 } AND = { date > 1916.11.1 date < 1917.3.20 } AND = { date > 1917.11.1 date < 1918.3.20 } AND = { date > 1918.11.1 date < 1919.3.20 } AND = { date > 1919.11.1 date < 1920.3.20 } } } }
+					}
+				}
+				set_country_flag = { flag = nd_front_81 days = 360 value = 1 }
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.81 days = 5 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_82
+						NOT = { AND = { date > 1914.12.1 } }
+					}
+				}
+				set_country_flag = nd_front_82
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.82 days = 10 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_83
+						NOT = { AND = { date > 1914.12.1 } }
+					}
+				}
+				set_country_flag = nd_front_83
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.83 days = 15 }
+			}
+		}
+	}
+	if = {
+		limit = { tag = MNT }
+		random_list = {
+			30 = { }
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_80
+						NOT = { AND = { date > 1914.10.1 } }
+					}
+				}
+				set_country_flag = { flag = nd_front_80 days = 420 value = 1 }
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.80 days = 21 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_81
+						NOT = { AND = { OR = { AND = { date > 1914.11.1 date < 1915.3.20 } AND = { date > 1915.11.1 date < 1916.3.20 } AND = { date > 1916.11.1 date < 1917.3.20 } AND = { date > 1917.11.1 date < 1918.3.20 } AND = { date > 1918.11.1 date < 1919.3.20 } AND = { date > 1919.11.1 date < 1920.3.20 } } } }
+					}
+				}
+				set_country_flag = { flag = nd_front_81 days = 360 value = 1 }
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.81 days = 5 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_82
+						NOT = { AND = { date > 1914.12.1 } }
+					}
+				}
+				set_country_flag = nd_front_82
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.82 days = 10 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_83
+						NOT = { AND = { date > 1914.12.1 } }
+					}
+				}
+				set_country_flag = nd_front_83
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.83 days = 15 }
+			}
+		}
+	}
+	if = {
+		limit = { tag = ROM }
+		random_list = {
+			30 = { }
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_80
+						NOT = { AND = { date > 1914.10.1 } }
+					}
+				}
+				set_country_flag = { flag = nd_front_80 days = 420 value = 1 }
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.80 days = 21 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_81
+						NOT = { AND = { OR = { AND = { date > 1914.11.1 date < 1915.3.20 } AND = { date > 1915.11.1 date < 1916.3.20 } AND = { date > 1916.11.1 date < 1917.3.20 } AND = { date > 1917.11.1 date < 1918.3.20 } AND = { date > 1918.11.1 date < 1919.3.20 } AND = { date > 1919.11.1 date < 1920.3.20 } } } }
+					}
+				}
+				set_country_flag = { flag = nd_front_81 days = 360 value = 1 }
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.81 days = 5 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_82
+						NOT = { AND = { date > 1914.12.1 } }
+					}
+				}
+				set_country_flag = nd_front_82
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.82 days = 10 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_83
+						NOT = { AND = { date > 1914.12.1 } }
+					}
+				}
+				set_country_flag = nd_front_83
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.83 days = 15 }
+			}
+		}
+	}
+	if = {
+		limit = { tag = SER }
+		random_list = {
+			30 = { }
+			80 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_70
+						NOT = { AND = { date > 1914.9.15 date < 1915.2.1 } }
+					}
+				}
+				set_country_flag = nd_front_70
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.70 days = 22 }
+			}
+			70 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_71
+						NOT = { AND = { has_country_flag = nd_ser_typhus date > 1914.12.1 date < 1915.7.1 } }
+					}
+				}
+				set_country_flag = nd_front_71
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.71 days = 6 }
+			}
+			70 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_72
+						NOT = { AND = { has_country_flag = nd_ser_retreat date > 1915.10.15 date < 1916.4.1 } }
+					}
+				}
+				set_country_flag = nd_front_72
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.72 days = 11 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_73
+						NOT = { AND = { check_variable = { nd_ser_war_months > 3 } } }
+					}
+				}
+				set_country_flag = { flag = nd_front_73 days = 420 value = 1 }
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.73 days = 16 }
+			}
+		}
+	}
+	if = {
+		limit = { tag = SOV }
+		random_list = {
+			30 = { }
+			40 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_1
+						NOT = { AND = { NOT = { has_country_flag = nd_rus_february_happened } NOT = { has_country_flag = nd_rus_october_happened } has_country_flag = nd_rus_shell_crisis NOT = { has_completed_focus = ND_RUS_shell_program } } }
+					}
+				}
+				set_country_flag = nd_front_1
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.1 days = 3 }
+			}
+			35 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_2
+						NOT = { AND = { NOT = { has_country_flag = nd_rus_february_happened } NOT = { has_country_flag = nd_rus_october_happened } date > 1914.12.1 date < 1916.8.1 } }
+					}
+				}
+				set_country_flag = nd_front_2
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.2 days = 8 }
+			}
+			30 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_3
+						NOT = { AND = { NOT = { has_country_flag = nd_rus_october_happened } has_war_with = GER date > 1915.6.1 } }
+					}
+				}
+				set_country_flag = nd_front_3
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.3 days = 13 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_4
+						NOT = { AND = { NOT = { has_country_flag = nd_rus_october_happened } OR = { AND = { date > 1914.11.1 date < 1915.3.20 } AND = { date > 1915.11.1 date < 1916.3.20 } AND = { date > 1916.11.1 date < 1917.3.20 } AND = { date > 1917.11.1 date < 1918.3.20 } AND = { date > 1918.11.1 date < 1919.3.20 } AND = { date > 1919.11.1 date < 1920.3.20 } } } }
+					}
+				}
+				set_country_flag = { flag = nd_front_4 days = 360 value = 1 }
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.4 days = 18 }
+			}
+			30 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_5
+						NOT = { AND = { NOT = { has_country_flag = nd_rus_february_happened } NOT = { has_country_flag = nd_rus_october_happened } check_variable = { nd_rus_war_months > 5 } check_variable = { nd_rus_army_trust < 60 } } }
+					}
+				}
+				set_country_flag = { flag = nd_front_5 days = 420 value = 1 }
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.5 days = 23 }
+			}
+			30 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_6
+						NOT = { AND = { NOT = { has_country_flag = nd_rus_february_happened } NOT = { has_country_flag = nd_rus_october_happened } NOT = { has_completed_focus = ND_RUS_remove_rasputin } NOT = { has_global_flag = nd_scenario_1917 } has_country_flag = nd_rus_duma_crisis } }
+					}
+				}
+				set_country_flag = nd_front_6
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.6 days = 7 }
+			}
+			30 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_7
+						NOT = { AND = { NOT = { has_country_flag = nd_rus_february_happened } NOT = { has_country_flag = nd_rus_october_happened } NOT = { has_completed_focus = ND_RUS_remove_rasputin } NOT = { has_global_flag = nd_scenario_1917 } OR = { has_country_flag = nd_rus_rail_crisis has_country_flag = nd_rus_command_crisis } } }
+					}
+				}
+				set_country_flag = nd_front_7
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.7 days = 12 }
+			}
+			35 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_8
+						NOT = { AND = { NOT = { has_country_flag = nd_rus_february_happened } NOT = { has_country_flag = nd_rus_october_happened } NOT = { has_completed_focus = ND_RUS_remove_rasputin } NOT = { has_global_flag = nd_scenario_1917 } has_war_with = AUS OR = { has_completed_focus = ND_RUS_brusilov date > 1916.8.1 } has_country_flag = nd_rus_command_crisis } }
+					}
+				}
+				set_country_flag = nd_front_8
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.8 days = 17 }
+			}
+			35 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_9
+						NOT = { AND = { NOT = { has_country_flag = nd_rus_february_happened } NOT = { has_country_flag = nd_rus_october_happened } controls_state = 10 date > 1915.2.15 date < 1915.10.1 } }
+					}
+				}
+				set_country_flag = nd_front_9
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.9 days = 22 }
+			}
+			40 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_10
+						NOT = { AND = { NOT = { has_country_flag = nd_rus_february_happened } NOT = { has_country_flag = nd_rus_october_happened } has_country_flag = nd_rus_salient_broken has_war_with = GER OR = { NOT = { has_global_flag = nd_scenario_1916 } NOT = { controls_state = 59 } } } }
+					}
+				}
+				set_country_flag = nd_front_10
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.10 days = 6 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_11
+						NOT = { AND = { NOT = { has_country_flag = nd_rus_february_happened } NOT = { has_country_flag = nd_rus_october_happened } casualties_k > 100 has_war_with = AUS } }
+					}
+				}
+				set_country_flag = nd_front_11
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.11 days = 11 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_12
+						NOT = { AND = { NOT = { has_country_flag = nd_rus_october_happened } OR = { AND = { date > 1915.3.1 date < 1915.5.1 } AND = { date > 1916.3.1 date < 1916.5.1 } AND = { date > 1917.3.1 date < 1917.5.1 } AND = { date > 1918.3.1 date < 1918.5.1 } AND = { date > 1919.3.1 date < 1919.5.1 } } } }
+					}
+				}
+				set_country_flag = { flag = nd_front_12 days = 360 value = 1 }
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.12 days = 16 }
+			}
+			45 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_13
+						NOT = { AND = { has_country_flag = nd_rus_february_happened NOT = { has_country_flag = nd_rus_october_happened } has_war = yes } }
+					}
+				}
+				set_country_flag = nd_front_13
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.13 days = 21 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_14
+						NOT = { AND = { NOT = { has_country_flag = nd_rus_october_happened } date > 1914.10.1 } }
+					}
+				}
+				set_country_flag = nd_front_14
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.14 days = 5 }
+			}
+		}
+	}
+	if = {
+		limit = { tag = TUR }
+		random_list = {
+			30 = { }
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_80
+						NOT = { AND = { date > 1914.10.1 } }
+					}
+				}
+				set_country_flag = { flag = nd_front_80 days = 420 value = 1 }
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.80 days = 21 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_81
+						NOT = { AND = { OR = { AND = { date > 1914.11.1 date < 1915.3.20 } AND = { date > 1915.11.1 date < 1916.3.20 } AND = { date > 1916.11.1 date < 1917.3.20 } AND = { date > 1917.11.1 date < 1918.3.20 } AND = { date > 1918.11.1 date < 1919.3.20 } AND = { date > 1919.11.1 date < 1920.3.20 } } } }
+					}
+				}
+				set_country_flag = { flag = nd_front_81 days = 360 value = 1 }
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.81 days = 5 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_82
+						NOT = { AND = { date > 1914.12.1 } }
+					}
+				}
+				set_country_flag = nd_front_82
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.82 days = 10 }
+			}
+			25 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_country_flag = nd_front_83
+						NOT = { AND = { date > 1914.12.1 } }
+					}
+				}
+				set_country_flag = nd_front_83
+				set_country_flag = { flag = nd_front_rest days = 40 value = 1 }
+				country_event = { id = nd_front.83 days = 15 }
+			}
+		}
+	}
+}
+# Holidays, scope: SOV. The answers are compared a week later.
+nd_front_calendar = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_front_christmas_1914 }
+			date > 1914.11.25 date < 1914.12.10
+			NOT = { has_country_flag = nd_rus_october_happened }
+			OR = { has_war_with = GER has_war_with = AUS }
+		}
+		set_global_flag = nd_front_christmas_1914
+		country_event = { id = nd_front.20 days = 23 }
+		country_event = { id = nd_front.100 days = 30 }
+		if = {
+			limit = { has_war_with = GER }
+			GER = { country_event = { id = nd_front.40 days = 23 } }
+		}
+		if = {
+			limit = { has_war_with = AUS }
+			AUS = { country_event = { id = nd_front.60 days = 23 } }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_front_easter_1916 }
+			date > 1916.3.25 date < 1916.4.10
+			NOT = { has_country_flag = nd_rus_february_happened } NOT = { has_country_flag = nd_rus_october_happened }
+			OR = { has_war_with = GER has_war_with = AUS }
+		}
+		set_global_flag = nd_front_easter_1916
+		country_event = { id = nd_front.21 days = 22 }
+		country_event = { id = nd_front.100 days = 29 }
+		if = {
+			limit = { has_war_with = GER }
+			GER = { country_event = { id = nd_front.41 days = 22 } }
+		}
+		if = {
+			limit = { has_war_with = AUS }
+			AUS = { country_event = { id = nd_front.61 days = 22 } }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_front_easter_1917 }
+			date > 1917.3.25 date < 1917.4.10
+			has_country_flag = nd_rus_february_happened NOT = { has_country_flag = nd_rus_october_happened }
+			OR = { has_war_with = GER has_war_with = AUS }
+		}
+		set_global_flag = nd_front_easter_1917
+		country_event = { id = nd_front.22 days = 14 }
+		country_event = { id = nd_front.100 days = 21 }
+		if = {
+			limit = { has_war_with = GER }
+			GER = { country_event = { id = nd_front.42 days = 14 } }
+		}
+		if = {
+			limit = { has_war_with = AUS }
+			AUS = { country_event = { id = nd_front.62 days = 14 } }
+		}
+	}
+}
+# Once, a day after the start of a game or in the first month of an older save. Scope: SOV.
+nd_front_start = {
+	if = {
+		limit = { has_global_flag = nd_scenario_1914 NOT = { has_global_flag = nd_front_started } }
+		set_global_flag = nd_front_started
+		nd_city_mark = yes
+	}
+}

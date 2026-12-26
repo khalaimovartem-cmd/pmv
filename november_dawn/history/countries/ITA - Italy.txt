@@ -1,0 +1,118 @@
+# November Dawn. Replaces the vanilla file with the same name.
+# Undated part = 1914. A dated block runs only when the start date is not earlier than its date.
+
+capital = 13
+oob = "ND_ITA_1914"
+
+set_research_slots = 2
+set_stability = 0.5
+set_war_support = 0.4
+
+set_technology = {
+	nd_rifles_1914 = 1
+	nd_support_1914 = 1
+	nd_field_guns_1914 = 1
+	nd_cavalry_1914 = 1
+	nd_trains_1914 = 1
+	nd_telegraph_1914 = 1
+	nd_machine_guns_1914 = 1
+	nd_engineers_1914 = 1
+	nd_mountain_troops_1914 = 1
+	nd_fortresses_1914 = 1
+	nd_recon_plane_1914 = 1
+	nd_trucks_1914 = 1
+	nd_armoured_car_1914 = 1
+	nd_construction_1914 = 1
+}
+
+add_ideas = { limited_conscription }
+
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 5000 producer = ITA }
+add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 120 producer = ITA }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 150 producer = ITA }
+
+recruit_character = ND_vittorio_emanuele_iii
+recruit_character = ND_cadorna
+recruit_character = ND_aosta
+recruit_character = ND_frugoni
+recruit_character = ND_brusati
+recruit_character = ND_nava
+recruit_character = ND_lequio
+recruit_character = ND_porro
+recruit_character = ND_robilant
+recruit_character = ND_reisoli
+recruit_character = ND_ruelle
+recruit_character = ND_garioni
+recruit_character = ND_grandi
+recruit_character = ND_cigliana
+recruit_character = ND_morrone
+recruit_character = ND_capello
+recruit_character = ND_diaz
+recruit_character = ND_badoglio
+recruit_character = ND_giardino
+recruit_character = ND_caviglia
+recruit_character = ND_pecori
+recruit_character = ND_adv_salandra
+recruit_character = ND_adv_sonnino
+recruit_character = ND_adv_giolitti
+recruit_character = ND_adv_nitti
+recruit_character = ND_turati
+promote_character = ND_vittorio_emanuele_iii
+
+set_popularities = {
+	democratic = 45
+	fascism = 0
+	communism = 15
+	neutrality = 40
+}
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1913.10.26"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_cosmetic_tag = ND_ITA_KINGDOM
+
+# Second scenario, 1 January 1916: tools/scenario_1916.py
+1915.12.31 = {
+	set_technology = {
+		nd_grenades_1915 = 1
+		nd_engineers_1915 = 1
+		nd_shells_1915 = 1
+		nd_fighter_1915 = 1
+		nd_machine_tools_1914 = 1
+		nd_shell_lines_1915 = 1
+	}
+	set_oob = "ND_ITA_1916"
+	set_stability = 0.5
+	set_war_support = 0.55
+	add_ideas = { extensive_conscription war_economy }
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 3000 producer = ITA }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 80 producer = ITA }
+}
+
+# Third scenario, 1 March 1917: tools/scenario_1917.py
+1917.2.28 = {
+	set_technology = {
+		nd_rifles_1916 = 1
+		nd_machine_guns_1915 = 1
+		nd_trench_mortars_1916 = 1
+		nd_mountain_troops_1916 = 1
+		nd_engineers_1916 = 1
+		nd_heavy_howitzers_1914 = 1
+		nd_siege_mortars_1915 = 1
+		nd_masks_1915 = 1
+		nd_masks_1916 = 1
+		nd_fighter_1916 = 1
+		nd_bomber_1914 = 1
+		nd_bomber_1916 = 1
+		nd_war_industry_1915 = 1
+	}
+	set_oob = "ND_ITA_1917"
+	set_stability = 0.42
+	set_war_support = 0.48
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 4000 producer = ITA }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 300 producer = ITA }
+	add_equipment_to_stockpile = { type = train_equipment_1 amount = 20 producer = ITA }
+}

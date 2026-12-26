@@ -1,0 +1,19 @@
+state = {
+    id = 22
+    name = "ND_DISTRICT_22"
+    manpower = 708400
+    state_category = metropolis
+    provinces = { 2565 2580 2686 2694 2703 2715 2773 2803 2823 }
+    history = {
+        owner = FIN
+        add_core_of = FIN
+        victory_points = { 2803 20 }
+        buildings = {
+            air_base = 5
+            infrastructure = 4
+            arms_factory = 3
+            industrial_complex = 3
+            2803 = { naval_base = 3 }
+        }
+    }
+}

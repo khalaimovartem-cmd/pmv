@@ -1,0 +1,24 @@
+state = {
+    id = 199
+    name = "ND_DISTRICT_199"
+    manpower = 350600
+    state_category = town
+    provinces = { 14589 14650 14669 14670 14697 14712 14743 14744 14761 14773 14795 14831 14842 14855 14856 14885 14903 14904 14925 14930 14952 14964 14968 14969 14982 15027 15045 15056 15065 15081 15117 15120 15127 15136 15161 15171 15178 15186 15187 15188 15192 15208 15219 15226 15227 15250 15254 15267 15271 15281 15283 15323 15330 15331 15350 15352 }
+    history = {
+        owner = SER
+        add_core_of = SER
+        victory_points = { 14968 5 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+        }
+        1915.12.31 = {
+            controller = AUS
+        }
+        1917.2.28 = {
+            owner = AUS
+            controller = AUS
+        }
+    }
+}

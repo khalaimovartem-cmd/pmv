@@ -1,0 +1,19 @@
+state = {
+    id = 343
+    name = "ND_DISTRICT_343"
+    manpower = 396200
+    state_category = city
+    provinces = { 12372 12378 12380 12427 12458 12495 12511 12539 12553 12611 12612 12692 }
+    history = {
+        owner = TUR
+        add_core_of = TUR
+        victory_points = { 12495 10 }
+        buildings = {
+            air_base = 3
+            infrastructure = 3
+            arms_factory = 1
+            industrial_complex = 1
+            12495 = { naval_base = 1 }
+        }
+    }
+}

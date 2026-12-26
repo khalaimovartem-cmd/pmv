@@ -1,0 +1,17 @@
+state = {
+    id = 177
+    name = "ND_DISTRICT_177"
+    manpower = 420600
+    state_category = town
+    provinces = { 12829 12832 12842 12856 12893 12902 12907 12922 12936 12939 12978 12985 12986 13015 13032 13046 13050 13064 13082 13085 13098 13109 13116 13122 13130 13152 13161 13172 13182 13190 13196 13223 13227 13247 13270 13285 13303 13308 13352 13358 13379 13395 13403 13464 13472 13552 }
+    history = {
+        owner = AUS
+        add_core_of = AUS
+        victory_points = { 13015 8 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 1
+            industrial_complex = 1
+        }
+    }
+}

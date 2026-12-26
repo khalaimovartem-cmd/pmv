@@ -1,0 +1,10 @@
+﻿l_english:
+ NDW_AUGUST: "Western Front — 1 August 1914"
+ NDW_DESCRIPTION: "From the English Channel to the Rhine. Belgium and Luxembourg remain neutral as France and Germany order general mobilisation."
+ NDW_FRA: "Two belts of fortresses guard the eastern frontier between Verdun and Belfort. Maubeuge covers the northern approach to Paris."
+ NDW_GER: "West of the Rhine, Germany holds Alsace and part of Lorraine. Metz and Strasbourg guard the frontier."
+ NDW_BEL: "The fortresses of Liège and Namur guard the Meuse valley. Antwerp serves as the national redoubt."
+ NDW_ENG: "Dover and Folkestone offer the shortest crossing to the ports of northern France."
+ NDW_OTHER: "Western Europe on the eve of the invasion of Luxembourg and Belgium."
+ GER_neutrality: "German Empire"
+ GER_neutrality_DEF: "the German Empire"
