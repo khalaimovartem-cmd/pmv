@@ -1,0 +1,17 @@
+air_wings = {
+    22 = {
+        fighter_equipment_1 = { owner = "FIN" amount = 9 } # Lentorykmentti 3 / Hurricane I
+        fighter_equipment_1 = { owner = "FIN" amount = 42 } # Lentorykmentti 3 / Fokker D.XXI
+    }
+    389 = {
+        fighter_equipment_1 = { owner = "FIN" amount = 42 } # Lentorykmentti 2 / Brewster 239
+        fighter_equipment_1 = { owner = "FIN" amount = 26 } # Lentorykmentti 2 / Fiat G.50
+    }
+    390 = {
+        tac_bomber_equipment_1 = { owner = "FIN" amount = 36 } # Lentorykmentti 4 / Blenheim I
+    }
+    392 = {
+        fighter_equipment_1 = { owner = "FIN" amount = 30 } # Lentorykmentti 2 / MS.406
+        fighter_equipment_1 = { owner = "FIN" amount = 12 } # Lentorykmentti 2 / Curtiss Hawk 75
+    }
+}

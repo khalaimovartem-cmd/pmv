@@ -1,0 +1,19 @@
+units = {
+    fleet = {
+        name = "Divizia de Mare"
+        naval_base = 11586
+        task_force = {
+            name = "Escadrila de distrugătoare"
+            location = 11586
+            ship = { name = "Regele Ferdinand" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = ROM version_name = "JF DD2" } } }
+            ship = { name = "Regina Maria" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = ROM version_name = "JF DD2" } } }
+            ship = { name = "Mărăști" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = ROM version_name = "JF DD1" } } }
+            ship = { name = "Mărășești" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = ROM version_name = "JF DD1" } } }
+        }
+        task_force = {
+            name = "Submarine"
+            location = 11586
+            ship = { name = "Delfinul" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = ROM version_name = "JF SS1" } } }
+        }
+    }
+}

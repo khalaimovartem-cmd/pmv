@@ -1,0 +1,15 @@
+units = {
+    fleet = {
+        name = "Malta Command"
+        naval_base = 12888
+        task_force = {
+            name = "Malta Submarines"
+            location = 12888
+            ship = { name = "HMS Upholder" definition = submarine equipment = { submarine_2 = { amount = 1 owner = ENG } } }
+            ship = { name = "HMS Unbeaten" definition = submarine equipment = { submarine_2 = { amount = 1 owner = ENG } } }
+            ship = { name = "HMS Unique" definition = submarine equipment = { submarine_2 = { amount = 1 owner = ENG } } }
+            ship = { name = "HMS Utmost" definition = submarine equipment = { submarine_2 = { amount = 1 owner = ENG } } }
+            ship = { name = "HMS Upright" definition = submarine equipment = { submarine_2 = { amount = 1 owner = ENG } } }
+        }
+    }
+}

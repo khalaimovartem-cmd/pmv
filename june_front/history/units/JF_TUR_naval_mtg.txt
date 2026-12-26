@@ -1,0 +1,26 @@
+units = {
+    fleet = {
+        name = "Donanma"
+        naval_base = 12109
+        task_force = {
+            name = "Harp Filosu"
+            location = 12109
+            ship = { name = "Yavuz" definition = battleship equipment = { ship_hull_heavy_1 = { amount = 1 owner = TUR version_name = "JF BB1" } } }
+            ship = { name = "Hamidiye" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = TUR version_name = "JF CL1" } } }
+            ship = { name = "Mecidiye" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = TUR version_name = "JF CL1" } } }
+            ship = { name = "Kocatepe" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = TUR version_name = "JF DD1" } } }
+            ship = { name = "Adatepe" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = TUR version_name = "JF DD1" } } }
+            ship = { name = "Zafer" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = TUR version_name = "JF DD1" } } }
+            ship = { name = "Tınaztepe" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = TUR version_name = "JF DD1" } } }
+        }
+        task_force = {
+            name = "Denizaltı Filosu"
+            location = 12495
+            ship = { name = "Atılay" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = TUR version_name = "JF SS1" } } }
+            ship = { name = "Saldıray" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = TUR version_name = "JF SS1" } } }
+            ship = { name = "Gür" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = TUR version_name = "JF SS1" } } }
+            ship = { name = "Dumlupınar" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = TUR version_name = "JF SS1" } } }
+            ship = { name = "Sakarya" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = TUR version_name = "JF SS1" } } }
+        }
+    }
+}

@@ -1,0 +1,13 @@
+air_wings = {
+    167 = {
+        fighter_equipment_0 = { owner = "HUN" amount = 48 } # Honvéd Légierő / CR.42
+        tac_bomber_equipment_1 = { owner = "HUN" amount = 24 } # Honvéd Légierő / Ju 86 K
+    }
+    170 = {
+        fighter_equipment_0 = { owner = "HUN" amount = 48 } # Honvéd Légierő / CR.42
+    }
+    172 = {
+        tac_bomber_equipment_1 = { owner = "HUN" amount = 36 } # Honvéd Légierő / Ca.135
+        fighter_equipment_0 = { owner = "HUN" amount = 36 } # Honvéd Légierő / CR.32
+    }
+}

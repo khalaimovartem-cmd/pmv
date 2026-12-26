@@ -23,6 +23,44 @@ set_technology = {
     excavation2 = 1
     fuel_refining2 = 1
 }
+# BEGIN June Front air
+if = {
+    limit = { has_dlc = "By Blood Alone" }
+    set_technology = {
+        aa_lmg = 1
+        aircraft_construction = 1
+        early_bombs = 1
+        engines_1 = 1
+        iw_small_airframe = 1
+    }
+    create_equipment_variant = {
+        name = "Avia B.534"
+        type = small_plane_airframe_0
+        modules = {
+            fixed_main_weapon_slot = light_mg_2x
+            engine_type_slot = engine_1_1x
+        }
+    }
+    create_equipment_variant = {
+        name = "Letov Š.328"
+        type = small_plane_cas_airframe_0
+        modules = {
+            fixed_main_weapon_slot = bomb_locks
+            engine_type_slot = engine_1_1x
+        }
+    }
+    set_air_oob = "JF_SLO_air_bba"
+}
+if = {
+    limit = { NOT = { has_dlc = "By Blood Alone" } }
+    set_technology = {
+        CAS1 = 1
+        early_fighter = 1
+        fighter1 = 1
+    }
+    set_air_oob = "JF_SLO_air_legacy"
+}
+# END June Front air
 # army: begin, written by tools/june_army.py
 set_technology = {
 	infantry_weapons = 1

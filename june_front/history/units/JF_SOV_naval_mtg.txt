@@ -1,0 +1,269 @@
+units = {
+    fleet = {
+        name = "Краснознамённый Балтийский флот"
+        naval_base = 3101
+        task_force = {
+            name = "Линейные силы"
+            location = 2919
+            ship = { name = "Марат" definition = battleship equipment = { ship_hull_heavy_1 = { amount = 1 owner = SOV version_name = "JF BB1" } } }
+            ship = { name = "Октябрьская революция" definition = battleship equipment = { ship_hull_heavy_1 = { amount = 1 owner = SOV version_name = "JF BB1" } } }
+            ship = { name = "Стойкий" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Суровый" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Страшный" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Свирепый" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+        }
+        task_force = {
+            name = "Таллинская эскадра"
+            location = 3101
+            ship = { name = "Киров" definition = heavy_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = SOV version_name = "JF CA2" } } }
+            ship = { name = "Ленинград" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Минск" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Славный" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Сметливый" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Грозящий" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+        }
+        task_force = {
+            name = "Рижский отряд"
+            location = 4187
+            ship = { name = "Максим Горький" definition = heavy_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = SOV version_name = "JF CA2" } } }
+            ship = { name = "Гневный" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Гордый" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Стерегущий" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Сторожевой" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Сердитый" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Смелый" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+        }
+        task_force = {
+            name = "Охрана Финского залива"
+            location = 3101
+            ship = { name = "Артём" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "JF DD1" } } }
+            ship = { name = "Яков Свердлов" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "JF DD1" } } }
+            ship = { name = "Володарский" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "JF DD1" } } }
+            ship = { name = "Карл Маркс" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "JF DD1" } } }
+            ship = { name = "Энгельс" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "JF DD1" } } }
+            ship = { name = "Калинин" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "JF DD1" } } }
+        }
+        task_force = {
+            name = "1-й дивизион ПЛ КБФ"
+            location = 4398
+            ship = { name = "С-3" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = SOV version_name = "JF SS2" } } }
+            ship = { name = "С-4" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = SOV version_name = "JF SS2" } } }
+            ship = { name = "С-5" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = SOV version_name = "JF SS2" } } }
+            ship = { name = "С-6" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = SOV version_name = "JF SS2" } } }
+            ship = { name = "С-7" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = SOV version_name = "JF SS2" } } }
+            ship = { name = "С-8" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = SOV version_name = "JF SS2" } } }
+            ship = { name = "С-9" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = SOV version_name = "JF SS2" } } }
+        }
+        task_force = {
+            name = "2-й дивизион ПЛ КБФ"
+            location = 4187
+            ship = { name = "С-10" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = SOV version_name = "JF SS2" } } }
+            ship = { name = "С-101" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = SOV version_name = "JF SS2" } } }
+            ship = { name = "С-102" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = SOV version_name = "JF SS2" } } }
+        }
+        task_force = {
+            name = "3-й дивизион ПЛ КБФ"
+            location = 3101
+            ship = { name = "Л-3" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Калев" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Лембит" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+        }
+        task_force = {
+            name = "4-й дивизион ПЛ КБФ"
+            location = 3992
+            ship = { name = "М-71" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-77" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-78" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-79" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-80" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-81" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-83" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+        }
+        task_force = {
+            name = "6-й дивизион ПЛ КБФ"
+            location = 3101
+            ship = { name = "Щ-309" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-310" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-311" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+        }
+        task_force = {
+            name = "7-й дивизион ПЛ КБФ"
+            location = 3101
+            ship = { name = "Щ-317" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-318" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-319" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-320" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-322" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-323" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-324" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+        }
+        task_force = {
+            name = "8-й дивизион ПЛ КБФ"
+            location = 2919
+            ship = { name = "М-90" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-94" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-95" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-96" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-97" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-98" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-99" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-102" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-103" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+        }
+        task_force = {
+            name = "9-й дивизион ПЛ КБФ"
+            location = 2919
+            ship = { name = "М-72" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-73" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-74" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-75" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-76" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+        }
+    }
+    fleet = {
+        name = "Черноморский флот"
+        naval_base = 11503
+        task_force = {
+            name = "Эскадра ЧФ"
+            location = 11503
+            ship = { name = "Парижская коммуна" definition = battleship equipment = { ship_hull_heavy_1 = { amount = 1 owner = SOV version_name = "JF BB1" } } }
+            ship = { name = "Ворошилов" definition = heavy_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = SOV version_name = "JF CA2" } } }
+            ship = { name = "Молотов" definition = heavy_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = SOV version_name = "JF CA2" } } }
+            ship = { name = "Москва" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Харьков" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Сообразительный" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Способный" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Смышлёный" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Бодрый" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Бойкий" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Быстрый" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+        }
+        task_force = {
+            name = "Отряд лёгких сил"
+            location = 10729
+            ship = { name = "Красный Кавказ" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = SOV version_name = "JF CL1" } } }
+            ship = { name = "Красный Крым" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = SOV version_name = "JF CL1" } } }
+            ship = { name = "Червона Украина" definition = light_cruiser equipment = { ship_hull_cruiser_1 = { amount = 1 owner = SOV version_name = "JF CL1" } } }
+            ship = { name = "Ташкент" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Бдительный" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Беспощадный" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Безупречный" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+        }
+        task_force = {
+            name = "Охрана Одессы"
+            location = 10826
+            ship = { name = "Фрунзе" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "JF DD1" } } }
+            ship = { name = "Дзержинский" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "JF DD1" } } }
+            ship = { name = "Шаумян" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "JF DD1" } } }
+            ship = { name = "Незаможник" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "JF DD1" } } }
+            ship = { name = "Железняков" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "JF DD1" } } }
+        }
+        task_force = {
+            name = "1-й дивизион ПЛ ЧФ"
+            location = 11503
+            ship = { name = "Л-4" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Л-5" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Л-6" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+        }
+        task_force = {
+            name = "2-й дивизион ПЛ ЧФ"
+            location = 11503
+            ship = { name = "Д-4" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Д-5" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Д-6" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "С-31" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = SOV version_name = "JF SS2" } } }
+            ship = { name = "С-32" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = SOV version_name = "JF SS2" } } }
+            ship = { name = "С-33" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = SOV version_name = "JF SS2" } } }
+            ship = { name = "С-34" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = SOV version_name = "JF SS2" } } }
+        }
+        task_force = {
+            name = "3-й дивизион ПЛ ЧФ"
+            location = 11503
+            ship = { name = "Щ-204" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-205" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-206" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-207" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-208" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-209" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-210" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+        }
+        task_force = {
+            name = "4-й дивизион ПЛ ЧФ"
+            location = 11503
+            ship = { name = "Щ-211" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-212" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-213" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-214" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-215" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+        }
+        task_force = {
+            name = "6-й дивизион ПЛ ЧФ"
+            location = 10826
+            ship = { name = "А-1" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "А-2" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "А-3" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "А-4" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "А-5" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+        }
+        task_force = {
+            name = "7-й дивизион ПЛ ЧФ"
+            location = 11468
+            ship = { name = "М-31" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-32" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-33" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-34" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-58" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-59" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-60" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-62" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+        }
+        task_force = {
+            name = "8-й дивизион ПЛ ЧФ"
+            location = 11468
+            ship = { name = "М-35" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-36" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+        }
+    }
+    fleet = {
+        name = "Северный флот"
+        naval_base = 371
+        task_force = {
+            name = "Эскадренные миноносцы СФ"
+            location = 371
+            ship = { name = "Гремящий" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Громкий" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Грозный" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Сокрушительный" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Стремительный" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SOV version_name = "JF DD2" } } }
+            ship = { name = "Валериан Куйбышев" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "JF DD1" } } }
+            ship = { name = "Урицкий" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SOV version_name = "JF DD1" } } }
+        }
+        task_force = {
+            name = "1-й дивизион ПЛ СФ"
+            location = 371
+            ship = { name = "Д-3" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "К-1" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = SOV version_name = "JF SS2" } } }
+            ship = { name = "К-2" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = SOV version_name = "JF SS2" } } }
+        }
+        task_force = {
+            name = "3-й дивизион ПЛ СФ"
+            location = 371
+            ship = { name = "Щ-401" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-402" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-403" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-404" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-421" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "Щ-422" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+        }
+        task_force = {
+            name = "4-й дивизион ПЛ СФ"
+            location = 371
+            ship = { name = "М-171" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-172" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-173" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-174" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-175" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+            ship = { name = "М-176" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SOV version_name = "JF SS1" } } }
+        }
+    }
+}

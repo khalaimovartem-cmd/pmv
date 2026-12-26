@@ -26,6 +26,8 @@ import map_assets as assets
 import build_map as export
 import check_map
 import june_economy
+import june_navy
+import june_air
 import ww2_generals
 
 # A step at mid-latitude is about 1.46 km. Keep the Balkans coarse even
@@ -124,6 +126,8 @@ def build():
     index = DATA / 'province_ids.csv'
     if not index.exists():
         index.write_text('\n'.join(centres)+'\n', encoding='utf-8')
+    june_navy.run(MOD, DATA, write=True)
+    june_air.run(MOD, DATA, write=True)
     import june_army
     june_army.write(MOD)
     import june_war
@@ -151,6 +155,8 @@ def check(mod):
         assert towns[sid].name == CAPITALS[tag][0]
     print(f'OK: {len(rows)} centre IDs, {len(CAPITALS)} capitals, {len(PORTS)} ports')
     june_economy.check(mod, DATA, towns, PORTS)
+    june_navy.run(mod, DATA)
+    june_air.run(mod, DATA)
 
 
 if __name__ == '__main__':

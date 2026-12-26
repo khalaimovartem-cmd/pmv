@@ -1,0 +1,35 @@
+units = {
+    fleet = {
+        name = "Kustflottan"
+        naval_base = 4496
+        task_force = {
+            name = "Pansarskeppsdivisionen"
+            location = 4496
+            ship = { name = "Sverige" definition = heavy_cruiser equipment = { ship_hull_cruiser_coastal_defense_ship = { amount = 1 owner = SWE version_name = "JF CD1" } } }
+            ship = { name = "Drottning Victoria" definition = heavy_cruiser equipment = { ship_hull_cruiser_coastal_defense_ship = { amount = 1 owner = SWE version_name = "JF CD1" } } }
+            ship = { name = "Gustav V" definition = heavy_cruiser equipment = { ship_hull_cruiser_coastal_defense_ship = { amount = 1 owner = SWE version_name = "JF CD1" } } }
+            ship = { name = "Göteborg" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SWE version_name = "JF DD2" } } }
+            ship = { name = "Stockholm" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SWE version_name = "JF DD2" } } }
+            ship = { name = "Malmö" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SWE version_name = "JF DD2" } } }
+            ship = { name = "Karlskrona" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = SWE version_name = "JF DD2" } } }
+        }
+        task_force = {
+            name = "Jagarflottiljen"
+            location = 3078
+            ship = { name = "Klas Horn" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SWE version_name = "JF DD1" } } }
+            ship = { name = "Klas Uggla" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SWE version_name = "JF DD1" } } }
+            ship = { name = "Ehrensköld" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SWE version_name = "JF DD1" } } }
+            ship = { name = "Nordenskjöld" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = SWE version_name = "JF DD1" } } }
+        }
+        task_force = {
+            name = "Ubåtsflottiljen"
+            location = 3078
+            ship = { name = "Draken" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SWE version_name = "JF SS1" } } }
+            ship = { name = "Gripen" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SWE version_name = "JF SS1" } } }
+            ship = { name = "Ulven" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SWE version_name = "JF SS1" } } }
+            ship = { name = "Sjölejonet" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SWE version_name = "JF SS1" } } }
+            ship = { name = "Sjöbjörnen" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SWE version_name = "JF SS1" } } }
+            ship = { name = "Sjöhunden" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = SWE version_name = "JF SS1" } } }
+        }
+    }
+}

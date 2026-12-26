@@ -1,0 +1,21 @@
+units = {
+    fleet = {
+        name = "Rannikkolaivasto"
+        naval_base = 2693
+        task_force = {
+            name = "Panssarilaivue"
+            location = 2693
+            ship = { name = "Väinämöinen" definition = heavy_cruiser equipment = { ship_hull_cruiser_coastal_defense_ship = { amount = 1 owner = FIN version_name = "JF CD1" } } }
+            ship = { name = "Ilmarinen" definition = heavy_cruiser equipment = { ship_hull_cruiser_coastal_defense_ship = { amount = 1 owner = FIN version_name = "JF CD1" } } }
+        }
+        task_force = {
+            name = "Sukellusvenelaivue"
+            location = 2803
+            ship = { name = "Vetehinen" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FIN version_name = "JF SS1" } } }
+            ship = { name = "Vesihiisi" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FIN version_name = "JF SS1" } } }
+            ship = { name = "Iku-Turso" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FIN version_name = "JF SS1" } } }
+            ship = { name = "Vesikko" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FIN version_name = "JF SS1" } } }
+            ship = { name = "Saukko" definition = submarine equipment = { ship_hull_submarine_1 = { amount = 1 owner = FIN version_name = "JF SS1" } } }
+        }
+    }
+}

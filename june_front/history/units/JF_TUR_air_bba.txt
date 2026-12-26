@@ -1,0 +1,13 @@
+air_wings = {
+    341 = {
+        small_plane_airframe_0 = { owner = "TUR" version_name = "PZL P.24" amount = 36 } # Hava / PZL P.24
+        medium_plane_airframe_1 = { owner = "TUR" version_name = "He 111 F" amount = 18 } # Hava / He 111 F
+    }
+    342 = {
+        small_plane_airframe_1 = { owner = "TUR" version_name = "Hurricane I" amount = 36 } # Hava / Hurricane I
+        small_plane_airframe_1 = { owner = "TUR" version_name = "MS.406" amount = 24 } # Hava / MS.406
+    }
+    343 = {
+        medium_plane_airframe_1 = { owner = "TUR" version_name = "Blenheim I" amount = 24 } # Hava / Blenheim I
+    }
+}

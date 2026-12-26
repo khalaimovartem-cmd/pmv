@@ -1,0 +1,13 @@
+air_wings = {
+    341 = {
+        fighter_equipment_0 = { owner = "TUR" amount = 36 } # Hava / PZL P.24
+        tac_bomber_equipment_1 = { owner = "TUR" amount = 18 } # Hava / He 111 F
+    }
+    342 = {
+        fighter_equipment_1 = { owner = "TUR" amount = 36 } # Hava / Hurricane I
+        fighter_equipment_1 = { owner = "TUR" amount = 24 } # Hava / MS.406
+    }
+    343 = {
+        tac_bomber_equipment_1 = { owner = "TUR" amount = 24 } # Hava / Blenheim I
+    }
+}

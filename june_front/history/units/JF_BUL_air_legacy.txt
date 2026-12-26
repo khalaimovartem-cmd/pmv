@@ -1,0 +1,9 @@
+air_wings = {
+    7 = {
+        fighter_equipment_1 = { owner = "BUL" amount = 12 } # Въздушни войски / Bf 109 E
+        fighter_equipment_0 = { owner = "BUL" amount = 60 } # Въздушни войски / Avia B.534
+    }
+    203 = {
+        tac_bomber_equipment_1 = { owner = "BUL" amount = 24 } # Въздушни войски / Do 17 M
+    }
+}

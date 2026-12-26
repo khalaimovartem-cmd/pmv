@@ -1,0 +1,79 @@
+air_wings = {
+    1 = {
+        small_plane_airframe_1 = { owner = "GER" version_name = "Bf 109 E" amount = 100 } # Reich / Bf 109 E
+        medium_plane_fighter_airframe_1 = { owner = "GER" version_name = "Bf 110 C" amount = 60 } # Reich / Bf 110 C
+    }
+    5 = {
+        medium_plane_airframe_1 = { owner = "GER" version_name = "He 111 H" amount = 60 } # Luftflotte 2 / He 111 H
+        medium_plane_airframe_1 = { owner = "GER" version_name = "He 111 H" amount = 60 } # Luftflotte 2 / He 111 H
+        medium_plane_fighter_airframe_1 = { owner = "GER" version_name = "Bf 110 C" amount = 60 } # Luftflotte 2 / Bf 110 C
+    }
+    10 = {
+        small_plane_airframe_2 = { owner = "GER" version_name = "Bf 109 F" amount = 90 } # Luftflotte 2 / Bf 109 F
+        medium_plane_airframe_1 = { owner = "GER" version_name = "Do 17 Z" amount = 60 } # Luftflotte 2 / Do 17 Z
+        medium_plane_airframe_1 = { owner = "GER" version_name = "Do 17 Z" amount = 60 } # Luftflotte 2 / Do 17 Z
+        transport_plane_equipment_1 = { owner = "GER" amount = 60 } # Luftflotte 2 / Ju 52
+    }
+    54 = {
+        small_plane_airframe_2 = { owner = "GER" version_name = "Bf 109 F" amount = 90 } # Luftflotte 2 / Bf 109 F
+        small_plane_cas_airframe_1 = { owner = "GER" version_name = "Ju 87 B" amount = 90 } # Luftflotte 2 / Ju 87 B
+    }
+    74 = {
+        small_plane_airframe_2 = { owner = "GER" version_name = "Bf 109 F" amount = 90 } # Luftflotte 2 / Bf 109 F
+        small_plane_cas_airframe_1 = { owner = "GER" version_name = "Ju 87 B" amount = 100 } # Luftflotte 2 / Ju 87 B
+    }
+    81 = {
+        small_plane_cas_airframe_1 = { owner = "GER" version_name = "Ju 87 B" amount = 60 } # Luftflotte 2 / Ju 87 B
+        small_plane_cas_airframe_1 = { owner = "GER" version_name = "Ju 87 B" amount = 60 } # Luftflotte 2 / Ju 87 B
+    }
+    82 = {
+        small_plane_airframe_2 = { owner = "GER" version_name = "Bf 109 F" amount = 100 } # Luftflotte 4 / Bf 109 F
+        medium_plane_airframe_1 = { owner = "GER" version_name = "He 111 H" amount = 90 } # Luftflotte 4 / He 111 H
+        medium_plane_airframe_1 = { owner = "GER" version_name = "He 111 H" amount = 90 } # Luftflotte 4 / He 111 H
+    }
+    83 = {
+        small_plane_airframe_1 = { owner = "GER" version_name = "Bf 109 E" amount = 60 } # Luftflotte 4 / Bf 109 E
+    }
+    115 = {
+        small_plane_airframe_2 = { owner = "GER" version_name = "Bf 109 F" amount = 60 } # Luftflotte 1 / Bf 109 F
+    }
+    116 = {
+        small_plane_airframe_2 = { owner = "GER" version_name = "Bf 109 F" amount = 50 } # Luftflotte 1 / Bf 109 F
+        medium_plane_airframe_2 = { owner = "GER" version_name = "Ju 88 A" amount = 90 } # Luftflotte 1 / Ju 88 A
+    }
+    117 = {
+        medium_plane_airframe_2 = { owner = "GER" version_name = "Ju 88 A" amount = 90 } # Luftflotte 1 / Ju 88 A
+        medium_plane_airframe_2 = { owner = "GER" version_name = "Ju 88 A" amount = 90 } # Luftflotte 1 / Ju 88 A
+    }
+    118 = {
+        transport_plane_equipment_1 = { owner = "GER" amount = 30 } # Luftflotte 1 / Ju 52
+    }
+    151 = {
+        medium_plane_airframe_1 = { owner = "GER" version_name = "He 111 H" amount = 90 } # Luftflotte 4 / He 111 H
+        transport_plane_equipment_1 = { owner = "GER" amount = 60 } # Luftflotte 4 / Ju 52
+    }
+    152 = {
+        small_plane_airframe_1 = { owner = "GER" version_name = "Bf 109 E" amount = 50 } # Luftflotte 4 / Bf 109 E
+        medium_plane_airframe_1 = { owner = "GER" version_name = "He 111 H" amount = 90 } # Luftflotte 4 / He 111 H
+    }
+    277 = {
+        small_plane_airframe_2 = { owner = "GER" version_name = "Bf 109 F" amount = 100 } # Reich / Bf 109 F
+    }
+    278 = {
+        small_plane_naval_bomber_airframe_1 = { owner = "GER" version_name = "He 115" amount = 40 } # Küste / He 115
+    }
+    311 = {
+        small_plane_airframe_1 = { owner = "GER" version_name = "Bf 109 E" amount = 50 } # Südost / Bf 109 E
+        medium_plane_airframe_2 = { owner = "GER" version_name = "Ju 88 A" amount = 60 } # Südost / Ju 88 A
+    }
+    374 = {
+        medium_plane_airframe_1 = { owner = "GER" version_name = "He 111 H" amount = 30 } # Luftflotte 5 / He 111 H
+    }
+    375 = {
+        small_plane_cas_airframe_1 = { owner = "GER" version_name = "Ju 87 B" amount = 30 } # Luftflotte 5 / Ju 87 B
+    }
+    377 = {
+        small_plane_airframe_1 = { owner = "GER" version_name = "Bf 109 E" amount = 30 } # Luftflotte 5 / Bf 109 E
+        medium_plane_airframe_2 = { owner = "GER" version_name = "Ju 88 A" amount = 30 } # Luftflotte 5 / Ju 88 A
+    }
+}

@@ -1,0 +1,80 @@
+units = {
+    fleet = {
+        name = "Regia Marina"
+        naval_base = 12200
+        task_force = {
+            name = "Squadra da battaglia"
+            location = 12200
+            ship = { name = "Littorio" definition = battleship equipment = { battleship_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Vittorio Veneto" definition = battleship equipment = { battleship_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Giulio Cesare" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ITA } } }
+            ship = { name = "Andrea Doria" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ITA } } }
+            ship = { name = "Caio Duilio" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ITA } } }
+            ship = { name = "Alpino" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Bersagliere" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Fuciliere" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Granatiere" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Carabiniere" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Corazziere" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Lanciere" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Ascari" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Aviere" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Camicia Nera" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Geniere" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ITA } } }
+        }
+        task_force = {
+            name = "III Divisione"
+            location = 12138
+            ship = { name = "Trento" definition = heavy_cruiser equipment = { heavy_cruiser_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Trieste" definition = heavy_cruiser equipment = { heavy_cruiser_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Bolzano" definition = heavy_cruiser equipment = { heavy_cruiser_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Maestrale" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+            ship = { name = "Libeccio" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+            ship = { name = "Grecale" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+            ship = { name = "Scirocco" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+            ship = { name = "Oriani" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+            ship = { name = "Gioberti" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+        }
+        task_force = {
+            name = "VII Divisione"
+            location = 12576
+            ship = { name = "Eugenio di Savoia" definition = light_cruiser equipment = { light_cruiser_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Emanuele Filiberto Duca d'Aosta" definition = light_cruiser equipment = { light_cruiser_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Raimondo Montecuccoli" definition = light_cruiser equipment = { light_cruiser_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Muzio Attendolo" definition = light_cruiser equipment = { light_cruiser_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Da Recco" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+            ship = { name = "Pessagno" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+            ship = { name = "Usodimare" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+            ship = { name = "Da Mosto" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+        }
+        task_force = {
+            name = "VIII Divisione"
+            location = 12200
+            ship = { name = "Luigi di Savoia Duca degli Abruzzi" definition = light_cruiser equipment = { light_cruiser_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Giuseppe Garibaldi" definition = light_cruiser equipment = { light_cruiser_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Freccia" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+            ship = { name = "Dardo" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+            ship = { name = "Saetta" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+            ship = { name = "Strale" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ITA } } }
+        }
+        task_force = {
+            name = "Sommergibili Sicilia"
+            location = 12576
+            ship = { name = "Aradam" definition = submarine equipment = { submarine_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Adua" definition = submarine equipment = { submarine_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Ascianghi" definition = submarine equipment = { submarine_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Axum" definition = submarine equipment = { submarine_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Alagi" definition = submarine equipment = { submarine_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Ambra" definition = submarine equipment = { submarine_2 = { amount = 1 owner = ITA } } }
+        }
+        task_force = {
+            name = "Sommergibili Sardegna"
+            location = 12360
+            ship = { name = "Diaspro" definition = submarine equipment = { submarine_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Corallo" definition = submarine equipment = { submarine_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Turchese" definition = submarine equipment = { submarine_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Onice" definition = submarine equipment = { submarine_2 = { amount = 1 owner = ITA } } }
+            ship = { name = "Malachite" definition = submarine equipment = { submarine_2 = { amount = 1 owner = ITA } } }
+        }
+    }
+}

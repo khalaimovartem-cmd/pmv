@@ -23,3 +23,90 @@ set_technology = {
     oil_processing = 1
     rubber_processing = 1
 }
+# BEGIN June Front navy
+set_convoys = 80
+if = {
+    limit = { has_dlc = "Man the Guns" }
+    set_technology = {
+        basic_battery = 1
+        basic_ship_hull_submarine = 1
+        basic_torpedo = 1
+        early_ship_hull_submarine = 1
+        improved_ship_torpedo_launcher = 1
+        mtg_transport = 1
+    }
+    create_equipment_variant = {
+        name = "JF SS2"
+        type = ship_hull_submarine_2
+        parent_version = 0
+        modules = {
+            fixed_ship_engine_slot = sub_ship_engine_2
+            fixed_ship_torpedo_slot = ship_torpedo_sub_2
+        }
+    }
+    set_naval_oob = "JF_ENG_naval_mtg"
+}
+if = {
+    limit = { NOT = { has_dlc = "Man the Guns" } }
+    set_technology = {
+        basic_submarine = 1
+        early_submarine = 1
+        transport = 1
+    }
+    set_naval_oob = "JF_ENG_naval_legacy"
+}
+# END June Front navy
+# BEGIN June Front air
+if = {
+    limit = { has_dlc = "By Blood Alone" }
+    set_technology = {
+        aa_lmg = 1
+        air_torpedoe_1 = 1
+        aircraft_construction = 1
+        basic_medium_airframe = 1
+        basic_small_airframe = 1
+        early_bombs = 1
+        engines_1 = 1
+        engines_2 = 1
+        iw_medium_airframe = 1
+        iw_small_airframe = 1
+    }
+    create_equipment_variant = {
+        name = "Blenheim IV"
+        type = medium_plane_airframe_1
+        modules = {
+            fixed_main_weapon_slot = medium_bomb_bay
+            engine_type_slot = engine_2_2x
+            special_type_slot_1 = lmg_defense_turret_2x
+        }
+    }
+    create_equipment_variant = {
+        name = "Hurricane II"
+        type = small_plane_airframe_1
+        modules = {
+            fixed_main_weapon_slot = light_mg_4x
+            engine_type_slot = engine_2_1x
+        }
+    }
+    create_equipment_variant = {
+        name = "Swordfish"
+        type = small_plane_naval_bomber_airframe_1
+        modules = {
+            fixed_main_weapon_slot = torpedo_mounting
+            engine_type_slot = engine_2_1x
+        }
+    }
+    set_air_oob = "JF_ENG_air_bba"
+}
+if = {
+    limit = { NOT = { has_dlc = "By Blood Alone" } }
+    set_technology = {
+        early_bomber = 1
+        early_fighter = 1
+        fighter1 = 1
+        naval_bomber1 = 1
+        tactical_bomber1 = 1
+    }
+    set_air_oob = "JF_ENG_air_legacy"
+}
+# END June Front air

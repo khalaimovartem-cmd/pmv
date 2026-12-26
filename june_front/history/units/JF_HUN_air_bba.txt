@@ -1,0 +1,13 @@
+air_wings = {
+    167 = {
+        small_plane_airframe_0 = { owner = "HUN" version_name = "CR.42" amount = 48 } # Honvéd Légierő / CR.42
+        medium_plane_airframe_1 = { owner = "HUN" version_name = "Ju 86 K" amount = 24 } # Honvéd Légierő / Ju 86 K
+    }
+    170 = {
+        small_plane_airframe_0 = { owner = "HUN" version_name = "CR.42" amount = 48 } # Honvéd Légierő / CR.42
+    }
+    172 = {
+        medium_plane_airframe_1 = { owner = "HUN" version_name = "Ca.135" amount = 36 } # Honvéd Légierő / Ca.135
+        small_plane_airframe_0 = { owner = "HUN" version_name = "CR.32" amount = 36 } # Honvéd Légierő / CR.32
+    }
+}

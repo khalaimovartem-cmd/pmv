@@ -9,6 +9,7 @@ state = {
         add_core_of = FIN
         victory_points = { 2039 5 }
         buildings = {
+            air_base = 2
             infrastructure = 1
         }
     }

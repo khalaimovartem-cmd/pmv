@@ -1,0 +1,21 @@
+air_wings = {
+    217 = {
+        fighter_equipment_0 = { owner = "ITA" amount = 60 } # Adriatico / CR.42
+        tac_bomber_equipment_1 = { owner = "ITA" amount = 40 } # Adriatico / BR.20
+    }
+    326 = {
+        fighter_equipment_1 = { owner = "ITA" amount = 80 } # Tirreno / MC.200
+    }
+    328 = {
+        tac_bomber_equipment_1 = { owner = "ITA" amount = 80 } # Puglia / SM.79 B
+        fighter_equipment_1 = { owner = "ITA" amount = 60 } # Puglia / G.50
+    }
+    331 = {
+        fighter_equipment_0 = { owner = "ITA" amount = 60 } # Sicilia / CR.42
+        nav_bomber_equipment_1 = { owner = "ITA" amount = 48 } # Sicilia / SM.79
+    }
+    333 = {
+        fighter_equipment_1 = { owner = "ITA" amount = 80 } # Sicilia / MC.200
+        tac_bomber_equipment_1 = { owner = "ITA" amount = 60 } # Sicilia / BR.20
+    }
+}

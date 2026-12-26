@@ -1,0 +1,7 @@
+air_wings = {
+    338 = {
+        fighter_equipment_1 = { owner = "ENG" amount = 48 } # RAF Malta / Hurricane II
+        tac_bomber_equipment_1 = { owner = "ENG" amount = 18 } # RAF Malta / Blenheim IV
+        nav_bomber_equipment_1 = { owner = "ENG" amount = 12 } # RAF Malta / Swordfish
+    }
+}

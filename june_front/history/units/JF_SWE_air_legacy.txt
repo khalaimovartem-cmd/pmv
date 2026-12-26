@@ -1,0 +1,10 @@
+air_wings = {
+    8 = {
+        fighter_equipment_1 = { owner = "SWE" amount = 60 } # Flygvapnet / J 9
+        fighter_equipment_0 = { owner = "SWE" amount = 36 } # Flygvapnet / J 8
+    }
+    220 = {
+        fighter_equipment_0 = { owner = "SWE" amount = 48 } # Flygvapnet / J 11
+        tac_bomber_equipment_1 = { owner = "SWE" amount = 36 } # Flygvapnet / B 3
+    }
+}

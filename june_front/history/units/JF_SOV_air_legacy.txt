@@ -1,0 +1,182 @@
+air_wings = {
+    11 = {
+        fighter_equipment_2 = { owner = "SOV" amount = 100 } # ПрибОВО / МиГ-3
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # ПрибОВО / И-16
+        CAS_equipment_1 = { owner = "SOV" amount = 93 } # ПрибОВО / И-15бис
+    }
+    12 = {
+        fighter_equipment_1 = { owner = "SOV" amount = 51 } # ПрибОВО / И-16
+        fighter_equipment_1 = { owner = "SOV" amount = 50 } # ПрибОВО / И-16
+        tac_bomber_equipment_2 = { owner = "SOV" amount = 60 } # ПрибОВО / Пе-2
+    }
+    18 = {
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # ЛВО / И-16
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # ЛВО / И-16
+        fighter_equipment_2 = { owner = "SOV" amount = 60 } # ЛВО / МиГ-3
+        fighter_equipment_2 = { owner = "SOV" amount = 60 } # ЛВО / МиГ-3
+        tac_bomber_equipment_2 = { owner = "SOV" amount = 60 } # ЛВО / Пе-2
+        fighter_equipment_0 = { owner = "SOV" amount = 100 } # ВВС КБФ / И-153
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 80 } # ВВС КБФ / СБ
+    }
+    20 = {
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 90 } # ДБА / ДБ-3Ф
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 90 } # ДБА / ДБ-3Ф
+    }
+    21 = {
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 90 } # ДБА / ДБ-3Ф
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 90 } # ДБА / ДБ-3Ф
+    }
+    24 = {
+        fighter_equipment_0 = { owner = "SOV" amount = 100 } # ЛВО / И-153
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # ЛВО / И-16
+    }
+    26 = {
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # ВВС КБФ / И-16
+        nav_bomber_equipment_1 = { owner = "SOV" amount = 60 } # ВВС КБФ / ДБ-3Т
+    }
+    42 = {
+        fighter_equipment_0 = { owner = "SOV" amount = 100 } # ПрибОВО / И-153
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 70 } # ПрибОВО / СБ
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 70 } # ПрибОВО / СБ
+    }
+    50 = {
+        fighter_equipment_1 = { owner = "SOV" amount = 60 } # ПрибОВО / И-16
+        fighter_equipment_1 = { owner = "SOV" amount = 60 } # ПрибОВО / И-16
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 100 } # ПрибОВО / СБ
+    }
+    53 = {
+        fighter_equipment_0 = { owner = "SOV" amount = 100 } # ПрибОВО / И-153
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 63 } # ПрибОВО / СБ
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 62 } # ПрибОВО / СБ
+    }
+    56 = {
+        fighter_equipment_2 = { owner = "SOV" amount = 100 } # ЗапОВО / МиГ-3
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 100 } # ЗапОВО / СБ
+    }
+    59 = {
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # ЗапОВО / И-16
+        tac_bomber_equipment_2 = { owner = "SOV" amount = 100 } # ЗапОВО / Пе-2
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 100 } # ЗапОВО / СБ
+    }
+    63 = {
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 88 } # ЗапОВО / СБ
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 87 } # ЗапОВО / СБ
+    }
+    66 = {
+        fighter_equipment_2 = { owner = "SOV" amount = 70 } # ЗапОВО / Як-1
+        fighter_equipment_0 = { owner = "SOV" amount = 100 } # ЗапОВО / И-153
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 60 } # ЗапОВО / СБ
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 60 } # ЗапОВО / СБ
+    }
+    68 = {
+        fighter_equipment_0 = { owner = "SOV" amount = 100 } # ЗапОВО / И-153
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # ЗапОВО / И-16
+        CAS_equipment_1 = { owner = "SOV" amount = 70 } # ЗапОВО / И-15бис
+    }
+    69 = {
+        fighter_equipment_2 = { owner = "SOV" amount = 100 } # ЗапОВО / МиГ-3
+        fighter_equipment_2 = { owner = "SOV" amount = 100 } # ЗапОВО / МиГ-3
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # ЗапОВО / И-16
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 100 } # ЗапОВО / СБ
+    }
+    85 = {
+        fighter_equipment_0 = { owner = "SOV" amount = 100 } # КОВО / И-153
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # КОВО / И-16
+    }
+    86 = {
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # КОВО / И-16
+        CAS_equipment_1 = { owner = "SOV" amount = 62 } # КОВО / И-15бис
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 100 } # КОВО / СБ
+    }
+    87 = {
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # КОВО / И-16
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 70 } # КОВО / СБ
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 70 } # КОВО / СБ
+    }
+    91 = {
+        fighter_equipment_1 = { owner = "SOV" amount = 69 } # КОВО / И-16
+        fighter_equipment_1 = { owner = "SOV" amount = 69 } # КОВО / И-16
+        CAS_equipment_2 = { owner = "SOV" amount = 18 } # КОВО / Ил-2
+    }
+    101 = {
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 90 } # ДБА / ДБ-3Ф
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 90 } # ДБА / ДБ-3Ф
+    }
+    106 = {
+        fighter_equipment_1 = { owner = "SOV" amount = 54 } # ОдВО / И-16
+        fighter_equipment_1 = { owner = "SOV" amount = 54 } # ОдВО / И-16
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 64 } # ОдВО / СБ
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 64 } # ОдВО / СБ
+    }
+    108 = {
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # ОдВО / И-16
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # ОдВО / И-16
+        fighter_equipment_0 = { owner = "SOV" amount = 100 } # ОдВО / И-153
+        tac_bomber_equipment_2 = { owner = "SOV" amount = 40 } # ОдВО / Пе-2
+    }
+    109 = {
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # ВВС ЧФ / И-16
+        nav_bomber_equipment_1 = { owner = "SOV" amount = 80 } # ВВС ЧФ / ДБ-3Т
+    }
+    110 = {
+        fighter_equipment_0 = { owner = "SOV" amount = 100 } # ВВС ЧФ / И-153
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 80 } # ВВС ЧФ / СБ
+    }
+    112 = {
+        fighter_equipment_2 = { owner = "SOV" amount = 66 } # ОдВО / МиГ-3
+        fighter_equipment_2 = { owner = "SOV" amount = 66 } # ОдВО / МиГ-3
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # ОдВО / И-16
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 100 } # ОдВО / СБ
+    }
+    158 = {
+        fighter_equipment_2 = { owner = "SOV" amount = 100 } # КОВО / МиГ-3
+        fighter_equipment_2 = { owner = "SOV" amount = 100 } # КОВО / МиГ-3
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # КОВО / И-16
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 100 } # КОВО / СБ
+    }
+    160 = {
+        fighter_equipment_2 = { owner = "SOV" amount = 100 } # КОВО / Як-1
+        tac_bomber_equipment_2 = { owner = "SOV" amount = 100 } # КОВО / Пе-2
+    }
+    162 = {
+        fighter_equipment_0 = { owner = "SOV" amount = 100 } # КОВО / И-153
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # КОВО / И-16
+    }
+    164 = {
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # КОВО / И-16
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 76 } # КОВО / СБ
+    }
+    241 = {
+        fighter_equipment_2 = { owner = "SOV" amount = 100 } # ПВО / МиГ-3
+        fighter_equipment_2 = { owner = "SOV" amount = 100 } # ПВО / МиГ-3
+        fighter_equipment_2 = { owner = "SOV" amount = 100 } # ПВО / Як-1
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # ПВО / И-16
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # ПВО / И-16
+        transport_plane_equipment_1 = { owner = "SOV" amount = 80 } # Транспорт / ПС-84
+    }
+    401 = {
+        fighter_equipment_1 = { owner = "SOV" amount = 80 } # ЛВО / И-16
+        fighter_equipment_0 = { owner = "SOV" amount = 57 } # ЛВО / И-153
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 48 } # ЛВО / СБ
+        fighter_equipment_1 = { owner = "SOV" amount = 48 } # ВВС СФ / И-16
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 12 } # ВВС СФ / СБ
+    }
+    407 = {
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # ЛВО / И-16
+        CAS_equipment_1 = { owner = "SOV" amount = 74 } # ЛВО / И-15бис
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 80 } # ЛВО / СБ
+    }
+    430 = {
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # ЛВО / И-16
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 60 } # ЛВО / СБ
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 60 } # ЛВО / СБ
+    }
+    517 = {
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 60 } # ДБА / ДБ-3Ф
+        tac_bomber_equipment_1 = { owner = "SOV" amount = 60 } # ДБА / ДБ-3Ф
+    }
+    586 = {
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # ПВО / И-16
+        fighter_equipment_1 = { owner = "SOV" amount = 100 } # ПВО / И-16
+    }
+}

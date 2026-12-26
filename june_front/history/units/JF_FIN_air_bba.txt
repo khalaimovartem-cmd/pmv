@@ -1,0 +1,17 @@
+air_wings = {
+    22 = {
+        small_plane_airframe_1 = { owner = "FIN" version_name = "Hurricane I" amount = 9 } # Lentorykmentti 3 / Hurricane I
+        small_plane_airframe_1 = { owner = "FIN" version_name = "Fokker D.XXI" amount = 42 } # Lentorykmentti 3 / Fokker D.XXI
+    }
+    389 = {
+        small_plane_airframe_1 = { owner = "FIN" version_name = "Brewster 239" amount = 42 } # Lentorykmentti 2 / Brewster 239
+        small_plane_airframe_1 = { owner = "FIN" version_name = "Fiat G.50" amount = 26 } # Lentorykmentti 2 / Fiat G.50
+    }
+    390 = {
+        medium_plane_airframe_1 = { owner = "FIN" version_name = "Blenheim I" amount = 36 } # Lentorykmentti 4 / Blenheim I
+    }
+    392 = {
+        small_plane_airframe_1 = { owner = "FIN" version_name = "MS.406" amount = 30 } # Lentorykmentti 2 / MS.406
+        small_plane_airframe_1 = { owner = "FIN" version_name = "Curtiss Hawk 75" amount = 12 } # Lentorykmentti 2 / Curtiss Hawk 75
+    }
+}

@@ -1,0 +1,182 @@
+air_wings = {
+    11 = {
+        small_plane_airframe_2 = { owner = "SOV" version_name = "МиГ-3" amount = 100 } # ПрибОВО / МиГ-3
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # ПрибОВО / И-16
+        small_plane_cas_airframe_0 = { owner = "SOV" version_name = "И-15бис" amount = 93 } # ПрибОВО / И-15бис
+    }
+    12 = {
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 51 } # ПрибОВО / И-16
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 50 } # ПрибОВО / И-16
+        medium_plane_airframe_2 = { owner = "SOV" version_name = "Пе-2" amount = 60 } # ПрибОВО / Пе-2
+    }
+    18 = {
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # ЛВО / И-16
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # ЛВО / И-16
+        small_plane_airframe_2 = { owner = "SOV" version_name = "МиГ-3" amount = 60 } # ЛВО / МиГ-3
+        small_plane_airframe_2 = { owner = "SOV" version_name = "МиГ-3" amount = 60 } # ЛВО / МиГ-3
+        medium_plane_airframe_2 = { owner = "SOV" version_name = "Пе-2" amount = 60 } # ЛВО / Пе-2
+        small_plane_airframe_0 = { owner = "SOV" version_name = "И-153" amount = 100 } # ВВС КБФ / И-153
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 80 } # ВВС КБФ / СБ
+    }
+    20 = {
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "ДБ-3Ф" amount = 90 } # ДБА / ДБ-3Ф
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "ДБ-3Ф" amount = 90 } # ДБА / ДБ-3Ф
+    }
+    21 = {
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "ДБ-3Ф" amount = 90 } # ДБА / ДБ-3Ф
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "ДБ-3Ф" amount = 90 } # ДБА / ДБ-3Ф
+    }
+    24 = {
+        small_plane_airframe_0 = { owner = "SOV" version_name = "И-153" amount = 100 } # ЛВО / И-153
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # ЛВО / И-16
+    }
+    26 = {
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # ВВС КБФ / И-16
+        small_plane_naval_bomber_airframe_1 = { owner = "SOV" version_name = "ДБ-3Т" amount = 60 } # ВВС КБФ / ДБ-3Т
+    }
+    42 = {
+        small_plane_airframe_0 = { owner = "SOV" version_name = "И-153" amount = 100 } # ПрибОВО / И-153
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 70 } # ПрибОВО / СБ
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 70 } # ПрибОВО / СБ
+    }
+    50 = {
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 60 } # ПрибОВО / И-16
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 60 } # ПрибОВО / И-16
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 100 } # ПрибОВО / СБ
+    }
+    53 = {
+        small_plane_airframe_0 = { owner = "SOV" version_name = "И-153" amount = 100 } # ПрибОВО / И-153
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 63 } # ПрибОВО / СБ
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 62 } # ПрибОВО / СБ
+    }
+    56 = {
+        small_plane_airframe_2 = { owner = "SOV" version_name = "МиГ-3" amount = 100 } # ЗапОВО / МиГ-3
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 100 } # ЗапОВО / СБ
+    }
+    59 = {
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # ЗапОВО / И-16
+        medium_plane_airframe_2 = { owner = "SOV" version_name = "Пе-2" amount = 100 } # ЗапОВО / Пе-2
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 100 } # ЗапОВО / СБ
+    }
+    63 = {
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 88 } # ЗапОВО / СБ
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 87 } # ЗапОВО / СБ
+    }
+    66 = {
+        small_plane_airframe_2 = { owner = "SOV" version_name = "Як-1" amount = 70 } # ЗапОВО / Як-1
+        small_plane_airframe_0 = { owner = "SOV" version_name = "И-153" amount = 100 } # ЗапОВО / И-153
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 60 } # ЗапОВО / СБ
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 60 } # ЗапОВО / СБ
+    }
+    68 = {
+        small_plane_airframe_0 = { owner = "SOV" version_name = "И-153" amount = 100 } # ЗапОВО / И-153
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # ЗапОВО / И-16
+        small_plane_cas_airframe_0 = { owner = "SOV" version_name = "И-15бис" amount = 70 } # ЗапОВО / И-15бис
+    }
+    69 = {
+        small_plane_airframe_2 = { owner = "SOV" version_name = "МиГ-3" amount = 100 } # ЗапОВО / МиГ-3
+        small_plane_airframe_2 = { owner = "SOV" version_name = "МиГ-3" amount = 100 } # ЗапОВО / МиГ-3
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # ЗапОВО / И-16
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 100 } # ЗапОВО / СБ
+    }
+    85 = {
+        small_plane_airframe_0 = { owner = "SOV" version_name = "И-153" amount = 100 } # КОВО / И-153
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # КОВО / И-16
+    }
+    86 = {
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # КОВО / И-16
+        small_plane_cas_airframe_0 = { owner = "SOV" version_name = "И-15бис" amount = 62 } # КОВО / И-15бис
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 100 } # КОВО / СБ
+    }
+    87 = {
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # КОВО / И-16
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 70 } # КОВО / СБ
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 70 } # КОВО / СБ
+    }
+    91 = {
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 69 } # КОВО / И-16
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 69 } # КОВО / И-16
+        small_plane_cas_airframe_2 = { owner = "SOV" version_name = "Ил-2" amount = 18 } # КОВО / Ил-2
+    }
+    101 = {
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "ДБ-3Ф" amount = 90 } # ДБА / ДБ-3Ф
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "ДБ-3Ф" amount = 90 } # ДБА / ДБ-3Ф
+    }
+    106 = {
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 54 } # ОдВО / И-16
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 54 } # ОдВО / И-16
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 64 } # ОдВО / СБ
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 64 } # ОдВО / СБ
+    }
+    108 = {
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # ОдВО / И-16
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # ОдВО / И-16
+        small_plane_airframe_0 = { owner = "SOV" version_name = "И-153" amount = 100 } # ОдВО / И-153
+        medium_plane_airframe_2 = { owner = "SOV" version_name = "Пе-2" amount = 40 } # ОдВО / Пе-2
+    }
+    109 = {
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # ВВС ЧФ / И-16
+        small_plane_naval_bomber_airframe_1 = { owner = "SOV" version_name = "ДБ-3Т" amount = 80 } # ВВС ЧФ / ДБ-3Т
+    }
+    110 = {
+        small_plane_airframe_0 = { owner = "SOV" version_name = "И-153" amount = 100 } # ВВС ЧФ / И-153
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 80 } # ВВС ЧФ / СБ
+    }
+    112 = {
+        small_plane_airframe_2 = { owner = "SOV" version_name = "МиГ-3" amount = 66 } # ОдВО / МиГ-3
+        small_plane_airframe_2 = { owner = "SOV" version_name = "МиГ-3" amount = 66 } # ОдВО / МиГ-3
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # ОдВО / И-16
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 100 } # ОдВО / СБ
+    }
+    158 = {
+        small_plane_airframe_2 = { owner = "SOV" version_name = "МиГ-3" amount = 100 } # КОВО / МиГ-3
+        small_plane_airframe_2 = { owner = "SOV" version_name = "МиГ-3" amount = 100 } # КОВО / МиГ-3
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # КОВО / И-16
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 100 } # КОВО / СБ
+    }
+    160 = {
+        small_plane_airframe_2 = { owner = "SOV" version_name = "Як-1" amount = 100 } # КОВО / Як-1
+        medium_plane_airframe_2 = { owner = "SOV" version_name = "Пе-2" amount = 100 } # КОВО / Пе-2
+    }
+    162 = {
+        small_plane_airframe_0 = { owner = "SOV" version_name = "И-153" amount = 100 } # КОВО / И-153
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # КОВО / И-16
+    }
+    164 = {
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # КОВО / И-16
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 76 } # КОВО / СБ
+    }
+    241 = {
+        small_plane_airframe_2 = { owner = "SOV" version_name = "МиГ-3" amount = 100 } # ПВО / МиГ-3
+        small_plane_airframe_2 = { owner = "SOV" version_name = "МиГ-3" amount = 100 } # ПВО / МиГ-3
+        small_plane_airframe_2 = { owner = "SOV" version_name = "Як-1" amount = 100 } # ПВО / Як-1
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # ПВО / И-16
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # ПВО / И-16
+        transport_plane_equipment_1 = { owner = "SOV" amount = 80 } # Транспорт / ПС-84
+    }
+    401 = {
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 80 } # ЛВО / И-16
+        small_plane_airframe_0 = { owner = "SOV" version_name = "И-153" amount = 57 } # ЛВО / И-153
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 48 } # ЛВО / СБ
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 48 } # ВВС СФ / И-16
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 12 } # ВВС СФ / СБ
+    }
+    407 = {
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # ЛВО / И-16
+        small_plane_cas_airframe_0 = { owner = "SOV" version_name = "И-15бис" amount = 74 } # ЛВО / И-15бис
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 80 } # ЛВО / СБ
+    }
+    430 = {
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # ЛВО / И-16
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 60 } # ЛВО / СБ
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "СБ" amount = 60 } # ЛВО / СБ
+    }
+    517 = {
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "ДБ-3Ф" amount = 60 } # ДБА / ДБ-3Ф
+        medium_plane_airframe_1 = { owner = "SOV" version_name = "ДБ-3Ф" amount = 60 } # ДБА / ДБ-3Ф
+    }
+    586 = {
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # ПВО / И-16
+        small_plane_airframe_1 = { owner = "SOV" version_name = "И-16" amount = 100 } # ПВО / И-16
+    }
+}

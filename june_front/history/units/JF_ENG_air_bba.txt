@@ -1,0 +1,7 @@
+air_wings = {
+    338 = {
+        small_plane_airframe_1 = { owner = "ENG" version_name = "Hurricane II" amount = 48 } # RAF Malta / Hurricane II
+        medium_plane_airframe_1 = { owner = "ENG" version_name = "Blenheim IV" amount = 18 } # RAF Malta / Blenheim IV
+        small_plane_naval_bomber_airframe_1 = { owner = "ENG" version_name = "Swordfish" amount = 12 } # RAF Malta / Swordfish
+    }
+}

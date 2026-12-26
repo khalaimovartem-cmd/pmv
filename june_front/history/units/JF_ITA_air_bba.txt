@@ -1,0 +1,21 @@
+air_wings = {
+    217 = {
+        small_plane_airframe_0 = { owner = "ITA" version_name = "CR.42" amount = 60 } # Adriatico / CR.42
+        medium_plane_airframe_1 = { owner = "ITA" version_name = "BR.20" amount = 40 } # Adriatico / BR.20
+    }
+    326 = {
+        small_plane_airframe_1 = { owner = "ITA" version_name = "MC.200" amount = 80 } # Tirreno / MC.200
+    }
+    328 = {
+        medium_plane_airframe_1 = { owner = "ITA" version_name = "SM.79 B" amount = 80 } # Puglia / SM.79 B
+        small_plane_airframe_1 = { owner = "ITA" version_name = "G.50" amount = 60 } # Puglia / G.50
+    }
+    331 = {
+        small_plane_airframe_0 = { owner = "ITA" version_name = "CR.42" amount = 60 } # Sicilia / CR.42
+        small_plane_naval_bomber_airframe_1 = { owner = "ITA" version_name = "SM.79" amount = 48 } # Sicilia / SM.79
+    }
+    333 = {
+        small_plane_airframe_1 = { owner = "ITA" version_name = "MC.200" amount = 80 } # Sicilia / MC.200
+        medium_plane_airframe_1 = { owner = "ITA" version_name = "BR.20" amount = 60 } # Sicilia / BR.20
+    }
+}

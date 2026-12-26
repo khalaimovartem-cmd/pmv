@@ -1,0 +1,79 @@
+air_wings = {
+    1 = {
+        fighter_equipment_1 = { owner = "GER" amount = 100 } # Reich / Bf 109 E
+        heavy_fighter_equipment_1 = { owner = "GER" amount = 60 } # Reich / Bf 110 C
+    }
+    5 = {
+        tac_bomber_equipment_1 = { owner = "GER" amount = 60 } # Luftflotte 2 / He 111 H
+        tac_bomber_equipment_1 = { owner = "GER" amount = 60 } # Luftflotte 2 / He 111 H
+        heavy_fighter_equipment_1 = { owner = "GER" amount = 60 } # Luftflotte 2 / Bf 110 C
+    }
+    10 = {
+        fighter_equipment_2 = { owner = "GER" amount = 90 } # Luftflotte 2 / Bf 109 F
+        tac_bomber_equipment_1 = { owner = "GER" amount = 60 } # Luftflotte 2 / Do 17 Z
+        tac_bomber_equipment_1 = { owner = "GER" amount = 60 } # Luftflotte 2 / Do 17 Z
+        transport_plane_equipment_1 = { owner = "GER" amount = 60 } # Luftflotte 2 / Ju 52
+    }
+    54 = {
+        fighter_equipment_2 = { owner = "GER" amount = 90 } # Luftflotte 2 / Bf 109 F
+        CAS_equipment_1 = { owner = "GER" amount = 90 } # Luftflotte 2 / Ju 87 B
+    }
+    74 = {
+        fighter_equipment_2 = { owner = "GER" amount = 90 } # Luftflotte 2 / Bf 109 F
+        CAS_equipment_1 = { owner = "GER" amount = 100 } # Luftflotte 2 / Ju 87 B
+    }
+    81 = {
+        CAS_equipment_1 = { owner = "GER" amount = 60 } # Luftflotte 2 / Ju 87 B
+        CAS_equipment_1 = { owner = "GER" amount = 60 } # Luftflotte 2 / Ju 87 B
+    }
+    82 = {
+        fighter_equipment_2 = { owner = "GER" amount = 100 } # Luftflotte 4 / Bf 109 F
+        tac_bomber_equipment_1 = { owner = "GER" amount = 90 } # Luftflotte 4 / He 111 H
+        tac_bomber_equipment_1 = { owner = "GER" amount = 90 } # Luftflotte 4 / He 111 H
+    }
+    83 = {
+        fighter_equipment_1 = { owner = "GER" amount = 60 } # Luftflotte 4 / Bf 109 E
+    }
+    115 = {
+        fighter_equipment_2 = { owner = "GER" amount = 60 } # Luftflotte 1 / Bf 109 F
+    }
+    116 = {
+        fighter_equipment_2 = { owner = "GER" amount = 50 } # Luftflotte 1 / Bf 109 F
+        tac_bomber_equipment_2 = { owner = "GER" amount = 90 } # Luftflotte 1 / Ju 88 A
+    }
+    117 = {
+        tac_bomber_equipment_2 = { owner = "GER" amount = 90 } # Luftflotte 1 / Ju 88 A
+        tac_bomber_equipment_2 = { owner = "GER" amount = 90 } # Luftflotte 1 / Ju 88 A
+    }
+    118 = {
+        transport_plane_equipment_1 = { owner = "GER" amount = 30 } # Luftflotte 1 / Ju 52
+    }
+    151 = {
+        tac_bomber_equipment_1 = { owner = "GER" amount = 90 } # Luftflotte 4 / He 111 H
+        transport_plane_equipment_1 = { owner = "GER" amount = 60 } # Luftflotte 4 / Ju 52
+    }
+    152 = {
+        fighter_equipment_1 = { owner = "GER" amount = 50 } # Luftflotte 4 / Bf 109 E
+        tac_bomber_equipment_1 = { owner = "GER" amount = 90 } # Luftflotte 4 / He 111 H
+    }
+    277 = {
+        fighter_equipment_2 = { owner = "GER" amount = 100 } # Reich / Bf 109 F
+    }
+    278 = {
+        nav_bomber_equipment_1 = { owner = "GER" amount = 40 } # Küste / He 115
+    }
+    311 = {
+        fighter_equipment_1 = { owner = "GER" amount = 50 } # Südost / Bf 109 E
+        tac_bomber_equipment_2 = { owner = "GER" amount = 60 } # Südost / Ju 88 A
+    }
+    374 = {
+        tac_bomber_equipment_1 = { owner = "GER" amount = 30 } # Luftflotte 5 / He 111 H
+    }
+    375 = {
+        CAS_equipment_1 = { owner = "GER" amount = 30 } # Luftflotte 5 / Ju 87 B
+    }
+    377 = {
+        fighter_equipment_1 = { owner = "GER" amount = 30 } # Luftflotte 5 / Bf 109 E
+        tac_bomber_equipment_2 = { owner = "GER" amount = 30 } # Luftflotte 5 / Ju 88 A
+    }
+}
