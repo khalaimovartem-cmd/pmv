@@ -10,20 +10,6 @@ jf_aa_daily = {
 		}
 		if = {
 			limit = {
-				241 = { jf_aa_axis_holds = yes }
-				NOT = { has_idea = jf_aa_moscow_lost }
-			}
-			add_ideas = jf_aa_moscow_lost
-		}
-		else_if = {
-			limit = {
-				241 = { is_controlled_by = SOV }
-				has_idea = jf_aa_moscow_lost
-			}
-			remove_ideas = jf_aa_moscow_lost
-		}
-		if = {
-			limit = {
 				18 = { jf_aa_axis_holds = yes }
 				NOT = { has_idea = jf_aa_leningrad_lost }
 			}
@@ -101,10 +87,6 @@ jf_aa_clear_ideas = {
 	if = {
 		limit = { has_idea = jf_aa_no_surrender }
 		remove_ideas = jf_aa_no_surrender
-	}
-	if = {
-		limit = { has_idea = jf_aa_moscow_lost }
-		remove_ideas = jf_aa_moscow_lost
 	}
 	if = {
 		limit = { has_idea = jf_aa_leningrad_lost }

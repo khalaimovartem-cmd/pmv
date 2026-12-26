@@ -67,10 +67,6 @@ TEXT = {
     'jf_aa_no_surrender_desc': (
         'Потеря городов ослабляет страну, но не заставляет её сдаться. Война кончится перемирием, только если Ось выйдет на линию Архангельск — Астрахань и удержит её.',
         'Losing cities weakens the country but does not make it surrender. The war ends in a truce only if the Axis reaches the line Arkhangelsk – Astrakhan and holds it.'),
-    'jf_aa_moscow_lost': ('Москва потеряна', 'Moscow Lost'),
-    'jf_aa_moscow_lost_desc': (
-        'Наркоматы вывезены в Куйбышев. Железные дороги, сходившиеся в столице, перерезаны.',
-        'The commissariats have moved to Kuibyshev. The railways that met in the capital are cut.'),
     'jf_aa_leningrad_lost': ('Ленинград потерян', 'Leningrad Lost'),
     'jf_aa_leningrad_lost_desc': (
         'Нет больше Кировского и Балтийского заводов, флот лишился главной базы.',
@@ -243,8 +239,8 @@ def move_capital(states, keep):
 
 
 def daily():
-    lost = ''
-    for city, state in (('moscow', 241), ('leningrad', 18), ('stalingrad', 560)):
+    lost = ''   # the penalty for Moscow belongs to jf_kiev.*
+    for city, state in (('leningrad', 18), ('stalingrad', 560)):
         lost += f'''
 		if = {{
 			limit = {{
@@ -310,7 +306,7 @@ jf_aa_clear_ideas = {{
 		limit = {{ has_idea = {idea} }}
 		remove_ideas = {idea}
 	}}
-''' for idea in ('jf_aa_no_surrender', 'jf_aa_moscow_lost', 'jf_aa_leningrad_lost', 'jf_aa_stalingrad_lost',
+''' for idea in ('jf_aa_no_surrender', 'jf_aa_leningrad_lost', 'jf_aa_stalingrad_lost',
                  'jf_aa_beyond_urals')) + '}\n'
 
 
@@ -602,9 +598,6 @@ def ideas():
     return HEAD + 'ideas = {\n\tcountry = {\n' + ''.join([
         # The usual limit is 80% of the victory points. The second line lifts the ceiling of the first.
         idea('jf_aa_no_surrender', 'generic_wall_line', {'surrender_limit': '2.0', 'max_surrender_limit_offset': '2.0'}),
-        idea('jf_aa_moscow_lost', 'generic_disjointed_gov', {
-            'stability_factor': '-0.10', 'war_support_factor': '-0.05', 'political_power_factor': '-0.20',
-            'supply_consumption_factor': '0.10'}),
         idea('jf_aa_leningrad_lost', 'generic_sea_focused_navy', {
             'war_support_factor': '-0.05', 'industrial_capacity_factory': '-0.05', 'industrial_capacity_dockyard': '-0.25'}),
         idea('jf_aa_stalingrad_lost', 'generic_morale_bonus', {

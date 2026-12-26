@@ -10,17 +10,6 @@ ideas = {
 				max_surrender_limit_offset = 2.0
 			}
 		}
-		jf_aa_moscow_lost = {
-			picture = generic_disjointed_gov
-			allowed = { always = no }
-			removal_cost = -1
-			modifier = {
-				stability_factor = -0.10
-				war_support_factor = -0.05
-				political_power_factor = -0.20
-				supply_consumption_factor = 0.10
-			}
-		}
 		jf_aa_leningrad_lost = {
 			picture = generic_sea_focused_navy
 			allowed = { always = no }
