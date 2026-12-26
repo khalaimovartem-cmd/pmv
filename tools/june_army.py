@@ -35,6 +35,10 @@ CROWD = 6  # units in one province while the district has room
 # German divisions stand on the provinces next to the Soviet Union, only the guards of the rear stay behind.
 CROWD_KM = 5  # a province is this much less attractive for every unit already there
 GUARDS = ('Sicherungs-Regiment',)
+# Later arrivals come only on the historical focus setting: a test without it was balanced as it stood.
+HISTORICAL = '1941-08-01'
+# The AI rebuilds every other unit after its general templates
+LOCKED = ('SS-Panzer-Regiment', 'SS-Panzergrenadier-Regiment')
 BEGIN, END = '# army: begin, written by tools/june_army.py\n', '# army: end\n'
 # Mechanised corps that had enough T-34 for a battalion in each regiment, Annex 5.2.3 of the statistical digest
 T34 = {4, 6, 8, 15}
@@ -230,7 +234,7 @@ def template(name, spec):
         for start in range(0, count, 3):
             cells += [(kind, x, y) for y in range(min(3, count-start))]
             x += 1
-    text = f'division_template = {{\n\tname = "{name}"\n\tregiments = {{\n'
+    text = f'division_template = {{\n\tname = "{name}"\n' + ('\tis_locked = yes\n' if name in LOCKED else '') + '\tregiments = {\n'
     text += ''.join(f'\t\t{kind} = {{ x = {x} y = {y} }}\n' for kind, x, y in cells) + '\t}\n'
     if support:
         text += '\tsupport = {\n' + ''.join(f'\t\t{kind} = {{ x = 0 y = {y} }}\n' for y, kind in enumerate(support)) + '\t}\n'
@@ -304,9 +308,13 @@ def arrivals():
 
 def events():
     text = '# Written by tools/june_army.py\nadd_namespace = jf_army\n'
-    for number in range(1, len(waves()) + 1):
+    for number, (tag, when) in enumerate(waves(), 1):
+        order = f'jf_army_wave_{number} = yes\n'
+        if when >= HISTORICAL:
+            enemy = 'GER' if tag == 'SOV' else 'SOV'
+            order = f'if = {{\nlimit = {{\nis_historical_focus_on = yes\nhas_war_with = {enemy}\n}}\n{order}}}\n'
         text += (f'\ncountry_event = {{\nid = jf_army.{number}\nhidden = yes\nis_triggered_only = yes\nimmediate = {{\n'
-                 f'jf_army_wave_{number} = yes\n}}\n}}\n')
+                 f'{order}}}\n}}\n')
     return indent(text)
 
 

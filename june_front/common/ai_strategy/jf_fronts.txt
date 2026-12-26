@@ -685,6 +685,7 @@ jf_GER_campaign_6 = {
 		has_war_with = SOV
 		date > 1942.5.7
 		date < 1942.11.19
+		NOT = { has_country_flag = jf_plan_taken }
 	}
 	abort_when_not_enabled = yes
 

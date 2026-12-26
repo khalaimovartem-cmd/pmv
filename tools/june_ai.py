@@ -129,6 +129,8 @@ def fronts():
         enable = [f'has_war_with = {enemies[0]}', f'date < {day(c.end, 1)}']
         if c.start != ww2_oob.START.isoformat():  # the first day begins at 04:00
             enable.insert(1, f'date > {day(c.start, -1)}')
+        if c.tag == 'GER' and c.start > '1942-04-01':  # a focus with a war plan gives its own orders
+            enable.append('NOT = { has_country_flag = jf_plan_taken }')
         body = ''.join(strategy(type='front_control', tag=enemy, ratio=0.25, priority=100, ordertype='front',
                                 execution_type=c.execution, execute_order=c.attack, manual_attack='yes') for enemy in enemies)
         if c.sectors:

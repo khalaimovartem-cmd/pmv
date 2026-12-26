@@ -27,17 +27,32 @@ ENTRY = {
 # Timed ideas of the first campaign: country, first day, day after the last, modifiers
 MOMENTUM = {
     'jf_sov_surprise': ('SOV', START, date(1941, 7, 10), {
-        'army_org_factor': -.25, 'army_morale_factor': -.25, 'army_attack_factor': -.25, 'army_defence_factor': -.15,
-        'army_speed_factor': -.1, 'dig_in_speed_factor': -.5, 'max_dig_in_factor': -.5, 'planning_speed': -.5, 'land_reinforce_rate': -.01, 'mobilization_speed': -.5}),
+        'army_org_factor': -.25, 'army_morale_factor': -.25, 'army_attack_factor': -.25, 'army_defence_factor': -.1,
+        'army_speed_factor': -.1, 'planning_speed': -.5, 'land_reinforce_rate': -.01, 'mobilization_speed': -.5}),
     'jf_sov_disorder': ('SOV', date(1941, 7, 10), date(1941, 12, 5), {
-        'army_org_factor': -.15, 'army_morale_factor': -.2, 'army_attack_factor': -.2, 'army_defence_factor': -.15,
-        'dig_in_speed_factor': -.5, 'max_dig_in_factor': -.4, 'planning_speed': -.25, 'mobilization_speed': -.25}),
-    'jf_ger_blitzkrieg': ('GER', START, date(1941, 10, 31), {
-        'army_attack_factor': .25, 'breakthrough_factor': .2, 'army_speed_factor': .2, 'army_org_factor': .1, 'army_morale_factor': .25,
-        'planning_speed': .5, 'max_planning': .1, 'supply_consumption_factor': -.15}),
-    'jf_ger_blitzkrieg_waning': ('GER', date(1941, 10, 31), date(1941, 12, 5), {
-        'army_attack_factor': .1, 'breakthrough_factor': .1, 'army_speed_factor': .05, 'army_morale_factor': .1, 'planning_speed': .25}),
+        'army_org_factor': -.1, 'army_morale_factor': -.1, 'army_attack_factor': -.15, 'planning_speed': -.25, 'mobilization_speed': -.25}),
+    'jf_ger_blitzkrieg': ('GER', START, date(1941, 9, 30), {
+        'army_attack_factor': .15, 'army_speed_factor': .1, 'army_morale_factor': .1, 'planning_speed': .5, 'max_planning': .1}),
+    'jf_ger_blitzkrieg_waning': ('GER', date(1941, 9, 30), date(1941, 12, 5), {
+        'army_attack_factor': .05, 'army_speed_factor': .05, 'planning_speed': .25}),
 }
+# The same, added only with the historical focuses: there the front of a test campaign lagged behind
+# history by two months, while a campaign without them needed no change.
+HISTORICAL = {
+    'jf_ger_spearheads': ('GER', START, date(1941, 12, 5), {
+        'army_attack_factor': .1, 'breakthrough_factor': .2, 'army_speed_factor': .1, 'army_org_factor': .1,
+        'army_morale_factor': .15, 'supply_consumption_factor': -.15}),
+    'jf_ger_typhoon': ('GER', date(1941, 9, 30), date(1941, 11, 15), {
+        'army_attack_factor': .1, 'army_speed_factor': .05, 'army_morale_factor': .1}),
+    'jf_sov_encirclements': ('SOV', START, date(1941, 12, 5), {
+        'army_org_factor': -.05, 'army_morale_factor': -.1, 'army_attack_factor': -.05, 'army_defence_factor': -.1,
+        'dig_in_speed_factor': -.5, 'max_dig_in_factor': -.4}),
+}
+IDEAS = MOMENTUM | HISTORICAL
+# The map ends at 9 degrees east and holds 45 million people of the Reich, so Germany ran out of recruits
+# by April 1942. Recruits a month from the lands behind the edge: until this day, that many. Round estimates.
+RECRUITS = [(date(1943, 1, 1), 120000), (date(1944, 1, 1), 80000), (date(1945, 5, 1), 50000)]
+RECRUIT_EVENT = 20
 FIRST_IDEA_EVENT = 10
 HEAD = '# Written by tools/june_war.py\n'
 LOGO = 'gfx/interface/faction_logos/jf_axis.dds'
@@ -54,6 +69,12 @@ TEXT = {
         'jf_ger_blitzkrieg_desc': 'Танковые клинья рвут фронт, авиация расчищает дорогу, пехота замыкает кольцо. Темп важнее открытых флангов.',
         'jf_ger_blitzkrieg_waning': 'Блицкриг на исходе',
         'jf_ger_blitzkrieg_waning_desc': 'Моторы изношены, дороги размыло дождями, обозы отстали на сотни километров. Наступление ещё идёт, но уже без прежнего размаха.',
+        'jf_ger_spearheads': 'Танковые клинья',
+        'jf_ger_spearheads_desc': 'Лучшие дивизии вермахта собраны в ударные группы. Они обходят узлы обороны и смыкают клещи далеко за фронтом.',
+        'jf_ger_typhoon': 'Операция «Тайфун»',
+        'jf_ger_typhoon_desc': 'Три танковые группы бьют на московском направлении. Ставка делается на последний рывок до зимы.',
+        'jf_sov_encirclements': 'Котлы',
+        'jf_sov_encirclements_desc': 'Целые армии остаются в окружении, штабы теряют связь с войсками. Новые рубежи не успевают укрепить до подхода танков.',
     },
     'english': {
         'JF_FACTION_AXIS': 'Axis',
@@ -67,6 +88,12 @@ TEXT = {
         'jf_ger_blitzkrieg_desc': 'Panzer wedges tear the front, aircraft clear the road, and infantry closes the ring. Tempo matters more than open flanks.',
         'jf_ger_blitzkrieg_waning': 'Blitzkrieg Runs Down',
         'jf_ger_blitzkrieg_waning_desc': 'Engines are worn, rain has washed out the roads, and supply columns trail hundreds of kilometres behind. The offensive goes on without its former sweep.',
+        'jf_ger_spearheads': 'Panzer Spearheads',
+        'jf_ger_spearheads_desc': 'The best divisions of the Wehrmacht are massed in strike groups. They pass the strongpoints by and close the pincers far behind the front.',
+        'jf_ger_typhoon': 'Operation Typhoon',
+        'jf_ger_typhoon_desc': 'Three panzer groups strike towards Moscow. Everything is staked on one last push before winter.',
+        'jf_sov_encirclements': 'Encirclements',
+        'jf_sov_encirclements_desc': 'Whole armies are cut off and headquarters lose touch with their troops. New lines are not dug in before the tanks arrive.',
     },
 }
 
@@ -127,7 +154,7 @@ jf_war_{tag} = {{
 
 def ideas():
     text = HEAD + 'ideas = {\n\tcountry = {\n'
-    for name, (tag, start, end, modifiers) in MOMENTUM.items():
+    for name, (tag, start, end, modifiers) in IDEAS.items():
         enemy = 'GER' if tag == 'SOV' else 'SOV'
         body = ''.join(f'\t\t\t\t{key} = {value}\n' for key, value in modifiers.items())
         text += (f'\t\t# {tag}, {start} - {end}\n\t\t{name} = {{\n\t\t\tpicture = generic_morale_bonus\n\t\t\tallowed = {{ always = no }}\n'
@@ -136,13 +163,14 @@ def ideas():
 
 
 def give(name):
-    tag, start, end, _ = MOMENTUM[name]
-    return f'{tag} = {{ add_timed_idea = {{ idea = {name} days = {(end - start).days} }} }}'
+    tag, start, end, _ = IDEAS[name]
+    order = f'{tag} = {{ add_timed_idea = {{ idea = {name} days = {(end - start).days} }} }}'
+    return f'if = {{ limit = {{ is_historical_focus_on = yes }} {order} }}' if name in HISTORICAL else order
 
 
 def delayed():
     """Ideas that begin after the first day, with the numbers of their events."""
-    return list(enumerate((name for name, row in MOMENTUM.items() if row[1] > START), FIRST_IDEA_EVENT))
+    return list(enumerate((name for name, row in IDEAS.items() if row[1] > START), FIRST_IDEA_EVENT))
 
 
 def later():
@@ -166,7 +194,7 @@ country_event = {{
 '''
     for number, name in delayed():
         text += f'''
-# {name}, {MOMENTUM[name][1]}
+# {name}, {IDEAS[name][1]}
 country_event = {{
 	id = jf_war.{number}
 	hidden = yes
@@ -179,16 +207,32 @@ country_event = {{
 	}}
 }}
 '''
-    return text
+    steps = ''.join(f'''		{'if' if number == 0 else 'else_if'} = {{
+			limit = {{ date < {end.year}.{end.month}.{end.day} }}
+			add_manpower = {men}
+			country_event = {{ id = jf_war.{RECRUIT_EVENT} days = 30 }}
+		}}
+''' for number, (end, men) in enumerate(RECRUITS))
+    return text + f'''
+# Recruits from the lands behind the edge of the map, every 30 days
+country_event = {{
+	id = jf_war.{RECRUIT_EVENT}
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {{
+{steps}	}}
+}}
+'''
 
 
 def on_actions():
     orders = ['GER = { jf_war_germany = yes }']
     orders += [f'GER = {{ jf_war_{tag} = yes }}' for tag, day in ENTRY.items() if day == START]
-    orders += [give(name) for name, row in MOMENTUM.items() if row[1] == START]
+    orders += [give(name) for name, row in IDEAS.items() if row[1] == START]
     # Germany keeps the calendar: it exists for as long as the entry of its allies makes sense.
     orders += [f'GER = {{ country_event = {{ id = jf_war.{number} days = {(ENTRY[tag] - START).days} }} }}' for number, tag in later()]
-    orders += [f'GER = {{ country_event = {{ id = jf_war.{number} days = {(MOMENTUM[name][1] - START).days} }} }}' for number, name in delayed()]
+    orders += [f'GER = {{ country_event = {{ id = jf_war.{number} days = {(IDEAS[name][1] - START).days} }} }}' for number, name in delayed()]
+    orders.append(f'GER = {{ country_event = {{ id = jf_war.{RECRUIT_EVENT} days = 30 }} }}')
     body = ''.join(f'\t\t\t\t{order}\n' for order in orders)
     return HEAD + f'''on_actions = {{
 	on_startup = {{
@@ -300,7 +344,7 @@ def check(mod=MOD):
     for tag in ('SOV', 'GER'):  # the ideas of a country follow one another without a gap
         spans = [row[1:3] for row in MOMENTUM.values() if row[0] == tag]
         assert spans[0][0] == START and all(a[1] == b[0] for a, b in zip(spans, spans[1:])), tag
-    assert all(name in TEXT['russian'] and name + '_desc' in TEXT['russian'] for name in MOMENTUM)
+    assert all(name in TEXT['russian'] and name + '_desc' in TEXT['russian'] for name in IDEAS)
     # Troops that arrive by date must find their country at war.
     army = (mod / 'common/on_actions/jf_army.txt').read_text(encoding='utf-8')
     for tag, days in re.findall(r'(\w+) = \{ country_event = \{ id = jf_army\.\d+ days = (\d+)', army):

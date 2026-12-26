@@ -24,6 +24,8 @@ TEMPLATES = {
             'Infanterie-Regiment (mot)': ({'motorized': 4}, ['artillery', 'engineer', 'anti_tank', 'recon']),
             'SS-Infanterie-Regiment (mot)': ({'motorized': 4}, ['artillery', 'engineer', 'anti_tank', 'recon']),
             'Panzer-Regiment': ({'light_armor': 2, 'medium_armor': 2, 'motorized': 3}, ['artillery', 'engineer', 'anti_tank', 'recon']),
+            'SS-Panzer-Regiment': ({'medium_armor': 3, 'motorized': 3}, ['artillery', 'engineer', 'anti_tank', 'recon']),
+            'SS-Panzergrenadier-Regiment': ({'motorized': 5, 'artillery_brigade': 1}, ['artillery', 'engineer', 'anti_tank', 'recon']),
             'Schützen-Regiment': ({'motorized': 3}, ['artillery', 'engineer', 'anti_tank', 'recon']),
             'Jäger-Regiment': ({'infantry': 4, 'artillery_brigade': 1}, ['artillery', 'engineer', 'anti_tank', 'recon']),
             'Gebirgsjäger-Regiment': ({'mountaineers': 4, 'artillery_brigade': 1}, ['artillery', 'engineer', 'anti_tank', 'recon']),
