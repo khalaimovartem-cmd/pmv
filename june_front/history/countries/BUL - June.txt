@@ -15,3 +15,34 @@ set_technology = {
     excavation2 = 1
     fuel_refining2 = 1
 }
+# BEGIN June Front navy
+set_convoys = 8
+if = {
+    limit = { has_dlc = "Man the Guns" }
+    set_technology = {
+        basic_battery = 1
+        basic_torpedo = 1
+        early_ship_hull_light = 1
+        mtg_transport = 1
+    }
+    create_equipment_variant = {
+        name = "JF TB1"
+        type = ship_hull_light_1
+        parent_version = 0
+        modules = {
+            fixed_ship_engine_slot = light_ship_engine_1
+            fixed_ship_battery_slot = ship_light_battery_1
+            fixed_ship_torpedo_slot = ship_torpedo_1
+        }
+    }
+    set_naval_oob = "JF_BUL_naval_mtg"
+}
+if = {
+    limit = { NOT = { has_dlc = "Man the Guns" } }
+    set_technology = {
+        early_destroyer = 1
+        transport = 1
+    }
+    set_naval_oob = "JF_BUL_naval_legacy"
+}
+# END June Front navy

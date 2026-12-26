@@ -1,0 +1,14 @@
+units = {
+    fleet = {
+        name = "Черноморски флот"
+        naval_base = 11804
+        task_force = {
+            name = "Миноносци"
+            location = 11804
+            ship = { name = "Дръзки" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = BUL version_name = "JF TB1" } } }
+            ship = { name = "Смели" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = BUL version_name = "JF TB1" } } }
+            ship = { name = "Храбри" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = BUL version_name = "JF TB1" } } }
+            ship = { name = "Строги" definition = destroyer equipment = { ship_hull_light_1 = { amount = 1 owner = BUL version_name = "JF TB1" } } }
+        }
+    }
+}

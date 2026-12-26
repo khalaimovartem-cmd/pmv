@@ -1,0 +1,69 @@
+tag;fleet;base;group;port;class;ships
+SOV;Краснознамённый Балтийский флот;Таллин;Линейные силы;Ленинград;BB1;Марат|Октябрьская революция
+SOV;Краснознамённый Балтийский флот;Таллин;Линейные силы;Ленинград;DD2;Стойкий|Суровый|Страшный|Свирепый
+SOV;Краснознамённый Балтийский флот;Таллин;Таллинская эскадра;Таллин;CA2;Киров
+SOV;Краснознамённый Балтийский флот;Таллин;Таллинская эскадра;Таллин;DD2;Ленинград|Минск|Славный|Сметливый|Грозящий
+SOV;Краснознамённый Балтийский флот;Таллин;Рижский отряд;Рига;CA2;Максим Горький
+SOV;Краснознамённый Балтийский флот;Таллин;Рижский отряд;Рига;DD2;Гневный|Гордый|Стерегущий|Сторожевой|Сердитый|Смелый
+SOV;Краснознамённый Балтийский флот;Таллин;Охрана Финского залива;Таллин;DD1;Артём|Яков Свердлов|Володарский|Карл Маркс|Энгельс|Калинин
+SOV;Краснознамённый Балтийский флот;Таллин;1-й дивизион ПЛ КБФ;Лиепая;SS2;С-3|С-4|С-5|С-6|С-7|С-8|С-9
+SOV;Краснознамённый Балтийский флот;Таллин;2-й дивизион ПЛ КБФ;Рига;SS2;С-10|С-101|С-102
+SOV;Краснознамённый Балтийский флот;Таллин;3-й дивизион ПЛ КБФ;Таллин;SS1;Л-3|Калев|Лембит
+SOV;Краснознамённый Балтийский флот;Таллин;4-й дивизион ПЛ КБФ;Вентспилс;SS1;М-71|М-77|М-78|М-79|М-80|М-81|М-83
+SOV;Краснознамённый Балтийский флот;Таллин;6-й дивизион ПЛ КБФ;Таллин;SS1;Щ-309|Щ-310|Щ-311
+SOV;Краснознамённый Балтийский флот;Таллин;7-й дивизион ПЛ КБФ;Таллин;SS1;Щ-317|Щ-318|Щ-319|Щ-320|Щ-322|Щ-323|Щ-324
+SOV;Краснознамённый Балтийский флот;Таллин;8-й дивизион ПЛ КБФ;Ленинград;SS1;М-90|М-94|М-95|М-96|М-97|М-98|М-99|М-102|М-103
+SOV;Краснознамённый Балтийский флот;Таллин;9-й дивизион ПЛ КБФ;Ленинград;SS1;М-72|М-73|М-74|М-75|М-76
+SOV;Черноморский флот;Севастополь;Эскадра ЧФ;Севастополь;BB1;Парижская коммуна
+SOV;Черноморский флот;Севастополь;Эскадра ЧФ;Севастополь;CA2;Ворошилов|Молотов
+SOV;Черноморский флот;Севастополь;Эскадра ЧФ;Севастополь;DD2;Москва|Харьков|Сообразительный|Способный|Смышлёный|Бодрый|Бойкий|Быстрый
+SOV;Черноморский флот;Севастополь;Отряд лёгких сил;Николаев;CL1;Красный Кавказ|Красный Крым|Червона Украина
+SOV;Черноморский флот;Севастополь;Отряд лёгких сил;Николаев;DD2;Ташкент|Бдительный|Беспощадный|Безупречный
+SOV;Черноморский флот;Севастополь;Охрана Одессы;Одесса;DD1;Фрунзе|Дзержинский|Шаумян|Незаможник|Железняков
+SOV;Черноморский флот;Севастополь;1-й дивизион ПЛ ЧФ;Севастополь;SS1;Л-4|Л-5|Л-6
+SOV;Черноморский флот;Севастополь;2-й дивизион ПЛ ЧФ;Севастополь;SS1;Д-4|Д-5|Д-6
+SOV;Черноморский флот;Севастополь;2-й дивизион ПЛ ЧФ;Севастополь;SS2;С-31|С-32|С-33|С-34
+SOV;Черноморский флот;Севастополь;3-й дивизион ПЛ ЧФ;Севастополь;SS1;Щ-204|Щ-205|Щ-206|Щ-207|Щ-208|Щ-209|Щ-210
+SOV;Черноморский флот;Севастополь;4-й дивизион ПЛ ЧФ;Севастополь;SS1;Щ-211|Щ-212|Щ-213|Щ-214|Щ-215
+SOV;Черноморский флот;Севастополь;6-й дивизион ПЛ ЧФ;Одесса;SS1;А-1|А-2|А-3|А-4|А-5
+SOV;Черноморский флот;Севастополь;7-й дивизион ПЛ ЧФ;Новороссийск;SS1;М-31|М-32|М-33|М-34|М-58|М-59|М-60|М-62
+SOV;Черноморский флот;Севастополь;8-й дивизион ПЛ ЧФ;Новороссийск;SS1;М-35|М-36
+SOV;Северный флот;Мурманск;Эскадренные миноносцы СФ;Мурманск;DD2;Гремящий|Громкий|Грозный|Сокрушительный|Стремительный
+SOV;Северный флот;Мурманск;Эскадренные миноносцы СФ;Мурманск;DD1;Валериан Куйбышев|Урицкий
+SOV;Северный флот;Мурманск;1-й дивизион ПЛ СФ;Мурманск;SS1;Д-3
+SOV;Северный флот;Мурманск;1-й дивизион ПЛ СФ;Мурманск;SS2;К-1|К-2
+SOV;Северный флот;Мурманск;3-й дивизион ПЛ СФ;Мурманск;SS1;Щ-401|Щ-402|Щ-403|Щ-404|Щ-421|Щ-422
+SOV;Северный флот;Мурманск;4-й дивизион ПЛ СФ;Мурманск;SS1;М-171|М-172|М-173|М-174|М-175|М-176
+GER;Ostsee;Киль;Erprobungsverband;Киль;BB2;Tirpitz
+GER;Ostsee;Киль;Erprobungsverband;Киль;CL1;Emden|Leipzig
+GER;Ostsee;Киль;Erprobungsverband;Киль;DD2;Z 23|Z 24|Z 25
+GER;Ostsee;Киль;Schulverband;Данциг;CL2;Nürnberg
+GER;Ostsee;Киль;Schulverband;Данциг;DD1;T 2|T 5|T 7|T 8|T 11
+GER;Ostsee;Киль;U-Boote Ostsee;Мемель;SS1;U-140|U-142|U-144|U-145|U-149
+GER;Norwegen;Тронхейм;Küstenverband;Тронхейм;DD2;Z 4 Richard Beitzen|Z 7 Hermann Schoemann|Z 10 Hans Lody|Z 16 Friedrich Eckoldt|Z 20 Karl Galster
+FIN;Rannikkolaivasto;Турку;Panssarilaivue;Турку;CD1;Väinämöinen|Ilmarinen
+FIN;Rannikkolaivasto;Турку;Sukellusvenelaivue;Хельсинки;SS1;Vetehinen|Vesihiisi|Iku-Turso|Vesikko|Saukko
+ROM;Divizia de Mare;Констанца;Escadrila de distrugătoare;Констанца;DD2;Regele Ferdinand|Regina Maria
+ROM;Divizia de Mare;Констанца;Escadrila de distrugătoare;Констанца;DD1;Mărăști|Mărășești
+ROM;Divizia de Mare;Констанца;Submarine;Констанца;SS1;Delfinul
+BUL;Черноморски флот;Варна;Миноносци;Варна;TB1;Дръзки|Смели|Храбри|Строги
+SWE;Kustflottan;Карлскруна;Pansarskeppsdivisionen;Карлскруна;CD1;Sverige|Drottning Victoria|Gustav V
+SWE;Kustflottan;Карлскруна;Pansarskeppsdivisionen;Карлскруна;DD2;Göteborg|Stockholm|Malmö|Karlskrona
+SWE;Kustflottan;Карлскруна;Jagarflottiljen;Стокгольм;DD1;Klas Horn|Klas Uggla|Ehrensköld|Nordenskjöld
+SWE;Kustflottan;Карлскруна;Ubåtsflottiljen;Стокгольм;SS1;Draken|Gripen|Ulven|Sjölejonet|Sjöbjörnen|Sjöhunden
+TUR;Donanma;Стамбул;Harp Filosu;Стамбул;BB1;Yavuz
+TUR;Donanma;Стамбул;Harp Filosu;Стамбул;CL1;Hamidiye|Mecidiye
+TUR;Donanma;Стамбул;Harp Filosu;Стамбул;DD1;Kocatepe|Adatepe|Zafer|Tınaztepe
+TUR;Donanma;Стамбул;Denizaltı Filosu;Измир;SS1;Atılay|Saldıray|Gür|Dumlupınar|Sakarya
+ITA;Regia Marina;Таранто;Squadra da battaglia;Таранто;BB2;Littorio|Vittorio Veneto
+ITA;Regia Marina;Таранто;Squadra da battaglia;Таранто;BB1;Giulio Cesare|Andrea Doria|Caio Duilio
+ITA;Regia Marina;Таранто;Squadra da battaglia;Таранто;DD2;Alpino|Bersagliere|Fuciliere|Granatiere|Carabiniere|Corazziere|Lanciere|Ascari|Aviere|Camicia Nera|Geniere
+ITA;Regia Marina;Таранто;III Divisione;Неаполь;CA2;Trento|Trieste|Bolzano
+ITA;Regia Marina;Таранто;III Divisione;Неаполь;DD1;Maestrale|Libeccio|Grecale|Scirocco|Oriani|Gioberti
+ITA;Regia Marina;Таранто;VII Divisione;Палермо;CL2;Eugenio di Savoia|Emanuele Filiberto Duca d'Aosta|Raimondo Montecuccoli|Muzio Attendolo
+ITA;Regia Marina;Таранто;VII Divisione;Палермо;DD1;Da Recco|Pessagno|Usodimare|Da Mosto
+ITA;Regia Marina;Таранто;VIII Divisione;Таранто;CL2;Luigi di Savoia Duca degli Abruzzi|Giuseppe Garibaldi
+ITA;Regia Marina;Таранто;VIII Divisione;Таранто;DD1;Freccia|Dardo|Saetta|Strale
+ITA;Regia Marina;Таранто;Sommergibili Sicilia;Палермо;SS2;Aradam|Adua|Ascianghi|Axum|Alagi|Ambra
+ITA;Regia Marina;Таранто;Sommergibili Sardegna;Кальяри;SS2;Diaspro|Corallo|Turchese|Onice|Malachite
+ENG;Malta Command;Валлетта;Malta Submarines;Валлетта;SS2;HMS Upholder|HMS Unbeaten|HMS Unique|HMS Utmost|HMS Upright

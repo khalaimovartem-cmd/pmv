@@ -1,0 +1,48 @@
+units = {
+    fleet = {
+        name = "Ostsee"
+        naval_base = 5631
+        task_force = {
+            name = "Erprobungsverband"
+            location = 5631
+            ship = { name = "Tirpitz" definition = battleship equipment = { battleship_2 = { amount = 1 owner = GER } } }
+            ship = { name = "Emden" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = GER } } }
+            ship = { name = "Leipzig" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = GER } } }
+            ship = { name = "Z 23" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = GER } } }
+            ship = { name = "Z 24" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = GER } } }
+            ship = { name = "Z 25" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = GER } } }
+        }
+        task_force = {
+            name = "Schulverband"
+            location = 5704
+            ship = { name = "Nürnberg" definition = light_cruiser equipment = { light_cruiser_2 = { amount = 1 owner = GER } } }
+            ship = { name = "T 2" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = GER } } }
+            ship = { name = "T 5" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = GER } } }
+            ship = { name = "T 7" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = GER } } }
+            ship = { name = "T 8" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = GER } } }
+            ship = { name = "T 11" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = GER } } }
+        }
+        task_force = {
+            name = "U-Boote Ostsee"
+            location = 4856
+            ship = { name = "U-140" definition = submarine equipment = { submarine_1 = { amount = 1 owner = GER } } }
+            ship = { name = "U-142" definition = submarine equipment = { submarine_1 = { amount = 1 owner = GER } } }
+            ship = { name = "U-144" definition = submarine equipment = { submarine_1 = { amount = 1 owner = GER } } }
+            ship = { name = "U-145" definition = submarine equipment = { submarine_1 = { amount = 1 owner = GER } } }
+            ship = { name = "U-149" definition = submarine equipment = { submarine_1 = { amount = 1 owner = GER } } }
+        }
+    }
+    fleet = {
+        name = "Norwegen"
+        naval_base = 1742
+        task_force = {
+            name = "Küstenverband"
+            location = 1742
+            ship = { name = "Z 4 Richard Beitzen" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = GER } } }
+            ship = { name = "Z 7 Hermann Schoemann" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = GER } } }
+            ship = { name = "Z 10 Hans Lody" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = GER } } }
+            ship = { name = "Z 16 Friedrich Eckoldt" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = GER } } }
+            ship = { name = "Z 20 Karl Galster" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = GER } } }
+        }
+    }
+}

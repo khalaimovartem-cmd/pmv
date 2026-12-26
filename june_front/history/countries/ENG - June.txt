@@ -23,3 +23,36 @@ set_technology = {
     oil_processing = 1
     rubber_processing = 1
 }
+# BEGIN June Front navy
+set_convoys = 80
+if = {
+    limit = { has_dlc = "Man the Guns" }
+    set_technology = {
+        basic_battery = 1
+        basic_ship_hull_submarine = 1
+        basic_torpedo = 1
+        early_ship_hull_submarine = 1
+        improved_ship_torpedo_launcher = 1
+        mtg_transport = 1
+    }
+    create_equipment_variant = {
+        name = "JF SS2"
+        type = ship_hull_submarine_2
+        parent_version = 0
+        modules = {
+            fixed_ship_engine_slot = sub_ship_engine_2
+            fixed_ship_torpedo_slot = ship_torpedo_sub_2
+        }
+    }
+    set_naval_oob = "JF_ENG_naval_mtg"
+}
+if = {
+    limit = { NOT = { has_dlc = "Man the Guns" } }
+    set_technology = {
+        basic_submarine = 1
+        early_submarine = 1
+        transport = 1
+    }
+    set_naval_oob = "JF_ENG_naval_legacy"
+}
+# END June Front navy

@@ -1,0 +1,35 @@
+units = {
+    fleet = {
+        name = "Kustflottan"
+        naval_base = 4496
+        task_force = {
+            name = "Pansarskeppsdivisionen"
+            location = 4496
+            ship = { name = "Sverige" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = SWE } } }
+            ship = { name = "Drottning Victoria" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = SWE } } }
+            ship = { name = "Gustav V" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = SWE } } }
+            ship = { name = "Göteborg" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = SWE } } }
+            ship = { name = "Stockholm" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = SWE } } }
+            ship = { name = "Malmö" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = SWE } } }
+            ship = { name = "Karlskrona" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = SWE } } }
+        }
+        task_force = {
+            name = "Jagarflottiljen"
+            location = 3078
+            ship = { name = "Klas Horn" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = SWE } } }
+            ship = { name = "Klas Uggla" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = SWE } } }
+            ship = { name = "Ehrensköld" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = SWE } } }
+            ship = { name = "Nordenskjöld" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = SWE } } }
+        }
+        task_force = {
+            name = "Ubåtsflottiljen"
+            location = 3078
+            ship = { name = "Draken" definition = submarine equipment = { submarine_1 = { amount = 1 owner = SWE } } }
+            ship = { name = "Gripen" definition = submarine equipment = { submarine_1 = { amount = 1 owner = SWE } } }
+            ship = { name = "Ulven" definition = submarine equipment = { submarine_1 = { amount = 1 owner = SWE } } }
+            ship = { name = "Sjölejonet" definition = submarine equipment = { submarine_1 = { amount = 1 owner = SWE } } }
+            ship = { name = "Sjöbjörnen" definition = submarine equipment = { submarine_1 = { amount = 1 owner = SWE } } }
+            ship = { name = "Sjöhunden" definition = submarine equipment = { submarine_1 = { amount = 1 owner = SWE } } }
+        }
+    }
+}

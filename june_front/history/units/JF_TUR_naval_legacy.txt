@@ -1,0 +1,26 @@
+units = {
+    fleet = {
+        name = "Donanma"
+        naval_base = 12109
+        task_force = {
+            name = "Harp Filosu"
+            location = 12109
+            ship = { name = "Yavuz" definition = battleship equipment = { battleship_1 = { amount = 1 owner = TUR } } }
+            ship = { name = "Hamidiye" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = TUR } } }
+            ship = { name = "Mecidiye" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = TUR } } }
+            ship = { name = "Kocatepe" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = TUR } } }
+            ship = { name = "Adatepe" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = TUR } } }
+            ship = { name = "Zafer" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = TUR } } }
+            ship = { name = "Tınaztepe" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = TUR } } }
+        }
+        task_force = {
+            name = "Denizaltı Filosu"
+            location = 12495
+            ship = { name = "Atılay" definition = submarine equipment = { submarine_1 = { amount = 1 owner = TUR } } }
+            ship = { name = "Saldıray" definition = submarine equipment = { submarine_1 = { amount = 1 owner = TUR } } }
+            ship = { name = "Gür" definition = submarine equipment = { submarine_1 = { amount = 1 owner = TUR } } }
+            ship = { name = "Dumlupınar" definition = submarine equipment = { submarine_1 = { amount = 1 owner = TUR } } }
+            ship = { name = "Sakarya" definition = submarine equipment = { submarine_1 = { amount = 1 owner = TUR } } }
+        }
+    }
+}

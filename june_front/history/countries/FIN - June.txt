@@ -15,3 +15,49 @@ set_technology = {
     excavation2 = 1
     fuel_refining2 = 1
 }
+# BEGIN June Front navy
+set_convoys = 20
+if = {
+    limit = { has_dlc = "Man the Guns" }
+    set_technology = {
+        basic_battery = 1
+        basic_torpedo = 1
+        coastal_defense_ships = 1
+        early_ship_hull_cruiser = 1
+        early_ship_hull_submarine = 1
+        mtg_transport = 1
+    }
+    create_equipment_variant = {
+        name = "JF CD1"
+        type = ship_hull_cruiser_coastal_defense_ship
+        parent_version = 0
+        modules = {
+            fixed_ship_engine_slot = cruiser_ship_engine_1
+            fixed_ship_battery_slot = ship_heavy_battery_1
+            fixed_ship_anti_air_slot = ship_anti_air_1
+            fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+            fixed_ship_armor_slot = ship_armor_cruiser_1
+            fixed_ship_secondaries_slot = ship_secondaries_1
+        }
+    }
+    create_equipment_variant = {
+        name = "JF SS1"
+        type = ship_hull_submarine_1
+        parent_version = 0
+        modules = {
+            fixed_ship_engine_slot = sub_ship_engine_1
+            fixed_ship_torpedo_slot = ship_torpedo_sub_1
+        }
+    }
+    set_naval_oob = "JF_FIN_naval_mtg"
+}
+if = {
+    limit = { NOT = { has_dlc = "Man the Guns" } }
+    set_technology = {
+        early_heavy_cruiser = 1
+        early_submarine = 1
+        transport = 1
+    }
+    set_naval_oob = "JF_FIN_naval_legacy"
+}
+# END June Front navy
