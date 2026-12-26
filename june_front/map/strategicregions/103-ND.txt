@@ -18,7 +18,7 @@ strategic_region = {
         }
         period = {
             between = { 0.1 27.1 }
-            temperature = { -6 8 }
+            temperature = { -7 7 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08
@@ -148,7 +148,7 @@ strategic_region = {
         }
         period = {
             between = { 0.11 30.11 }
-            temperature = { -6 8 }
+            temperature = { -7 7 }
             no_phenomenon = 0.6
             rain_light = 0.25
             rain_heavy = 0.08

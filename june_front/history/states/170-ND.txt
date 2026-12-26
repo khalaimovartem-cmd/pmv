@@ -1,17 +1,23 @@
 state = {
     id = 170
     name = "ND_DISTRICT_170"
-    manpower = 1054400
+    manpower = 1072600
     state_category = metropolis
     resources = {
         coal = 3
         aluminium = 6
     }
-    provinces = { 9937 9973 9998 10065 10072 10108 10122 10164 10217 10227 10248 10334 10335 10355 10376 10413 10465 10523 10535 }
+    provinces = { 9937 9973 9998 10065 10072 10108 10122 10164 10217 10227 10248 10334 10335 10355 10376 10413 10465 10523 10535 13122 13124 13125 13126 13127 13128 13129 }
     history = {
         owner = HUN
         add_core_of = HUN
         victory_points = { 10248 30 }
+        victory_points = { 13125 1 }
+        victory_points = { 13124 1 }
+        victory_points = { 13127 1 }
+        victory_points = { 10465 1 }
+        victory_points = { 13128 1 }
+        victory_points = { 13126 2 }
         buildings = {
             air_base = 7
             infrastructure = 5

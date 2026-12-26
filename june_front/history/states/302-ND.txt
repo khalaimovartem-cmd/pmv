@@ -1,9 +1,9 @@
 state = {
     id = 302
     name = "ND_DISTRICT_302"
-    manpower = 207600
+    manpower = 210200
     state_category = rural
-    provinces = { 11252 }
+    provinces = { 11252 13150 }
     history = {
         owner = ROM
         add_core_of = ROM

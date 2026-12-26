@@ -1246,9 +1246,9 @@ jf_army_wave_10 = {
 			create_unit = { division = "name = \"Infanterie-Regiment 110\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
 			create_unit = { division = "name = \"Infanterie-Regiment 256\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
 			create_unit = { division = "name = \"Infanterie-Regiment 258\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
-			create_unit = { division = "name = \"Infanterie-Regiment 321\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7055 count = 1 }
-			create_unit = { division = "name = \"Infanterie-Regiment 332\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7055 count = 1 }
-			create_unit = { division = "name = \"Infanterie-Regiment 347\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7055 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 321\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13048 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 332\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13048 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 347\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13048 count = 1 }
 		}
 	}
 	else = {
@@ -1502,9 +1502,9 @@ jf_army_wave_13 = {
 			create_unit = { division = "name = \"Infanterie-Regiment 282\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
 			create_unit = { division = "name = \"Infanterie-Regiment 289\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
 			create_unit = { division = "name = \"Infanterie-Regiment 290\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
-			create_unit = { division = "name = \"Infanterie-Regiment 267\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8604 count = 1 }
-			create_unit = { division = "name = \"Infanterie-Regiment 274\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8604 count = 1 }
-			create_unit = { division = "name = \"Infanterie-Regiment 276\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8604 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 267\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13089 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 274\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13089 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 276\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13089 count = 1 }
 		}
 	}
 	else = {

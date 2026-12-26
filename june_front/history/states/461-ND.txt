@@ -1,9 +1,9 @@
 state = {
     id = 461
     name = "ND_DISTRICT_461"
-    manpower = 316600
+    manpower = 314000
     state_category = town
-    provinces = { 5048 5065 5075 5123 5170 5199 }
+    provinces = { 5048 5075 5123 5170 5199 }
     history = {
         owner = SOV
         add_core_of = SOV

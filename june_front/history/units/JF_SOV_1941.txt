@@ -206,9 +206,9 @@ units = {
 	division = { name = "9-й танковый полк" location = 5651 division_template = "Tankovyi Polk" start_experience_factor = 0.1 start_equipment_factor = 0.65 start_manpower_factor = 0.89 }
 	division = { name = "10-й танковый полк" location = 5651 division_template = "Tankovyi Polk" start_experience_factor = 0.1 start_equipment_factor = 0.65 start_manpower_factor = 0.89 }
 	division = { name = "Мотострелковый полк 5-й танковой дивизии" location = 5651 division_template = "Motostrelkovyi Polk" start_experience_factor = 0.1 start_equipment_factor = 0.89 start_manpower_factor = 0.89 }
-	division = { name = "41-й мотострелковый полк" location = 5445 division_template = "Motostrelkovyi Polk" start_experience_factor = 0.1 start_equipment_factor = 0.89 start_manpower_factor = 0.89 }
-	division = { name = "201-й мотострелковый полк" location = 5445 division_template = "Motostrelkovyi Polk" start_experience_factor = 0.1 start_equipment_factor = 0.89 start_manpower_factor = 0.89 }
-	division = { name = "Танковый полк 84-й моторизованной дивизии" location = 5445 division_template = "Tankovyi Polk" start_experience_factor = 0.1 start_equipment_factor = 0.65 start_manpower_factor = 0.89 }
+	division = { name = "41-й мотострелковый полк" location = 5325 division_template = "Motostrelkovyi Polk" start_experience_factor = 0.1 start_equipment_factor = 0.89 start_manpower_factor = 0.89 }
+	division = { name = "201-й мотострелковый полк" location = 5325 division_template = "Motostrelkovyi Polk" start_experience_factor = 0.1 start_equipment_factor = 0.89 start_manpower_factor = 0.89 }
+	division = { name = "Танковый полк 84-й моторизованной дивизии" location = 5325 division_template = "Tankovyi Polk" start_experience_factor = 0.1 start_equipment_factor = 0.65 start_manpower_factor = 0.89 }
 	# 27-я армия
 	division = { name = "21-й стрелковый полк" location = 3852 division_template = "Strelkovyi Polk" start_experience_factor = 0 start_equipment_factor = 0.5 start_manpower_factor = 0.5 }
 	division = { name = "42-й стрелковый полк" location = 3852 division_template = "Strelkovyi Polk" start_experience_factor = 0 start_equipment_factor = 0.5 start_manpower_factor = 0.5 }
@@ -419,9 +419,9 @@ units = {
 	division = { name = "63-й танковый полк" location = 8727 division_template = "Tankovyi Polk T-34" start_experience_factor = 0.1 start_equipment_factor = 0.95 start_manpower_factor = 0.78 }
 	division = { name = "64-й танковый полк" location = 8727 division_template = "Tankovyi Polk T-34" start_experience_factor = 0.1 start_equipment_factor = 0.95 start_manpower_factor = 0.78 }
 	division = { name = "Мотострелковый полк 32-й танковой дивизии" location = 8727 division_template = "Motostrelkovyi Polk" start_experience_factor = 0.1 start_equipment_factor = 0.78 start_manpower_factor = 0.78 }
-	division = { name = "202-й мотострелковый полк" location = 8754 division_template = "Motostrelkovyi Polk" start_experience_factor = 0.1 start_equipment_factor = 0.78 start_manpower_factor = 0.78 }
-	division = { name = "323-й мотострелковый полк" location = 8754 division_template = "Motostrelkovyi Polk" start_experience_factor = 0.1 start_equipment_factor = 0.78 start_manpower_factor = 0.78 }
-	division = { name = "53-й танковый полк" location = 8754 division_template = "Tankovyi Polk" start_experience_factor = 0.1 start_equipment_factor = 0.95 start_manpower_factor = 0.78 }
+	division = { name = "202-й мотострелковый полк" location = 13087 division_template = "Motostrelkovyi Polk" start_experience_factor = 0.1 start_equipment_factor = 0.78 start_manpower_factor = 0.78 }
+	division = { name = "323-й мотострелковый полк" location = 13087 division_template = "Motostrelkovyi Polk" start_experience_factor = 0.1 start_equipment_factor = 0.78 start_manpower_factor = 0.78 }
+	division = { name = "53-й танковый полк" location = 13087 division_template = "Tankovyi Polk" start_experience_factor = 0.1 start_equipment_factor = 0.95 start_manpower_factor = 0.78 }
 	division = { name = "19-й танковый полк" location = 8745 division_template = "Tankovyi Polk T-34" start_experience_factor = 0.1 start_equipment_factor = 0.73 start_manpower_factor = 0.94 }
 	division = { name = "20-й танковый полк" location = 8745 division_template = "Tankovyi Polk T-34" start_experience_factor = 0.1 start_equipment_factor = 0.73 start_manpower_factor = 0.94 }
 	division = { name = "Мотострелковый полк 10-й танковой дивизии" location = 8745 division_template = "Motostrelkovyi Polk" start_experience_factor = 0.1 start_equipment_factor = 0.94 start_manpower_factor = 0.94 }

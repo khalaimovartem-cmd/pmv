@@ -1,9 +1,9 @@
 state = {
     id = 515
     name = "ND_DISTRICT_515"
-    manpower = 164400
+    manpower = 167000
     state_category = rural
-    provinces = { 10440 10468 10487 10572 10573 10624 10779 10921 11041 }
+    provinces = { 10440 10468 10487 10572 10573 10624 10779 10921 11041 13135 }
     history = {
         owner = SOV
         add_core_of = SOV
