@@ -1,0 +1,55 @@
+ideas = {
+    country = {
+        jf_kiev_withdraw = {
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                army_retreat_speed_factor = 0.20
+                org_loss_when_moving = -0.15
+            }
+        }
+
+        jf_kiev_delay = {
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                planning_speed = -0.20
+            }
+        }
+
+        jf_kiev_supply = {
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                supply_consumption_factor = 0.08
+            }
+        }
+
+        jf_kiev_escape = {
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                army_speed_factor = 0.15
+            }
+        }
+
+        jf_kiev_pocket = {
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = {
+                army_org_factor = -0.15
+            }
+        }
+
+        jf_kiev_shock = {
+            allowed = { always = no }
+            removal_cost = -1
+            cancel = { has_global_flag = jf_aa_truce_done }
+            modifier = {
+                stability_factor = -0.10
+                army_org_factor = -0.10
+                planning_speed = -0.25
+            }
+        }
+    }
+}

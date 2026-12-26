@@ -1,0 +1,191 @@
+add_namespace = jf_kiev
+
+country_event = {
+    id = jf_kiev.1
+    title = jf_kiev.1.t
+    desc = jf_kiev.1.d
+    picture = GFX_jf_kiev_1
+    is_triggered_only = yes
+    fire_only_once = yes
+    immediate = { log = "JF Kiev: event 1" }
+
+    option = {
+        name = jf_kiev.withdraw.a
+        ai_chance = {
+            base = 20
+            modifier = { factor = 0 is_historical_focus_on = yes }
+        }
+        custom_effect_tooltip = jf_kiev.withdraw.tt
+        hidden_effect = {
+            add_war_support = -0.04
+            add_timed_idea = { idea = jf_kiev_withdraw days = 30 }
+            set_country_flag = { flag = jf_kiev_withdraw_ai value = 1 days = 30 }
+            log = "JF Kiev: choice withdraw"
+        }
+    }
+
+    option = {
+        name = jf_kiev.hold.a
+        ai_chance = {
+            base = 80
+        }
+        custom_effect_tooltip = jf_kiev.hold.tt
+        hidden_effect = {
+            add_political_power = -50
+            set_global_flag = jf_kiev_chose_hold
+            jf_kiev_apply_hold = yes
+            set_country_flag = { flag = jf_kiev_hold_ai value = 1 days = 70 }
+            log = "JF Kiev: choice hold"
+        }
+    }
+}
+
+country_event = {
+    id = jf_kiev.2
+    title = jf_kiev.2.t
+    desc = jf_kiev.2.d
+    picture = GFX_jf_kiev_2
+    is_triggered_only = yes
+    fire_only_once = yes
+    immediate = { log = "JF Kiev: event 2" }
+
+    option = {
+        name = jf_kiev.south.a
+        ai_chance = {
+            base = 80
+        }
+        custom_effect_tooltip = jf_kiev.south.tt
+        hidden_effect = {
+            set_global_flag = jf_kiev_chose_south
+            jf_kiev_apply_south = yes
+            set_country_flag = { flag = jf_kiev_south_ai value = 1 days = 45 }
+            country_event = { id = jf_kiev.6 days = 45 }
+            log = "JF Kiev: choice south"
+        }
+    }
+
+    option = {
+        name = jf_kiev.center.a
+        ai_chance = {
+            base = 10
+            modifier = { factor = 0 is_historical_focus_on = yes }
+        }
+        custom_effect_tooltip = jf_kiev.center.tt
+        hidden_effect = {
+            jf_kiev_apply_center = yes
+            set_country_flag = { flag = jf_kiev_center_ai value = 1 days = 45 }
+            SOV = {
+                jf_kiev_apply_flank = yes
+                set_country_flag = { flag = jf_kiev_flank_ai value = 1 days = 45 }
+                country_event = { id = jf_kiev.7 }
+            }
+            log = "JF Kiev: choice center"
+        }
+    }
+
+    option = {
+        name = jf_kiev.broad.a
+        ai_chance = {
+            base = 10
+            modifier = { factor = 0 is_historical_focus_on = yes }
+        }
+        custom_effect_tooltip = jf_kiev.broad.tt
+        hidden_effect = {
+            jf_kiev_apply_broad = yes
+            set_country_flag = { flag = jf_kiev_broad_ai value = 1 days = 45 }
+            add_timed_idea = { idea = jf_kiev_supply days = 45 }
+            log = "JF Kiev: choice broad"
+        }
+    }
+}
+
+country_event = {
+    id = jf_kiev.3
+    title = jf_kiev.3.t
+    desc = jf_kiev.3.d
+    picture = GFX_jf_kiev_3
+    is_triggered_only = yes
+    fire_only_once = yes
+    immediate = { log = "JF Kiev: event 3" }
+
+    option = {
+        name = jf_kiev.escape.a
+        ai_chance = {
+            base = 20
+            modifier = { factor = 0 is_historical_focus_on = yes }
+        }
+        custom_effect_tooltip = jf_kiev.escape.tt
+        hidden_effect = {
+            jf_kiev_lift_hold = yes
+            add_war_support = -0.03
+            add_timed_idea = { idea = jf_kiev_escape days = 14 }
+            set_country_flag = { flag = jf_kiev_escape_ai value = 1 days = 14 }
+            log = "JF Kiev: choice escape"
+        }
+    }
+
+    option = {
+        name = jf_kiev.stand.a
+        ai_chance = {
+            base = 80
+        }
+        custom_effect_tooltip = jf_kiev.stand.tt
+        hidden_effect = {
+            set_global_flag = jf_kiev_stand_order
+            jf_kiev_apply_stand = yes
+            set_country_flag = { flag = jf_kiev_stand_ai value = 1 days = 30 }
+            jf_kiev_check_cities = yes
+            log = "JF Kiev: choice stand"
+        }
+    }
+}
+
+news_event = {
+    id = jf_kiev.4
+    title = jf_kiev.4.t
+    desc = jf_kiev.4.d
+    picture = GFX_jf_kiev_4
+    is_triggered_only = yes
+    major = yes
+    fire_only_once = yes
+    option = { name = jf_kiev.4.a }
+}
+
+news_event = {
+    id = jf_kiev.5
+    title = jf_kiev.5.t
+    desc = jf_kiev.5.d
+    picture = GFX_jf_kiev_5
+    is_triggered_only = yes
+    major = yes
+    fire_only_once = yes
+    option = { name = jf_kiev.5.a }
+}
+
+# Queued by the southern option. The engine persists the delayed event in saves.
+country_event = {
+    id = jf_kiev.6
+    hidden = yes
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = {
+        tag = GER
+        has_global_flag = jf_kiev_chose_south
+        NOT = { has_global_flag = jf_kiev_delay_applied }
+    }
+    immediate = {
+        set_global_flag = jf_kiev_delay_applied
+        add_timed_idea = { idea = jf_kiev_delay days = 60 }
+        log = "JF Kiev: lost time"
+    }
+}
+
+country_event = {
+    id = jf_kiev.7
+    title = jf_kiev.7.t
+    desc = jf_kiev.7.d
+    picture = GFX_jf_kiev_2
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = { name = jf_kiev.7.a }
+}
