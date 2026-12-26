@@ -1,9 +1,9 @@
 state = {
     id = 199
     name = "ND_DISTRICT_199"
-    manpower = 218000
+    manpower = 215400
     state_category = rural
-    provinces = { 11546 11637 11759 11763 11866 }
+    provinces = { 11637 11759 11763 11866 }
     history = {
         owner = GER
         add_core_of = GER

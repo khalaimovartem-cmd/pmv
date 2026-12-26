@@ -1,9 +1,9 @@
 state = {
     id = 191
     name = "ND_DISTRICT_191"
-    manpower = 223200
+    manpower = 225800
     state_category = rural
-    provinces = { 11157 11179 11266 11334 11381 11431 11434 }
+    provinces = { 11157 11179 11266 11334 11381 11431 11434 13142 }
     history = {
         owner = CRO
         add_core_of = CRO

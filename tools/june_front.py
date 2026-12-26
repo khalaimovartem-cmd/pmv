@@ -5,6 +5,8 @@ import re
 import sys
 from pathlib import Path
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import geography as geo
 
@@ -32,7 +34,7 @@ import ww2_generals
 
 # A step at mid-latitude is about 1.46 km. Keep the Balkans coarse even
 # where the lower Danube meets the southern edge of the main theatre.
-def zone(lon, lat, tag):
+def coarse(lon, lat, tag):
     if (lat < 46 and lon < 27.5) or tag in {'TUR', 'SWE', 'ITA', 'PER', 'SYR', 'AFG', 'IRQ'}:
         return 'deep'
     if (21.5 <= lon < 38.8 and 48 <= lat < 56.9 or
@@ -50,6 +52,102 @@ def zone(lon, lat, tag):
     return 'deep'
 
 
+# Large cities are cut into districts. Close to them the land is finer as well,
+# otherwise an outer district would stretch halfway to the next coarse cell.
+OUTSKIRTS = [(26, 'front'), (44, 'theatre')]
+CITIES = set()
+
+
+def zone(lon, lat, tag):
+    result = coarse(lon, lat, tag)
+    if not CITIES:
+        divided = {row['city'] for row in grid.table('quarters.csv')}
+        CITIES.update((city.x, city.y) for city in grid.cities().values() if city.name in divided)
+    x, y = geo.pixel(lon, lat)
+    distance = min(math.dist((x, y), city) for city in CITIES)
+    finer = next((name for radius, name in OUTSKIRTS if distance < radius), result)
+    order = ['front', 'theatre', 'rear', 'deep']
+    return min(result, finer, key=order.index)
+
+
+def keep_numbers(raster, country, towns, spots):
+    """Number the provinces like the previous export of the map.
+
+    A new province inside a city must not shift the numbers of all the others:
+    troops, saves and other branches refer to them. A named province keeps the
+    number of its name, for the rest the largest overlap decides. New ones take vacant numbers, then the next ones.
+    """
+    directory = MOD / 'map'
+    if not (directory / 'provinces.bmp').exists():
+        return raster, country
+    _, old = check_map.read_grid(directory)
+    count, before = len(country), int(old.max()) + 1
+    pairs, shared = np.unique(raster.astype('int64')*before + old, return_counts=True)
+    number = np.zeros(count, 'int32')
+    taken = np.zeros(max(count, before), bool)
+    taken[0] = True
+    text = (MOD / 'localisation/russian/replace/nd_map_l_russian.yml').read_text(encoding='utf-8-sig')
+    names = {name: int(p) for p, name in re.findall(r'VICTORY_POINTS_(\d+): "([^"]*)"', text)}
+    for point in [*towns.values(), *spots]:
+        if point.name in names:
+            number[raster[point.y, point.x]] = names[point.name]
+            taken[names[point.name]] = True
+    for index in np.argsort(-shared, kind='stable'):
+        new, previous = divmod(int(pairs[index]), before)
+        if not number[new] and not taken[previous]:
+            number[new] = previous
+            taken[previous] = True
+    fresh = np.flatnonzero(number[1:] == 0) + 1
+    number[fresh] = np.flatnonzero(~taken)[:len(fresh)]
+    # Numbers must run without gaps: the last ones move into the holes.
+    for new in np.argsort(-number):
+        if number[new] < count:
+            break
+        used = np.zeros(count, bool)
+        used[number[number < count]] = True
+        number[new] = np.flatnonzero(~used)[0]
+    assert np.array_equal(np.sort(number), np.arange(count))
+    owners = np.zeros_like(country)
+    owners[number] = country
+    return number[raster], owners
+
+
+def districts(raster, country, land, centres, hubs, quarters):
+    """Leave the regions as they were, except for the new quarters of the cities.
+
+    Quarters pull the land around them into the region of their city. Troops and
+    manpower are counted by regions, so land goes back to the region it was in.
+    """
+    graph, state = export_districts(raster, country, land, centres, hubs, quarters)
+    towns = grid.cities()
+    index = DATA / 'province_ids.csv'
+    if not (MOD / 'map/provinces.bmp').exists() or not index.exists():
+        return graph, state
+    if [row['name'] for row in grid.table(index.name)] != [town.name for town in towns.values()]:
+        return graph, state  # another list of cities makes other regions
+    definitions, old = check_map.read_grid(MOD / 'map')
+    regions = np.zeros(len(definitions), 'int32')
+    assigned, _ = check_map.partition(MOD / 'history/states', {i for i, row in enumerate(definitions) if row[4] == 'land' and i})
+    regions[list(assigned)] = list(assigned.values())
+    count = len(towns) + 1
+    owner = np.array([0] + [geo.TAGS.index(town.tag) for town in towns.values()])
+    pairs, shared = np.unique(raster.astype('int64')*count + regions[old], return_counts=True)
+    settled = set(hubs.values()) | quarters.keys()
+    for index in np.argsort(shared, kind='stable'):
+        province, region = divmod(int(pairs[index]), count)
+        if land[province] and region and owner[region] == country[province] and province not in settled:
+            state[province] = region
+    return graph, state
+
+
+def generate(towns, spots):
+    raster, country, rivers = grid.generate(towns, spots)
+    raster, country = keep_numbers(raster, country, towns, spots)
+    return raster, country, rivers
+
+
+export_districts = export.districts
+export.districts = districts
 grid.zone = zone
 grid.SMALLEST = 45
 grid.SPACING = [(13, 'front'), (18, 'theatre'), (28, 'rear'), (44, 'deep'), (52, 'sea')]
@@ -57,6 +155,7 @@ grid.MAJOR_RIVERS |= {'Don', 'Donets', 'Kama', 'Oka', 'Dnepre', 'Kuban', 'Ural',
                       'Desna', 'Prut', 'Sava', 'Tisza', 'Severnaya Dvina', 'Byarezina'}
 assets.WETLANDS += [(32.3, 62.7, 2.4, 1.8, .75), (43, 64.4, 4, 1.9, .8),
                     (52, 66.9, 6, 2.4, .94), (47.9, 46, .65, .43, 1.2)]
+export.generate = generate
 export.THEATER = ('jf_eastern_front', 'Восточный фронт')
 export.SEA_POINTS = {
     'Белое море': (38.3, 65.7), 'Баренцево море': (38, 70.7),

@@ -1,9 +1,9 @@
 state = {
     id = 284
     name = "ND_DISTRICT_284"
-    manpower = 308800
+    manpower = 314000
     state_category = large_town
-    provinces = { 6921 6982 7163 }
+    provinces = { 6921 6982 7163 13041 13045 }
     history = {
         owner = GER
         add_core_of = GER
