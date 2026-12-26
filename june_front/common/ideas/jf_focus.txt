@@ -66,17 +66,6 @@ ideas = {
 				supply_consumption_factor = -0.05
 			}
 		}
-		JF_GER_cauldrons_spirit = {
-			picture = generic_morale_bonus
-			allowed = { always = no }
-			removal_cost = -1
-			cancel = { NOT = { has_war_with = SOV } }
-			modifier = {
-				army_armor_attack_factor = 0.1
-				army_speed_factor = 0.05
-				breakthrough_factor = 0.05
-			}
-		}
 		JF_GER_blau_spirit = {
 			picture = generic_morale_bonus
 			allowed = { always = no }

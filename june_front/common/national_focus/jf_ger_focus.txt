@@ -761,18 +761,24 @@ focus_tree = {
 		y = 2
 		cost = 3
 		prerequisite = { focus = JF_GER_panzer_groups }
-		available = {
-			has_war_with = SOV
-		}
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
 			base = 10
 		}
 		completion_reward = {
-			add_timed_idea = {
-				idea = JF_GER_cauldrons_spirit
-				days = 90
+			army_experience = 20
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
 			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_breakthrough_factor = 0.03
+				tooltip = breakthrough_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
 		}
 	}
 

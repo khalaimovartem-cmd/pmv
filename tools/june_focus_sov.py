@@ -92,7 +92,7 @@ F('fighters', 27, 1, 3, 'stavka', G + 'air_fighter', 'AIR_XP', 'Полки на 
 F('militia', 15, 2, 2, 'reserves', C + 'workers', 'MANPOWER', 'Народное ополчение', "People's Militia",
   'Рабочие, студенты и профессора Москвы и Ленинграда уходят на фронт целыми дивизиями. Учатся они уже под огнём.',
   lambda: [men(60000), war_support(0.03), T.units('Полк народного ополчения', 'Москва', 'Strelkovyi Polk', 6, 0.05)], needs=holds_any('Москва', 'Ленинград'))
-F('siberians', 18, 2, 5, 'reserves', C + 'winter_warfare', 'MANPOWER', 'Дивизии с востока', 'Divisions from the East',
+F('siberians', 18, 2, 6, 'reserves', C + 'winter_warfare', 'MANPOWER', 'Дивизии с востока', 'Divisions from the East',
   'Япония не готовится нападать. Эшелоны с Дальнего Востока и из Сибири идут к Москве без остановок.',
   lambda: [T.units('Сибирский стрелковый полк', 'Горький', 'Strelkovyi Polk', 12, 0.35), T.units('Танковый полк с Дальнего Востока', 'Горький', 'Tankovyi Polk', 2, 0.35)])
 F('tank_brigades', 22, 2, 3, 'tank_hunters', C + 'army_tanks2', 'RESEARCH', 'Танковые бригады', 'Tank Brigades',
@@ -111,7 +111,7 @@ F('road_of_life', 16, 3, 3, 'militia', 'GFX_focus_SOV_the_road_of_life', 'STABIL
   'По льду Ладоги в осаждённый город везут муку, обратно вывозят детей. Лёд бомбят, грузовики идут.',
   lambda: [guns_against_planes('Ленинград'), timed(120, 'SOV_the_road_of_life', army_core_defence_factor=0.05, out_of_supply_factor=-0.15)],
   needs=holds('Ленинград', 'Волхов'))
-F('guards', 19, 3, 3, 'siberians', C + 'happy_cheer', 'ARMY_XP', 'Советская гвардия', 'Soviet Guards',
+F('guards', 19, 3, 4, 'siberians', C + 'happy_cheer', 'ARMY_XP', 'Советская гвардия', 'Soviet Guards',
   'После боёв под Ельней четыре дивизии получают гвардейские знамёна. Гвардейцам платят больше и посылают туда, где труднее.',
   lambda: [army_xp(20), army(army_morale_factor=0.05, army_infantry_attack_factor=0.03)])
 F('artillery_offensive', 25, 3, 3, 'katyusha', G + 'army_artillery', 'RESEARCH', 'Артиллерийское наступление', 'Artillery Offensive',

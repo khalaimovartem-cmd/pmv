@@ -70,7 +70,7 @@ F('air_fleets', 27, 1, 3, 'directive_21', 'GFX_goal_expand_the_luftwaffe', 'AIR_
   lambda: [air_xp(25), air(air_mission_efficiency=0.05)])
 F('cauldrons', 17, 2, 3, 'panzer_groups', C + 'tank_assault', 'ARMY_XP', 'Котлы', 'Cauldrons',
   'Клещи смыкаются под Белостоком, Минском, Уманью. Дальше пехота держит кольцо, танки уходят вперёд.',
-  lambda: timed(90, army_armor_attack_factor=0.10, army_speed_factor=0.05, breakthrough_factor=0.05))
+  lambda: [army_xp(20), army(breakthrough_factor=0.03)])  # the early advance has its own spirits in june_war.py
 F('field_repair', 19, 2, 3, 'panzer_groups', C + 'motor_cycle', 'RESEARCH', 'Ремонт в поле', 'Repairs in the Field',
   'Пыль съедает моторы быстрее, чем снаряды. Ремонтные роты снимают детали с подбитых машин.',
   lambda: [tech('maintenance_company_tech'), army(attrition=-0.05, equipment_capture_factor=0.05)])

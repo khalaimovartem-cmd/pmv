@@ -887,7 +887,7 @@ focus_tree = {
 		icon = GFX_focus_generic_winter_warfare
 		x = 18
 		y = 2
-		cost = 5
+		cost = 6
 		prerequisite = { focus = JF_SOV_reserves }
 		search_filters = { FOCUS_FILTER_MANPOWER }
 		ai_will_do = {
@@ -1141,7 +1141,7 @@ focus_tree = {
 		icon = GFX_focus_generic_happy_cheer
 		x = 19
 		y = 3
-		cost = 3
+		cost = 4
 		prerequisite = { focus = JF_SOV_siberians }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
