@@ -25,6 +25,7 @@ import map_grid as grid
 import map_assets as assets
 import build_map as export
 import check_map
+import june_economy
 import ww2_generals
 
 # A step at mid-latitude is about 1.46 km. Keep the Balkans coarse even
@@ -82,6 +83,7 @@ CAPITALS = {
     'ENG': ('Валлетта', 'democratic')
 }
 PORTS = """Ленинград Таллин Лиепая Вентспилс Рига Мемель Кёнигсберг Данциг
+Николаев Эльбинг Штральзунд Карлскруна Любек
 Штеттин Росток Киль Варна Бургас Констанца Одесса Севастополь Керчь
 Новороссийск Туапсе Батуми Поти Мариуполь Ейск Мурманск Архангельск
 Беломорск Киркенес Нарвик Тронхейм Осло Гётеборг Мальмё Стокгольм Лулео
@@ -93,21 +95,6 @@ FORTS = {'Брест': 4, 'Севастополь': 6, 'Одесса': 2, 'Ки�
          'Ленинград': 2, 'Выборг': 2, 'Кёнигсберг': 5, 'Перемышль': 2,
          'Белосток': 1, 'Гродно': 1, 'Осовец': 2, 'Каунас': 2, 'Валлетта': 6,
          'Псков': 1, 'Каменец-Подольский': 1, 'Коростень': 2}
-DEPOSITS = {
-    'oil': {'Баку': 110, 'Грозный': 24, 'Майкоп': 12, 'Плоешти': 65,
-            'Гурьев': 6, 'Доссор': 5, 'Ишимбай': 6, 'Киркук': 20, 'Мосул': 5},
-    'steel': {'Кривой Рог': 50, 'Магнитогорск': 48, 'Сталино': 28, 'Мариуполь': 14,
-              'Нижний Тагил': 28, 'Челябинск': 22, 'Златоуст': 12, 'Днепропетровск': 24,
-              'Кируна': 60, 'Катовиц': 26, 'Бреслау': 12, 'Острава': 20, 'Линц': 10,
-              'Лейпциг': 10, 'Прага': 8, 'Ганновер': 12, 'Тула': 10},
-    'coal': {'Горловка': 42, 'Шахты': 20, 'Ворошиловград': 25, 'Макеевка': 22,
-             'Сталиногорск': 20, 'Челябинск': 25, 'Катовиц': 70, 'Острава': 35,
-             'Лейпциг': 26, 'Котбус': 35, 'Пльзень': 20, 'Бреслау': 14, 'София': 8},
-    'aluminium': {'Запорожье': 22, 'Волхов': 10, 'Каменск': 22, 'Будапешт': 18,
-                  'Секешфехервар': 22, 'Зальцбург': 10, 'Берлин': 12},
-    'tungsten': {'Нальчик': 14, 'Дрезден': 6, 'Грац': 6},
-    'chromium': {'Орск': 20, 'Кандагач': 8, 'Эскишехир': 28, 'Эрзурум': 12, 'Тирана': 10}
-}
 
 
 def build():
@@ -117,18 +104,14 @@ def build():
     export.PORTS = {by_name[name] for name in PORTS}
     export.FORTS = {by_name[name]: level for name, level in FORTS.items()}
     export.COASTAL_FORTS = {}
-    resources = {}
-    for kind, sites in DEPOSITS.items():
-        for name, amount in sites.items():
-            resources.setdefault(by_name[name], {})[kind] = amount
-    export.resource_table = lambda: resources
-    world = export.build(MOD, lambda w: {})
+    economy = june_economy.load(DATA, towns, PORTS)
+    world = export.build(MOD, lambda w: {}, economy=economy)
     for tag, (name, policy) in CAPITALS.items():
         sid = by_name[name]
         assert towns[sid].tag == tag
         export.write(MOD / f'history/countries/{tag} - June.txt',
                      f'capital = {sid}\nset_politics = {{ ruling_party = {policy} elections_allowed = no }}\n'
-                     f'set_popularities = {{ {policy} = 100 }}\n')
+                     f'set_popularities = {{ {policy} = 100 }}\n' + june_economy.country_history(tag))
     ww2_generals.install(MOD)
     centres = ['state_id;province_id;name;tag']
     for sid, city in towns.items():
@@ -163,6 +146,7 @@ def check(mod):
         sid = int(re.search(r'capital\s*=\s*(\d+)', path.read_text(encoding='utf-8'))[1])
         assert towns[sid].name == CAPITALS[tag][0]
     print(f'OK: {len(rows)} centre IDs, {len(CAPITALS)} capitals, {len(PORTS)} ports')
+    june_economy.check(mod, DATA, towns, PORTS)
 
 
 if __name__ == '__main__':

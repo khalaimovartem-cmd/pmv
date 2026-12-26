@@ -4,7 +4,8 @@ state = {
     manpower = 460200
     state_category = city
     resources = {
-        steel = 28
+        coal = 32
+        steel = 22
     }
     provinces = { 10035 10074 10125 10137 10149 10171 10179 10243 10244 10256 10279 10287 }
     history = {
@@ -14,9 +15,9 @@ state = {
         victory_points = { 10074 12 }
         buildings = {
             air_base = 3
-            infrastructure = 3
+            infrastructure = 4
+            industrial_complex = 2
             arms_factory = 1
-            industrial_complex = 1
         }
     }
 }

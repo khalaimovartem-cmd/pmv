@@ -3,6 +3,10 @@ state = {
     name = "ND_DISTRICT_228"
     manpower = 314000
     state_category = town
+    resources = {
+        steel = 13
+        aluminium = 2
+    }
     provinces = { 2836 2933 3076 3122 3136 }
     history = {
         owner = SWE
@@ -10,9 +14,9 @@ state = {
         victory_points = { 3076 8 }
         buildings = {
             air_base = 2
-            infrastructure = 2
-            arms_factory = 1
+            infrastructure = 3
             industrial_complex = 1
+            arms_factory = 1
         }
     }
 }

@@ -2,7 +2,7 @@ state = {
     id = 376
     name = "ND_DISTRICT_376"
     manpower = 267400
-    state_category = town
+    state_category = pastoral
     provinces = { 214 224 227 234 236 239 241 263 264 268 270 276 294 301 326 331 347 358 361 402 425 481 584 598 }
     history = {
         owner = GER
@@ -10,9 +10,7 @@ state = {
 		add_core_of = NOR
         victory_points = { 294 5 }
         buildings = {
-            infrastructure = 2
-            arms_factory = 0
-            industrial_complex = 0
+            infrastructure = 1
         }
     }
 }

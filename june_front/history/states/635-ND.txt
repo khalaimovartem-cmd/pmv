@@ -2,16 +2,17 @@ state = {
     id = 635
     name = "ND_DISTRICT_635"
     manpower = 233600
-    state_category = town
+    state_category = pastoral
+    resources = {
+        steel = 5
+    }
     provinces = { 5355 5426 5554 5600 5625 5792 5803 5845 5906 5972 6139 }
     history = {
         owner = SOV
         add_core_of = SOV
         victory_points = { 5845 5 }
         buildings = {
-            infrastructure = 2
-            arms_factory = 0
-            industrial_complex = 0
+            infrastructure = 1
         }
     }
 }

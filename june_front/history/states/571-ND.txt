@@ -2,9 +2,9 @@ state = {
     id = 571
     name = "ND_DISTRICT_571"
     manpower = 404000
-    state_category = city
+    state_category = town
     resources = {
-        oil = 12
+        oil = 14
     }
     provinces = { 11350 11393 11446 11470 11495 11496 11510 11519 11572 11574 11582 11583 11597 11612 11622 }
     history = {
@@ -14,8 +14,6 @@ state = {
         buildings = {
             air_base = 3
             infrastructure = 3
-            arms_factory = 1
-            industrial_complex = 1
         }
     }
 }

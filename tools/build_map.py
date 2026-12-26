@@ -159,8 +159,8 @@ def nearest_shore(p, graph, coast, state):
                key=lambda q: (ring[q], q))
 
 
-def state_history(mod, towns, hubs, spots, graph, state, coast, centres, loc, later):
-    deposits = resource_table()
+def state_history(mod, towns, hubs, spots, graph, state, coast, centres, loc, later, economy=None):
+    deposits = resource_table() if economy is None else {sid: row.resources for sid, row in economy.items()}
     named = defaultdict(list)
     for p, spot in spots.items():
         named[int(state[p])].append((p, spot))
@@ -170,8 +170,15 @@ def state_history(mod, towns, hubs, spots, graph, state, coast, centres, loc, la
         label = f'ND_DISTRICT_{sid}'
         loc[label] = city.name
         loc[f'VICTORY_POINTS_{hubs[sid]}'] = city.name
-        category = 'metropolis' if city.vp >= 20 else 'city' if city.vp >= 10 else 'town'
-        industry = 3 if city.vp >= 20 else 1 if city.vp >= 8 else 0
+        if economy is None:
+            category = 'metropolis' if city.vp >= 20 else 'city' if city.vp >= 10 else 'town'
+            industry = 3 if city.vp >= 20 else 1 if city.vp >= 8 else 0
+            levels = {'infrastructure': min(5, 2 + city.vp//10),
+                      'arms_factory': industry, 'industrial_complex': industry}
+        else:
+            category = economy[sid].category
+            levels = economy[sid].buildings
+        buildings_text = ''.join(f'            {key} = {value}\n' for key, value in levels.items())
         province_buildings = defaultdict(list)
         if sid in PORTS:
             options = [p for p in ids if p in coast]
@@ -211,10 +218,7 @@ def state_history(mod, towns, hubs, spots, graph, state, coast, centres, loc, la
         add_core_of = {city.tag}
 {cores}        victory_points = {{ {hubs[sid]} {city.vp} }}{points}
         buildings = {{
-            infrastructure = {min(5, 2 + city.vp//10)}
-            arms_factory = {industry}
-            industrial_complex = {industry}
-{extra}        }}
+{buildings_text}{extra}        }}
 {later.get(sid, '')}    }}
 }}
 """
@@ -386,7 +390,7 @@ def definitions(directory, grid, country, types, land, coast):
         write(directory / (name+'.txt'), '')
 
 
-def build(mod, scenario):
+def build(mod, scenario, *, economy=None):
     """scenario(world) returns dated blocks for the state files: state id -> text."""
     mod = Path(mod)
     directory = mod / 'map'
@@ -414,7 +418,7 @@ def build(mod, scenario):
             neighbours[p].add(q)
             neighbours[q].add(p)
     world = SimpleNamespace(towns=towns, hubs=hubs, state=state, points=points, neighbours=neighbours)
-    state_history(mod, towns, hubs, named, graph, state, coast, points, loc, scenario(world))
+    state_history(mod, towns, hubs, named, graph, state, coast, points, loc, scenario(world), economy)
     region_files(directory, towns, state, country, points, loc, grid)
     logistics(directory, graph, hubs, types)
     buildings(directory, grid, state, points, heights, coast, hubs, country)

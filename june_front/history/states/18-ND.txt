@@ -2,7 +2,7 @@ state = {
     id = 18
     name = "ND_DISTRICT_18"
     manpower = 1717800
-    state_category = metropolis
+    state_category = megalopolis
     provinces = { 2660 2672 2678 2696 2705 2748 2760 2780 2799 2811 2832 2852 2858 2919 2925 2942 2947 2950 2958 2969 2973 2974 3023 3035 3047 3091 3096 3130 }
     history = {
         owner = SOV
@@ -16,8 +16,10 @@ state = {
         buildings = {
             air_base = 10
             infrastructure = 5
-            arms_factory = 3
             industrial_complex = 3
+            arms_factory = 4
+            dockyard = 3
+            fuel_silo = 1
             2919 = { naval_base = 8 bunker = 2 }
             2969 = { bunker = 2 }
             2958 = { bunker = 1 }
