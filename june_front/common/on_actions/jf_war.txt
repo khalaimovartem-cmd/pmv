@@ -8,6 +8,7 @@ on_actions = {
 				GER = { jf_war_germany = yes }
 				GER = { jf_war_ROM = yes }
 				GER = { jf_war_ITA = yes }
+				GER = { add_ideas = jf_ger_rear_security }
 				SOV = { add_timed_idea = { idea = jf_sov_surprise days = 18 } }
 				GER = { add_timed_idea = { idea = jf_ger_blitzkrieg days = 100 } }
 				if = { limit = { is_historical_focus_on = yes } GER = { add_timed_idea = { idea = jf_ger_spearheads days = 166 } } }

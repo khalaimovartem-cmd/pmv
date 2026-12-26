@@ -49,9 +49,11 @@ HISTORICAL = {
         'dig_in_speed_factor': -.5, 'max_dig_in_factor': -.4}),
 }
 IDEAS = MOMENTUM | HISTORICAL
-# The map ends at 9 degrees east and holds 45 million people of the Reich, so Germany ran out of recruits
-# by April 1942. Recruits a month from the lands behind the edge: until this day, that many. Round estimates.
-RECRUITS = [(date(1943, 1, 1), 120000), (date(1944, 1, 1), 80000), (date(1945, 5, 1), 50000)]
+# On 1 April 1942 of a test campaign 1.2 million Germans sat in the garrisons of occupied districts and nobody
+# was left to call up. Security troops and local police held these lands with far fewer. Lasts for the whole war.
+REAR = ('GER', 'jf_ger_rear_security', {'required_garrison_factor': -.6})
+# The map ends at 9 degrees east and holds 45 million people of the Reich. Recruits a month from the lands behind the edge: until this day, that many. Round estimates.
+RECRUITS = [(date(1943, 1, 1), 80000), (date(1944, 1, 1), 60000), (date(1945, 5, 1), 40000)]
 RECRUIT_EVENT = 20
 FIRST_IDEA_EVENT = 10
 HEAD = '# Written by tools/june_war.py\n'
@@ -69,6 +71,8 @@ TEXT = {
         'jf_ger_blitzkrieg_desc': 'Танковые клинья рвут фронт, авиация расчищает дорогу, пехота замыкает кольцо. Темп важнее открытых флангов.',
         'jf_ger_blitzkrieg_waning': 'Блицкриг на исходе',
         'jf_ger_blitzkrieg_waning_desc': 'Моторы изношены, дороги размыло дождями, обозы отстали на сотни километров. Наступление ещё идёт, но уже без прежнего размаха.',
+        'jf_ger_rear_security': 'Охрана тыла',
+        'jf_ger_rear_security_desc': 'Занятые области держат охранные дивизии и вспомогательная полиция из местных. На фронт уходит больше людей.',
         'jf_ger_spearheads': 'Танковые клинья',
         'jf_ger_spearheads_desc': 'Лучшие дивизии вермахта собраны в ударные группы. Они обходят узлы обороны и смыкают клещи далеко за фронтом.',
         'jf_ger_typhoon': 'Операция «Тайфун»',
@@ -88,6 +92,8 @@ TEXT = {
         'jf_ger_blitzkrieg_desc': 'Panzer wedges tear the front, aircraft clear the road, and infantry closes the ring. Tempo matters more than open flanks.',
         'jf_ger_blitzkrieg_waning': 'Blitzkrieg Runs Down',
         'jf_ger_blitzkrieg_waning_desc': 'Engines are worn, rain has washed out the roads, and supply columns trail hundreds of kilometres behind. The offensive goes on without its former sweep.',
+        'jf_ger_rear_security': 'Rear Security',
+        'jf_ger_rear_security_desc': 'Security divisions and local auxiliary police hold the occupied lands, so more men go to the front.',
         'jf_ger_spearheads': 'Panzer Spearheads',
         'jf_ger_spearheads_desc': 'The best divisions of the Wehrmacht are massed in strike groups. They pass the strongpoints by and close the pincers far behind the front.',
         'jf_ger_typhoon': 'Operation Typhoon',
@@ -159,6 +165,10 @@ def ideas():
         body = ''.join(f'\t\t\t\t{key} = {value}\n' for key, value in modifiers.items())
         text += (f'\t\t# {tag}, {start} - {end}\n\t\t{name} = {{\n\t\t\tpicture = generic_morale_bonus\n\t\t\tallowed = {{ always = no }}\n'
                  f'\t\t\tremoval_cost = -1\n\t\t\tcancel = {{ NOT = {{ has_war_with = {enemy} }} }}\n\t\t\tmodifier = {{\n{body}\t\t\t}}\n\t\t}}\n')
+    tag, name, modifiers = REAR
+    body = ''.join(f'\t\t\t\t{key} = {value}\n' for key, value in modifiers.items())
+    text += (f'\t\t# {tag}, the whole war\n\t\t{name} = {{\n\t\t\tpicture = generic_morale_bonus\n\t\t\tallowed = {{ always = no }}\n'
+             f'\t\t\tremoval_cost = -1\n\t\t\tmodifier = {{\n{body}\t\t\t}}\n\t\t}}\n')
     return text + '\t}\n}\n'
 
 
@@ -228,6 +238,7 @@ country_event = {{
 def on_actions():
     orders = ['GER = { jf_war_germany = yes }']
     orders += [f'GER = {{ jf_war_{tag} = yes }}' for tag, day in ENTRY.items() if day == START]
+    orders.append(f'{REAR[0]} = {{ add_ideas = {REAR[1]} }}')
     orders += [give(name) for name, row in IDEAS.items() if row[1] == START]
     # Germany keeps the calendar: it exists for as long as the entry of its allies makes sense.
     orders += [f'GER = {{ country_event = {{ id = jf_war.{number} days = {(ENTRY[tag] - START).days} }} }}' for number, tag in later()]
@@ -344,7 +355,7 @@ def check(mod=MOD):
     for tag in ('SOV', 'GER'):  # the ideas of a country follow one another without a gap
         spans = [row[1:3] for row in MOMENTUM.values() if row[0] == tag]
         assert spans[0][0] == START and all(a[1] == b[0] for a, b in zip(spans, spans[1:])), tag
-    assert all(name in TEXT['russian'] and name + '_desc' in TEXT['russian'] for name in IDEAS)
+    assert all(name in TEXT['russian'] and name + '_desc' in TEXT['russian'] for name in (*IDEAS, REAR[1]))
     # Troops that arrive by date must find their country at war.
     army = (mod / 'common/on_actions/jf_army.txt').read_text(encoding='utf-8')
     for tag, days in re.findall(r'(\w+) = \{ country_event = \{ id = jf_army\.\d+ days = (\d+)', army):
