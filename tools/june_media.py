@@ -24,7 +24,10 @@ MOD = ROOT / 'june_front'
 MEDIA = ROOT / 'data/ww2/media'
 SCREEN = (1920, 1440)  # the size of the vanilla screens; a wide monitor shows the middle 3/4 of the height
 SMALL = (192, 144)
-SHEET, FRAME, FPS = (8, 12), (960, 720), 12  # as in gfx/FX/jf_menu.shader; the last cell is the marker
+SHEET, FPS = (8, 12), 12  # as in gfx/FX/jf_menu.shader; the last cell is the marker
+SOURCE = (960, 720)
+FRAME = (784, 440)  # the middle 3/4 of the height, which is all that a 16:9 monitor shows
+LIMIT = 16*2**20  # the game refuses a texture whose data takes this much, tested in version 1.20.2
 FRAMES = SHEET[0]*SHEET[1] - 1
 MARKER = (255, 0, 255)
 MENU = [f'load_{i}' for i in range(1, 10)]
@@ -90,14 +93,15 @@ def text(name, body, bom=False):
 def film():
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(MEDIA / 'menu_film.mp4'), '-f', 'rawvideo',
                           '-pix_fmt', 'gray', '-'], stdout=subprocess.PIPE, check=True).stdout
-    frames = np.frombuffer(raw, 'uint8').reshape(-1, FRAME[1], FRAME[0])
+    frames = np.frombuffer(raw, 'uint8').reshape(-1, SOURCE[1], SOURCE[0])
     assert len(frames) == FRAMES, len(frames)
     sheet = Image.new('RGB', (SHEET[0]*FRAME[0], SHEET[1]*FRAME[1]), MARKER)
     first = None
     for i, frame in enumerate(frames):
         picture = tone(Image.fromarray(frame).point([min(255, round(max(j-14, 0)*1.3)) for j in range(256)]))
         first = first or picture
-        sheet.paste(picture, (i % SHEET[0]*FRAME[0], i//SHEET[0]*FRAME[1]))
+        wide = picture.resize(FRAME, Image.Resampling.LANCZOS, (0, SOURCE[1]/8, SOURCE[0], SOURCE[1]*7/8))
+        sheet.paste(wide, (i % SHEET[0]*FRAME[0], i//SHEET[0]*FRAME[1]))
     save(sheet, 'gfx/interface/jf_menu_film.dds', packed=True)
     # A still for the case that the game puts the file named in the list into the sprite.
     save(first.resize(SCREEN, Image.Resampling.LANCZOS), 'gfx/loadingscreens/jf_film.dds', packed=True)
@@ -196,6 +200,8 @@ def check():
         assert image.size == (SHEET[0]*FRAME[0], SHEET[1]*FRAME[1])
         r, g, b = image.convert('RGB').getpixel((image.width - FRAME[0]//2, image.height - FRAME[1]//2))
         assert min(r, b) - g > 128, 'no marker in the last cell of the film'
+    for path in (MOD / 'gfx').rglob('*.dds'):
+        assert path.stat().st_size - 128 < LIMIT, f'{path}: the game will not load a texture of this size'
     shader = (MOD / 'gfx/FX/jf_menu.shader').read_text(encoding='utf-8')
     assert f'{FRAMES}.0' in shader and f'Time * {FPS}.0' in shader
     for path in [*(MOD / 'interface').glob('*.gfx'), *(MOD / 'music').glob('*.*t'),

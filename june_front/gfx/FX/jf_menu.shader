@@ -64,18 +64,20 @@ PixelShader =
 			float vFrame = floor( frac( Time * 12.0 / 95.0 ) * 95.0 );
 			float vRow = floor( vFrame / 8.0 );
 			float2 vCell = float2( vFrame - vRow * 8.0, vRow );
+			// A frame holds the middle 3/4 of the height. A taller screen sees its mirrored edge above and below.
+			float vHigh = ( vUV.y - 0.5 ) / 0.75 + 0.5;
+			vHigh = 1.0 - abs( 1.0 - abs( vHigh ) );
 			// Half a pixel inside the cell, so that the next frame does not show at the edge
-			float2 vInside = clamp( vUV, float2( 0.0006, 0.0008 ), float2( 0.9994, 0.9992 ) );
+			float2 vInside = clamp( float2( vUV.x, vHigh ), float2( 0.0007, 0.0012 ), float2( 0.9993, 0.9988 ) );
 			float2 vFilmUV = ( vCell + vInside ) * float2( 0.125, 0.0833333 );
 
 			float2 vPhotoUV = ( vUV - float2( 0.5, 0.5 ) ) * ( 0.97 + 0.03 * cos( Time * 0.12 ) ) + float2( 0.5, 0.5 );
 
 			float4 OutColor = tex2D( MapTexture, lerp( vPhotoUV, vFilmUV, vFilm ) );
 
-			// Film grain and a weak flicker of the projector
+			// Film grain
 			float vTick = floor( frac( Time / 60.0 ) * 720.0 );
 			float vGrain = frac( sin( dot( floor( vUV * float2( 960.0, 720.0 ) ), float2( 12.9898, 78.233 ) ) + vTick * 0.317 ) * 43758.5453 );
-			OutColor.rgb *= 0.985 + 0.015 * sin( vTick * 2.4 );
 			OutColor.rgb += ( vGrain - 0.5 ) * 0.045;
 
 			OutColor.a = 1.0;
