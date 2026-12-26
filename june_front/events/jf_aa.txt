@@ -1,0 +1,66 @@
+# Written by tools/june_truce.py
+add_namespace = jf_aa
+
+country_event = {
+	id = jf_aa.1
+	title = jf_aa.1.t
+	desc = jf_aa.1.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	option = {
+		name = jf_aa.1.a
+		ai_chance = { factor = 97 }
+		custom_effect_tooltip = jf_aa_accept_tt
+		hidden_effect = {
+			clr_country_flag = jf_aa_offered
+			jf_aa_truce = yes
+		}
+	}
+	option = {
+		name = jf_aa.1.b
+		ai_chance = { factor = 3 }
+		custom_effect_tooltip = jf_aa_refuse_tt
+		hidden_effect = {
+			clr_country_flag = jf_aa_offered
+			set_variable = { jf_aa_wait = 90 }
+		}
+		add_timed_idea = { idea = jf_aa_beyond_urals days = 90 }
+	}
+}
+
+country_event = {
+	id = jf_aa.2
+	title = jf_aa.2.t
+	desc = jf_aa.2.d
+	picture = GFX_report_event_soviet_german_soldier_handshake
+	is_triggered_only = yes
+	option = { name = jf_aa.2.a }
+}
+
+country_event = {
+	id = jf_aa.3
+	title = jf_aa.3.t
+	desc = jf_aa.3.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+	option = { name = jf_aa.3.a }
+}
+
+# The pact expires
+country_event = {
+	id = jf_aa.4
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		set_global_flag = jf_aa_truce_over
+		every_country = {
+			limit = { has_non_aggression_pact_with = SOV has_country_flag = jf_aa_axis }
+			diplomatic_relation = { country = SOV relation = non_aggression_pact active = no }
+		}
+		country_event = { id = jf_aa.3 }
+		if = {
+			limit = { country_exists = GER }
+			GER = { country_event = { id = jf_aa.3 } }
+		}
+	}
+}

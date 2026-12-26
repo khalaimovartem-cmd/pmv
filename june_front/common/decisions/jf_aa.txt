@@ -1,0 +1,48 @@
+# Written by tools/june_truce.py
+
+jf_aa_after_category = {
+	jf_aa_revanche_SOV = {
+		name = jf_aa_revanche
+		desc = jf_aa_revanche_desc
+		icon = generic_prepare_civil_war
+		allowed = { original_tag = SOV }
+		visible = {
+			has_global_flag = jf_aa_truce_over
+			country_exists = GER
+			NOT = { has_war_with = GER }
+			NOT = { has_wargoal_against = GER }
+		}
+		available = { is_subject = no }
+		cost = 50
+		days_re_enable = 180
+		complete_effect = {
+			create_wargoal = { type = annex_everything target = GER }
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = { add = 1 strength_ratio = { tag = GER ratio > 1.2 } }
+		}
+	}
+	jf_aa_revanche_GER = {
+		name = jf_aa_revanche
+		desc = jf_aa_revanche_desc
+		icon = generic_prepare_civil_war
+		allowed = { original_tag = GER }
+		visible = {
+			has_global_flag = jf_aa_truce_over
+			country_exists = SOV
+			NOT = { has_war_with = SOV }
+			NOT = { has_wargoal_against = SOV }
+		}
+		available = { is_subject = no }
+		cost = 50
+		days_re_enable = 180
+		complete_effect = {
+			create_wargoal = { type = annex_everything target = SOV }
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = { add = 1 strength_ratio = { tag = SOV ratio > 1.2 } }
+		}
+	}
+}
