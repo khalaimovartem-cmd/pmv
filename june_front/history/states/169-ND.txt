@@ -2,7 +2,7 @@ state = {
     id = 169
     name = "ND_DISTRICT_169"
     manpower = 391000
-    state_category = city
+    state_category = large_town
     provinces = { 9509 9538 9625 9639 9660 9799 9817 9840 9879 9963 }
     history = {
         owner = SLO
@@ -10,9 +10,10 @@ state = {
         victory_points = { 9879 10 }
         buildings = {
             air_base = 3
-            infrastructure = 3
+            infrastructure = 4
+            industrial_complex = 2
             arms_factory = 1
-            industrial_complex = 1
+            fuel_silo = 1
         }
     }
 }

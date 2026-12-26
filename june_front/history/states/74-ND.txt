@@ -2,7 +2,7 @@ state = {
     id = 74
     name = "ND_DISTRICT_74"
     manpower = 383200
-    state_category = city
+    state_category = town
     provinces = { 6716 6836 6837 6914 6922 7026 7035 }
     history = {
         owner = GER
@@ -12,8 +12,6 @@ state = {
         buildings = {
             air_base = 3
             infrastructure = 3
-            arms_factory = 1
-            industrial_complex = 1
         }
     }
 }

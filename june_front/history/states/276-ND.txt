@@ -2,7 +2,12 @@ state = {
     id = 276
     name = "ND_DISTRICT_276"
     manpower = 457600
-    state_category = city
+    state_category = large_city
+    resources = {
+        coal = 9
+        steel = 9
+        aluminium = 8
+    }
     provinces = { 6597 6749 6802 6944 7024 7025 7168 7258 7267 7302 7357 }
     history = {
         owner = GER
@@ -10,9 +15,10 @@ state = {
         victory_points = { 7024 12 }
         buildings = {
             air_base = 3
-            infrastructure = 3
-            arms_factory = 1
-            industrial_complex = 1
+            infrastructure = 5
+            industrial_complex = 2
+            arms_factory = 3
+            synthetic_refinery = 2
         }
     }
 }

@@ -1,3 +1,12 @@
 capital = 189
 set_politics = { ruling_party = fascism elections_allowed = no }
 set_popularities = { fascism = 100 }
+add_ideas = { partial_economic_mobilisation export_focus }
+set_technology = {
+    basic_machine_tools = 1
+    concentrated_industry = 1
+    construction1 = 1
+    excavation1 = 1
+    fuel_silos = 1
+    fuel_refining = 1
+}

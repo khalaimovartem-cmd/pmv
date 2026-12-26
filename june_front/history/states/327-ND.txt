@@ -2,7 +2,10 @@ state = {
     id = 327
     name = "ND_DISTRICT_327"
     manpower = 698000
-    state_category = metropolis
+    state_category = large_city
+    resources = {
+        steel = 7
+    }
     provinces = { 12070 12072 12138 12165 12251 }
     history = {
         owner = ITA
@@ -11,8 +14,9 @@ state = {
         buildings = {
             air_base = 5
             infrastructure = 4
-            arms_factory = 3
-            industrial_complex = 3
+            industrial_complex = 2
+            arms_factory = 2
+            dockyard = 2
             12138 = { naval_base = 3 }
         }
     }

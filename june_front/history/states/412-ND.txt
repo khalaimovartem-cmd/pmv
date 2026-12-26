@@ -2,16 +2,14 @@ state = {
     id = 412
     name = "ND_DISTRICT_412"
     manpower = 271000
-    state_category = town
+    state_category = pastoral
     provinces = { 1547 1557 1658 1665 1666 1695 1712 1718 1719 1732 1749 1770 1774 1789 1794 1844 1849 1854 1902 1903 1911 1912 1944 1958 1975 1983 1984 2026 2027 2037 2056 2059 2087 2088 2095 2106 2129 2173 2174 2178 2188 2212 2230 2246 2250 2302 2304 2305 2313 2374 }
     history = {
         owner = SOV
         add_core_of = SOV
         victory_points = { 2188 3 }
         buildings = {
-            infrastructure = 2
-            arms_factory = 0
-            industrial_complex = 0
+            infrastructure = 1
         }
     }
 }

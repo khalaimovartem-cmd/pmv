@@ -2,9 +2,9 @@ state = {
     id = 352
     name = "ND_DISTRICT_352"
     manpower = 225800
-    state_category = town
+    state_category = pastoral
     resources = {
-        chromium = 12
+        chromium = 6
     }
     provinces = { 12228 12315 12322 12356 12365 12375 12376 12419 }
     history = {
@@ -12,9 +12,7 @@ state = {
         add_core_of = TUR
         victory_points = { 12322 5 }
         buildings = {
-            infrastructure = 2
-            arms_factory = 0
-            industrial_complex = 0
+            infrastructure = 1
         }
     }
 }

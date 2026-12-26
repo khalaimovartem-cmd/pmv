@@ -3,15 +3,18 @@ state = {
     name = "ND_DISTRICT_263"
     manpower = 223200
     state_category = town
+    resources = {
+        steel = 7
+    }
     provinces = { 11293 11297 11309 11315 11349 11378 11387 }
     history = {
         owner = SOV
         add_core_of = SOV
         victory_points = { 11297 5 }
         buildings = {
-            infrastructure = 2
-            arms_factory = 0
-            industrial_complex = 0
+            infrastructure = 3
+            industrial_complex = 1
+            arms_factory = 1
             11297 = { naval_base = 1 }
         }
     }
