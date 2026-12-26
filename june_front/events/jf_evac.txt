@@ -1,0 +1,160 @@
+# Written by tools/june_evac.py
+add_namespace = jf_evac
+
+# The Council for Evacuation
+country_event = {
+	id = jf_evac.1
+	title = jf_evac.1.t
+	desc = jf_evac.1.d
+	picture = GFX_report_event_jf_evac_council
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = jf_evac.1.a
+		custom_effect_tooltip = jf_evac_open_tt
+		hidden_effect = {
+			set_country_flag = jf_evac_open
+			jf_evac_update = yes
+		}
+	}
+}
+
+# Kharkov: the plants were not moved in time
+country_event = {
+	id = jf_evac.11
+	title = jf_evac.trophy.t
+	desc = jf_evac.trophy.245
+	picture = GFX_report_event_jf_evac_trophy
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = jf_evac.trophy.a
+		add_political_power = 10
+	}
+}
+
+# Dnepropetrovsk: the plants were not moved in time
+country_event = {
+	id = jf_evac.12
+	title = jf_evac.trophy.t
+	desc = jf_evac.trophy.103
+	picture = GFX_report_event_jf_evac_trophy
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = jf_evac.trophy.a
+		add_political_power = 10
+	}
+}
+
+# Zaporozhye: the plants were not moved in time
+country_event = {
+	id = jf_evac.13
+	title = jf_evac.trophy.t
+	desc = jf_evac.trophy.517
+	picture = GFX_report_event_jf_evac_trophy
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = jf_evac.trophy.a
+		add_political_power = 10
+	}
+}
+
+# Kiev: the plants were not moved in time
+country_event = {
+	id = jf_evac.14
+	title = jf_evac.trophy.t
+	desc = jf_evac.trophy.91
+	picture = GFX_report_event_jf_evac_trophy
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = jf_evac.trophy.a
+		add_political_power = 10
+	}
+}
+
+# Leningrad: the plants were not moved in time
+country_event = {
+	id = jf_evac.15
+	title = jf_evac.trophy.t
+	desc = jf_evac.trophy.18
+	picture = GFX_report_event_jf_evac_trophy
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = jf_evac.trophy.a
+		add_political_power = 10
+	}
+}
+
+# Moscow: the plants were not moved in time
+country_event = {
+	id = jf_evac.16
+	title = jf_evac.trophy.t
+	desc = jf_evac.trophy.241
+	picture = GFX_report_event_jf_evac_trophy
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = jf_evac.trophy.a
+		add_political_power = 10
+	}
+}
+
+# Stalino: the plants were not moved in time
+country_event = {
+	id = jf_evac.17
+	title = jf_evac.trophy.t
+	desc = jf_evac.trophy.260
+	picture = GFX_report_event_jf_evac_trophy
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = jf_evac.trophy.a
+		add_political_power = 10
+	}
+}
+
+# Bryansk: the plants were not moved in time
+country_event = {
+	id = jf_evac.18
+	title = jf_evac.trophy.t
+	desc = jf_evac.trophy.21
+	picture = GFX_report_event_jf_evac_trophy
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = jf_evac.trophy.a
+		add_political_power = 10
+	}
+}
+
+# Minsk: the plants were not moved in time
+country_event = {
+	id = jf_evac.19
+	title = jf_evac.trophy.t
+	desc = jf_evac.trophy.59
+	picture = GFX_report_event_jf_evac_trophy
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = jf_evac.trophy.a
+		add_political_power = 10
+	}
+}
+
+# Smolensk: the plants were not moved in time
+country_event = {
+	id = jf_evac.20
+	title = jf_evac.trophy.t
+	desc = jf_evac.trophy.20
+	picture = GFX_report_event_jf_evac_trophy
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = jf_evac.trophy.a
+		add_political_power = 10
+	}
+}

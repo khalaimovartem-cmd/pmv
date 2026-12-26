@@ -1,0 +1,1337 @@
+# Written by tools/june_evac.py
+jf_evac_category = {
+
+	# Kharkov
+	jf_evac_move_245 = {
+		icon = generic_construction
+		priority = 200
+		allowed = { original_tag = SOV }
+		visible = {
+			OR = {
+				has_country_flag = jf_evac_train_245
+				AND = {
+					jf_evac_works = yes
+					controls_state = 245
+					NOT = { has_country_flag = jf_evac_done_245 }
+				}
+			}
+		}
+		available = {
+			jf_evac_works = yes
+			controls_state = 245
+			owns_state = 245
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_plants
+				jf_evac_plants_245 = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_linked
+				NOT = { has_country_flag = jf_evac_cut_245 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_free_train
+				check_variable = { jf_evac_trains < 3 }
+			}
+			hidden_trigger = { NOT = { has_country_flag = jf_evac_done_245 } }
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 245
+				state = 622
+			}
+		}
+		cost = 30
+		fire_only_once = yes
+		days_remove = 21
+		cancel_if_not_visible = no
+		cancel_trigger = { NOT = { controls_state = 245 } }
+		modifier = { supply_consumption_factor = 0.05 }
+		complete_effect = {
+			custom_effect_tooltip = jf_evac_move_245_tt
+			hidden_effect = { jf_evac_load_245 = yes }
+		}
+		remove_effect = {
+			hidden_effect = { jf_evac_unload_245 = yes }
+		}
+		cancel_effect = {
+			hidden_effect = { jf_evac_unload_245 = yes }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 1000
+				jf_evac_ready_245 = yes
+			}
+		}
+	}
+	jf_evac_blow_245 = {
+		icon = generic_operation
+		priority = 199
+		allowed = { original_tag = SOV }
+		visible = {
+			jf_evac_works = yes
+			controls_state = 245
+			NOT = { has_country_flag = jf_evac_done_245 }
+		}
+		available = {
+			owns_state = 245
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_plants
+				jf_evac_plants_245 = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_threat
+				OR = {
+					jf_evac_threat_245 = yes
+					has_country_flag = jf_evac_cut_245
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = { state = 245 }
+		}
+		cost = 5
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = jf_evac_blow_tt
+			hidden_effect = { jf_evac_blow_up_245 = yes }
+		}
+		# Only when the plants can not be moved any more.
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				has_country_flag = jf_evac_cut_245
+				jf_evac_threat_245 = yes
+			}
+		}
+	}
+	jf_evac_build_245 = {
+		icon = generic_industry
+		priority = 100
+		allowed = { original_tag = SOV }
+		activation = { always = no }
+		visible = { has_country_flag = jf_evac_build_245 }
+		available = { hidden_trigger = { always = no } }
+		cancel_if_not_visible = no
+		fire_only_once = yes
+		is_good = yes
+		days_mission_timeout = 60
+		highlight_states = {
+			highlight_state_targets = { state = 622 }
+		}
+		timeout_effect = {
+			custom_effect_tooltip = jf_evac_build_245_tt
+			hidden_effect = { jf_evac_finish_245 = yes }
+		}
+	}
+
+	# Dnepropetrovsk
+	jf_evac_move_103 = {
+		icon = generic_construction
+		priority = 198
+		allowed = { original_tag = SOV }
+		visible = {
+			OR = {
+				has_country_flag = jf_evac_train_103
+				AND = {
+					jf_evac_works = yes
+					controls_state = 103
+					NOT = { has_country_flag = jf_evac_done_103 }
+				}
+			}
+		}
+		available = {
+			jf_evac_works = yes
+			controls_state = 103
+			owns_state = 103
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_plants
+				jf_evac_plants_103 = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_linked
+				NOT = { has_country_flag = jf_evac_cut_103 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_free_train
+				check_variable = { jf_evac_trains < 3 }
+			}
+			hidden_trigger = { NOT = { has_country_flag = jf_evac_done_103 } }
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 103
+				state = 631
+			}
+		}
+		cost = 20
+		fire_only_once = yes
+		days_remove = 21
+		cancel_if_not_visible = no
+		cancel_trigger = { NOT = { controls_state = 103 } }
+		modifier = { supply_consumption_factor = 0.05 }
+		complete_effect = {
+			custom_effect_tooltip = jf_evac_move_103_tt
+			hidden_effect = { jf_evac_load_103 = yes }
+		}
+		remove_effect = {
+			hidden_effect = { jf_evac_unload_103 = yes }
+		}
+		cancel_effect = {
+			hidden_effect = { jf_evac_unload_103 = yes }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 900
+				jf_evac_ready_103 = yes
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					jf_evac_ready_245 = yes
+				}
+			}
+		}
+	}
+	jf_evac_blow_103 = {
+		icon = generic_operation
+		priority = 197
+		allowed = { original_tag = SOV }
+		visible = {
+			jf_evac_works = yes
+			controls_state = 103
+			NOT = { has_country_flag = jf_evac_done_103 }
+		}
+		available = {
+			owns_state = 103
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_plants
+				jf_evac_plants_103 = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_threat
+				OR = {
+					jf_evac_threat_103 = yes
+					has_country_flag = jf_evac_cut_103
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = { state = 103 }
+		}
+		cost = 5
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = jf_evac_blow_tt
+			hidden_effect = { jf_evac_blow_up_103 = yes }
+		}
+		# Only when the plants can not be moved any more.
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				has_country_flag = jf_evac_cut_103
+				jf_evac_threat_103 = yes
+			}
+		}
+	}
+	jf_evac_build_103 = {
+		icon = generic_industry
+		priority = 99
+		allowed = { original_tag = SOV }
+		activation = { always = no }
+		visible = { has_country_flag = jf_evac_build_103 }
+		available = { hidden_trigger = { always = no } }
+		cancel_if_not_visible = no
+		fire_only_once = yes
+		is_good = yes
+		days_mission_timeout = 60
+		highlight_states = {
+			highlight_state_targets = { state = 631 }
+		}
+		timeout_effect = {
+			custom_effect_tooltip = jf_evac_build_103_tt
+			hidden_effect = { jf_evac_finish_103 = yes }
+		}
+	}
+
+	# Zaporozhye
+	jf_evac_move_517 = {
+		icon = generic_construction
+		priority = 196
+		allowed = { original_tag = SOV }
+		visible = {
+			OR = {
+				has_country_flag = jf_evac_train_517
+				AND = {
+					jf_evac_works = yes
+					controls_state = 517
+					NOT = { has_country_flag = jf_evac_done_517 }
+				}
+			}
+		}
+		available = {
+			jf_evac_works = yes
+			controls_state = 517
+			owns_state = 517
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_plants
+				jf_evac_plants_517 = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_linked
+				NOT = { has_country_flag = jf_evac_cut_517 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_free_train
+				check_variable = { jf_evac_trains < 3 }
+			}
+			hidden_trigger = { NOT = { has_country_flag = jf_evac_done_517 } }
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 517
+				state = 631
+			}
+		}
+		cost = 20
+		fire_only_once = yes
+		days_remove = 21
+		cancel_if_not_visible = no
+		cancel_trigger = { NOT = { controls_state = 517 } }
+		modifier = { supply_consumption_factor = 0.05 }
+		complete_effect = {
+			custom_effect_tooltip = jf_evac_move_517_tt
+			hidden_effect = { jf_evac_load_517 = yes }
+		}
+		remove_effect = {
+			hidden_effect = { jf_evac_unload_517 = yes }
+		}
+		cancel_effect = {
+			hidden_effect = { jf_evac_unload_517 = yes }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 800
+				jf_evac_ready_517 = yes
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					jf_evac_ready_245 = yes
+					jf_evac_ready_103 = yes
+				}
+			}
+		}
+	}
+	jf_evac_blow_517 = {
+		icon = generic_operation
+		priority = 195
+		allowed = { original_tag = SOV }
+		visible = {
+			jf_evac_works = yes
+			controls_state = 517
+			NOT = { has_country_flag = jf_evac_done_517 }
+		}
+		available = {
+			owns_state = 517
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_plants
+				jf_evac_plants_517 = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_threat
+				OR = {
+					jf_evac_threat_517 = yes
+					has_country_flag = jf_evac_cut_517
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = { state = 517 }
+		}
+		cost = 5
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = jf_evac_blow_tt
+			hidden_effect = { jf_evac_blow_up_517 = yes }
+		}
+		# Only when the plants can not be moved any more.
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				has_country_flag = jf_evac_cut_517
+				jf_evac_threat_517 = yes
+			}
+		}
+	}
+	jf_evac_build_517 = {
+		icon = generic_industry
+		priority = 98
+		allowed = { original_tag = SOV }
+		activation = { always = no }
+		visible = { has_country_flag = jf_evac_build_517 }
+		available = { hidden_trigger = { always = no } }
+		cancel_if_not_visible = no
+		fire_only_once = yes
+		is_good = yes
+		days_mission_timeout = 60
+		highlight_states = {
+			highlight_state_targets = { state = 631 }
+		}
+		timeout_effect = {
+			custom_effect_tooltip = jf_evac_build_517_tt
+			hidden_effect = { jf_evac_finish_517 = yes }
+		}
+	}
+
+	# Kiev
+	jf_evac_move_91 = {
+		icon = generic_construction
+		priority = 194
+		allowed = { original_tag = SOV }
+		visible = {
+			OR = {
+				has_country_flag = jf_evac_train_91
+				AND = {
+					jf_evac_works = yes
+					controls_state = 91
+					NOT = { has_country_flag = jf_evac_done_91 }
+				}
+			}
+		}
+		available = {
+			jf_evac_works = yes
+			controls_state = 91
+			owns_state = 91
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_plants
+				jf_evac_plants_91 = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_linked
+				NOT = { has_country_flag = jf_evac_cut_91 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_free_train
+				check_variable = { jf_evac_trains < 3 }
+			}
+			hidden_trigger = { NOT = { has_country_flag = jf_evac_done_91 } }
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 91
+				state = 621
+			}
+		}
+		cost = 25
+		fire_only_once = yes
+		days_remove = 21
+		cancel_if_not_visible = no
+		cancel_trigger = { NOT = { controls_state = 91 } }
+		modifier = { supply_consumption_factor = 0.05 }
+		complete_effect = {
+			custom_effect_tooltip = jf_evac_move_91_tt
+			hidden_effect = { jf_evac_load_91 = yes }
+		}
+		remove_effect = {
+			hidden_effect = { jf_evac_unload_91 = yes }
+		}
+		cancel_effect = {
+			hidden_effect = { jf_evac_unload_91 = yes }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 700
+				jf_evac_ready_91 = yes
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					jf_evac_ready_245 = yes
+					jf_evac_ready_103 = yes
+					jf_evac_ready_517 = yes
+				}
+			}
+		}
+	}
+	jf_evac_blow_91 = {
+		icon = generic_operation
+		priority = 193
+		allowed = { original_tag = SOV }
+		visible = {
+			jf_evac_works = yes
+			controls_state = 91
+			NOT = { has_country_flag = jf_evac_done_91 }
+		}
+		available = {
+			owns_state = 91
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_plants
+				jf_evac_plants_91 = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_threat
+				OR = {
+					jf_evac_threat_91 = yes
+					has_country_flag = jf_evac_cut_91
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = { state = 91 }
+		}
+		cost = 5
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = jf_evac_blow_tt
+			hidden_effect = { jf_evac_blow_up_91 = yes }
+		}
+		# Only when the plants can not be moved any more.
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				has_country_flag = jf_evac_cut_91
+				jf_evac_threat_91 = yes
+			}
+		}
+	}
+	jf_evac_build_91 = {
+		icon = generic_industry
+		priority = 97
+		allowed = { original_tag = SOV }
+		activation = { always = no }
+		visible = { has_country_flag = jf_evac_build_91 }
+		available = { hidden_trigger = { always = no } }
+		cancel_if_not_visible = no
+		fire_only_once = yes
+		is_good = yes
+		days_mission_timeout = 60
+		highlight_states = {
+			highlight_state_targets = { state = 621 }
+		}
+		timeout_effect = {
+			custom_effect_tooltip = jf_evac_build_91_tt
+			hidden_effect = { jf_evac_finish_91 = yes }
+		}
+	}
+
+	# Leningrad
+	jf_evac_move_18 = {
+		icon = generic_construction
+		priority = 192
+		allowed = { original_tag = SOV }
+		visible = {
+			OR = {
+				has_country_flag = jf_evac_train_18
+				AND = {
+					jf_evac_works = yes
+					controls_state = 18
+					NOT = { has_country_flag = jf_evac_done_18 }
+				}
+			}
+		}
+		available = {
+			jf_evac_works = yes
+			controls_state = 18
+			owns_state = 18
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_plants
+				jf_evac_plants_18 = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_linked
+				NOT = { has_country_flag = jf_evac_cut_18 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_free_train
+				check_variable = { jf_evac_trains < 3 }
+			}
+			hidden_trigger = { NOT = { has_country_flag = jf_evac_done_18 } }
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 18
+				state = 628
+			}
+		}
+		cost = 35
+		fire_only_once = yes
+		days_remove = 21
+		cancel_if_not_visible = no
+		cancel_trigger = { NOT = { controls_state = 18 } }
+		modifier = { supply_consumption_factor = 0.05 }
+		complete_effect = {
+			custom_effect_tooltip = jf_evac_move_18_tt
+			hidden_effect = { jf_evac_load_18 = yes }
+		}
+		remove_effect = {
+			hidden_effect = { jf_evac_unload_18 = yes }
+		}
+		cancel_effect = {
+			hidden_effect = { jf_evac_unload_18 = yes }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 600
+				jf_evac_ready_18 = yes
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					jf_evac_ready_245 = yes
+					jf_evac_ready_103 = yes
+					jf_evac_ready_517 = yes
+					jf_evac_ready_91 = yes
+				}
+			}
+		}
+	}
+	jf_evac_blow_18 = {
+		icon = generic_operation
+		priority = 191
+		allowed = { original_tag = SOV }
+		visible = {
+			jf_evac_works = yes
+			controls_state = 18
+			NOT = { has_country_flag = jf_evac_done_18 }
+		}
+		available = {
+			owns_state = 18
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_plants
+				jf_evac_plants_18 = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_threat
+				OR = {
+					jf_evac_threat_18 = yes
+					has_country_flag = jf_evac_cut_18
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = { state = 18 }
+		}
+		cost = 5
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = jf_evac_blow_tt
+			hidden_effect = { jf_evac_blow_up_18 = yes }
+		}
+		# Only when the plants can not be moved any more.
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				has_country_flag = jf_evac_cut_18
+				jf_evac_threat_18 = yes
+			}
+		}
+	}
+	jf_evac_build_18 = {
+		icon = generic_industry
+		priority = 96
+		allowed = { original_tag = SOV }
+		activation = { always = no }
+		visible = { has_country_flag = jf_evac_build_18 }
+		available = { hidden_trigger = { always = no } }
+		cancel_if_not_visible = no
+		fire_only_once = yes
+		is_good = yes
+		days_mission_timeout = 60
+		highlight_states = {
+			highlight_state_targets = { state = 628 }
+		}
+		timeout_effect = {
+			custom_effect_tooltip = jf_evac_build_18_tt
+			hidden_effect = { jf_evac_finish_18 = yes }
+		}
+	}
+
+	# Moscow
+	jf_evac_move_241 = {
+		icon = generic_construction
+		priority = 190
+		allowed = { original_tag = SOV }
+		visible = {
+			OR = {
+				has_country_flag = jf_evac_train_241
+				AND = {
+					jf_evac_works = yes
+					controls_state = 241
+					NOT = { has_country_flag = jf_evac_done_241 }
+				}
+			}
+		}
+		available = {
+			jf_evac_works = yes
+			controls_state = 241
+			owns_state = 241
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_gates
+				jf_evac_gates_taken = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_plants
+				jf_evac_plants_241 = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_linked
+				NOT = { has_country_flag = jf_evac_cut_241 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_free_train
+				check_variable = { jf_evac_trains < 3 }
+			}
+			hidden_trigger = { NOT = { has_country_flag = jf_evac_done_241 } }
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 241
+				state = 602
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 21
+		cancel_if_not_visible = no
+		cancel_trigger = { NOT = { controls_state = 241 } }
+		modifier = { supply_consumption_factor = 0.05 }
+		complete_effect = {
+			custom_effect_tooltip = jf_evac_move_241_tt
+			hidden_effect = { jf_evac_load_241 = yes }
+		}
+		remove_effect = {
+			hidden_effect = { jf_evac_unload_241 = yes }
+		}
+		cancel_effect = {
+			hidden_effect = { jf_evac_unload_241 = yes }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 500
+				jf_evac_ready_241 = yes
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					jf_evac_ready_245 = yes
+					jf_evac_ready_103 = yes
+					jf_evac_ready_517 = yes
+					jf_evac_ready_91 = yes
+					jf_evac_ready_18 = yes
+				}
+			}
+		}
+	}
+	jf_evac_blow_241 = {
+		icon = generic_operation
+		priority = 189
+		allowed = { original_tag = SOV }
+		visible = {
+			jf_evac_works = yes
+			controls_state = 241
+			NOT = { has_country_flag = jf_evac_done_241 }
+		}
+		available = {
+			owns_state = 241
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_plants
+				jf_evac_plants_241 = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_threat
+				OR = {
+					jf_evac_threat_241 = yes
+					has_country_flag = jf_evac_cut_241
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = { state = 241 }
+		}
+		cost = 5
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = jf_evac_blow_tt
+			hidden_effect = { jf_evac_blow_up_241 = yes }
+		}
+		# Only when the plants can not be moved any more.
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				has_country_flag = jf_evac_cut_241
+				jf_evac_threat_241 = yes
+			}
+		}
+	}
+	jf_evac_build_241 = {
+		icon = generic_industry
+		priority = 95
+		allowed = { original_tag = SOV }
+		activation = { always = no }
+		visible = { has_country_flag = jf_evac_build_241 }
+		available = { hidden_trigger = { always = no } }
+		cancel_if_not_visible = no
+		fire_only_once = yes
+		is_good = yes
+		days_mission_timeout = 60
+		highlight_states = {
+			highlight_state_targets = { state = 602 }
+		}
+		timeout_effect = {
+			custom_effect_tooltip = jf_evac_build_241_tt
+			hidden_effect = { jf_evac_finish_241 = yes }
+		}
+	}
+
+	# Stalino
+	jf_evac_move_260 = {
+		icon = generic_construction
+		priority = 188
+		allowed = { original_tag = SOV }
+		visible = {
+			OR = {
+				has_country_flag = jf_evac_train_260
+				AND = {
+					jf_evac_works = yes
+					controls_state = 260
+					NOT = { has_country_flag = jf_evac_done_260 }
+				}
+			}
+		}
+		available = {
+			jf_evac_works = yes
+			controls_state = 260
+			owns_state = 260
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_plants
+				jf_evac_plants_260 = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_linked
+				NOT = { has_country_flag = jf_evac_cut_260 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_free_train
+				check_variable = { jf_evac_trains < 3 }
+			}
+			hidden_trigger = { NOT = { has_country_flag = jf_evac_done_260 } }
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 260
+				state = 617
+			}
+		}
+		cost = 15
+		fire_only_once = yes
+		days_remove = 21
+		cancel_if_not_visible = no
+		cancel_trigger = { NOT = { controls_state = 260 } }
+		modifier = { supply_consumption_factor = 0.05 }
+		complete_effect = {
+			custom_effect_tooltip = jf_evac_move_260_tt
+			hidden_effect = { jf_evac_load_260 = yes }
+		}
+		remove_effect = {
+			hidden_effect = { jf_evac_unload_260 = yes }
+		}
+		cancel_effect = {
+			hidden_effect = { jf_evac_unload_260 = yes }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 500
+				jf_evac_ready_260 = yes
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					jf_evac_ready_245 = yes
+					jf_evac_ready_103 = yes
+					jf_evac_ready_517 = yes
+					jf_evac_ready_91 = yes
+					jf_evac_ready_18 = yes
+				}
+			}
+		}
+	}
+	jf_evac_blow_260 = {
+		icon = generic_operation
+		priority = 187
+		allowed = { original_tag = SOV }
+		visible = {
+			jf_evac_works = yes
+			controls_state = 260
+			NOT = { has_country_flag = jf_evac_done_260 }
+		}
+		available = {
+			owns_state = 260
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_plants
+				jf_evac_plants_260 = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_threat
+				OR = {
+					jf_evac_threat_260 = yes
+					has_country_flag = jf_evac_cut_260
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = { state = 260 }
+		}
+		cost = 5
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = jf_evac_blow_tt
+			hidden_effect = { jf_evac_blow_up_260 = yes }
+		}
+		# Only when the plants can not be moved any more.
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				has_country_flag = jf_evac_cut_260
+				jf_evac_threat_260 = yes
+			}
+		}
+	}
+	jf_evac_build_260 = {
+		icon = generic_industry
+		priority = 94
+		allowed = { original_tag = SOV }
+		activation = { always = no }
+		visible = { has_country_flag = jf_evac_build_260 }
+		available = { hidden_trigger = { always = no } }
+		cancel_if_not_visible = no
+		fire_only_once = yes
+		is_good = yes
+		days_mission_timeout = 60
+		highlight_states = {
+			highlight_state_targets = { state = 617 }
+		}
+		timeout_effect = {
+			custom_effect_tooltip = jf_evac_build_260_tt
+			hidden_effect = { jf_evac_finish_260 = yes }
+		}
+	}
+
+	# Bryansk
+	jf_evac_move_21 = {
+		icon = generic_construction
+		priority = 186
+		allowed = { original_tag = SOV }
+		visible = {
+			OR = {
+				has_country_flag = jf_evac_train_21
+				AND = {
+					jf_evac_works = yes
+					controls_state = 21
+					NOT = { has_country_flag = jf_evac_done_21 }
+				}
+			}
+		}
+		available = {
+			jf_evac_works = yes
+			controls_state = 21
+			owns_state = 21
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_plants
+				jf_evac_plants_21 = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_linked
+				NOT = { has_country_flag = jf_evac_cut_21 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_free_train
+				check_variable = { jf_evac_trains < 3 }
+			}
+			hidden_trigger = { NOT = { has_country_flag = jf_evac_done_21 } }
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 21
+				state = 607
+			}
+		}
+		cost = 15
+		fire_only_once = yes
+		days_remove = 21
+		cancel_if_not_visible = no
+		cancel_trigger = { NOT = { controls_state = 21 } }
+		modifier = { supply_consumption_factor = 0.05 }
+		complete_effect = {
+			custom_effect_tooltip = jf_evac_move_21_tt
+			hidden_effect = { jf_evac_load_21 = yes }
+		}
+		remove_effect = {
+			hidden_effect = { jf_evac_unload_21 = yes }
+		}
+		cancel_effect = {
+			hidden_effect = { jf_evac_unload_21 = yes }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 500
+				jf_evac_ready_21 = yes
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					jf_evac_ready_245 = yes
+					jf_evac_ready_103 = yes
+					jf_evac_ready_517 = yes
+					jf_evac_ready_91 = yes
+					jf_evac_ready_18 = yes
+				}
+			}
+		}
+	}
+	jf_evac_blow_21 = {
+		icon = generic_operation
+		priority = 185
+		allowed = { original_tag = SOV }
+		visible = {
+			jf_evac_works = yes
+			controls_state = 21
+			NOT = { has_country_flag = jf_evac_done_21 }
+		}
+		available = {
+			owns_state = 21
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_plants
+				jf_evac_plants_21 = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_threat
+				OR = {
+					jf_evac_threat_21 = yes
+					has_country_flag = jf_evac_cut_21
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = { state = 21 }
+		}
+		cost = 5
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = jf_evac_blow_tt
+			hidden_effect = { jf_evac_blow_up_21 = yes }
+		}
+		# Only when the plants can not be moved any more.
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				has_country_flag = jf_evac_cut_21
+				jf_evac_threat_21 = yes
+			}
+		}
+	}
+	jf_evac_build_21 = {
+		icon = generic_industry
+		priority = 93
+		allowed = { original_tag = SOV }
+		activation = { always = no }
+		visible = { has_country_flag = jf_evac_build_21 }
+		available = { hidden_trigger = { always = no } }
+		cancel_if_not_visible = no
+		fire_only_once = yes
+		is_good = yes
+		days_mission_timeout = 60
+		highlight_states = {
+			highlight_state_targets = { state = 607 }
+		}
+		timeout_effect = {
+			custom_effect_tooltip = jf_evac_build_21_tt
+			hidden_effect = { jf_evac_finish_21 = yes }
+		}
+	}
+
+	# Minsk
+	jf_evac_move_59 = {
+		icon = generic_construction
+		priority = 184
+		allowed = { original_tag = SOV }
+		visible = {
+			OR = {
+				has_country_flag = jf_evac_train_59
+				AND = {
+					jf_evac_works = yes
+					controls_state = 59
+					NOT = { has_country_flag = jf_evac_done_59 }
+				}
+			}
+		}
+		available = {
+			jf_evac_works = yes
+			controls_state = 59
+			owns_state = 59
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_plants
+				jf_evac_plants_59 = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_linked
+				NOT = { has_country_flag = jf_evac_cut_59 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_free_train
+				check_variable = { jf_evac_trains < 3 }
+			}
+			hidden_trigger = { NOT = { has_country_flag = jf_evac_done_59 } }
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 59
+				state = 607
+			}
+		}
+		cost = 15
+		fire_only_once = yes
+		days_remove = 21
+		cancel_if_not_visible = no
+		cancel_trigger = { NOT = { controls_state = 59 } }
+		modifier = { supply_consumption_factor = 0.05 }
+		complete_effect = {
+			custom_effect_tooltip = jf_evac_move_59_tt
+			hidden_effect = { jf_evac_load_59 = yes }
+		}
+		remove_effect = {
+			hidden_effect = { jf_evac_unload_59 = yes }
+		}
+		cancel_effect = {
+			hidden_effect = { jf_evac_unload_59 = yes }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 500
+				jf_evac_ready_59 = yes
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					jf_evac_ready_245 = yes
+					jf_evac_ready_103 = yes
+					jf_evac_ready_517 = yes
+					jf_evac_ready_91 = yes
+					jf_evac_ready_18 = yes
+				}
+			}
+		}
+	}
+	jf_evac_blow_59 = {
+		icon = generic_operation
+		priority = 183
+		allowed = { original_tag = SOV }
+		visible = {
+			jf_evac_works = yes
+			controls_state = 59
+			NOT = { has_country_flag = jf_evac_done_59 }
+		}
+		available = {
+			owns_state = 59
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_plants
+				jf_evac_plants_59 = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_threat
+				OR = {
+					jf_evac_threat_59 = yes
+					has_country_flag = jf_evac_cut_59
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = { state = 59 }
+		}
+		cost = 5
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = jf_evac_blow_tt
+			hidden_effect = { jf_evac_blow_up_59 = yes }
+		}
+		# Only when the plants can not be moved any more.
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				has_country_flag = jf_evac_cut_59
+				jf_evac_threat_59 = yes
+			}
+		}
+	}
+	jf_evac_build_59 = {
+		icon = generic_industry
+		priority = 92
+		allowed = { original_tag = SOV }
+		activation = { always = no }
+		visible = { has_country_flag = jf_evac_build_59 }
+		available = { hidden_trigger = { always = no } }
+		cancel_if_not_visible = no
+		fire_only_once = yes
+		is_good = yes
+		days_mission_timeout = 60
+		highlight_states = {
+			highlight_state_targets = { state = 607 }
+		}
+		timeout_effect = {
+			custom_effect_tooltip = jf_evac_build_59_tt
+			hidden_effect = { jf_evac_finish_59 = yes }
+		}
+	}
+
+	# Smolensk
+	jf_evac_move_20 = {
+		icon = generic_construction
+		priority = 182
+		allowed = { original_tag = SOV }
+		visible = {
+			OR = {
+				has_country_flag = jf_evac_train_20
+				AND = {
+					jf_evac_works = yes
+					controls_state = 20
+					NOT = { has_country_flag = jf_evac_done_20 }
+				}
+			}
+		}
+		available = {
+			jf_evac_works = yes
+			controls_state = 20
+			owns_state = 20
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_plants
+				jf_evac_plants_20 = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_linked
+				NOT = { has_country_flag = jf_evac_cut_20 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_free_train
+				check_variable = { jf_evac_trains < 3 }
+			}
+			hidden_trigger = { NOT = { has_country_flag = jf_evac_done_20 } }
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 20
+				state = 607
+			}
+		}
+		cost = 10
+		fire_only_once = yes
+		days_remove = 21
+		cancel_if_not_visible = no
+		cancel_trigger = { NOT = { controls_state = 20 } }
+		modifier = { supply_consumption_factor = 0.05 }
+		complete_effect = {
+			custom_effect_tooltip = jf_evac_move_20_tt
+			hidden_effect = { jf_evac_load_20 = yes }
+		}
+		remove_effect = {
+			hidden_effect = { jf_evac_unload_20 = yes }
+		}
+		cancel_effect = {
+			hidden_effect = { jf_evac_unload_20 = yes }
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 500
+				jf_evac_ready_20 = yes
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					jf_evac_ready_245 = yes
+					jf_evac_ready_103 = yes
+					jf_evac_ready_517 = yes
+					jf_evac_ready_91 = yes
+					jf_evac_ready_18 = yes
+				}
+			}
+		}
+	}
+	jf_evac_blow_20 = {
+		icon = generic_operation
+		priority = 181
+		allowed = { original_tag = SOV }
+		visible = {
+			jf_evac_works = yes
+			controls_state = 20
+			NOT = { has_country_flag = jf_evac_done_20 }
+		}
+		available = {
+			owns_state = 20
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_plants
+				jf_evac_plants_20 = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = jf_evac_threat
+				OR = {
+					jf_evac_threat_20 = yes
+					has_country_flag = jf_evac_cut_20
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = { state = 20 }
+		}
+		cost = 5
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = jf_evac_blow_tt
+			hidden_effect = { jf_evac_blow_up_20 = yes }
+		}
+		# Only when the plants can not be moved any more.
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				has_country_flag = jf_evac_cut_20
+				jf_evac_threat_20 = yes
+			}
+		}
+	}
+	jf_evac_build_20 = {
+		icon = generic_industry
+		priority = 91
+		allowed = { original_tag = SOV }
+		activation = { always = no }
+		visible = { has_country_flag = jf_evac_build_20 }
+		available = { hidden_trigger = { always = no } }
+		cancel_if_not_visible = no
+		fire_only_once = yes
+		is_good = yes
+		days_mission_timeout = 60
+		highlight_states = {
+			highlight_state_targets = { state = 607 }
+		}
+		timeout_effect = {
+			custom_effect_tooltip = jf_evac_build_20_tt
+			hidden_effect = { jf_evac_finish_20 = yes }
+		}
+	}
+}
