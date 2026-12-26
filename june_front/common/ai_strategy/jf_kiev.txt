@@ -1,0 +1,312 @@
+jf_kiev_ai_south = {
+    allowed = { original_tag = GER }
+    enable = {
+        has_country_flag = jf_kiev_south_ai
+        has_war_with = SOV
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = {
+        type = front_unit_request
+        state = 91
+        state = 97
+        state = 98
+        state = 99
+        state = 101
+        state = 102
+        state = 500
+        state = 501
+        state = 503
+        value = 45
+    }
+    ai_strategy = {
+        type = force_concentration_target_weight
+        state = 91
+        state = 97
+        state = 98
+        state = 99
+        state = 101
+        state = 102
+        state = 500
+        state = 501
+        state = 503
+        value = 90
+    }
+    ai_strategy = {
+        type = front_control
+        state = 91
+        state = 97
+        state = 98
+        state = 99
+        state = 101
+        state = 102
+        state = 500
+        state = 501
+        state = 503
+        ratio = 0.10
+        priority = 70
+        ordertype = front
+        execution_type = balanced
+        execute_order = yes
+    }
+}
+
+jf_kiev_ai_center = {
+    allowed = { original_tag = GER }
+    enable = {
+        has_country_flag = jf_kiev_center_ai
+        has_war_with = SOV
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = {
+        type = front_unit_request
+        state = 20
+        state = 21
+        state = 39
+        state = 241
+        state = 449
+        state = 450
+        value = 45
+    }
+    ai_strategy = {
+        type = force_concentration_target_weight
+        state = 20
+        state = 21
+        state = 39
+        state = 241
+        state = 449
+        state = 450
+        value = 90
+    }
+    ai_strategy = {
+        type = front_control
+        state = 20
+        state = 21
+        state = 39
+        state = 241
+        state = 449
+        state = 450
+        ratio = 0.10
+        priority = 70
+        ordertype = front
+        execution_type = balanced
+        execute_order = yes
+    }
+}
+
+jf_kiev_ai_broad = {
+    allowed = { original_tag = GER }
+    enable = {
+        has_country_flag = jf_kiev_broad_ai
+        has_war_with = SOV
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = {
+        type = front_unit_request
+        state = 91
+        state = 97
+        state = 98
+        state = 99
+        state = 101
+        state = 102
+        state = 500
+        state = 501
+        state = 503
+        state = 20
+        state = 21
+        state = 39
+        state = 241
+        state = 449
+        state = 450
+        value = 15
+    }
+    ai_strategy = {
+        type = force_concentration_target_weight
+        state = 91
+        state = 97
+        state = 98
+        state = 99
+        state = 101
+        state = 102
+        state = 500
+        state = 501
+        state = 503
+        state = 20
+        state = 21
+        state = 39
+        state = 241
+        state = 449
+        state = 450
+        value = 25
+    }
+    ai_strategy = {
+        type = front_control
+        state = 91
+        state = 97
+        state = 98
+        state = 99
+        state = 101
+        state = 102
+        state = 500
+        state = 501
+        state = 503
+        state = 20
+        state = 21
+        state = 39
+        state = 241
+        state = 449
+        state = 450
+        ratio = 0.10
+        priority = 60
+        ordertype = front
+        execution_type = balanced
+        execute_order = yes
+    }
+}
+
+jf_kiev_ai_flank = {
+    allowed = { original_tag = SOV }
+    enable = {
+        has_country_flag = jf_kiev_flank_ai
+        has_war_with = GER
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = {
+        type = front_unit_request
+        state = 64
+        state = 98
+        state = 99
+        value = 35
+    }
+    ai_strategy = {
+        type = force_concentration_target_weight
+        state = 64
+        state = 98
+        state = 99
+        value = 80
+    }
+    ai_strategy = {
+        type = front_control
+        state = 64
+        state = 98
+        state = 99
+        ratio = 0.10
+        priority = 90
+        ordertype = front
+        execution_type = balanced
+        execute_order = yes
+    }
+}
+
+jf_kiev_ai_hold = {
+    allowed = { original_tag = SOV }
+    enable = {
+        has_country_flag = jf_kiev_hold_ai
+        has_war_with = GER
+        controls_state = 91
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = {
+        type = front_unit_request
+        state = 91
+        state = 97
+        state = 98
+        value = 35
+    }
+    ai_strategy = {
+        type = front_control
+        state = 91
+        state = 97
+        state = 98
+        ratio = 0.10
+        priority = 60
+        ordertype = front
+        execution_type = careful
+        execute_order = no
+        manual_attack = no
+    }
+}
+
+jf_kiev_ai_withdraw = {
+    allowed = { original_tag = SOV }
+    enable = {
+        has_country_flag = jf_kiev_withdraw_ai
+        has_war_with = GER
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = {
+        type = front_unit_request
+        state = 91
+        state = 97
+        state = 98
+        value = -30
+    }
+    ai_strategy = {
+        type = front_control
+        state = 91
+        state = 97
+        state = 98
+        ratio = 0.10
+        priority = 90
+        ordertype = front
+        execution_type = careful
+        execute_order = no
+        manual_attack = no
+    }
+}
+
+jf_kiev_ai_stand = {
+    allowed = { original_tag = SOV }
+    enable = {
+        has_country_flag = jf_kiev_stand_ai
+        has_war_with = GER
+        controls_state = 91
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = {
+        type = front_unit_request
+        state = 91
+        state = 97
+        state = 98
+        value = 55
+    }
+    ai_strategy = {
+        type = front_control
+        state = 91
+        state = 97
+        state = 98
+        ratio = 0.10
+        priority = 100
+        ordertype = front
+        execution_type = careful
+        execute_order = no
+        manual_attack = no
+    }
+}
+
+jf_kiev_ai_escape = {
+    allowed = { original_tag = SOV }
+    enable = {
+        has_country_flag = jf_kiev_escape_ai
+        has_war_with = GER
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = {
+        type = front_unit_request
+        state = 91
+        state = 97
+        state = 98
+        value = -55
+    }
+    ai_strategy = {
+        type = front_control
+        state = 91
+        state = 97
+        state = 98
+        ratio = 0.10
+        priority = 110
+        ordertype = front
+        execution_type = careful
+        execute_order = no
+        manual_attack = no
+    }
+}

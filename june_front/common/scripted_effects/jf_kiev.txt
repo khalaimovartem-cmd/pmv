@@ -1,0 +1,120 @@
+# Called in Soviet scope. Deadlines for the two news items are exclusive.
+jf_kiev_check_cities = {
+    if = {
+        limit = {
+            has_global_flag = jf_aa_truce_done
+            has_idea = jf_kiev_shock
+        }
+        remove_ideas = jf_kiev_shock
+    }
+    if = {
+        limit = {
+            has_global_flag = jf_kiev_stand_order
+            NOT = { has_global_flag = jf_kiev_pocket_applied }
+            NOT = { controls_state = 91 }
+        }
+        set_global_flag = jf_kiev_pocket_applied
+        add_timed_idea = { idea = jf_kiev_pocket days = 30 }
+        log = "JF Kiev: pocket"
+    }
+    if = {
+        limit = {
+            date < 1941.10.1
+            NOT = { has_global_flag = jf_kiev_kiev_news }
+            91 = {
+                controller = {
+                    has_war_with = SOV
+                    OR = { tag = GER is_in_faction_with = GER }
+                }
+            }
+        }
+        set_global_flag = jf_kiev_kiev_news
+        GER = { add_war_support = 0.04 }
+        news_event = { id = jf_kiev.4 }
+        log = "JF Kiev: kiev news"
+    }
+    if = {
+        limit = {
+            date < 1941.12.1
+            NOT = { has_global_flag = jf_kiev_moscow_news }
+            241 = {
+                controller = {
+                    has_war_with = SOV
+                    OR = { tag = GER is_in_faction_with = GER }
+                }
+            }
+        }
+        set_global_flag = jf_kiev_moscow_news
+        if = {
+            limit = { NOT = { has_global_flag = jf_aa_truce_done } }
+            add_timed_idea = { idea = jf_kiev_shock days = 45 }
+        }
+        news_event = { id = jf_kiev.5 }
+        log = "JF Kiev: moscow news"
+    }
+}
+
+# The scope on each state restricts the bonus to the named army.
+jf_kiev_apply_hold = {
+    91 = { add_dynamic_modifier = { modifier = jf_kiev_hold scope = SOV days = 70 } }
+    97 = { add_dynamic_modifier = { modifier = jf_kiev_hold scope = SOV days = 70 } }
+    98 = { add_dynamic_modifier = { modifier = jf_kiev_hold scope = SOV days = 70 } }
+}
+
+jf_kiev_apply_stand = {
+    91 = { add_dynamic_modifier = { modifier = jf_kiev_stand scope = SOV days = 30 } }
+    97 = { add_dynamic_modifier = { modifier = jf_kiev_stand scope = SOV days = 30 } }
+    98 = { add_dynamic_modifier = { modifier = jf_kiev_stand scope = SOV days = 30 } }
+}
+
+jf_kiev_apply_south = {
+    91 = { add_dynamic_modifier = { modifier = jf_kiev_drive scope = GER days = 45 } }
+    97 = { add_dynamic_modifier = { modifier = jf_kiev_drive scope = GER days = 45 } }
+    98 = { add_dynamic_modifier = { modifier = jf_kiev_drive scope = GER days = 45 } }
+    99 = { add_dynamic_modifier = { modifier = jf_kiev_drive scope = GER days = 45 } }
+    101 = { add_dynamic_modifier = { modifier = jf_kiev_drive scope = GER days = 45 } }
+    102 = { add_dynamic_modifier = { modifier = jf_kiev_drive scope = GER days = 45 } }
+    500 = { add_dynamic_modifier = { modifier = jf_kiev_drive scope = GER days = 45 } }
+    501 = { add_dynamic_modifier = { modifier = jf_kiev_drive scope = GER days = 45 } }
+    503 = { add_dynamic_modifier = { modifier = jf_kiev_drive scope = GER days = 45 } }
+}
+
+jf_kiev_apply_center = {
+    20 = { add_dynamic_modifier = { modifier = jf_kiev_drive scope = GER days = 45 } }
+    21 = { add_dynamic_modifier = { modifier = jf_kiev_drive scope = GER days = 45 } }
+    39 = { add_dynamic_modifier = { modifier = jf_kiev_drive scope = GER days = 45 } }
+    241 = { add_dynamic_modifier = { modifier = jf_kiev_drive scope = GER days = 45 } }
+    449 = { add_dynamic_modifier = { modifier = jf_kiev_drive scope = GER days = 45 } }
+    450 = { add_dynamic_modifier = { modifier = jf_kiev_drive scope = GER days = 45 } }
+}
+
+jf_kiev_apply_broad = {
+    91 = { add_dynamic_modifier = { modifier = jf_kiev_broad scope = GER days = 45 } }
+    97 = { add_dynamic_modifier = { modifier = jf_kiev_broad scope = GER days = 45 } }
+    98 = { add_dynamic_modifier = { modifier = jf_kiev_broad scope = GER days = 45 } }
+    99 = { add_dynamic_modifier = { modifier = jf_kiev_broad scope = GER days = 45 } }
+    101 = { add_dynamic_modifier = { modifier = jf_kiev_broad scope = GER days = 45 } }
+    102 = { add_dynamic_modifier = { modifier = jf_kiev_broad scope = GER days = 45 } }
+    500 = { add_dynamic_modifier = { modifier = jf_kiev_broad scope = GER days = 45 } }
+    501 = { add_dynamic_modifier = { modifier = jf_kiev_broad scope = GER days = 45 } }
+    503 = { add_dynamic_modifier = { modifier = jf_kiev_broad scope = GER days = 45 } }
+    20 = { add_dynamic_modifier = { modifier = jf_kiev_broad scope = GER days = 45 } }
+    21 = { add_dynamic_modifier = { modifier = jf_kiev_broad scope = GER days = 45 } }
+    39 = { add_dynamic_modifier = { modifier = jf_kiev_broad scope = GER days = 45 } }
+    241 = { add_dynamic_modifier = { modifier = jf_kiev_broad scope = GER days = 45 } }
+    449 = { add_dynamic_modifier = { modifier = jf_kiev_broad scope = GER days = 45 } }
+    450 = { add_dynamic_modifier = { modifier = jf_kiev_broad scope = GER days = 45 } }
+}
+
+jf_kiev_apply_flank = {
+    64 = { add_dynamic_modifier = { modifier = jf_kiev_flank scope = SOV days = 45 } }
+    98 = { add_dynamic_modifier = { modifier = jf_kiev_flank scope = SOV days = 45 } }
+    99 = { add_dynamic_modifier = { modifier = jf_kiev_flank scope = SOV days = 45 } }
+}
+
+jf_kiev_lift_hold = {
+    clr_country_flag = jf_kiev_hold_ai
+    91 = { remove_dynamic_modifier = { modifier = jf_kiev_hold scope = SOV } }
+    97 = { remove_dynamic_modifier = { modifier = jf_kiev_hold scope = SOV } }
+    98 = { remove_dynamic_modifier = { modifier = jf_kiev_hold scope = SOV } }
+}

@@ -1,0 +1,22 @@
+spriteTypes = {
+    spriteType = {
+        name = "GFX_jf_kiev_1"
+        texturefile = "gfx/event_pictures/jf_kiev.1.tga"
+    }
+    spriteType = {
+        name = "GFX_jf_kiev_2"
+        texturefile = "gfx/event_pictures/jf_kiev.2.tga"
+    }
+    spriteType = {
+        name = "GFX_jf_kiev_3"
+        texturefile = "gfx/event_pictures/jf_kiev.3.tga"
+    }
+    spriteType = {
+        name = "GFX_jf_kiev_4"
+        texturefile = "gfx/event_pictures/jf_kiev.4.tga"
+    }
+    spriteType = {
+        name = "GFX_jf_kiev_5"
+        texturefile = "gfx/event_pictures/jf_kiev.5.tga"
+    }
+}
