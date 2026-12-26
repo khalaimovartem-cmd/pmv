@@ -1,0 +1,6 @@
+air_wings = {
+    297 = {
+        small_plane_airframe_0 = { owner = "SLO" version_name = "Avia B.534" amount = 30 } # Vzdušné zbrane / Avia B.534
+        small_plane_cas_airframe_0 = { owner = "SLO" version_name = "Letov Š.328" amount = 12 } # Vzdušné zbrane / Letov Š.328
+    }
+}

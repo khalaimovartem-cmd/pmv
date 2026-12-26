@@ -9,6 +9,7 @@ state = {
         add_core_of = SLO
         victory_points = { 9302 5 }
         buildings = {
+            air_base = 2
             infrastructure = 2
             industrial_complex = 1
         }

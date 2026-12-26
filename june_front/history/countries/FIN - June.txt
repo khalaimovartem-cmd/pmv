@@ -61,3 +61,87 @@ if = {
     set_naval_oob = "JF_FIN_naval_legacy"
 }
 # END June Front navy
+# BEGIN June Front air
+if = {
+    limit = { has_dlc = "By Blood Alone" }
+    set_technology = {
+        aa_lmg = 1
+        aircraft_construction = 1
+        basic_medium_airframe = 1
+        basic_small_airframe = 1
+        early_bombs = 1
+        engines_1 = 1
+        engines_2 = 1
+        iw_medium_airframe = 1
+        iw_small_airframe = 1
+    }
+    create_equipment_variant = {
+        name = "Blenheim I"
+        type = medium_plane_airframe_1
+        modules = {
+            fixed_main_weapon_slot = medium_bomb_bay
+            engine_type_slot = engine_2_2x
+            special_type_slot_1 = lmg_defense_turret_2x
+        }
+    }
+    create_equipment_variant = {
+        name = "Brewster 239"
+        type = small_plane_airframe_1
+        modules = {
+            fixed_main_weapon_slot = light_mg_4x
+            engine_type_slot = engine_2_1x
+        }
+    }
+    create_equipment_variant = {
+        name = "Curtiss Hawk 75"
+        type = small_plane_airframe_1
+        modules = {
+            fixed_main_weapon_slot = light_mg_4x
+            engine_type_slot = engine_2_1x
+        }
+    }
+    create_equipment_variant = {
+        name = "Fiat G.50"
+        type = small_plane_airframe_1
+        modules = {
+            fixed_main_weapon_slot = light_mg_4x
+            engine_type_slot = engine_2_1x
+        }
+    }
+    create_equipment_variant = {
+        name = "Fokker D.XXI"
+        type = small_plane_airframe_1
+        modules = {
+            fixed_main_weapon_slot = light_mg_4x
+            engine_type_slot = engine_2_1x
+        }
+    }
+    create_equipment_variant = {
+        name = "Hurricane I"
+        type = small_plane_airframe_1
+        modules = {
+            fixed_main_weapon_slot = light_mg_4x
+            engine_type_slot = engine_2_1x
+        }
+    }
+    create_equipment_variant = {
+        name = "MS.406"
+        type = small_plane_airframe_1
+        modules = {
+            fixed_main_weapon_slot = light_mg_4x
+            engine_type_slot = engine_2_1x
+        }
+    }
+    set_air_oob = "JF_FIN_air_bba"
+}
+if = {
+    limit = { NOT = { has_dlc = "By Blood Alone" } }
+    set_technology = {
+        early_bomber = 1
+        early_fighter = 1
+        fighter1 = 1
+        tactical_bomber1 = 1
+    }
+    set_air_oob = "JF_FIN_air_legacy"
+}
+# END June Front air

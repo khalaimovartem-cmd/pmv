@@ -1,0 +1,9 @@
+air_wings = {
+    7 = {
+        small_plane_airframe_1 = { owner = "BUL" version_name = "Bf 109 E" amount = 12 } # Въздушни войски / Bf 109 E
+        small_plane_airframe_0 = { owner = "BUL" version_name = "Avia B.534" amount = 60 } # Въздушни войски / Avia B.534
+    }
+    203 = {
+        medium_plane_airframe_1 = { owner = "BUL" version_name = "Do 17 M" amount = 24 } # Въздушни войски / Do 17 M
+    }
+}

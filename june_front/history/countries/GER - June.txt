@@ -138,3 +138,113 @@ if = {
     set_naval_oob = "JF_GER_naval_legacy"
 }
 # END June Front navy
+# BEGIN June Front air
+if = {
+    limit = { has_dlc = "By Blood Alone" }
+    set_technology = {
+        aa_cannon_1 = 1
+        aa_lmg = 1
+        air_torpedoe_1 = 1
+        aircraft_construction = 1
+        basic_medium_airframe = 1
+        basic_small_airframe = 1
+        bba_early_transport_plane = 1
+        early_bombs = 1
+        engines_1 = 1
+        engines_2 = 1
+        engines_3 = 1
+        improved_medium_airframe = 1
+        improved_small_airframe = 1
+        iw_medium_airframe = 1
+        iw_small_airframe = 1
+    }
+    create_equipment_variant = {
+        name = "Bf 109 E"
+        type = small_plane_airframe_1
+        modules = {
+            fixed_main_weapon_slot = light_mg_4x
+            engine_type_slot = engine_2_1x
+        }
+    }
+    create_equipment_variant = {
+        name = "Bf 109 F"
+        type = small_plane_airframe_2
+        modules = {
+            fixed_main_weapon_slot = light_mg_4x
+            engine_type_slot = engine_3_1x
+            fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+        }
+    }
+    create_equipment_variant = {
+        name = "Bf 110 C"
+        type = medium_plane_fighter_airframe_1
+        modules = {
+            fixed_main_weapon_slot = light_mg_4x
+            engine_type_slot = engine_2_2x
+            fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+        }
+    }
+    create_equipment_variant = {
+        name = "Do 17 Z"
+        type = medium_plane_airframe_1
+        modules = {
+            fixed_main_weapon_slot = medium_bomb_bay
+            engine_type_slot = engine_2_2x
+            special_type_slot_1 = lmg_defense_turret_2x
+        }
+    }
+    create_equipment_variant = {
+        name = "He 111 H"
+        type = medium_plane_airframe_1
+        modules = {
+            fixed_main_weapon_slot = medium_bomb_bay
+            engine_type_slot = engine_2_2x
+            special_type_slot_1 = lmg_defense_turret_2x
+        }
+    }
+    create_equipment_variant = {
+        name = "He 115"
+        type = small_plane_naval_bomber_airframe_1
+        modules = {
+            fixed_main_weapon_slot = torpedo_mounting
+            engine_type_slot = engine_2_1x
+        }
+    }
+    create_equipment_variant = {
+        name = "Ju 87 B"
+        type = small_plane_cas_airframe_1
+        modules = {
+            fixed_main_weapon_slot = bomb_locks
+            engine_type_slot = engine_2_1x
+            special_type_slot_1 = dive_brakes_small
+        }
+    }
+    create_equipment_variant = {
+        name = "Ju 88 A"
+        type = medium_plane_airframe_2
+        modules = {
+            fixed_main_weapon_slot = medium_bomb_bay
+            engine_type_slot = engine_3_2x
+            special_type_slot_1 = lmg_defense_turret_2x
+            fixed_auxiliary_weapon_slot_1 = medium_bomb_bay
+        }
+    }
+    set_air_oob = "JF_GER_air_bba"
+}
+if = {
+    limit = { NOT = { has_dlc = "By Blood Alone" } }
+    set_technology = {
+        CAS1 = 1
+        early_bomber = 1
+        early_fighter = 1
+        early_transport_plane = 1
+        fighter1 = 1
+        fighter2 = 1
+        heavy_fighter1 = 1
+        naval_bomber1 = 1
+        tactical_bomber1 = 1
+        tactical_bomber2 = 1
+    }
+    set_air_oob = "JF_GER_air_legacy"
+}
+# END June Front air

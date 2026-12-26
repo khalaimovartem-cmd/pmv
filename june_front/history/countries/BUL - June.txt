@@ -46,3 +46,55 @@ if = {
     set_naval_oob = "JF_BUL_naval_legacy"
 }
 # END June Front navy
+# BEGIN June Front air
+if = {
+    limit = { has_dlc = "By Blood Alone" }
+    set_technology = {
+        aa_lmg = 1
+        aircraft_construction = 1
+        basic_medium_airframe = 1
+        basic_small_airframe = 1
+        early_bombs = 1
+        engines_1 = 1
+        engines_2 = 1
+        iw_medium_airframe = 1
+        iw_small_airframe = 1
+    }
+    create_equipment_variant = {
+        name = "Avia B.534"
+        type = small_plane_airframe_0
+        modules = {
+            fixed_main_weapon_slot = light_mg_2x
+            engine_type_slot = engine_1_1x
+        }
+    }
+    create_equipment_variant = {
+        name = "Bf 109 E"
+        type = small_plane_airframe_1
+        modules = {
+            fixed_main_weapon_slot = light_mg_4x
+            engine_type_slot = engine_2_1x
+        }
+    }
+    create_equipment_variant = {
+        name = "Do 17 M"
+        type = medium_plane_airframe_1
+        modules = {
+            fixed_main_weapon_slot = medium_bomb_bay
+            engine_type_slot = engine_2_2x
+            special_type_slot_1 = lmg_defense_turret_2x
+        }
+    }
+    set_air_oob = "JF_BUL_air_bba"
+}
+if = {
+    limit = { NOT = { has_dlc = "By Blood Alone" } }
+    set_technology = {
+        early_bomber = 1
+        early_fighter = 1
+        fighter1 = 1
+        tactical_bomber1 = 1
+    }
+    set_air_oob = "JF_BUL_air_legacy"
+}
+# END June Front air

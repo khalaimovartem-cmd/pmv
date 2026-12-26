@@ -1,0 +1,22 @@
+air_wings = {
+    3 = {
+        small_plane_airframe_1 = { owner = "ROM" version_name = "Hurricane I" amount = 12 } # Apărare / Hurricane I
+        small_plane_airframe_0 = { owner = "ROM" version_name = "PZL P.11" amount = 48 } # Apărare / PZL P.11
+    }
+    206 = {
+        medium_plane_airframe_1 = { owner = "ROM" version_name = "Blenheim I" amount = 12 } # Marina / Blenheim I
+    }
+    209 = {
+        small_plane_airframe_1 = { owner = "ROM" version_name = "PZL P.24" amount = 48 } # Gruparea Aeriană de Luptă / PZL P.24
+        medium_plane_airframe_1 = { owner = "ROM" version_name = "JRS 79" amount = 36 } # Gruparea Aeriană de Luptă / JRS 79
+        medium_plane_airframe_1 = { owner = "ROM" version_name = "PZL.37" amount = 24 } # Gruparea Aeriană de Luptă / PZL.37
+    }
+    210 = {
+        small_plane_airframe_1 = { owner = "ROM" version_name = "IAR 80" amount = 60 } # Gruparea Aeriană de Luptă / IAR 80
+        small_plane_airframe_1 = { owner = "ROM" version_name = "Bf 109 E" amount = 48 } # Gruparea Aeriană de Luptă / Bf 109 E
+        medium_plane_airframe_1 = { owner = "ROM" version_name = "He 111 H" amount = 36 } # Gruparea Aeriană de Luptă / He 111 H
+    }
+    213 = {
+        small_plane_airframe_0 = { owner = "ROM" version_name = "PZL P.11" amount = 60 } # Apărare / PZL P.11
+    }
+}

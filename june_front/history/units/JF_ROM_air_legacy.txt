@@ -1,0 +1,22 @@
+air_wings = {
+    3 = {
+        fighter_equipment_1 = { owner = "ROM" amount = 12 } # Apărare / Hurricane I
+        fighter_equipment_0 = { owner = "ROM" amount = 48 } # Apărare / PZL P.11
+    }
+    206 = {
+        tac_bomber_equipment_1 = { owner = "ROM" amount = 12 } # Marina / Blenheim I
+    }
+    209 = {
+        fighter_equipment_1 = { owner = "ROM" amount = 48 } # Gruparea Aeriană de Luptă / PZL P.24
+        tac_bomber_equipment_1 = { owner = "ROM" amount = 36 } # Gruparea Aeriană de Luptă / JRS 79
+        tac_bomber_equipment_1 = { owner = "ROM" amount = 24 } # Gruparea Aeriană de Luptă / PZL.37
+    }
+    210 = {
+        fighter_equipment_1 = { owner = "ROM" amount = 60 } # Gruparea Aeriană de Luptă / IAR 80
+        fighter_equipment_1 = { owner = "ROM" amount = 48 } # Gruparea Aeriană de Luptă / Bf 109 E
+        tac_bomber_equipment_1 = { owner = "ROM" amount = 36 } # Gruparea Aeriană de Luptă / He 111 H
+    }
+    213 = {
+        fighter_equipment_0 = { owner = "ROM" amount = 60 } # Apărare / PZL P.11
+    }
+}

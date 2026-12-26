@@ -1,0 +1,6 @@
+air_wings = {
+    297 = {
+        fighter_equipment_0 = { owner = "SLO" amount = 30 } # Vzdušné zbrane / Avia B.534
+        CAS_equipment_1 = { owner = "SLO" amount = 12 } # Vzdušné zbrane / Letov Š.328
+    }
+}
