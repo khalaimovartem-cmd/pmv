@@ -1,0 +1,19 @@
+# Written by tools/june_media.py
+spriteTypes = {
+	corneredTileSpriteType = {
+		name = "GFX_jf_menu_film"
+		texturefile = "gfx/interface/jf_menu_film.dds"
+		borderSize = { x=0 y=0 }
+		size = { x=1920 y=1440 }
+		tilingCenter = no
+		effectFile = "gfx/FX/jf_menu.shader"
+	}
+	spriteType = {
+		name = "GFX_jf_film_small"
+		texturefile = "gfx/loadingscreens/jf_film_small.dds"
+	}
+	spriteType = {
+		name = "GFX_select_date_jf"
+		texturefile = "gfx/interface/select_date_jf.dds"
+	}
+}
