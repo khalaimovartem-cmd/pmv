@@ -1,0 +1,6 @@
+# Written by tools/june_media.py
+music = {
+	name = "jf_sacred_war"
+	file = "jf_sacred_war.ogg"
+	volume = 0.65
+}
