@@ -25,6 +25,7 @@ import map_grid as grid
 import map_assets as assets
 import build_map as export
 import check_map
+import ww2_generals
 
 # A step at mid-latitude is about 1.46 km. Keep the Balkans coarse even
 # where the lower Danube meets the southern edge of the main theatre.
@@ -128,6 +129,7 @@ def build():
         export.write(MOD / f'history/countries/{tag} - June.txt',
                      f'capital = {sid}\nset_politics = {{ ruling_party = {policy} elections_allowed = no }}\n'
                      f'set_popularities = {{ {policy} = 100 }}\n')
+    ww2_generals.install(MOD)
     centres = ['state_id;province_id;name;tag']
     for sid, city in towns.items():
         centres.append(f'{sid};{world.hubs[sid]};{city.name};{city.tag}')

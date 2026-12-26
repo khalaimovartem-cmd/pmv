@@ -1,3 +1,11 @@
 capital = 169
+# generals: begin
+recruit_character = ND41_tiso
+recruit_character = ND41_catlos
+recruit_character = ND41_cunderlik
+recruit_character = ND41_pilfousek
+recruit_character = ND41_malar
+recruit_character = ND41_turanec
+# generals: end
 set_politics = { ruling_party = fascism elections_allowed = no }
 set_popularities = { fascism = 100 }

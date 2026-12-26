@@ -1,3 +1,32 @@
 capital = 3
+# generals: begin
+recruit_character = ND41_antonescu
+recruit_character = ND41_dumitrescu
+recruit_character = ND41_ciuperca
+recruit_character = ND41_iacobici
+recruit_character = ND41_ioanitiu
+recruit_character = ND41_steflea
+recruit_character = ND41_avramescu
+recruit_character = ND41_racovita
+recruit_character = ND41_sanatescu
+recruit_character = ND41_atanasiu
+recruit_character = ND41_son
+recruit_character = ND41_leventi
+recruit_character = ND41_constantinescu_claps
+recruit_character = ND41_macici
+recruit_character = ND41_lascar
+recruit_character = ND41_dumitrache
+recruit_character = ND41_manoliu
+recruit_character = ND41_stavrat
+recruit_character = ND41_korne
+recruit_character = ND41_sion
+recruit_character = ND41_dascalescu
+recruit_character = ND41_sova
+recruit_character = ND41_stavrescu
+recruit_character = ND41_rozin
+recruit_character = ND41_cialik
+recruit_character = ND41_schwab
+recruit_character = ND41_glogojanu
+# generals: end
 set_politics = { ruling_party = fascism elections_allowed = no }
 set_popularities = { fascism = 100 }

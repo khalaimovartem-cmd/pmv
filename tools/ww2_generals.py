@@ -1,9 +1,10 @@
-"""Heads of state and commanders of 22 June 1941, for the separate mod about the Second World War.
+"""Heads of state and commanders of 22 June 1941, for June Front.
 
-Reads data/ww2/nd_1941_generals.csv and data/ww2/portraits/. The map is made elsewhere, so nothing
-here names a state: the builder of the mod calls write() and puts recruits() into history/countries.
+Reads data/ww2/nd_1941_generals.csv and data/ww2/portraits/. tools/june_front.py calls install()
+at the end of a build.
 
-Run `python tools/ww2_generals.py` to check the tables, needs Pillow.
+`python tools/ww2_generals.py` checks the tables and the mod, `python tools/ww2_generals.py install`
+renews the people in june_front/ without building the map again. Needs Pillow.
 """
 import csv
 import os
@@ -12,12 +13,15 @@ import sys
 import textwrap
 from collections import Counter
 
-DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'ww2')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, 'data', 'ww2')
+MOD = os.path.join(ROOT, 'june_front')
 FOLDER = DATA + '/portraits'
 SKILLS = ('attack', 'defense', 'planning', 'logistics')
 ROLES = {'fm': 'field_marshal', 'gen': 'corps_commander'}
-IDEOLOGIES = {'SOV': 'stalinism', 'GER': 'nazism', 'ROM': 'fascism_ideology', 'FIN': 'conservatism', 'HUN': 'despotism',
-              'ITA': 'fascism_ideology', 'SLO': 'fascism_ideology'}
+IDEOLOGIES = {'SOV': 'stalinism', 'GER': 'nazism', 'ROM': 'fascism_ideology', 'FIN': 'conservatism',
+              'HUN': 'fascism_ideology', 'ITA': 'fascism_ideology', 'SLO': 'fascism_ideology'}
+PARTIES = {'stalinism': 'communism', 'nazism': 'fascism', 'fascism_ideology': 'fascism', 'conservatism': 'democratic'}
 PLACEHOLDER = 'GFX_nd41_portrait_placeholder'
 SOURCE, LARGE, SMALL = (416, 560), (156, 210), (38, 51)
 # Vanilla trait ids, https://hoi4commands.com/trait
@@ -28,6 +32,7 @@ unyielding_defender war_hero winter_specialist'''.split())
 OPPOSITE = [{'trait_cautious', 'trait_reckless'}, {'brilliant_strategist', 'inflexible_strategist'}]
 LICENCES = r'Public domain|CC0|No restrictions|No known (copyright )?restrictions|CC BY(-SA)? \d|Attribution'
 CAP = 36  # units of one general
+BEGIN, END = '# generals: begin', '# generals: end'
 
 
 def table(name):
@@ -96,6 +101,49 @@ def write(mod, tags=None):
     save('interface/nd_1941_portraits.gfx', 'spriteTypes = {\n' + sprites + '}\n')
 
 
+def country(mod, tag):
+    return f'{mod}/history/countries/{tag} - June.txt'
+
+
+def install(mod):
+    """Adds everybody to a built mod. Only the block between the marks in history/countries is replaced."""
+    write(mod)
+    for tag in IDEOLOGIES:
+        with open(country(mod, tag), encoding='utf-8', newline='') as file:
+            text = file.read()
+        end = '\r\n' if '\r\n' in text else '\n'
+        text = re.sub(f'{BEGIN}.*?{END}\r?\n', '', text, flags=re.S)
+        block = f'{BEGIN}\n{recruits(tag)}{END}\n'.replace('\n', end)
+        text, count = re.subn(r'^capital = \d+\r?\n', lambda line: line[0] + block, text, count=1, flags=re.M)
+        assert count, f'{tag}: no capital'
+        with open(country(mod, tag), 'w', encoding='utf-8', newline='') as file:
+            file.write(text)
+
+
+def check_mod(mod):
+    """Everybody is recruited once, by the right country, and a head of state belongs to its ruling party."""
+    errors = []
+    with open(f'{mod}/common/characters/nd_1941_characters.txt', encoding='utf-8') as file:
+        written = set(re.findall(r'^\t(ND41_\w+) = \{', file.read(), re.M))
+    if written != {person['key'] for person in PEOPLE}:
+        errors.append('mod: characters differ from the table, run install')
+    with open(f'{mod}/interface/nd_1941_portraits.gfx', encoding='utf-8') as file:
+        textures = dict(re.findall(r'name = "(\w+)" texturefile = "([^"]+)"', file.read()))
+    for person in PEOPLE:
+        if textures.get(sprite(person['key'])) is None:
+            errors.append(f'{person["key"]}: no sprite')
+    errors += [f'{name}: no file' for name in textures.values() if not os.path.exists(f'{mod}/{name}')]
+    for tag, ideology in IDEOLOGIES.items():
+        with open(country(mod, tag), encoding='utf-8') as file:
+            text = file.read()
+        if re.findall(r'recruit_character = (\w+)', text) != [person['key'] for person in of(tag)]:
+            errors.append(f'{tag}: recruits')
+        party = re.search(r'ruling_party = (\w+)', text)[1]
+        if party != PARTIES[ideology]:
+            errors.append(f'{tag}: {ideology} does not rule, {party} does')
+    return errors
+
+
 def check():
     from PIL import Image
 
@@ -145,7 +193,9 @@ def check_units():
 
 
 if __name__ == '__main__':
-    found = check() + check_units()
+    if sys.argv[1:] == ['install']:
+        install(MOD)
+    found = check() + check_units() + check_mod(MOD)
     for tag in IDEOLOGIES:
         people = [person for person in of(tag) if person['role'] != 'lead']
         print(tag, len(people), 'commanders,', sum(person['key'] in SOURCES for person in people), 'with a portrait')

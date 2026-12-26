@@ -1,3 +1,24 @@
 capital = 22
+# generals: begin
+recruit_character = ND41_ryti
+recruit_character = ND41_mannerheim
+recruit_character = ND41_heinrichs
+recruit_character = ND41_hanell
+recruit_character = ND41_oesch
+recruit_character = ND41_laatikainen
+recruit_character = ND41_siilasvuo
+recruit_character = ND41_hagglund
+recruit_character = ND41_talvela
+recruit_character = ND41_oinonen
+recruit_character = ND41_lagus
+recruit_character = ND41_raappana
+recruit_character = ND41_pajari
+recruit_character = ND41_blick
+recruit_character = ND41_svensson
+recruit_character = ND41_winell
+recruit_character = ND41_heiskanen
+recruit_character = ND41_vihma
+recruit_character = ND41_viikla
+# generals: end
 set_politics = { ruling_party = democratic elections_allowed = no }
 set_popularities = { democratic = 100 }

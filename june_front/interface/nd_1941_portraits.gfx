@@ -1,0 +1,30 @@
+spriteTypes = {
+	spriteType = { name = "GFX_nd41_portrait_placeholder" texturefile = "gfx/leaders/ND41/nd41_placeholder.dds" }
+	spriteType = { name = "GFX_nd41_portrait_placeholder_small" texturefile = "gfx/leaders/ND41/nd41_placeholder_small.dds" }
+	spriteType = { name = "GFX_nd41_portrait_stalin" texturefile = "gfx/leaders/ND41/nd41_stalin.dds" }
+	spriteType = { name = "GFX_nd41_portrait_stalin_small" texturefile = "gfx/leaders/ND41/nd41_stalin_small.dds" }
+	spriteType = { name = "GFX_nd41_portrait_timoshenko" texturefile = "gfx/leaders/ND41/nd41_timoshenko.dds" }
+	spriteType = { name = "GFX_nd41_portrait_timoshenko_small" texturefile = "gfx/leaders/ND41/nd41_timoshenko_small.dds" }
+	spriteType = { name = "GFX_nd41_portrait_zhukov" texturefile = "gfx/leaders/ND41/nd41_zhukov.dds" }
+	spriteType = { name = "GFX_nd41_portrait_zhukov_small" texturefile = "gfx/leaders/ND41/nd41_zhukov_small.dds" }
+	spriteType = { name = "GFX_nd41_portrait_shaposhnikov" texturefile = "gfx/leaders/ND41/nd41_shaposhnikov.dds" }
+	spriteType = { name = "GFX_nd41_portrait_shaposhnikov_small" texturefile = "gfx/leaders/ND41/nd41_shaposhnikov_small.dds" }
+	spriteType = { name = "GFX_nd41_portrait_voroshilov" texturefile = "gfx/leaders/ND41/nd41_voroshilov.dds" }
+	spriteType = { name = "GFX_nd41_portrait_voroshilov_small" texturefile = "gfx/leaders/ND41/nd41_voroshilov_small.dds" }
+	spriteType = { name = "GFX_nd41_portrait_budyonny" texturefile = "gfx/leaders/ND41/nd41_budyonny.dds" }
+	spriteType = { name = "GFX_nd41_portrait_budyonny_small" texturefile = "gfx/leaders/ND41/nd41_budyonny_small.dds" }
+	spriteType = { name = "GFX_nd41_portrait_meretskov" texturefile = "gfx/leaders/ND41/nd41_meretskov.dds" }
+	spriteType = { name = "GFX_nd41_portrait_meretskov_small" texturefile = "gfx/leaders/ND41/nd41_meretskov_small.dds" }
+	spriteType = { name = "GFX_nd41_portrait_vasilevsky" texturefile = "gfx/leaders/ND41/nd41_vasilevsky.dds" }
+	spriteType = { name = "GFX_nd41_portrait_vasilevsky_small" texturefile = "gfx/leaders/ND41/nd41_vasilevsky_small.dds" }
+	spriteType = { name = "GFX_nd41_portrait_vatutin" texturefile = "gfx/leaders/ND41/nd41_vatutin.dds" }
+	spriteType = { name = "GFX_nd41_portrait_vatutin_small" texturefile = "gfx/leaders/ND41/nd41_vatutin_small.dds" }
+	spriteType = { name = "GFX_nd41_portrait_kirponos" texturefile = "gfx/leaders/ND41/nd41_kirponos.dds" }
+	spriteType = { name = "GFX_nd41_portrait_kirponos_small" texturefile = "gfx/leaders/ND41/nd41_kirponos_small.dds" }
+	spriteType = { name = "GFX_nd41_portrait_kuznetsov_fi" texturefile = "gfx/leaders/ND41/nd41_kuznetsov_fi.dds" }
+	spriteType = { name = "GFX_nd41_portrait_kuznetsov_fi_small" texturefile = "gfx/leaders/ND41/nd41_kuznetsov_fi_small.dds" }
+	spriteType = { name = "GFX_nd41_portrait_popov_mm" texturefile = "gfx/leaders/ND41/nd41_popov_mm.dds" }
+	spriteType = { name = "GFX_nd41_portrait_popov_mm_small" texturefile = "gfx/leaders/ND41/nd41_popov_mm_small.dds" }
+	spriteType = { name = "GFX_nd41_portrait_tyulenev" texturefile = "gfx/leaders/ND41/nd41_tyulenev.dds" }
+	spriteType = { name = "GFX_nd41_portrait_tyulenev_small" texturefile = "gfx/leaders/ND41/nd41_tyulenev_small.dds" }
+}

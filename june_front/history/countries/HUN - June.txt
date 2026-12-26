@@ -1,3 +1,15 @@
 capital = 170
+# generals: begin
+recruit_character = ND41_horthy
+recruit_character = ND41_werth
+recruit_character = ND41_szombathelyi
+recruit_character = ND41_jany
+recruit_character = ND41_miklos
+recruit_character = ND41_major
+recruit_character = ND41_voros
+recruit_character = ND41_bisza
+recruit_character = ND41_vattay
+recruit_character = ND41_veress
+# generals: end
 set_politics = { ruling_party = fascism elections_allowed = no }
 set_popularities = { fascism = 100 }

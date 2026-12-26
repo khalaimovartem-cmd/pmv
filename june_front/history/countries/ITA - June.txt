@@ -1,3 +1,13 @@
 capital = 326
+# generals: begin
+recruit_character = ND41_mussolini
+recruit_character = ND41_cavallero
+recruit_character = ND41_gariboldi
+recruit_character = ND41_messe
+recruit_character = ND41_zingales
+recruit_character = ND41_marazzani
+recruit_character = ND41_manzi
+recruit_character = ND41_giovanelli
+# generals: end
 set_politics = { ruling_party = fascism elections_allowed = no }
 set_popularities = { fascism = 100 }
