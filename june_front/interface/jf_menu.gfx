@@ -1,0 +1,51 @@
+# Written by tools/june_menu.py
+spriteTypes = {
+	spriteType = {
+		name = "GFX_jf_single_player_button"
+		texturefile = "gfx/interface/menu/jf_single_player_button.dds"
+	}
+	spriteType = {
+		name = "GFX_jf_multi_player_button"
+		texturefile = "gfx/interface/menu/jf_multi_player_button.dds"
+	}
+	spriteType = {
+		name = "GFX_jf_settings_button"
+		texturefile = "gfx/interface/menu/jf_settings_button.dds"
+	}
+	spriteType = {
+		name = "GFX_jf_career_profile_button"
+		texturefile = "gfx/interface/menu/jf_career_profile_button.dds"
+	}
+	spriteType = {
+		name = "GFX_jf_friends_button"
+		texturefile = "gfx/interface/menu/jf_friends_button.dds"
+	}
+	spriteType = {
+		name = "GFX_jf_credits_button"
+		texturefile = "gfx/interface/menu/jf_credits_button.dds"
+	}
+	spriteType = {
+		name = "GFX_jf_exit_button"
+		texturefile = "gfx/interface/menu/jf_exit_button.dds"
+	}
+	spriteType = {
+		name = "GFX_jf_sp_continue_button"
+		texturefile = "gfx/interface/menu/jf_sp_continue_button.dds"
+	}
+	spriteType = {
+		name = "GFX_jf_sp_new_button"
+		texturefile = "gfx/interface/menu/jf_sp_new_button.dds"
+	}
+	spriteType = {
+		name = "GFX_jf_sp_load_button"
+		texturefile = "gfx/interface/menu/jf_sp_load_button.dds"
+	}
+	spriteType = {
+		name = "GFX_jf_sp_tutorial_button"
+		texturefile = "gfx/interface/menu/jf_sp_tutorial_button.dds"
+	}
+	spriteType = {
+		name = "GFX_jf_sp_back_button"
+		texturefile = "gfx/interface/menu/jf_sp_back_button.dds"
+	}
+}
