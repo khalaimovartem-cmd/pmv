@@ -1,0 +1,843 @@
+# Written by tools/june_evac.py
+
+# In a region: there is room for one more plant.
+jf_evac_room_arms = {
+	is_owned_by = SOV
+	is_controlled_by = SOV
+	arms_factory < 20
+	free_building_slots = { building = arms_factory size > 0 include_locked = yes }
+}
+jf_evac_room_civ = {
+	is_owned_by = SOV
+	is_controlled_by = SOV
+	industrial_complex < 20
+	free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+}
+
+# Everything below: in the scope of the Soviet Union.
+jf_evac_works = {
+	has_country_flag = jf_evac_open
+	date < 1943.1.1
+	has_war_with = GER
+}
+jf_evac_busy = {
+	OR = {
+		has_country_flag = jf_evac_train_245
+		has_country_flag = jf_evac_build_245
+		has_country_flag = jf_evac_train_103
+		has_country_flag = jf_evac_build_103
+		has_country_flag = jf_evac_train_517
+		has_country_flag = jf_evac_build_517
+		has_country_flag = jf_evac_train_91
+		has_country_flag = jf_evac_build_91
+		has_country_flag = jf_evac_train_18
+		has_country_flag = jf_evac_build_18
+		has_country_flag = jf_evac_train_241
+		has_country_flag = jf_evac_build_241
+		has_country_flag = jf_evac_train_260
+		has_country_flag = jf_evac_build_260
+		has_country_flag = jf_evac_train_21
+		has_country_flag = jf_evac_build_21
+		has_country_flag = jf_evac_train_59
+		has_country_flag = jf_evac_build_59
+		has_country_flag = jf_evac_train_20
+		has_country_flag = jf_evac_build_20
+	}
+}
+
+# Kharkov
+jf_evac_plants_245 = {
+	245 = {
+		OR = {
+			arms_factory > 0
+			industrial_complex > 0
+		}
+	}
+}
+jf_evac_threat_245 = {
+	245 = {
+		any_neighbor_state = { CONTROLLER = { has_war_with = SOV } }
+	}
+}
+# A road leads from the city to a region that is connected with the rear.
+jf_evac_road_245 = {
+	OR = {
+		AND = {
+			101 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 8548
+				controls_province = 8637
+				controls_province = 8748
+				controls_province = 8872
+				controls_province = 8988
+			}
+		}
+		AND = {
+			246 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 8189
+				controls_province = 8208
+				controls_province = 8221
+				controls_province = 8352
+				controls_province = 8400
+				controls_province = 8463
+				controls_province = 8464
+			}
+		}
+		AND = {
+			258 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 8567
+				controls_province = 8749
+				controls_province = 8860
+			}
+		}
+		AND = {
+			498 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 8246
+				controls_province = 8308
+				controls_province = 8430
+			}
+		}
+		AND = {
+			529 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 9001
+				controls_province = 9039
+				controls_province = 9061
+			}
+		}
+		AND = {
+			532 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 9049
+				controls_province = 9080
+			}
+		}
+	}
+}
+jf_evac_ready_245 = {
+	controls_state = 245
+	owns_state = 245
+	NOT = { has_country_flag = jf_evac_done_245 }
+	NOT = { has_country_flag = jf_evac_cut_245 }
+	jf_evac_plants_245 = yes
+	jf_evac_threat_245 = yes
+}
+
+# Dnepropetrovsk
+jf_evac_plants_103 = {
+	103 = {
+		OR = {
+			arms_factory > 0
+			industrial_complex > 0
+		}
+	}
+}
+jf_evac_threat_103 = {
+	103 = {
+		any_neighbor_state = { CONTROLLER = { has_war_with = SOV } }
+	}
+}
+# A road leads from the city to a region that is connected with the rear.
+jf_evac_road_103 = {
+	OR = {
+		AND = {
+			101 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 9269
+				controls_province = 9280
+				controls_province = 9281
+				controls_province = 9315
+			}
+		}
+		AND = {
+			102 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 9365
+				controls_province = 9465
+				controls_province = 9504
+				controls_province = 9694
+			}
+		}
+		AND = {
+			104 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 9792
+				controls_province = 9891
+			}
+		}
+		AND = {
+			517 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 9975
+				controls_province = 9991
+				controls_province = 10042
+			}
+		}
+		AND = {
+			518 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 9979
+			}
+		}
+		AND = {
+			519 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 9316
+				controls_province = 9374
+				controls_province = 9542
+				controls_province = 9584
+				controls_province = 9779
+				controls_province = 9892
+			}
+		}
+	}
+}
+jf_evac_ready_103 = {
+	controls_state = 103
+	owns_state = 103
+	NOT = { has_country_flag = jf_evac_done_103 }
+	NOT = { has_country_flag = jf_evac_cut_103 }
+	jf_evac_plants_103 = yes
+	jf_evac_threat_103 = yes
+}
+
+# Zaporozhye
+jf_evac_plants_517 = {
+	517 = {
+		OR = {
+			arms_factory > 0
+			industrial_complex > 0
+		}
+	}
+}
+jf_evac_threat_517 = {
+	517 = {
+		any_neighbor_state = { CONTROLLER = { has_war_with = SOV } }
+	}
+}
+# A road leads from the city to a region that is connected with the rear.
+jf_evac_road_517 = {
+	OR = {
+		AND = {
+			103 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 9769
+				controls_province = 9778
+				controls_province = 9931
+				controls_province = 9932
+			}
+		}
+		AND = {
+			111 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 10404
+				controls_province = 10471
+				controls_province = 10472
+				controls_province = 10488
+				controls_province = 10489
+			}
+		}
+		AND = {
+			261 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 10372
+			}
+		}
+		AND = {
+			518 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 9979
+				controls_province = 10097
+				controls_province = 10232
+				controls_province = 10390
+			}
+		}
+		AND = {
+			519 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 9892
+				controls_province = 9992
+				controls_province = 10043
+			}
+		}
+		AND = {
+			531 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 10034
+				controls_province = 10158
+				controls_province = 10278
+			}
+		}
+	}
+}
+jf_evac_ready_517 = {
+	controls_state = 517
+	owns_state = 517
+	NOT = { has_country_flag = jf_evac_done_517 }
+	NOT = { has_country_flag = jf_evac_cut_517 }
+	jf_evac_plants_517 = yes
+	jf_evac_threat_517 = yes
+}
+
+# Kiev
+jf_evac_plants_91 = {
+	91 = {
+		OR = {
+			arms_factory > 0
+			industrial_complex > 0
+		}
+	}
+}
+jf_evac_threat_91 = {
+	91 = {
+		any_neighbor_state = { CONTROLLER = { has_war_with = SOV } }
+	}
+}
+# A road leads from the city to a region that is connected with the rear.
+jf_evac_road_91 = {
+	OR = {
+		AND = {
+			90 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 8204
+				controls_province = 8339
+			}
+		}
+		AND = {
+			98 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 7699
+				controls_province = 7747
+				controls_province = 7830
+				controls_province = 7831
+			}
+		}
+		AND = {
+			500 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 7925
+				controls_province = 7951
+				controls_province = 8047
+				controls_province = 8123
+			}
+		}
+		AND = {
+			501 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 8196
+				controls_province = 8321
+			}
+		}
+		AND = {
+			505 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 7667
+				controls_province = 7829
+				controls_province = 7893
+				controls_province = 7996
+				controls_province = 8120
+			}
+		}
+		AND = {
+			508 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 8363
+				controls_province = 8364
+				controls_province = 8460
+				controls_province = 8461
+				controls_province = 8544
+			}
+		}
+		AND = {
+			509 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 8612
+			}
+		}
+		AND = {
+			510 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 8427
+				controls_province = 8546
+				controls_province = 8566
+				controls_province = 8619
+				controls_province = 8662
+			}
+		}
+	}
+}
+jf_evac_ready_91 = {
+	controls_state = 91
+	owns_state = 91
+	NOT = { has_country_flag = jf_evac_done_91 }
+	NOT = { has_country_flag = jf_evac_cut_91 }
+	jf_evac_plants_91 = yes
+	jf_evac_threat_91 = yes
+}
+
+# Leningrad
+jf_evac_plants_18 = {
+	18 = {
+		OR = {
+			arms_factory > 0
+			industrial_complex > 0
+		}
+	}
+}
+jf_evac_threat_18 = {
+	18 = {
+		any_neighbor_state = { CONTROLLER = { has_war_with = SOV } }
+	}
+}
+# A road leads from the city to a region that is connected with the rear.
+jf_evac_road_18 = {
+	OR = {
+		AND = {
+			24 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 2717
+				controls_province = 2746
+				controls_province = 2769
+			}
+		}
+		AND = {
+			414 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 2573
+				controls_province = 2611
+				controls_province = 2653
+			}
+		}
+		AND = {
+			430 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 3022
+				controls_province = 3028
+				controls_province = 3046
+				controls_province = 3109
+				controls_province = 3116
+				controls_province = 3183
+				controls_province = 3237
+			}
+		}
+		AND = {
+			431 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 2941
+				controls_province = 3014
+			}
+		}
+		AND = {
+			433 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 2820
+				controls_province = 2825
+				controls_province = 2912
+				controls_province = 2975
+				controls_province = 3048
+			}
+		}
+		AND = {
+			434 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 3110
+				controls_province = 3167
+				controls_province = 3168
+			}
+		}
+	}
+}
+jf_evac_ready_18 = {
+	controls_state = 18
+	owns_state = 18
+	NOT = { has_country_flag = jf_evac_done_18 }
+	NOT = { has_country_flag = jf_evac_cut_18 }
+	jf_evac_plants_18 = yes
+	jf_evac_threat_18 = yes
+}
+
+# Moscow
+jf_evac_plants_241 = {
+	241 = {
+		OR = {
+			arms_factory > 0
+			industrial_complex > 0
+		}
+	}
+}
+jf_evac_threat_241 = {
+	241 = {
+		any_neighbor_state = { CONTROLLER = { has_war_with = SOV } }
+	}
+}
+# A road leads from the city to a region that is connected with the rear.
+jf_evac_road_241 = {
+	OR = {
+		AND = {
+			253 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 5066
+				controls_province = 5124
+				controls_province = 5233
+			}
+		}
+		AND = {
+			254 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 4631
+				controls_province = 4640
+			}
+		}
+		AND = {
+			458 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 4725
+				controls_province = 4805
+				controls_province = 4869
+				controls_province = 4936
+			}
+		}
+		AND = {
+			459 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 4952
+				controls_province = 5047
+			}
+		}
+		AND = {
+			461 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 5048
+				controls_province = 5075
+				controls_province = 5170
+			}
+		}
+		AND = {
+			462 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 4661
+				controls_province = 4662
+			}
+		}
+		AND = {
+			463 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 4693
+				controls_province = 4807
+				controls_province = 4886
+				controls_province = 4971
+			}
+		}
+	}
+}
+jf_evac_ready_241 = {
+	controls_state = 241
+	owns_state = 241
+	NOT = { has_country_flag = jf_evac_done_241 }
+	NOT = { has_country_flag = jf_evac_cut_241 }
+	jf_evac_plants_241 = yes
+	jf_evac_threat_241 = yes
+	jf_evac_gates_taken = yes
+}
+
+# Stalino
+jf_evac_plants_260 = {
+	260 = {
+		OR = {
+			arms_factory > 0
+			industrial_complex > 0
+		}
+	}
+}
+jf_evac_threat_260 = {
+	260 = {
+		any_neighbor_state = { CONTROLLER = { has_war_with = SOV } }
+	}
+}
+# A road leads from the city to a region that is connected with the rear.
+jf_evac_road_260 = {
+	OR = {
+		AND = {
+			261 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 10349
+				controls_province = 10350
+				controls_province = 10360
+				controls_province = 10379
+			}
+		}
+		AND = {
+			526 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 9925
+				controls_province = 9993
+				controls_province = 10069
+				controls_province = 10201
+				controls_province = 10288
+			}
+		}
+		AND = {
+			531 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 9933
+				controls_province = 10026
+				controls_province = 10068
+				controls_province = 10099
+				controls_province = 10273
+			}
+		}
+		AND = {
+			535 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 10365
+				controls_province = 10380
+			}
+		}
+	}
+}
+jf_evac_ready_260 = {
+	controls_state = 260
+	owns_state = 260
+	NOT = { has_country_flag = jf_evac_done_260 }
+	NOT = { has_country_flag = jf_evac_cut_260 }
+	jf_evac_plants_260 = yes
+	jf_evac_threat_260 = yes
+}
+
+# Bryansk
+jf_evac_plants_21 = {
+	21 = {
+		OR = {
+			arms_factory > 0
+			industrial_complex > 0
+		}
+	}
+}
+jf_evac_threat_21 = {
+	21 = {
+		any_neighbor_state = { CONTROLLER = { has_war_with = SOV } }
+	}
+}
+# A road leads from the city to a region that is connected with the rear.
+jf_evac_road_21 = {
+	OR = {
+		AND = {
+			450 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 6167
+				controls_province = 6325
+				controls_province = 6430
+			}
+		}
+		AND = {
+			479 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 6154
+				controls_province = 6180
+				controls_province = 6242
+				controls_province = 6287
+				controls_province = 6305
+			}
+		}
+		AND = {
+			480 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 6288
+				controls_province = 6422
+				controls_province = 6509
+				controls_province = 6567
+				controls_province = 6640
+			}
+		}
+		AND = {
+			481 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 6507
+				controls_province = 6524
+				controls_province = 6651
+				controls_province = 6662
+				controls_province = 6712
+			}
+		}
+	}
+}
+jf_evac_ready_21 = {
+	controls_state = 21
+	owns_state = 21
+	NOT = { has_country_flag = jf_evac_done_21 }
+	NOT = { has_country_flag = jf_evac_cut_21 }
+	jf_evac_plants_21 = yes
+	jf_evac_threat_21 = yes
+}
+
+# Minsk
+jf_evac_plants_59 = {
+	59 = {
+		OR = {
+			arms_factory > 0
+			industrial_complex > 0
+		}
+	}
+}
+jf_evac_threat_59 = {
+	59 = {
+		any_neighbor_state = { CONTROLLER = { has_war_with = SOV } }
+	}
+}
+# A road leads from the city to a region that is connected with the rear.
+jf_evac_road_59 = {
+	OR = {
+		AND = {
+			58 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 5618
+				controls_province = 5685
+				controls_province = 5781
+				controls_province = 5855
+				controls_province = 5951
+				controls_province = 6019
+			}
+		}
+		AND = {
+			60 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 5641
+				controls_province = 5746
+				controls_province = 5856
+				controls_province = 5932
+				controls_province = 5991
+				controls_province = 6107
+			}
+		}
+		AND = {
+			63 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 6225
+				controls_province = 6276
+			}
+		}
+		AND = {
+			235 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 6269
+				controls_province = 6275
+				controls_province = 6300
+				controls_province = 6313
+				controls_province = 6338
+				controls_province = 6362
+				controls_province = 6376
+				controls_province = 6390
+			}
+		}
+		AND = {
+			495 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 6018
+				controls_province = 6133
+				controls_province = 6206
+				controls_province = 6247
+			}
+		}
+	}
+}
+jf_evac_ready_59 = {
+	controls_state = 59
+	owns_state = 59
+	NOT = { has_country_flag = jf_evac_done_59 }
+	NOT = { has_country_flag = jf_evac_cut_59 }
+	jf_evac_plants_59 = yes
+	jf_evac_threat_59 = yes
+}
+
+# Smolensk
+jf_evac_plants_20 = {
+	20 = {
+		OR = {
+			arms_factory > 0
+			industrial_complex > 0
+		}
+	}
+}
+jf_evac_threat_20 = {
+	20 = {
+		any_neighbor_state = { CONTROLLER = { has_war_with = SOV } }
+	}
+}
+# A road leads from the city to a region that is connected with the rear.
+jf_evac_road_20 = {
+	OR = {
+		AND = {
+			40 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 5183
+				controls_province = 5298
+				controls_province = 5357
+			}
+		}
+		AND = {
+			61 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 5433
+				controls_province = 5513
+				controls_province = 5575
+				controls_province = 5593
+			}
+		}
+		AND = {
+			449 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 5532
+				controls_province = 5664
+			}
+		}
+		AND = {
+			450 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 5748
+				controls_province = 5749
+				controls_province = 5820
+			}
+		}
+		AND = {
+			454 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 5220
+				controls_province = 5229
+				controls_province = 5230
+				controls_province = 5313
+			}
+		}
+		AND = {
+			455 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 5358
+			}
+		}
+		AND = {
+			490 = { has_state_flag = jf_evac_link }
+			OR = {
+				controls_province = 5724
+				controls_province = 5829
+				controls_province = 5830
+			}
+		}
+	}
+}
+jf_evac_ready_20 = {
+	controls_state = 20
+	owns_state = 20
+	NOT = { has_country_flag = jf_evac_done_20 }
+	NOT = { has_country_flag = jf_evac_cut_20 }
+	jf_evac_plants_20 = yes
+	jf_evac_threat_20 = yes
+}
+
+jf_evac_gates_taken = {
+	OR = {
+		39 = { CONTROLLER = { has_war_with = SOV } }
+		244 = { CONTROLLER = { has_war_with = SOV } }
+	}
+}

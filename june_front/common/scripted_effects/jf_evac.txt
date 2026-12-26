@@ -1,0 +1,1601 @@
+# Written by tools/june_evac.py
+
+# In a region: one more plant and a place for it.
+jf_evac_add_arms = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+jf_evac_add_civ = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+jf_evac_wreck = {
+	damage_building = { type = arms_factory damage = 20 repair_speed_modifier = -0.5 }
+	damage_building = { type = industrial_complex damage = 20 repair_speed_modifier = -0.5 }
+}
+
+# Everything below: in the scope of the Soviet Union.
+# jf_evac_total plants were loaded, jf_evac_keep of them survive. 80%, rounded up.
+jf_evac_most = {
+	set_temp_variable = { jf_evac_loss = jf_evac_total }
+	multiply_temp_variable = { jf_evac_loss = 0.2 }
+	subtract_from_temp_variable = { jf_evac_loss = 0.4 }
+	round_temp_variable = jf_evac_loss
+	clamp_temp_variable = { var = jf_evac_loss min = 0 max = 100 }
+	set_temp_variable = { jf_evac_keep = jf_evac_total }
+	subtract_from_temp_variable = { jf_evac_keep = jf_evac_loss }
+}
+# Half, rounded down.
+jf_evac_half = {
+	set_temp_variable = { jf_evac_keep = jf_evac_total }
+	multiply_temp_variable = { jf_evac_keep = 0.5 }
+	subtract_from_temp_variable = { jf_evac_keep = 0.25 }
+	round_temp_variable = jf_evac_keep
+	clamp_temp_variable = { var = jf_evac_keep min = 0 max = 100 }
+}
+
+# Kharkov: the train leaves
+jf_evac_load_245 = {
+	if = {
+		limit = { NOT = { has_country_flag = jf_evac_done_245 } }
+		set_country_flag = jf_evac_done_245
+		set_country_flag = jf_evac_train_245
+		add_to_variable = { jf_evac_trains = 1 }
+		set_variable = { jf_evac_arms_245 = 0 }
+		set_variable = { jf_evac_civ_245 = 0 }
+		for_loop_effect = {
+			end = 25
+			if = {
+				limit = { 245 = { arms_factory > 0 } }
+				245 = { remove_building = { type = arms_factory level = 1 } }
+				add_to_variable = { jf_evac_arms_245 = 1 }
+			}
+			if = {
+				limit = { 245 = { industrial_complex > 0 } }
+				245 = { remove_building = { type = industrial_complex level = 1 } }
+				add_to_variable = { jf_evac_civ_245 = 1 }
+			}
+		}
+	}
+}
+# The train has arrived, or the city has fallen behind it. Military factories are saved first.
+jf_evac_unload_245 = {
+	if = {
+		limit = { has_country_flag = jf_evac_train_245 }
+		clr_country_flag = jf_evac_train_245
+		add_to_variable = { jf_evac_trains = -1 }
+		set_temp_variable = { jf_evac_total = jf_evac_arms_245 }
+		add_to_temp_variable = { jf_evac_total = jf_evac_civ_245 }
+		if = {
+			limit = { controls_state = 245 }
+			jf_evac_most = yes
+		}
+		else = {
+			jf_evac_half = yes
+		}
+		if = {
+			limit = { check_variable = { jf_evac_arms_245 > jf_evac_keep } }
+			set_variable = { jf_evac_arms_245 = jf_evac_keep }
+		}
+		set_variable = { jf_evac_civ_245 = jf_evac_keep }
+		subtract_from_variable = { jf_evac_civ_245 = jf_evac_arms_245 }
+		if = {
+			limit = { check_variable = { jf_evac_keep > 0 } }
+			set_country_flag = jf_evac_build_245
+			activate_mission = jf_evac_build_245
+		}
+	}
+}
+# The shops start work. What finds no room waits and is tried again every day.
+jf_evac_finish_245 = {
+	if = {
+		limit = { has_country_flag = jf_evac_build_245 }
+		for_loop_effect = {
+			end = 25
+			if = {
+				limit = { check_variable = { jf_evac_arms_245 > 0 } }
+				if = { limit = { 622 = { jf_evac_room_arms = yes } } 622 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_245 = -1 } }
+				else_if = { limit = { 621 = { jf_evac_room_arms = yes } } 621 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_245 = -1 } }
+				else_if = { limit = { 628 = { jf_evac_room_arms = yes } } 628 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_245 = -1 } }
+				else_if = { limit = { 617 = { jf_evac_room_arms = yes } } 617 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_245 = -1 } }
+				else_if = { limit = { 631 = { jf_evac_room_arms = yes } } 631 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_245 = -1 } }
+				else_if = { limit = { 607 = { jf_evac_room_arms = yes } } 607 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_245 = -1 } }
+				else_if = { limit = { 602 = { jf_evac_room_arms = yes } } 602 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_245 = -1 } }
+				else_if = { limit = { any_controlled_state = { jf_evac_room_arms = yes } } random_controlled_state = { limit = { jf_evac_room_arms = yes } jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_245 = -1 } }
+			}
+			if = {
+				limit = { check_variable = { jf_evac_civ_245 > 0 } }
+				if = { limit = { 622 = { jf_evac_room_civ = yes } } 622 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_245 = -1 } }
+				else_if = { limit = { 621 = { jf_evac_room_civ = yes } } 621 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_245 = -1 } }
+				else_if = { limit = { 628 = { jf_evac_room_civ = yes } } 628 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_245 = -1 } }
+				else_if = { limit = { 617 = { jf_evac_room_civ = yes } } 617 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_245 = -1 } }
+				else_if = { limit = { 631 = { jf_evac_room_civ = yes } } 631 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_245 = -1 } }
+				else_if = { limit = { 607 = { jf_evac_room_civ = yes } } 607 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_245 = -1 } }
+				else_if = { limit = { 602 = { jf_evac_room_civ = yes } } 602 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_245 = -1 } }
+				else_if = { limit = { any_controlled_state = { jf_evac_room_civ = yes } } random_controlled_state = { limit = { jf_evac_room_civ = yes } jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_245 = -1 } }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { jf_evac_arms_245 < 1 }
+				check_variable = { jf_evac_civ_245 < 1 }
+			}
+			clr_country_flag = jf_evac_build_245
+		}
+	}
+}
+jf_evac_blow_up_245 = {
+	set_country_flag = jf_evac_done_245
+	set_country_flag = jf_evac_blown_245
+	245 = { jf_evac_wreck = yes }
+}
+jf_evac_day_245 = {
+	if = {
+		limit = {
+			NOT = { controls_state = 245 }
+			NOT = { has_country_flag = jf_evac_lost_245 }
+		}
+		set_country_flag = jf_evac_lost_245
+		if = {
+			limit = { has_country_flag = jf_evac_blown_245 }
+			245 = { jf_evac_wreck = yes }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = jf_evac_done_245 }
+				jf_evac_plants_245 = yes
+				245 = { CONTROLLER = { has_war_with = SOV } }
+				has_war_with = GER
+			}
+			GER = { country_event = { id = jf_evac.11 } }
+		}
+	}
+	# The decision and the mission normally do this themselves.
+	if = {
+		limit = {
+			has_country_flag = jf_evac_train_245
+			OR = {
+				NOT = { controls_state = 245 }
+				has_country_flag = { flag = jf_evac_train_245 days > 22 }
+			}
+		}
+		jf_evac_unload_245 = yes
+	}
+	if = {
+		limit = { has_country_flag = { flag = jf_evac_build_245 days > 61 } }
+		jf_evac_finish_245 = yes
+	}
+	# Numbers for the tooltip
+	if = {
+		limit = { NOT = { has_country_flag = jf_evac_done_245 } }
+		set_temp_variable = { jf_evac_total = 245.arms_factory_level }
+		add_to_temp_variable = { jf_evac_total = 245.industrial_complex_level }
+		jf_evac_most = yes
+		set_variable = { jf_evac_send_245 = jf_evac_total }
+		set_variable = { jf_evac_save_245 = jf_evac_keep }
+		if = {
+			limit = { jf_evac_road_245 = yes }
+			clr_country_flag = jf_evac_cut_245
+		}
+		else = {
+			set_country_flag = jf_evac_cut_245
+		}
+	}
+}
+
+# Dnepropetrovsk: the train leaves
+jf_evac_load_103 = {
+	if = {
+		limit = { NOT = { has_country_flag = jf_evac_done_103 } }
+		set_country_flag = jf_evac_done_103
+		set_country_flag = jf_evac_train_103
+		add_to_variable = { jf_evac_trains = 1 }
+		set_variable = { jf_evac_arms_103 = 0 }
+		set_variable = { jf_evac_civ_103 = 0 }
+		for_loop_effect = {
+			end = 25
+			if = {
+				limit = { 103 = { arms_factory > 0 } }
+				103 = { remove_building = { type = arms_factory level = 1 } }
+				add_to_variable = { jf_evac_arms_103 = 1 }
+			}
+			if = {
+				limit = { 103 = { industrial_complex > 0 } }
+				103 = { remove_building = { type = industrial_complex level = 1 } }
+				add_to_variable = { jf_evac_civ_103 = 1 }
+			}
+		}
+	}
+}
+# The train has arrived, or the city has fallen behind it. Military factories are saved first.
+jf_evac_unload_103 = {
+	if = {
+		limit = { has_country_flag = jf_evac_train_103 }
+		clr_country_flag = jf_evac_train_103
+		add_to_variable = { jf_evac_trains = -1 }
+		set_temp_variable = { jf_evac_total = jf_evac_arms_103 }
+		add_to_temp_variable = { jf_evac_total = jf_evac_civ_103 }
+		if = {
+			limit = { controls_state = 103 }
+			jf_evac_most = yes
+		}
+		else = {
+			jf_evac_half = yes
+		}
+		if = {
+			limit = { check_variable = { jf_evac_arms_103 > jf_evac_keep } }
+			set_variable = { jf_evac_arms_103 = jf_evac_keep }
+		}
+		set_variable = { jf_evac_civ_103 = jf_evac_keep }
+		subtract_from_variable = { jf_evac_civ_103 = jf_evac_arms_103 }
+		if = {
+			limit = { check_variable = { jf_evac_keep > 0 } }
+			set_country_flag = jf_evac_build_103
+			activate_mission = jf_evac_build_103
+		}
+	}
+}
+# The shops start work. What finds no room waits and is tried again every day.
+jf_evac_finish_103 = {
+	if = {
+		limit = { has_country_flag = jf_evac_build_103 }
+		for_loop_effect = {
+			end = 25
+			if = {
+				limit = { check_variable = { jf_evac_arms_103 > 0 } }
+				if = { limit = { 631 = { jf_evac_room_arms = yes } } 631 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_103 = -1 } }
+				else_if = { limit = { 621 = { jf_evac_room_arms = yes } } 621 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_103 = -1 } }
+				else_if = { limit = { 628 = { jf_evac_room_arms = yes } } 628 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_103 = -1 } }
+				else_if = { limit = { 622 = { jf_evac_room_arms = yes } } 622 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_103 = -1 } }
+				else_if = { limit = { 617 = { jf_evac_room_arms = yes } } 617 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_103 = -1 } }
+				else_if = { limit = { 607 = { jf_evac_room_arms = yes } } 607 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_103 = -1 } }
+				else_if = { limit = { 602 = { jf_evac_room_arms = yes } } 602 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_103 = -1 } }
+				else_if = { limit = { any_controlled_state = { jf_evac_room_arms = yes } } random_controlled_state = { limit = { jf_evac_room_arms = yes } jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_103 = -1 } }
+			}
+			if = {
+				limit = { check_variable = { jf_evac_civ_103 > 0 } }
+				if = { limit = { 631 = { jf_evac_room_civ = yes } } 631 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_103 = -1 } }
+				else_if = { limit = { 621 = { jf_evac_room_civ = yes } } 621 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_103 = -1 } }
+				else_if = { limit = { 628 = { jf_evac_room_civ = yes } } 628 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_103 = -1 } }
+				else_if = { limit = { 622 = { jf_evac_room_civ = yes } } 622 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_103 = -1 } }
+				else_if = { limit = { 617 = { jf_evac_room_civ = yes } } 617 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_103 = -1 } }
+				else_if = { limit = { 607 = { jf_evac_room_civ = yes } } 607 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_103 = -1 } }
+				else_if = { limit = { 602 = { jf_evac_room_civ = yes } } 602 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_103 = -1 } }
+				else_if = { limit = { any_controlled_state = { jf_evac_room_civ = yes } } random_controlled_state = { limit = { jf_evac_room_civ = yes } jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_103 = -1 } }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { jf_evac_arms_103 < 1 }
+				check_variable = { jf_evac_civ_103 < 1 }
+			}
+			clr_country_flag = jf_evac_build_103
+		}
+	}
+}
+jf_evac_blow_up_103 = {
+	set_country_flag = jf_evac_done_103
+	set_country_flag = jf_evac_blown_103
+	103 = { jf_evac_wreck = yes }
+}
+jf_evac_day_103 = {
+	if = {
+		limit = {
+			NOT = { controls_state = 103 }
+			NOT = { has_country_flag = jf_evac_lost_103 }
+		}
+		set_country_flag = jf_evac_lost_103
+		if = {
+			limit = { has_country_flag = jf_evac_blown_103 }
+			103 = { jf_evac_wreck = yes }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = jf_evac_done_103 }
+				jf_evac_plants_103 = yes
+				103 = { CONTROLLER = { has_war_with = SOV } }
+				has_war_with = GER
+			}
+			GER = { country_event = { id = jf_evac.12 } }
+		}
+	}
+	# The decision and the mission normally do this themselves.
+	if = {
+		limit = {
+			has_country_flag = jf_evac_train_103
+			OR = {
+				NOT = { controls_state = 103 }
+				has_country_flag = { flag = jf_evac_train_103 days > 22 }
+			}
+		}
+		jf_evac_unload_103 = yes
+	}
+	if = {
+		limit = { has_country_flag = { flag = jf_evac_build_103 days > 61 } }
+		jf_evac_finish_103 = yes
+	}
+	# Numbers for the tooltip
+	if = {
+		limit = { NOT = { has_country_flag = jf_evac_done_103 } }
+		set_temp_variable = { jf_evac_total = 103.arms_factory_level }
+		add_to_temp_variable = { jf_evac_total = 103.industrial_complex_level }
+		jf_evac_most = yes
+		set_variable = { jf_evac_send_103 = jf_evac_total }
+		set_variable = { jf_evac_save_103 = jf_evac_keep }
+		if = {
+			limit = { jf_evac_road_103 = yes }
+			clr_country_flag = jf_evac_cut_103
+		}
+		else = {
+			set_country_flag = jf_evac_cut_103
+		}
+	}
+}
+
+# Zaporozhye: the train leaves
+jf_evac_load_517 = {
+	if = {
+		limit = { NOT = { has_country_flag = jf_evac_done_517 } }
+		set_country_flag = jf_evac_done_517
+		set_country_flag = jf_evac_train_517
+		add_to_variable = { jf_evac_trains = 1 }
+		set_variable = { jf_evac_arms_517 = 0 }
+		set_variable = { jf_evac_civ_517 = 0 }
+		for_loop_effect = {
+			end = 25
+			if = {
+				limit = { 517 = { arms_factory > 0 } }
+				517 = { remove_building = { type = arms_factory level = 1 } }
+				add_to_variable = { jf_evac_arms_517 = 1 }
+			}
+			if = {
+				limit = { 517 = { industrial_complex > 0 } }
+				517 = { remove_building = { type = industrial_complex level = 1 } }
+				add_to_variable = { jf_evac_civ_517 = 1 }
+			}
+		}
+	}
+}
+# The train has arrived, or the city has fallen behind it. Military factories are saved first.
+jf_evac_unload_517 = {
+	if = {
+		limit = { has_country_flag = jf_evac_train_517 }
+		clr_country_flag = jf_evac_train_517
+		add_to_variable = { jf_evac_trains = -1 }
+		set_temp_variable = { jf_evac_total = jf_evac_arms_517 }
+		add_to_temp_variable = { jf_evac_total = jf_evac_civ_517 }
+		if = {
+			limit = { controls_state = 517 }
+			jf_evac_most = yes
+		}
+		else = {
+			jf_evac_half = yes
+		}
+		if = {
+			limit = { check_variable = { jf_evac_arms_517 > jf_evac_keep } }
+			set_variable = { jf_evac_arms_517 = jf_evac_keep }
+		}
+		set_variable = { jf_evac_civ_517 = jf_evac_keep }
+		subtract_from_variable = { jf_evac_civ_517 = jf_evac_arms_517 }
+		if = {
+			limit = { check_variable = { jf_evac_keep > 0 } }
+			set_country_flag = jf_evac_build_517
+			activate_mission = jf_evac_build_517
+		}
+	}
+}
+# The shops start work. What finds no room waits and is tried again every day.
+jf_evac_finish_517 = {
+	if = {
+		limit = { has_country_flag = jf_evac_build_517 }
+		for_loop_effect = {
+			end = 25
+			if = {
+				limit = { check_variable = { jf_evac_arms_517 > 0 } }
+				if = { limit = { 631 = { jf_evac_room_arms = yes } } 631 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_517 = -1 } }
+				else_if = { limit = { 621 = { jf_evac_room_arms = yes } } 621 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_517 = -1 } }
+				else_if = { limit = { 628 = { jf_evac_room_arms = yes } } 628 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_517 = -1 } }
+				else_if = { limit = { 622 = { jf_evac_room_arms = yes } } 622 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_517 = -1 } }
+				else_if = { limit = { 617 = { jf_evac_room_arms = yes } } 617 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_517 = -1 } }
+				else_if = { limit = { 607 = { jf_evac_room_arms = yes } } 607 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_517 = -1 } }
+				else_if = { limit = { 602 = { jf_evac_room_arms = yes } } 602 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_517 = -1 } }
+				else_if = { limit = { any_controlled_state = { jf_evac_room_arms = yes } } random_controlled_state = { limit = { jf_evac_room_arms = yes } jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_517 = -1 } }
+			}
+			if = {
+				limit = { check_variable = { jf_evac_civ_517 > 0 } }
+				if = { limit = { 631 = { jf_evac_room_civ = yes } } 631 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_517 = -1 } }
+				else_if = { limit = { 621 = { jf_evac_room_civ = yes } } 621 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_517 = -1 } }
+				else_if = { limit = { 628 = { jf_evac_room_civ = yes } } 628 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_517 = -1 } }
+				else_if = { limit = { 622 = { jf_evac_room_civ = yes } } 622 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_517 = -1 } }
+				else_if = { limit = { 617 = { jf_evac_room_civ = yes } } 617 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_517 = -1 } }
+				else_if = { limit = { 607 = { jf_evac_room_civ = yes } } 607 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_517 = -1 } }
+				else_if = { limit = { 602 = { jf_evac_room_civ = yes } } 602 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_517 = -1 } }
+				else_if = { limit = { any_controlled_state = { jf_evac_room_civ = yes } } random_controlled_state = { limit = { jf_evac_room_civ = yes } jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_517 = -1 } }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { jf_evac_arms_517 < 1 }
+				check_variable = { jf_evac_civ_517 < 1 }
+			}
+			clr_country_flag = jf_evac_build_517
+		}
+	}
+}
+jf_evac_blow_up_517 = {
+	set_country_flag = jf_evac_done_517
+	set_country_flag = jf_evac_blown_517
+	517 = { jf_evac_wreck = yes }
+}
+jf_evac_day_517 = {
+	if = {
+		limit = {
+			NOT = { controls_state = 517 }
+			NOT = { has_country_flag = jf_evac_lost_517 }
+		}
+		set_country_flag = jf_evac_lost_517
+		if = {
+			limit = { has_country_flag = jf_evac_blown_517 }
+			517 = { jf_evac_wreck = yes }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = jf_evac_done_517 }
+				jf_evac_plants_517 = yes
+				517 = { CONTROLLER = { has_war_with = SOV } }
+				has_war_with = GER
+			}
+			GER = { country_event = { id = jf_evac.13 } }
+		}
+	}
+	# The decision and the mission normally do this themselves.
+	if = {
+		limit = {
+			has_country_flag = jf_evac_train_517
+			OR = {
+				NOT = { controls_state = 517 }
+				has_country_flag = { flag = jf_evac_train_517 days > 22 }
+			}
+		}
+		jf_evac_unload_517 = yes
+	}
+	if = {
+		limit = { has_country_flag = { flag = jf_evac_build_517 days > 61 } }
+		jf_evac_finish_517 = yes
+	}
+	# Numbers for the tooltip
+	if = {
+		limit = { NOT = { has_country_flag = jf_evac_done_517 } }
+		set_temp_variable = { jf_evac_total = 517.arms_factory_level }
+		add_to_temp_variable = { jf_evac_total = 517.industrial_complex_level }
+		jf_evac_most = yes
+		set_variable = { jf_evac_send_517 = jf_evac_total }
+		set_variable = { jf_evac_save_517 = jf_evac_keep }
+		if = {
+			limit = { jf_evac_road_517 = yes }
+			clr_country_flag = jf_evac_cut_517
+		}
+		else = {
+			set_country_flag = jf_evac_cut_517
+		}
+	}
+}
+
+# Kiev: the train leaves
+jf_evac_load_91 = {
+	if = {
+		limit = { NOT = { has_country_flag = jf_evac_done_91 } }
+		set_country_flag = jf_evac_done_91
+		set_country_flag = jf_evac_train_91
+		add_to_variable = { jf_evac_trains = 1 }
+		set_variable = { jf_evac_arms_91 = 0 }
+		set_variable = { jf_evac_civ_91 = 0 }
+		for_loop_effect = {
+			end = 25
+			if = {
+				limit = { 91 = { arms_factory > 0 } }
+				91 = { remove_building = { type = arms_factory level = 1 } }
+				add_to_variable = { jf_evac_arms_91 = 1 }
+			}
+			if = {
+				limit = { 91 = { industrial_complex > 0 } }
+				91 = { remove_building = { type = industrial_complex level = 1 } }
+				add_to_variable = { jf_evac_civ_91 = 1 }
+			}
+		}
+	}
+}
+# The train has arrived, or the city has fallen behind it. Military factories are saved first.
+jf_evac_unload_91 = {
+	if = {
+		limit = { has_country_flag = jf_evac_train_91 }
+		clr_country_flag = jf_evac_train_91
+		add_to_variable = { jf_evac_trains = -1 }
+		set_temp_variable = { jf_evac_total = jf_evac_arms_91 }
+		add_to_temp_variable = { jf_evac_total = jf_evac_civ_91 }
+		if = {
+			limit = { controls_state = 91 }
+			jf_evac_most = yes
+		}
+		else = {
+			jf_evac_half = yes
+		}
+		if = {
+			limit = { check_variable = { jf_evac_arms_91 > jf_evac_keep } }
+			set_variable = { jf_evac_arms_91 = jf_evac_keep }
+		}
+		set_variable = { jf_evac_civ_91 = jf_evac_keep }
+		subtract_from_variable = { jf_evac_civ_91 = jf_evac_arms_91 }
+		if = {
+			limit = { check_variable = { jf_evac_keep > 0 } }
+			set_country_flag = jf_evac_build_91
+			activate_mission = jf_evac_build_91
+		}
+	}
+}
+# The shops start work. What finds no room waits and is tried again every day.
+jf_evac_finish_91 = {
+	if = {
+		limit = { has_country_flag = jf_evac_build_91 }
+		for_loop_effect = {
+			end = 25
+			if = {
+				limit = { check_variable = { jf_evac_arms_91 > 0 } }
+				if = { limit = { 621 = { jf_evac_room_arms = yes } } 621 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_91 = -1 } }
+				else_if = { limit = { 628 = { jf_evac_room_arms = yes } } 628 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_91 = -1 } }
+				else_if = { limit = { 622 = { jf_evac_room_arms = yes } } 622 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_91 = -1 } }
+				else_if = { limit = { 617 = { jf_evac_room_arms = yes } } 617 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_91 = -1 } }
+				else_if = { limit = { 631 = { jf_evac_room_arms = yes } } 631 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_91 = -1 } }
+				else_if = { limit = { 607 = { jf_evac_room_arms = yes } } 607 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_91 = -1 } }
+				else_if = { limit = { 602 = { jf_evac_room_arms = yes } } 602 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_91 = -1 } }
+				else_if = { limit = { any_controlled_state = { jf_evac_room_arms = yes } } random_controlled_state = { limit = { jf_evac_room_arms = yes } jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_91 = -1 } }
+			}
+			if = {
+				limit = { check_variable = { jf_evac_civ_91 > 0 } }
+				if = { limit = { 621 = { jf_evac_room_civ = yes } } 621 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_91 = -1 } }
+				else_if = { limit = { 628 = { jf_evac_room_civ = yes } } 628 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_91 = -1 } }
+				else_if = { limit = { 622 = { jf_evac_room_civ = yes } } 622 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_91 = -1 } }
+				else_if = { limit = { 617 = { jf_evac_room_civ = yes } } 617 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_91 = -1 } }
+				else_if = { limit = { 631 = { jf_evac_room_civ = yes } } 631 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_91 = -1 } }
+				else_if = { limit = { 607 = { jf_evac_room_civ = yes } } 607 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_91 = -1 } }
+				else_if = { limit = { 602 = { jf_evac_room_civ = yes } } 602 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_91 = -1 } }
+				else_if = { limit = { any_controlled_state = { jf_evac_room_civ = yes } } random_controlled_state = { limit = { jf_evac_room_civ = yes } jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_91 = -1 } }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { jf_evac_arms_91 < 1 }
+				check_variable = { jf_evac_civ_91 < 1 }
+			}
+			clr_country_flag = jf_evac_build_91
+		}
+	}
+}
+jf_evac_blow_up_91 = {
+	set_country_flag = jf_evac_done_91
+	set_country_flag = jf_evac_blown_91
+	91 = { jf_evac_wreck = yes }
+}
+jf_evac_day_91 = {
+	if = {
+		limit = {
+			NOT = { controls_state = 91 }
+			NOT = { has_country_flag = jf_evac_lost_91 }
+		}
+		set_country_flag = jf_evac_lost_91
+		if = {
+			limit = { has_country_flag = jf_evac_blown_91 }
+			91 = { jf_evac_wreck = yes }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = jf_evac_done_91 }
+				jf_evac_plants_91 = yes
+				91 = { CONTROLLER = { has_war_with = SOV } }
+				has_war_with = GER
+			}
+			GER = { country_event = { id = jf_evac.14 } }
+		}
+	}
+	# The decision and the mission normally do this themselves.
+	if = {
+		limit = {
+			has_country_flag = jf_evac_train_91
+			OR = {
+				NOT = { controls_state = 91 }
+				has_country_flag = { flag = jf_evac_train_91 days > 22 }
+			}
+		}
+		jf_evac_unload_91 = yes
+	}
+	if = {
+		limit = { has_country_flag = { flag = jf_evac_build_91 days > 61 } }
+		jf_evac_finish_91 = yes
+	}
+	# Numbers for the tooltip
+	if = {
+		limit = { NOT = { has_country_flag = jf_evac_done_91 } }
+		set_temp_variable = { jf_evac_total = 91.arms_factory_level }
+		add_to_temp_variable = { jf_evac_total = 91.industrial_complex_level }
+		jf_evac_most = yes
+		set_variable = { jf_evac_send_91 = jf_evac_total }
+		set_variable = { jf_evac_save_91 = jf_evac_keep }
+		if = {
+			limit = { jf_evac_road_91 = yes }
+			clr_country_flag = jf_evac_cut_91
+		}
+		else = {
+			set_country_flag = jf_evac_cut_91
+		}
+	}
+}
+
+# Leningrad: the train leaves
+jf_evac_load_18 = {
+	if = {
+		limit = { NOT = { has_country_flag = jf_evac_done_18 } }
+		set_country_flag = jf_evac_done_18
+		set_country_flag = jf_evac_train_18
+		add_to_variable = { jf_evac_trains = 1 }
+		set_variable = { jf_evac_arms_18 = 0 }
+		set_variable = { jf_evac_civ_18 = 0 }
+		for_loop_effect = {
+			end = 25
+			if = {
+				limit = { 18 = { arms_factory > 0 } }
+				18 = { remove_building = { type = arms_factory level = 1 } }
+				add_to_variable = { jf_evac_arms_18 = 1 }
+			}
+			if = {
+				limit = { 18 = { industrial_complex > 0 } }
+				18 = { remove_building = { type = industrial_complex level = 1 } }
+				add_to_variable = { jf_evac_civ_18 = 1 }
+			}
+		}
+	}
+}
+# The train has arrived, or the city has fallen behind it. Military factories are saved first.
+jf_evac_unload_18 = {
+	if = {
+		limit = { has_country_flag = jf_evac_train_18 }
+		clr_country_flag = jf_evac_train_18
+		add_to_variable = { jf_evac_trains = -1 }
+		set_temp_variable = { jf_evac_total = jf_evac_arms_18 }
+		add_to_temp_variable = { jf_evac_total = jf_evac_civ_18 }
+		if = {
+			limit = { controls_state = 18 }
+			jf_evac_most = yes
+		}
+		else = {
+			jf_evac_half = yes
+		}
+		if = {
+			limit = { check_variable = { jf_evac_arms_18 > jf_evac_keep } }
+			set_variable = { jf_evac_arms_18 = jf_evac_keep }
+		}
+		set_variable = { jf_evac_civ_18 = jf_evac_keep }
+		subtract_from_variable = { jf_evac_civ_18 = jf_evac_arms_18 }
+		if = {
+			limit = { check_variable = { jf_evac_keep > 0 } }
+			set_country_flag = jf_evac_build_18
+			activate_mission = jf_evac_build_18
+		}
+	}
+}
+# The shops start work. What finds no room waits and is tried again every day.
+jf_evac_finish_18 = {
+	if = {
+		limit = { has_country_flag = jf_evac_build_18 }
+		for_loop_effect = {
+			end = 25
+			if = {
+				limit = { check_variable = { jf_evac_arms_18 > 0 } }
+				if = { limit = { 628 = { jf_evac_room_arms = yes } } 628 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_18 = -1 } }
+				else_if = { limit = { 621 = { jf_evac_room_arms = yes } } 621 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_18 = -1 } }
+				else_if = { limit = { 622 = { jf_evac_room_arms = yes } } 622 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_18 = -1 } }
+				else_if = { limit = { 617 = { jf_evac_room_arms = yes } } 617 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_18 = -1 } }
+				else_if = { limit = { 631 = { jf_evac_room_arms = yes } } 631 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_18 = -1 } }
+				else_if = { limit = { 607 = { jf_evac_room_arms = yes } } 607 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_18 = -1 } }
+				else_if = { limit = { 602 = { jf_evac_room_arms = yes } } 602 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_18 = -1 } }
+				else_if = { limit = { any_controlled_state = { jf_evac_room_arms = yes } } random_controlled_state = { limit = { jf_evac_room_arms = yes } jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_18 = -1 } }
+			}
+			if = {
+				limit = { check_variable = { jf_evac_civ_18 > 0 } }
+				if = { limit = { 628 = { jf_evac_room_civ = yes } } 628 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_18 = -1 } }
+				else_if = { limit = { 621 = { jf_evac_room_civ = yes } } 621 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_18 = -1 } }
+				else_if = { limit = { 622 = { jf_evac_room_civ = yes } } 622 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_18 = -1 } }
+				else_if = { limit = { 617 = { jf_evac_room_civ = yes } } 617 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_18 = -1 } }
+				else_if = { limit = { 631 = { jf_evac_room_civ = yes } } 631 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_18 = -1 } }
+				else_if = { limit = { 607 = { jf_evac_room_civ = yes } } 607 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_18 = -1 } }
+				else_if = { limit = { 602 = { jf_evac_room_civ = yes } } 602 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_18 = -1 } }
+				else_if = { limit = { any_controlled_state = { jf_evac_room_civ = yes } } random_controlled_state = { limit = { jf_evac_room_civ = yes } jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_18 = -1 } }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { jf_evac_arms_18 < 1 }
+				check_variable = { jf_evac_civ_18 < 1 }
+			}
+			clr_country_flag = jf_evac_build_18
+		}
+	}
+}
+jf_evac_blow_up_18 = {
+	set_country_flag = jf_evac_done_18
+	set_country_flag = jf_evac_blown_18
+	18 = { jf_evac_wreck = yes }
+}
+jf_evac_day_18 = {
+	if = {
+		limit = {
+			NOT = { controls_state = 18 }
+			NOT = { has_country_flag = jf_evac_lost_18 }
+		}
+		set_country_flag = jf_evac_lost_18
+		if = {
+			limit = { has_country_flag = jf_evac_blown_18 }
+			18 = { jf_evac_wreck = yes }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = jf_evac_done_18 }
+				jf_evac_plants_18 = yes
+				18 = { CONTROLLER = { has_war_with = SOV } }
+				has_war_with = GER
+			}
+			GER = { country_event = { id = jf_evac.15 } }
+		}
+	}
+	# The decision and the mission normally do this themselves.
+	if = {
+		limit = {
+			has_country_flag = jf_evac_train_18
+			OR = {
+				NOT = { controls_state = 18 }
+				has_country_flag = { flag = jf_evac_train_18 days > 22 }
+			}
+		}
+		jf_evac_unload_18 = yes
+	}
+	if = {
+		limit = { has_country_flag = { flag = jf_evac_build_18 days > 61 } }
+		jf_evac_finish_18 = yes
+	}
+	# Numbers for the tooltip
+	if = {
+		limit = { NOT = { has_country_flag = jf_evac_done_18 } }
+		set_temp_variable = { jf_evac_total = 18.arms_factory_level }
+		add_to_temp_variable = { jf_evac_total = 18.industrial_complex_level }
+		jf_evac_most = yes
+		set_variable = { jf_evac_send_18 = jf_evac_total }
+		set_variable = { jf_evac_save_18 = jf_evac_keep }
+		if = {
+			limit = { jf_evac_road_18 = yes }
+			clr_country_flag = jf_evac_cut_18
+		}
+		else = {
+			set_country_flag = jf_evac_cut_18
+		}
+	}
+}
+
+# Moscow: the train leaves
+jf_evac_load_241 = {
+	if = {
+		limit = { NOT = { has_country_flag = jf_evac_done_241 } }
+		set_country_flag = jf_evac_done_241
+		set_country_flag = jf_evac_train_241
+		add_to_variable = { jf_evac_trains = 1 }
+		set_variable = { jf_evac_arms_241 = 0 }
+		set_variable = { jf_evac_civ_241 = 0 }
+		for_loop_effect = {
+			end = 25
+			if = {
+				limit = { 241 = { arms_factory > 0 } }
+				241 = { remove_building = { type = arms_factory level = 1 } }
+				add_to_variable = { jf_evac_arms_241 = 1 }
+			}
+			if = {
+				limit = { 241 = { industrial_complex > 0 } }
+				241 = { remove_building = { type = industrial_complex level = 1 } }
+				add_to_variable = { jf_evac_civ_241 = 1 }
+			}
+		}
+	}
+}
+# The train has arrived, or the city has fallen behind it. Military factories are saved first.
+jf_evac_unload_241 = {
+	if = {
+		limit = { has_country_flag = jf_evac_train_241 }
+		clr_country_flag = jf_evac_train_241
+		add_to_variable = { jf_evac_trains = -1 }
+		set_temp_variable = { jf_evac_total = jf_evac_arms_241 }
+		add_to_temp_variable = { jf_evac_total = jf_evac_civ_241 }
+		if = {
+			limit = { controls_state = 241 }
+			jf_evac_most = yes
+		}
+		else = {
+			jf_evac_half = yes
+		}
+		if = {
+			limit = { check_variable = { jf_evac_arms_241 > jf_evac_keep } }
+			set_variable = { jf_evac_arms_241 = jf_evac_keep }
+		}
+		set_variable = { jf_evac_civ_241 = jf_evac_keep }
+		subtract_from_variable = { jf_evac_civ_241 = jf_evac_arms_241 }
+		if = {
+			limit = { check_variable = { jf_evac_keep > 0 } }
+			set_country_flag = jf_evac_build_241
+			activate_mission = jf_evac_build_241
+		}
+	}
+}
+# The shops start work. What finds no room waits and is tried again every day.
+jf_evac_finish_241 = {
+	if = {
+		limit = { has_country_flag = jf_evac_build_241 }
+		for_loop_effect = {
+			end = 25
+			if = {
+				limit = { check_variable = { jf_evac_arms_241 > 0 } }
+				if = { limit = { 602 = { jf_evac_room_arms = yes } } 602 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_241 = -1 } }
+				else_if = { limit = { 621 = { jf_evac_room_arms = yes } } 621 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_241 = -1 } }
+				else_if = { limit = { 628 = { jf_evac_room_arms = yes } } 628 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_241 = -1 } }
+				else_if = { limit = { 622 = { jf_evac_room_arms = yes } } 622 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_241 = -1 } }
+				else_if = { limit = { 617 = { jf_evac_room_arms = yes } } 617 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_241 = -1 } }
+				else_if = { limit = { 631 = { jf_evac_room_arms = yes } } 631 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_241 = -1 } }
+				else_if = { limit = { 607 = { jf_evac_room_arms = yes } } 607 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_241 = -1 } }
+				else_if = { limit = { any_controlled_state = { jf_evac_room_arms = yes } } random_controlled_state = { limit = { jf_evac_room_arms = yes } jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_241 = -1 } }
+			}
+			if = {
+				limit = { check_variable = { jf_evac_civ_241 > 0 } }
+				if = { limit = { 602 = { jf_evac_room_civ = yes } } 602 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_241 = -1 } }
+				else_if = { limit = { 621 = { jf_evac_room_civ = yes } } 621 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_241 = -1 } }
+				else_if = { limit = { 628 = { jf_evac_room_civ = yes } } 628 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_241 = -1 } }
+				else_if = { limit = { 622 = { jf_evac_room_civ = yes } } 622 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_241 = -1 } }
+				else_if = { limit = { 617 = { jf_evac_room_civ = yes } } 617 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_241 = -1 } }
+				else_if = { limit = { 631 = { jf_evac_room_civ = yes } } 631 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_241 = -1 } }
+				else_if = { limit = { 607 = { jf_evac_room_civ = yes } } 607 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_241 = -1 } }
+				else_if = { limit = { any_controlled_state = { jf_evac_room_civ = yes } } random_controlled_state = { limit = { jf_evac_room_civ = yes } jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_241 = -1 } }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { jf_evac_arms_241 < 1 }
+				check_variable = { jf_evac_civ_241 < 1 }
+			}
+			clr_country_flag = jf_evac_build_241
+		}
+	}
+}
+jf_evac_blow_up_241 = {
+	set_country_flag = jf_evac_done_241
+	set_country_flag = jf_evac_blown_241
+	241 = { jf_evac_wreck = yes }
+}
+jf_evac_day_241 = {
+	if = {
+		limit = {
+			NOT = { controls_state = 241 }
+			NOT = { has_country_flag = jf_evac_lost_241 }
+		}
+		set_country_flag = jf_evac_lost_241
+		if = {
+			limit = { has_country_flag = jf_evac_blown_241 }
+			241 = { jf_evac_wreck = yes }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = jf_evac_done_241 }
+				jf_evac_plants_241 = yes
+				241 = { CONTROLLER = { has_war_with = SOV } }
+				has_war_with = GER
+			}
+			GER = { country_event = { id = jf_evac.16 } }
+		}
+	}
+	# The decision and the mission normally do this themselves.
+	if = {
+		limit = {
+			has_country_flag = jf_evac_train_241
+			OR = {
+				NOT = { controls_state = 241 }
+				has_country_flag = { flag = jf_evac_train_241 days > 22 }
+			}
+		}
+		jf_evac_unload_241 = yes
+	}
+	if = {
+		limit = { has_country_flag = { flag = jf_evac_build_241 days > 61 } }
+		jf_evac_finish_241 = yes
+	}
+	# Numbers for the tooltip
+	if = {
+		limit = { NOT = { has_country_flag = jf_evac_done_241 } }
+		set_temp_variable = { jf_evac_total = 241.arms_factory_level }
+		add_to_temp_variable = { jf_evac_total = 241.industrial_complex_level }
+		jf_evac_most = yes
+		set_variable = { jf_evac_send_241 = jf_evac_total }
+		set_variable = { jf_evac_save_241 = jf_evac_keep }
+		if = {
+			limit = { jf_evac_road_241 = yes }
+			clr_country_flag = jf_evac_cut_241
+		}
+		else = {
+			set_country_flag = jf_evac_cut_241
+		}
+	}
+}
+
+# Stalino: the train leaves
+jf_evac_load_260 = {
+	if = {
+		limit = { NOT = { has_country_flag = jf_evac_done_260 } }
+		set_country_flag = jf_evac_done_260
+		set_country_flag = jf_evac_train_260
+		add_to_variable = { jf_evac_trains = 1 }
+		set_variable = { jf_evac_arms_260 = 0 }
+		set_variable = { jf_evac_civ_260 = 0 }
+		for_loop_effect = {
+			end = 25
+			if = {
+				limit = { 260 = { arms_factory > 0 } }
+				260 = { remove_building = { type = arms_factory level = 1 } }
+				add_to_variable = { jf_evac_arms_260 = 1 }
+			}
+			if = {
+				limit = { 260 = { industrial_complex > 0 } }
+				260 = { remove_building = { type = industrial_complex level = 1 } }
+				add_to_variable = { jf_evac_civ_260 = 1 }
+			}
+		}
+	}
+}
+# The train has arrived, or the city has fallen behind it. Military factories are saved first.
+jf_evac_unload_260 = {
+	if = {
+		limit = { has_country_flag = jf_evac_train_260 }
+		clr_country_flag = jf_evac_train_260
+		add_to_variable = { jf_evac_trains = -1 }
+		set_temp_variable = { jf_evac_total = jf_evac_arms_260 }
+		add_to_temp_variable = { jf_evac_total = jf_evac_civ_260 }
+		if = {
+			limit = { controls_state = 260 }
+			jf_evac_most = yes
+		}
+		else = {
+			jf_evac_half = yes
+		}
+		if = {
+			limit = { check_variable = { jf_evac_arms_260 > jf_evac_keep } }
+			set_variable = { jf_evac_arms_260 = jf_evac_keep }
+		}
+		set_variable = { jf_evac_civ_260 = jf_evac_keep }
+		subtract_from_variable = { jf_evac_civ_260 = jf_evac_arms_260 }
+		if = {
+			limit = { check_variable = { jf_evac_keep > 0 } }
+			set_country_flag = jf_evac_build_260
+			activate_mission = jf_evac_build_260
+		}
+	}
+}
+# The shops start work. What finds no room waits and is tried again every day.
+jf_evac_finish_260 = {
+	if = {
+		limit = { has_country_flag = jf_evac_build_260 }
+		for_loop_effect = {
+			end = 25
+			if = {
+				limit = { check_variable = { jf_evac_arms_260 > 0 } }
+				if = { limit = { 617 = { jf_evac_room_arms = yes } } 617 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_260 = -1 } }
+				else_if = { limit = { 621 = { jf_evac_room_arms = yes } } 621 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_260 = -1 } }
+				else_if = { limit = { 628 = { jf_evac_room_arms = yes } } 628 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_260 = -1 } }
+				else_if = { limit = { 622 = { jf_evac_room_arms = yes } } 622 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_260 = -1 } }
+				else_if = { limit = { 631 = { jf_evac_room_arms = yes } } 631 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_260 = -1 } }
+				else_if = { limit = { 607 = { jf_evac_room_arms = yes } } 607 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_260 = -1 } }
+				else_if = { limit = { 602 = { jf_evac_room_arms = yes } } 602 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_260 = -1 } }
+				else_if = { limit = { any_controlled_state = { jf_evac_room_arms = yes } } random_controlled_state = { limit = { jf_evac_room_arms = yes } jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_260 = -1 } }
+			}
+			if = {
+				limit = { check_variable = { jf_evac_civ_260 > 0 } }
+				if = { limit = { 617 = { jf_evac_room_civ = yes } } 617 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_260 = -1 } }
+				else_if = { limit = { 621 = { jf_evac_room_civ = yes } } 621 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_260 = -1 } }
+				else_if = { limit = { 628 = { jf_evac_room_civ = yes } } 628 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_260 = -1 } }
+				else_if = { limit = { 622 = { jf_evac_room_civ = yes } } 622 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_260 = -1 } }
+				else_if = { limit = { 631 = { jf_evac_room_civ = yes } } 631 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_260 = -1 } }
+				else_if = { limit = { 607 = { jf_evac_room_civ = yes } } 607 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_260 = -1 } }
+				else_if = { limit = { 602 = { jf_evac_room_civ = yes } } 602 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_260 = -1 } }
+				else_if = { limit = { any_controlled_state = { jf_evac_room_civ = yes } } random_controlled_state = { limit = { jf_evac_room_civ = yes } jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_260 = -1 } }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { jf_evac_arms_260 < 1 }
+				check_variable = { jf_evac_civ_260 < 1 }
+			}
+			clr_country_flag = jf_evac_build_260
+		}
+	}
+}
+jf_evac_blow_up_260 = {
+	set_country_flag = jf_evac_done_260
+	set_country_flag = jf_evac_blown_260
+	260 = { jf_evac_wreck = yes }
+}
+jf_evac_day_260 = {
+	if = {
+		limit = {
+			NOT = { controls_state = 260 }
+			NOT = { has_country_flag = jf_evac_lost_260 }
+		}
+		set_country_flag = jf_evac_lost_260
+		if = {
+			limit = { has_country_flag = jf_evac_blown_260 }
+			260 = { jf_evac_wreck = yes }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = jf_evac_done_260 }
+				jf_evac_plants_260 = yes
+				260 = { CONTROLLER = { has_war_with = SOV } }
+				has_war_with = GER
+			}
+			GER = { country_event = { id = jf_evac.17 } }
+		}
+	}
+	# The decision and the mission normally do this themselves.
+	if = {
+		limit = {
+			has_country_flag = jf_evac_train_260
+			OR = {
+				NOT = { controls_state = 260 }
+				has_country_flag = { flag = jf_evac_train_260 days > 22 }
+			}
+		}
+		jf_evac_unload_260 = yes
+	}
+	if = {
+		limit = { has_country_flag = { flag = jf_evac_build_260 days > 61 } }
+		jf_evac_finish_260 = yes
+	}
+	# Numbers for the tooltip
+	if = {
+		limit = { NOT = { has_country_flag = jf_evac_done_260 } }
+		set_temp_variable = { jf_evac_total = 260.arms_factory_level }
+		add_to_temp_variable = { jf_evac_total = 260.industrial_complex_level }
+		jf_evac_most = yes
+		set_variable = { jf_evac_send_260 = jf_evac_total }
+		set_variable = { jf_evac_save_260 = jf_evac_keep }
+		if = {
+			limit = { jf_evac_road_260 = yes }
+			clr_country_flag = jf_evac_cut_260
+		}
+		else = {
+			set_country_flag = jf_evac_cut_260
+		}
+	}
+}
+
+# Bryansk: the train leaves
+jf_evac_load_21 = {
+	if = {
+		limit = { NOT = { has_country_flag = jf_evac_done_21 } }
+		set_country_flag = jf_evac_done_21
+		set_country_flag = jf_evac_train_21
+		add_to_variable = { jf_evac_trains = 1 }
+		set_variable = { jf_evac_arms_21 = 0 }
+		set_variable = { jf_evac_civ_21 = 0 }
+		for_loop_effect = {
+			end = 25
+			if = {
+				limit = { 21 = { arms_factory > 0 } }
+				21 = { remove_building = { type = arms_factory level = 1 } }
+				add_to_variable = { jf_evac_arms_21 = 1 }
+			}
+			if = {
+				limit = { 21 = { industrial_complex > 0 } }
+				21 = { remove_building = { type = industrial_complex level = 1 } }
+				add_to_variable = { jf_evac_civ_21 = 1 }
+			}
+		}
+	}
+}
+# The train has arrived, or the city has fallen behind it. Military factories are saved first.
+jf_evac_unload_21 = {
+	if = {
+		limit = { has_country_flag = jf_evac_train_21 }
+		clr_country_flag = jf_evac_train_21
+		add_to_variable = { jf_evac_trains = -1 }
+		set_temp_variable = { jf_evac_total = jf_evac_arms_21 }
+		add_to_temp_variable = { jf_evac_total = jf_evac_civ_21 }
+		if = {
+			limit = { controls_state = 21 }
+			jf_evac_most = yes
+		}
+		else = {
+			jf_evac_half = yes
+		}
+		if = {
+			limit = { check_variable = { jf_evac_arms_21 > jf_evac_keep } }
+			set_variable = { jf_evac_arms_21 = jf_evac_keep }
+		}
+		set_variable = { jf_evac_civ_21 = jf_evac_keep }
+		subtract_from_variable = { jf_evac_civ_21 = jf_evac_arms_21 }
+		if = {
+			limit = { check_variable = { jf_evac_keep > 0 } }
+			set_country_flag = jf_evac_build_21
+			activate_mission = jf_evac_build_21
+		}
+	}
+}
+# The shops start work. What finds no room waits and is tried again every day.
+jf_evac_finish_21 = {
+	if = {
+		limit = { has_country_flag = jf_evac_build_21 }
+		for_loop_effect = {
+			end = 25
+			if = {
+				limit = { check_variable = { jf_evac_arms_21 > 0 } }
+				if = { limit = { 607 = { jf_evac_room_arms = yes } } 607 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_21 = -1 } }
+				else_if = { limit = { 621 = { jf_evac_room_arms = yes } } 621 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_21 = -1 } }
+				else_if = { limit = { 628 = { jf_evac_room_arms = yes } } 628 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_21 = -1 } }
+				else_if = { limit = { 622 = { jf_evac_room_arms = yes } } 622 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_21 = -1 } }
+				else_if = { limit = { 617 = { jf_evac_room_arms = yes } } 617 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_21 = -1 } }
+				else_if = { limit = { 631 = { jf_evac_room_arms = yes } } 631 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_21 = -1 } }
+				else_if = { limit = { 602 = { jf_evac_room_arms = yes } } 602 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_21 = -1 } }
+				else_if = { limit = { any_controlled_state = { jf_evac_room_arms = yes } } random_controlled_state = { limit = { jf_evac_room_arms = yes } jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_21 = -1 } }
+			}
+			if = {
+				limit = { check_variable = { jf_evac_civ_21 > 0 } }
+				if = { limit = { 607 = { jf_evac_room_civ = yes } } 607 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_21 = -1 } }
+				else_if = { limit = { 621 = { jf_evac_room_civ = yes } } 621 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_21 = -1 } }
+				else_if = { limit = { 628 = { jf_evac_room_civ = yes } } 628 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_21 = -1 } }
+				else_if = { limit = { 622 = { jf_evac_room_civ = yes } } 622 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_21 = -1 } }
+				else_if = { limit = { 617 = { jf_evac_room_civ = yes } } 617 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_21 = -1 } }
+				else_if = { limit = { 631 = { jf_evac_room_civ = yes } } 631 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_21 = -1 } }
+				else_if = { limit = { 602 = { jf_evac_room_civ = yes } } 602 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_21 = -1 } }
+				else_if = { limit = { any_controlled_state = { jf_evac_room_civ = yes } } random_controlled_state = { limit = { jf_evac_room_civ = yes } jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_21 = -1 } }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { jf_evac_arms_21 < 1 }
+				check_variable = { jf_evac_civ_21 < 1 }
+			}
+			clr_country_flag = jf_evac_build_21
+		}
+	}
+}
+jf_evac_blow_up_21 = {
+	set_country_flag = jf_evac_done_21
+	set_country_flag = jf_evac_blown_21
+	21 = { jf_evac_wreck = yes }
+}
+jf_evac_day_21 = {
+	if = {
+		limit = {
+			NOT = { controls_state = 21 }
+			NOT = { has_country_flag = jf_evac_lost_21 }
+		}
+		set_country_flag = jf_evac_lost_21
+		if = {
+			limit = { has_country_flag = jf_evac_blown_21 }
+			21 = { jf_evac_wreck = yes }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = jf_evac_done_21 }
+				jf_evac_plants_21 = yes
+				21 = { CONTROLLER = { has_war_with = SOV } }
+				has_war_with = GER
+			}
+			GER = { country_event = { id = jf_evac.18 } }
+		}
+	}
+	# The decision and the mission normally do this themselves.
+	if = {
+		limit = {
+			has_country_flag = jf_evac_train_21
+			OR = {
+				NOT = { controls_state = 21 }
+				has_country_flag = { flag = jf_evac_train_21 days > 22 }
+			}
+		}
+		jf_evac_unload_21 = yes
+	}
+	if = {
+		limit = { has_country_flag = { flag = jf_evac_build_21 days > 61 } }
+		jf_evac_finish_21 = yes
+	}
+	# Numbers for the tooltip
+	if = {
+		limit = { NOT = { has_country_flag = jf_evac_done_21 } }
+		set_temp_variable = { jf_evac_total = 21.arms_factory_level }
+		add_to_temp_variable = { jf_evac_total = 21.industrial_complex_level }
+		jf_evac_most = yes
+		set_variable = { jf_evac_send_21 = jf_evac_total }
+		set_variable = { jf_evac_save_21 = jf_evac_keep }
+		if = {
+			limit = { jf_evac_road_21 = yes }
+			clr_country_flag = jf_evac_cut_21
+		}
+		else = {
+			set_country_flag = jf_evac_cut_21
+		}
+	}
+}
+
+# Minsk: the train leaves
+jf_evac_load_59 = {
+	if = {
+		limit = { NOT = { has_country_flag = jf_evac_done_59 } }
+		set_country_flag = jf_evac_done_59
+		set_country_flag = jf_evac_train_59
+		add_to_variable = { jf_evac_trains = 1 }
+		set_variable = { jf_evac_arms_59 = 0 }
+		set_variable = { jf_evac_civ_59 = 0 }
+		for_loop_effect = {
+			end = 25
+			if = {
+				limit = { 59 = { arms_factory > 0 } }
+				59 = { remove_building = { type = arms_factory level = 1 } }
+				add_to_variable = { jf_evac_arms_59 = 1 }
+			}
+			if = {
+				limit = { 59 = { industrial_complex > 0 } }
+				59 = { remove_building = { type = industrial_complex level = 1 } }
+				add_to_variable = { jf_evac_civ_59 = 1 }
+			}
+		}
+	}
+}
+# The train has arrived, or the city has fallen behind it. Military factories are saved first.
+jf_evac_unload_59 = {
+	if = {
+		limit = { has_country_flag = jf_evac_train_59 }
+		clr_country_flag = jf_evac_train_59
+		add_to_variable = { jf_evac_trains = -1 }
+		set_temp_variable = { jf_evac_total = jf_evac_arms_59 }
+		add_to_temp_variable = { jf_evac_total = jf_evac_civ_59 }
+		if = {
+			limit = { controls_state = 59 }
+			jf_evac_most = yes
+		}
+		else = {
+			jf_evac_half = yes
+		}
+		if = {
+			limit = { check_variable = { jf_evac_arms_59 > jf_evac_keep } }
+			set_variable = { jf_evac_arms_59 = jf_evac_keep }
+		}
+		set_variable = { jf_evac_civ_59 = jf_evac_keep }
+		subtract_from_variable = { jf_evac_civ_59 = jf_evac_arms_59 }
+		if = {
+			limit = { check_variable = { jf_evac_keep > 0 } }
+			set_country_flag = jf_evac_build_59
+			activate_mission = jf_evac_build_59
+		}
+	}
+}
+# The shops start work. What finds no room waits and is tried again every day.
+jf_evac_finish_59 = {
+	if = {
+		limit = { has_country_flag = jf_evac_build_59 }
+		for_loop_effect = {
+			end = 25
+			if = {
+				limit = { check_variable = { jf_evac_arms_59 > 0 } }
+				if = { limit = { 607 = { jf_evac_room_arms = yes } } 607 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_59 = -1 } }
+				else_if = { limit = { 621 = { jf_evac_room_arms = yes } } 621 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_59 = -1 } }
+				else_if = { limit = { 628 = { jf_evac_room_arms = yes } } 628 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_59 = -1 } }
+				else_if = { limit = { 622 = { jf_evac_room_arms = yes } } 622 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_59 = -1 } }
+				else_if = { limit = { 617 = { jf_evac_room_arms = yes } } 617 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_59 = -1 } }
+				else_if = { limit = { 631 = { jf_evac_room_arms = yes } } 631 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_59 = -1 } }
+				else_if = { limit = { 602 = { jf_evac_room_arms = yes } } 602 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_59 = -1 } }
+				else_if = { limit = { any_controlled_state = { jf_evac_room_arms = yes } } random_controlled_state = { limit = { jf_evac_room_arms = yes } jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_59 = -1 } }
+			}
+			if = {
+				limit = { check_variable = { jf_evac_civ_59 > 0 } }
+				if = { limit = { 607 = { jf_evac_room_civ = yes } } 607 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_59 = -1 } }
+				else_if = { limit = { 621 = { jf_evac_room_civ = yes } } 621 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_59 = -1 } }
+				else_if = { limit = { 628 = { jf_evac_room_civ = yes } } 628 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_59 = -1 } }
+				else_if = { limit = { 622 = { jf_evac_room_civ = yes } } 622 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_59 = -1 } }
+				else_if = { limit = { 617 = { jf_evac_room_civ = yes } } 617 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_59 = -1 } }
+				else_if = { limit = { 631 = { jf_evac_room_civ = yes } } 631 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_59 = -1 } }
+				else_if = { limit = { 602 = { jf_evac_room_civ = yes } } 602 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_59 = -1 } }
+				else_if = { limit = { any_controlled_state = { jf_evac_room_civ = yes } } random_controlled_state = { limit = { jf_evac_room_civ = yes } jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_59 = -1 } }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { jf_evac_arms_59 < 1 }
+				check_variable = { jf_evac_civ_59 < 1 }
+			}
+			clr_country_flag = jf_evac_build_59
+		}
+	}
+}
+jf_evac_blow_up_59 = {
+	set_country_flag = jf_evac_done_59
+	set_country_flag = jf_evac_blown_59
+	59 = { jf_evac_wreck = yes }
+}
+jf_evac_day_59 = {
+	if = {
+		limit = {
+			NOT = { controls_state = 59 }
+			NOT = { has_country_flag = jf_evac_lost_59 }
+		}
+		set_country_flag = jf_evac_lost_59
+		if = {
+			limit = { has_country_flag = jf_evac_blown_59 }
+			59 = { jf_evac_wreck = yes }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = jf_evac_done_59 }
+				jf_evac_plants_59 = yes
+				59 = { CONTROLLER = { has_war_with = SOV } }
+				has_war_with = GER
+			}
+			GER = { country_event = { id = jf_evac.19 } }
+		}
+	}
+	# The decision and the mission normally do this themselves.
+	if = {
+		limit = {
+			has_country_flag = jf_evac_train_59
+			OR = {
+				NOT = { controls_state = 59 }
+				has_country_flag = { flag = jf_evac_train_59 days > 22 }
+			}
+		}
+		jf_evac_unload_59 = yes
+	}
+	if = {
+		limit = { has_country_flag = { flag = jf_evac_build_59 days > 61 } }
+		jf_evac_finish_59 = yes
+	}
+	# Numbers for the tooltip
+	if = {
+		limit = { NOT = { has_country_flag = jf_evac_done_59 } }
+		set_temp_variable = { jf_evac_total = 59.arms_factory_level }
+		add_to_temp_variable = { jf_evac_total = 59.industrial_complex_level }
+		jf_evac_most = yes
+		set_variable = { jf_evac_send_59 = jf_evac_total }
+		set_variable = { jf_evac_save_59 = jf_evac_keep }
+		if = {
+			limit = { jf_evac_road_59 = yes }
+			clr_country_flag = jf_evac_cut_59
+		}
+		else = {
+			set_country_flag = jf_evac_cut_59
+		}
+	}
+}
+
+# Smolensk: the train leaves
+jf_evac_load_20 = {
+	if = {
+		limit = { NOT = { has_country_flag = jf_evac_done_20 } }
+		set_country_flag = jf_evac_done_20
+		set_country_flag = jf_evac_train_20
+		add_to_variable = { jf_evac_trains = 1 }
+		set_variable = { jf_evac_arms_20 = 0 }
+		set_variable = { jf_evac_civ_20 = 0 }
+		for_loop_effect = {
+			end = 25
+			if = {
+				limit = { 20 = { arms_factory > 0 } }
+				20 = { remove_building = { type = arms_factory level = 1 } }
+				add_to_variable = { jf_evac_arms_20 = 1 }
+			}
+			if = {
+				limit = { 20 = { industrial_complex > 0 } }
+				20 = { remove_building = { type = industrial_complex level = 1 } }
+				add_to_variable = { jf_evac_civ_20 = 1 }
+			}
+		}
+	}
+}
+# The train has arrived, or the city has fallen behind it. Military factories are saved first.
+jf_evac_unload_20 = {
+	if = {
+		limit = { has_country_flag = jf_evac_train_20 }
+		clr_country_flag = jf_evac_train_20
+		add_to_variable = { jf_evac_trains = -1 }
+		set_temp_variable = { jf_evac_total = jf_evac_arms_20 }
+		add_to_temp_variable = { jf_evac_total = jf_evac_civ_20 }
+		if = {
+			limit = { controls_state = 20 }
+			jf_evac_most = yes
+		}
+		else = {
+			jf_evac_half = yes
+		}
+		if = {
+			limit = { check_variable = { jf_evac_arms_20 > jf_evac_keep } }
+			set_variable = { jf_evac_arms_20 = jf_evac_keep }
+		}
+		set_variable = { jf_evac_civ_20 = jf_evac_keep }
+		subtract_from_variable = { jf_evac_civ_20 = jf_evac_arms_20 }
+		if = {
+			limit = { check_variable = { jf_evac_keep > 0 } }
+			set_country_flag = jf_evac_build_20
+			activate_mission = jf_evac_build_20
+		}
+	}
+}
+# The shops start work. What finds no room waits and is tried again every day.
+jf_evac_finish_20 = {
+	if = {
+		limit = { has_country_flag = jf_evac_build_20 }
+		for_loop_effect = {
+			end = 25
+			if = {
+				limit = { check_variable = { jf_evac_arms_20 > 0 } }
+				if = { limit = { 607 = { jf_evac_room_arms = yes } } 607 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_20 = -1 } }
+				else_if = { limit = { 621 = { jf_evac_room_arms = yes } } 621 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_20 = -1 } }
+				else_if = { limit = { 628 = { jf_evac_room_arms = yes } } 628 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_20 = -1 } }
+				else_if = { limit = { 622 = { jf_evac_room_arms = yes } } 622 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_20 = -1 } }
+				else_if = { limit = { 617 = { jf_evac_room_arms = yes } } 617 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_20 = -1 } }
+				else_if = { limit = { 631 = { jf_evac_room_arms = yes } } 631 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_20 = -1 } }
+				else_if = { limit = { 602 = { jf_evac_room_arms = yes } } 602 = { jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_20 = -1 } }
+				else_if = { limit = { any_controlled_state = { jf_evac_room_arms = yes } } random_controlled_state = { limit = { jf_evac_room_arms = yes } jf_evac_add_arms = yes } add_to_variable = { jf_evac_arms_20 = -1 } }
+			}
+			if = {
+				limit = { check_variable = { jf_evac_civ_20 > 0 } }
+				if = { limit = { 607 = { jf_evac_room_civ = yes } } 607 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_20 = -1 } }
+				else_if = { limit = { 621 = { jf_evac_room_civ = yes } } 621 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_20 = -1 } }
+				else_if = { limit = { 628 = { jf_evac_room_civ = yes } } 628 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_20 = -1 } }
+				else_if = { limit = { 622 = { jf_evac_room_civ = yes } } 622 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_20 = -1 } }
+				else_if = { limit = { 617 = { jf_evac_room_civ = yes } } 617 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_20 = -1 } }
+				else_if = { limit = { 631 = { jf_evac_room_civ = yes } } 631 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_20 = -1 } }
+				else_if = { limit = { 602 = { jf_evac_room_civ = yes } } 602 = { jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_20 = -1 } }
+				else_if = { limit = { any_controlled_state = { jf_evac_room_civ = yes } } random_controlled_state = { limit = { jf_evac_room_civ = yes } jf_evac_add_civ = yes } add_to_variable = { jf_evac_civ_20 = -1 } }
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { jf_evac_arms_20 < 1 }
+				check_variable = { jf_evac_civ_20 < 1 }
+			}
+			clr_country_flag = jf_evac_build_20
+		}
+	}
+}
+jf_evac_blow_up_20 = {
+	set_country_flag = jf_evac_done_20
+	set_country_flag = jf_evac_blown_20
+	20 = { jf_evac_wreck = yes }
+}
+jf_evac_day_20 = {
+	if = {
+		limit = {
+			NOT = { controls_state = 20 }
+			NOT = { has_country_flag = jf_evac_lost_20 }
+		}
+		set_country_flag = jf_evac_lost_20
+		if = {
+			limit = { has_country_flag = jf_evac_blown_20 }
+			20 = { jf_evac_wreck = yes }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = jf_evac_done_20 }
+				jf_evac_plants_20 = yes
+				20 = { CONTROLLER = { has_war_with = SOV } }
+				has_war_with = GER
+			}
+			GER = { country_event = { id = jf_evac.20 } }
+		}
+	}
+	# The decision and the mission normally do this themselves.
+	if = {
+		limit = {
+			has_country_flag = jf_evac_train_20
+			OR = {
+				NOT = { controls_state = 20 }
+				has_country_flag = { flag = jf_evac_train_20 days > 22 }
+			}
+		}
+		jf_evac_unload_20 = yes
+	}
+	if = {
+		limit = { has_country_flag = { flag = jf_evac_build_20 days > 61 } }
+		jf_evac_finish_20 = yes
+	}
+	# Numbers for the tooltip
+	if = {
+		limit = { NOT = { has_country_flag = jf_evac_done_20 } }
+		set_temp_variable = { jf_evac_total = 20.arms_factory_level }
+		add_to_temp_variable = { jf_evac_total = 20.industrial_complex_level }
+		jf_evac_most = yes
+		set_variable = { jf_evac_send_20 = jf_evac_total }
+		set_variable = { jf_evac_save_20 = jf_evac_keep }
+		if = {
+			limit = { jf_evac_road_20 = yes }
+			clr_country_flag = jf_evac_cut_20
+		}
+		else = {
+			set_country_flag = jf_evac_cut_20
+		}
+	}
+}
+
+# In a region: it is connected with the rear.
+jf_evac_mark = {
+	set_state_flag = jf_evac_link
+	add_to_temp_array = { jf_evac_next = THIS }
+	add_to_temp_array = { jf_evac_all = THIS }
+}
+# Mark every region that can be reached from the rear through Soviet territory.
+jf_evac_find_roads = {
+	clear_temp_array = jf_evac_next
+	clear_temp_array = jf_evac_all
+	if = { limit = { controls_state = 621 } 621 = { jf_evac_mark = yes } }
+	else_if = { limit = { controls_state = 628 } 628 = { jf_evac_mark = yes } }
+	else_if = { limit = { controls_state = 622 } 622 = { jf_evac_mark = yes } }
+	else_if = { limit = { controls_state = 617 } 617 = { jf_evac_mark = yes } }
+	else_if = { limit = { controls_state = 631 } 631 = { jf_evac_mark = yes } }
+	else_if = { limit = { controls_state = 607 } 607 = { jf_evac_mark = yes } }
+	else_if = { limit = { controls_state = 602 } 602 = { jf_evac_mark = yes } }
+	while_loop_effect = {
+		limit = { check_variable = { jf_evac_next^num > 0 } }
+		clear_temp_array = jf_evac_front
+		for_each_scope_loop = {
+			array = jf_evac_next
+			add_to_temp_array = { jf_evac_front = THIS }
+		}
+		clear_temp_array = jf_evac_next
+		for_each_scope_loop = {
+			array = jf_evac_front
+			every_neighbor_state = {
+				limit = {
+					is_controlled_by = SOV
+					NOT = { has_state_flag = jf_evac_link }
+				}
+				jf_evac_mark = yes
+			}
+		}
+	}
+}
+jf_evac_daily = {
+	if = {
+		limit = {
+			date > 1941.6.23.23
+			date < 1943.1.1
+			has_war_with = GER
+			NOT = { has_country_flag = jf_evac_called }
+		}
+		set_country_flag = jf_evac_called
+		country_event = { id = jf_evac.1 }
+	}
+	if = {
+		limit = {
+			OR = {
+				jf_evac_works = yes
+				jf_evac_busy = yes
+			}
+		}
+		jf_evac_update = yes
+	}
+}
+jf_evac_update = {
+	jf_evac_find_roads = yes
+	jf_evac_day_245 = yes
+	jf_evac_day_103 = yes
+	jf_evac_day_517 = yes
+	jf_evac_day_91 = yes
+	jf_evac_day_18 = yes
+	jf_evac_day_241 = yes
+	jf_evac_day_260 = yes
+	jf_evac_day_21 = yes
+	jf_evac_day_59 = yes
+	jf_evac_day_20 = yes
+	for_each_scope_loop = {
+		array = jf_evac_all
+		clr_state_flag = jf_evac_link
+	}
+}

@@ -1,0 +1,13 @@
+# Written by tools/june_evac.py
+jf_evac_category = {
+	icon = generic
+	picture = GFX_decision_cat_jf_evac
+	priority = 150
+	allowed = { original_tag = SOV }
+	visible = {
+		OR = {
+			jf_evac_works = yes
+			jf_evac_busy = yes
+		}
+	}
+}
