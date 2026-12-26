@@ -1,0 +1,8 @@
+# Written by tools/june_italy.py
+on_actions = {
+	on_daily_ITA = {
+		effect = {
+			jf_italy_daily = yes
+		}
+	}
+}

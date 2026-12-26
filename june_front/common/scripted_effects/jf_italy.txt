@@ -1,0 +1,1125 @@
+# Written by tools/june_italy.py
+
+# Every day, scope of Italy
+jf_italy_daily = {
+	if = {
+		limit = {
+			date > 1942.11.16
+			NOT = { has_global_flag = jf_italy_over }
+		}
+		if = {
+			limit = { jf_italy_can_start_tunisia = yes }
+			set_global_flag = jf_italy_tunisia
+			jf_italy_start_tunisia = yes
+		}
+		if = {
+			limit = {
+				date > 1943.5.12
+				has_global_flag = jf_italy_tunisia
+				NOT = { has_global_flag = jf_italy_tunisia_over }
+			}
+			set_global_flag = jf_italy_tunisia_over
+			jf_italy_end_tunisia = yes
+		}
+		if = {
+			limit = { jf_italy_can_start_husky = yes }
+			set_global_flag = jf_italy_husky
+			jf_italy_start_husky = yes
+		}
+		if = {
+			limit = { jf_italy_can_start_salerno = yes }
+			set_global_flag = jf_italy_salerno
+			jf_italy_start_salerno = yes
+		}
+		if = {
+			limit = { jf_italy_must_stop = yes }
+			set_global_flag = jf_italy_over
+			jf_italy_armistice = yes
+		}
+	}
+}
+
+# Italy is the one that declares war: its allies are not called to an attack on their own.
+jf_italy_war = {
+	if = {
+		limit = { NOT = { ITA = { has_war_with = ENG } } }
+		ITA = { declare_war_on = { target = ENG type = annex_everything } }
+	}
+}
+
+jf_italy_start_tunisia = {
+	if = {
+		limit = { 337 = { is_owned_by = FRA } }
+		FRA = { set_capital = { state = 337 remember_old_capital = no } }
+	}
+	335 = { transfer_state_to = ITA }
+	336 = { transfer_state_to = ITA }
+	jf_italy_war = yes
+	ENG = { set_province_controller = 12908 }
+	ENG = { set_province_controller = 12960 }
+	ENG = { set_province_controller = 12914 }
+	336 = { set_building_level = { type = naval_base level = 3 province = 12914 instant_build = yes } }
+	ENG = {
+		if = {
+			limit = { NOT = { has_idea = jf_italy_expedition } }
+			add_ideas = jf_italy_expedition
+		}
+		if = {
+			limit = { NOT = { has_country_flag = jf_italy_armed } }
+			set_country_flag = jf_italy_armed
+			set_technology = {
+				infantry_weapons = 1
+				infantry_weapons1 = 1
+				tech_support = 1
+				tech_engineers = 1
+				tech_recon = 1
+				gw_artillery = 1
+				interwar_artillery = 1
+				interwar_antitank = 1
+				tech_trucks = 1
+				motorised_infantry = 1
+				basic_train = 1
+				infantry_weapons2 = 1
+				support_weapons = 1
+				artillery1 = 1
+				antitank1 = 1
+				interwar_antiair = 1
+				antiair1 = 1
+				popup = no
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				set_technology = {
+					gwtank_chassis = 1
+					basic_light_tank_chassis = 1
+					improved_light_tank_chassis = 1
+					basic_medium_tank_chassis = 1
+					improved_medium_tank_chassis = 1
+					armor_tech_1 = 1
+					engine_tech_1 = 1
+					popup = no
+				}
+				create_equipment_variant = {
+					name = "Sherman"
+					type = medium_tank_chassis_2
+					modules = {
+						main_armament_slot = tank_medium_cannon
+						turret_type_slot = tank_medium_three_man_tank_turret
+						suspension_type_slot = tank_bogie_suspension
+						armor_type_slot = tank_welded_armor
+						engine_type_slot = tank_gasoline_engine
+					}
+					upgrades = {
+						tank_nsb_engine_upgrade = 2
+						tank_nsb_armor_upgrade = 2
+					}
+				}
+			}
+			else = {
+				set_technology = {
+					gwtank = 1
+					basic_light_tank = 1
+					improved_light_tank = 1
+					basic_medium_tank = 1
+					improved_medium_tank = 1
+					popup = no
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_character = ENG_harold_alexander } }
+			recruit_character = ENG_harold_alexander
+		}
+		if = {
+			limit = { NOT = { has_character = ENG_bernard_montgomery } }
+			recruit_character = ENG_bernard_montgomery
+		}
+		if = {
+			limit = { NOT = { has_character = ENG_kenneth_anderson } }
+			recruit_character = ENG_kenneth_anderson
+		}
+		add_manpower = 120000
+		add_fuel = 60000
+		add_equipment_to_stockpile = { type = train_equipment_1 amount = 40 producer = ENG }
+		add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 1500 producer = ENG }
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 12000 producer = ENG }
+		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 600 producer = ENG }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 800 producer = ENG }
+		add_equipment_to_stockpile = { type = anti_tank_equipment_1 amount = 400 producer = ENG }
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 200 producer = ENG }
+		}
+		else = {
+			add_equipment_to_stockpile = { type = medium_tank_equipment_2 amount = 200 producer = ENG }
+		}
+		if = {
+			limit = { NOT = { has_template = "Infantry Brigade (Tunisia)" } }
+			division_template = {
+				name = "Infantry Brigade (Tunisia)"
+				is_locked = yes
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					artillery_brigade = { x = 1 y = 0 }
+				}
+				support = {
+					artillery = { x = 0 y = 0 }
+					engineer = { x = 0 y = 1 }
+					anti_tank = { x = 0 y = 2 }
+					recon = { x = 0 y = 3 }
+				}
+			}
+			set_division_template_cap = { division_template = "Infantry Brigade (Tunisia)" division_cap = 10 }
+		}
+		if = {
+			limit = { NOT = { has_template = "Armoured Brigade (Tunisia)" } }
+			division_template = {
+				name = "Armoured Brigade (Tunisia)"
+				is_locked = yes
+				regiments = {
+					medium_armor = { x = 0 y = 0 }
+					medium_armor = { x = 0 y = 1 }
+					medium_armor = { x = 0 y = 2 }
+					motorized = { x = 1 y = 0 }
+				}
+				support = {
+					artillery = { x = 0 y = 0 }
+					engineer = { x = 0 y = 1 }
+					recon = { x = 0 y = 2 }
+				}
+			}
+			set_division_template_cap = { division_template = "Armoured Brigade (Tunisia)" division_cap = 2 }
+		}
+	}
+	ITA = {
+		if = {
+			limit = { NOT = { has_idea = jf_italy_fleet_in_port } }
+			add_ideas = jf_italy_fleet_in_port
+		}
+		if = {
+			limit = { NOT = { has_character = ITA_ezio_rosi } }
+			recruit_character = ITA_ezio_rosi
+		}
+		add_manpower = 60000
+		add_fuel = 60000
+		add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 300 producer = ITA }
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 5000 producer = ITA }
+		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 200 producer = ITA }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 200 producer = ITA }
+		add_equipment_to_stockpile = { type = anti_tank_equipment_1 amount = 100 producer = ITA }
+		if = {
+			limit = { NOT = { has_template = "Reggimento Fanteria (Tunisia)" } }
+			division_template = {
+				name = "Reggimento Fanteria (Tunisia)"
+				is_locked = yes
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					artillery_brigade = { x = 1 y = 0 }
+				}
+				support = {
+					artillery = { x = 0 y = 0 }
+					engineer = { x = 0 y = 1 }
+					anti_tank = { x = 0 y = 2 }
+				}
+			}
+			set_division_template_cap = { division_template = "Reggimento Fanteria (Tunisia)" division_cap = 4 }
+		}
+		if = {
+			limit = { NOT = { has_template = "Reggimento Bersaglieri (Tunisia)" } }
+			division_template = {
+				name = "Reggimento Bersaglieri (Tunisia)"
+				is_locked = yes
+				regiments = {
+					motorized = { x = 0 y = 0 }
+					motorized = { x = 0 y = 1 }
+					motorized = { x = 0 y = 2 }
+				}
+				support = {
+					artillery = { x = 0 y = 0 }
+					engineer = { x = 0 y = 1 }
+				}
+			}
+			set_division_template_cap = { division_template = "Reggimento Bersaglieri (Tunisia)" division_cap = 1 }
+		}
+		if = {
+			limit = { NOT = { has_template = "Panzergrenadier-Regiment (Tunisia)" } }
+			division_template = {
+				name = "Panzergrenadier-Regiment (Tunisia)"
+				is_locked = yes
+				regiments = {
+					motorized = { x = 0 y = 0 }
+					motorized = { x = 0 y = 1 }
+					motorized = { x = 0 y = 2 }
+					artillery_brigade = { x = 1 y = 0 }
+				}
+				support = {
+					artillery = { x = 0 y = 0 }
+					engineer = { x = 0 y = 1 }
+					anti_tank = { x = 0 y = 2 }
+					recon = { x = 0 y = 3 }
+				}
+			}
+			set_division_template_cap = { division_template = "Panzergrenadier-Regiment (Tunisia)" division_cap = 2 }
+		}
+		if = {
+			limit = { NOT = { has_template = "Grenadier-Regiment (Tunisia)" } }
+			division_template = {
+				name = "Grenadier-Regiment (Tunisia)"
+				is_locked = yes
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					artillery_brigade = { x = 1 y = 0 }
+				}
+				support = {
+					artillery = { x = 0 y = 0 }
+					engineer = { x = 0 y = 1 }
+					anti_tank = { x = 0 y = 2 }
+					recon = { x = 0 y = 3 }
+				}
+			}
+			set_division_template_cap = { division_template = "Grenadier-Regiment (Tunisia)" division_cap = 3 }
+		}
+	}
+	336 = {
+		create_unit = { division = "name = \"91° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Tunisia)\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA prioritize_location = 12851 count = 1 }
+		create_unit = { division = "name = \"92° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Tunisia)\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA prioritize_location = 12851 count = 1 }
+		create_unit = { division = "name = \"5° Reggimento Bersaglieri\" division_template = \"Reggimento Bersaglieri (Tunisia)\" start_experience_factor = 0.3 start_equipment_factor = 0.8 start_manpower_factor = 0.8" owner = ITA prioritize_location = 12851 count = 1 }
+	}
+	335 = {
+		create_unit = { division = "name = \"35° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Tunisia)\" start_experience_factor = 0.2 start_equipment_factor = 0.8 start_manpower_factor = 0.8" owner = ITA prioritize_location = 12822 count = 1 }
+		create_unit = { division = "name = \"36° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Tunisia)\" start_experience_factor = 0.2 start_equipment_factor = 0.8 start_manpower_factor = 0.8" owner = ITA prioritize_location = 12822 count = 1 }
+	}
+	335 = {
+		create_unit = { division = "name = \"Panzergrenadier-Regiment 69\" division_template = \"Panzergrenadier-Regiment (Tunisia)\" start_experience_factor = 0.4 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA prioritize_location = 12713 count = 1 }
+		create_unit = { division = "name = \"Panzergrenadier-Regiment 86\" division_template = \"Panzergrenadier-Regiment (Tunisia)\" start_experience_factor = 0.4 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA prioritize_location = 12713 count = 1 }
+	}
+	335 = {
+		create_unit = { division = "name = \"Grenadier-Regiment 754\" division_template = \"Grenadier-Regiment (Tunisia)\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1" owner = ITA prioritize_location = 12785 count = 1 }
+		create_unit = { division = "name = \"Grenadier-Regiment 755\" division_template = \"Grenadier-Regiment (Tunisia)\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1" owner = ITA prioritize_location = 12785 count = 1 }
+		create_unit = { division = "name = \"Gebirgsjäger-Regiment 756\" division_template = \"Grenadier-Regiment (Tunisia)\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1" owner = ITA prioritize_location = 12785 count = 1 }
+	}
+	336 = {
+		create_unit = { division = "name = \"11th Infantry Brigade\" division_template = \"Infantry Brigade (Tunisia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12908 count = 1 }
+		create_unit = { division = "name = \"36th Infantry Brigade\" division_template = \"Infantry Brigade (Tunisia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12908 count = 1 }
+		create_unit = { division = "name = \"1st Guards Brigade\" division_template = \"Infantry Brigade (Tunisia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12908 count = 1 }
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			create_unit = { division = "name = \"26th Armoured Brigade\" division_template = \"Armoured Brigade (Tunisia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1 force_equipment_variants = { medium_tank_chassis_2 = { owner = \"ENG\" version_name = \"Sherman\" } }" owner = ENG prioritize_location = 12908 count = 1 }
+		}
+		else = {
+			create_unit = { division = "name = \"26th Armoured Brigade\" division_template = \"Armoured Brigade (Tunisia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12908 count = 1 }
+		}
+		create_unit = { division = "name = \"168th US Infantry Regiment\" division_template = \"Infantry Brigade (Tunisia)\" start_experience_factor = 0.1 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12908 count = 1 }
+	}
+	336 = {
+		create_unit = { division = "name = \"69th Infantry Brigade (Tunisia)\" division_template = \"Infantry Brigade (Tunisia)\" start_experience_factor = 0.4 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ENG prioritize_location = 12914 count = 1 }
+		create_unit = { division = "name = \"151st Infantry Brigade (Tunisia)\" division_template = \"Infantry Brigade (Tunisia)\" start_experience_factor = 0.4 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ENG prioritize_location = 12914 count = 1 }
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			create_unit = { division = "name = \"22nd Armoured Brigade\" division_template = \"Armoured Brigade (Tunisia)\" start_experience_factor = 0.5 start_equipment_factor = 0.9 start_manpower_factor = 0.9 force_equipment_variants = { medium_tank_chassis_2 = { owner = \"ENG\" version_name = \"Sherman\" } }" owner = ENG prioritize_location = 12914 count = 1 }
+		}
+		else = {
+			create_unit = { division = "name = \"22nd Armoured Brigade\" division_template = \"Armoured Brigade (Tunisia)\" start_experience_factor = 0.5 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ENG prioritize_location = 12914 count = 1 }
+		}
+	}
+	336 = {
+		create_unit = { division = "name = \"5th New Zealand Brigade\" division_template = \"Infantry Brigade (Tunisia)\" start_experience_factor = 0.5 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ENG prioritize_location = 12960 count = 1 }
+		create_unit = { division = "name = \"6th New Zealand Brigade\" division_template = \"Infantry Brigade (Tunisia)\" start_experience_factor = 0.5 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ENG prioritize_location = 12960 count = 1 }
+		create_unit = { division = "name = \"5th Indian Brigade\" division_template = \"Infantry Brigade (Tunisia)\" start_experience_factor = 0.5 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ENG prioritize_location = 12960 count = 1 }
+		create_unit = { division = "name = \"7th Indian Brigade\" division_template = \"Infantry Brigade (Tunisia)\" start_experience_factor = 0.5 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ENG prioritize_location = 12960 count = 1 }
+	}
+	ITA = { news_event = { id = jf_italy.1 hours = 6 } }
+}
+
+# The Allies leave for Sicily. A player who still holds Tunis keeps it.
+jf_italy_end_tunisia = {
+	ENG = {
+		if = {
+			limit = { has_template = "Infantry Brigade (Tunisia)" }
+			delete_unit_template_and_units = { division_template = "Infantry Brigade (Tunisia)" disband = no }
+		}
+		if = {
+			limit = { has_template = "Armoured Brigade (Tunisia)" }
+			delete_unit_template_and_units = { division_template = "Armoured Brigade (Tunisia)" disband = no }
+		}
+	}
+	if = {
+		limit = { jf_italy_keeps_tunis = no }
+		ITA = {
+			if = {
+				limit = { has_template = "Reggimento Fanteria (Tunisia)" }
+				delete_unit_template_and_units = { division_template = "Reggimento Fanteria (Tunisia)" disband = no }
+			}
+			if = {
+				limit = { has_template = "Reggimento Bersaglieri (Tunisia)" }
+				delete_unit_template_and_units = { division_template = "Reggimento Bersaglieri (Tunisia)" disband = no }
+			}
+			if = {
+				limit = { has_template = "Panzergrenadier-Regiment (Tunisia)" }
+				delete_unit_template_and_units = { division_template = "Panzergrenadier-Regiment (Tunisia)" disband = no }
+			}
+			if = {
+				limit = { has_template = "Grenadier-Regiment (Tunisia)" }
+				delete_unit_template_and_units = { division_template = "Grenadier-Regiment (Tunisia)" disband = no }
+			}
+		}
+		335 = { transfer_state_to = ENG }
+		336 = { transfer_state_to = ENG }
+		ITA = { news_event = { id = jf_italy.2 hours = 6 } }
+	}
+}
+
+jf_italy_start_husky = {
+	jf_italy_war = yes
+	ENG = { set_province_controller = 12725 }
+	333 = { set_building_level = { type = naval_base level = 5 province = 12725 instant_build = yes } }
+	ENG = { set_province_controller = 12805 }
+	ENG = { set_province_controller = 12780 }
+	ENG = { set_province_controller = 12695 }
+	333 = { set_building_level = { type = naval_base level = 3 province = 12695 instant_build = yes } }
+	ENG = {
+		if = {
+			limit = { NOT = { has_idea = jf_italy_expedition } }
+			add_ideas = jf_italy_expedition
+		}
+		if = {
+			limit = { NOT = { has_country_flag = jf_italy_armed } }
+			set_country_flag = jf_italy_armed
+			set_technology = {
+				infantry_weapons = 1
+				infantry_weapons1 = 1
+				tech_support = 1
+				tech_engineers = 1
+				tech_recon = 1
+				gw_artillery = 1
+				interwar_artillery = 1
+				interwar_antitank = 1
+				tech_trucks = 1
+				motorised_infantry = 1
+				basic_train = 1
+				infantry_weapons2 = 1
+				support_weapons = 1
+				artillery1 = 1
+				antitank1 = 1
+				interwar_antiair = 1
+				antiair1 = 1
+				popup = no
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				set_technology = {
+					gwtank_chassis = 1
+					basic_light_tank_chassis = 1
+					improved_light_tank_chassis = 1
+					basic_medium_tank_chassis = 1
+					improved_medium_tank_chassis = 1
+					armor_tech_1 = 1
+					engine_tech_1 = 1
+					popup = no
+				}
+				create_equipment_variant = {
+					name = "Sherman"
+					type = medium_tank_chassis_2
+					modules = {
+						main_armament_slot = tank_medium_cannon
+						turret_type_slot = tank_medium_three_man_tank_turret
+						suspension_type_slot = tank_bogie_suspension
+						armor_type_slot = tank_welded_armor
+						engine_type_slot = tank_gasoline_engine
+					}
+					upgrades = {
+						tank_nsb_engine_upgrade = 2
+						tank_nsb_armor_upgrade = 2
+					}
+				}
+			}
+			else = {
+				set_technology = {
+					gwtank = 1
+					basic_light_tank = 1
+					improved_light_tank = 1
+					basic_medium_tank = 1
+					improved_medium_tank = 1
+					popup = no
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_character = ENG_harold_alexander } }
+			recruit_character = ENG_harold_alexander
+		}
+		if = {
+			limit = { NOT = { has_character = ENG_bernard_montgomery } }
+			recruit_character = ENG_bernard_montgomery
+		}
+		if = {
+			limit = { NOT = { has_character = ENG_oliver_leese } }
+			recruit_character = ENG_oliver_leese
+		}
+		if = {
+			limit = { NOT = { has_character = USA_george_s_patton } }
+			recruit_character = USA_george_s_patton
+		}
+		if = {
+			limit = { NOT = { has_character = USA_omar_bradley } }
+			recruit_character = USA_omar_bradley
+		}
+		add_manpower = 350000
+		add_fuel = 60000
+		add_equipment_to_stockpile = { type = train_equipment_1 amount = 100 producer = ENG }
+		add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 4000 producer = ENG }
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 40000 producer = ENG }
+		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 2000 producer = ENG }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 2500 producer = ENG }
+		add_equipment_to_stockpile = { type = anti_tank_equipment_1 amount = 1200 producer = ENG }
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 600 producer = ENG }
+		}
+		else = {
+			add_equipment_to_stockpile = { type = medium_tank_equipment_2 amount = 600 producer = ENG }
+		}
+		if = {
+			limit = { NOT = { has_template = "Infantry Brigade (Italia)" } }
+			division_template = {
+				name = "Infantry Brigade (Italia)"
+				is_locked = yes
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					artillery_brigade = { x = 1 y = 0 }
+				}
+				support = {
+					artillery = { x = 0 y = 0 }
+					engineer = { x = 0 y = 1 }
+					anti_tank = { x = 0 y = 2 }
+					recon = { x = 0 y = 3 }
+				}
+			}
+			set_division_template_cap = { division_template = "Infantry Brigade (Italia)" division_cap = 35 }
+		}
+		if = {
+			limit = { NOT = { has_template = "Armoured Brigade (Italia)" } }
+			division_template = {
+				name = "Armoured Brigade (Italia)"
+				is_locked = yes
+				regiments = {
+					medium_armor = { x = 0 y = 0 }
+					medium_armor = { x = 0 y = 1 }
+					medium_armor = { x = 0 y = 2 }
+					motorized = { x = 1 y = 0 }
+				}
+				support = {
+					artillery = { x = 0 y = 0 }
+					engineer = { x = 0 y = 1 }
+					recon = { x = 0 y = 2 }
+				}
+			}
+			set_division_template_cap = { division_template = "Armoured Brigade (Italia)" division_cap = 3 }
+		}
+	}
+	ITA = {
+		if = {
+			limit = { NOT = { has_idea = jf_italy_fleet_in_port } }
+			add_ideas = jf_italy_fleet_in_port
+		}
+		if = {
+			limit = { NOT = { has_idea = jf_italy_home_defence } }
+			add_ideas = jf_italy_home_defence
+		}
+		if = {
+			limit = { NOT = { has_character = ITA_ezio_rosi } }
+			recruit_character = ITA_ezio_rosi
+		}
+		if = {
+			limit = { NOT = { has_character = ITA_alfredo_guzzoni } }
+			recruit_character = ITA_alfredo_guzzoni
+		}
+		add_manpower = 320000
+		add_fuel = 60000
+		add_equipment_to_stockpile = { type = train_equipment_1 amount = 40 producer = ITA }
+		add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 800 producer = ITA }
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 15000 producer = ITA }
+		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 600 producer = ITA }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 600 producer = ITA }
+		add_equipment_to_stockpile = { type = anti_tank_equipment_1 amount = 300 producer = ITA }
+		if = {
+			limit = { NOT = { has_template = "Reggimento Fanteria (Italia)" } }
+			division_template = {
+				name = "Reggimento Fanteria (Italia)"
+				is_locked = yes
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					artillery_brigade = { x = 1 y = 0 }
+				}
+				support = {
+					artillery = { x = 0 y = 0 }
+					engineer = { x = 0 y = 1 }
+					anti_tank = { x = 0 y = 2 }
+				}
+			}
+			set_division_template_cap = { division_template = "Reggimento Fanteria (Italia)" division_cap = 24 }
+		}
+		if = {
+			limit = { NOT = { has_template = "Reggimento Costiero (Italia)" } }
+			division_template = {
+				name = "Reggimento Costiero (Italia)"
+				is_locked = yes
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+				}
+			}
+			set_division_template_cap = { division_template = "Reggimento Costiero (Italia)" division_cap = 12 }
+		}
+		if = {
+			limit = { NOT = { has_template = "Panzergrenadier-Regiment (Italia)" } }
+			division_template = {
+				name = "Panzergrenadier-Regiment (Italia)"
+				is_locked = yes
+				regiments = {
+					motorized = { x = 0 y = 0 }
+					motorized = { x = 0 y = 1 }
+					motorized = { x = 0 y = 2 }
+					artillery_brigade = { x = 1 y = 0 }
+				}
+				support = {
+					artillery = { x = 0 y = 0 }
+					engineer = { x = 0 y = 1 }
+					anti_tank = { x = 0 y = 2 }
+					recon = { x = 0 y = 3 }
+				}
+			}
+			set_division_template_cap = { division_template = "Panzergrenadier-Regiment (Italia)" division_cap = 11 }
+		}
+	}
+	if = {
+		limit = { ITA = { controls_province = 12608 } }
+		331 = {
+			create_unit = { division = "name = \"33° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.8 start_manpower_factor = 0.8" owner = ITA prioritize_location = 12608 count = 1 }
+			create_unit = { division = "name = \"34° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.8 start_manpower_factor = 0.8" owner = ITA prioritize_location = 12608 count = 1 }
+			create_unit = { division = "name = \"Panzergrenadier-Regiment 104\" division_template = \"Panzergrenadier-Regiment (Italia)\" start_experience_factor = 0.4 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA prioritize_location = 12608 count = 1 }
+			create_unit = { division = "name = \"Panzergrenadier-Regiment 115\" division_template = \"Panzergrenadier-Regiment (Italia)\" start_experience_factor = 0.4 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA prioritize_location = 12608 count = 1 }
+			create_unit = { division = "name = \"Panzergrenadier-Regiment 129\" division_template = \"Panzergrenadier-Regiment (Italia)\" start_experience_factor = 0.4 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA prioritize_location = 12608 count = 1 }
+		}
+	}
+	else = {
+		ITA = {
+			capital_scope = {
+				create_unit = { division = "name = \"33° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.8 start_manpower_factor = 0.8" owner = ITA count = 1 }
+				create_unit = { division = "name = \"34° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.8 start_manpower_factor = 0.8" owner = ITA count = 1 }
+				create_unit = { division = "name = \"Panzergrenadier-Regiment 104\" division_template = \"Panzergrenadier-Regiment (Italia)\" start_experience_factor = 0.4 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA count = 1 }
+				create_unit = { division = "name = \"Panzergrenadier-Regiment 115\" division_template = \"Panzergrenadier-Regiment (Italia)\" start_experience_factor = 0.4 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA count = 1 }
+				create_unit = { division = "name = \"Panzergrenadier-Regiment 129\" division_template = \"Panzergrenadier-Regiment (Italia)\" start_experience_factor = 0.4 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA count = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { ITA = { controls_province = 12663 } }
+		333 = {
+			create_unit = { division = "name = \"75° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.8 start_manpower_factor = 0.8" owner = ITA prioritize_location = 12663 count = 1 }
+			create_unit = { division = "name = \"76° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.8 start_manpower_factor = 0.8" owner = ITA prioritize_location = 12663 count = 1 }
+			create_unit = { division = "name = \"122° Reggimento Costiero\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 12663 count = 1 }
+			create_unit = { division = "name = \"123° Reggimento Costiero\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 12663 count = 1 }
+			create_unit = { division = "name = \"146° Reggimento Costiero\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 12663 count = 1 }
+			create_unit = { division = "name = \"Grenadier-Regiment 1 Hermann Göring\" division_template = \"Panzergrenadier-Regiment (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA prioritize_location = 12663 count = 1 }
+			create_unit = { division = "name = \"Grenadier-Regiment 2 Hermann Göring\" division_template = \"Panzergrenadier-Regiment (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA prioritize_location = 12663 count = 1 }
+		}
+	}
+	else = {
+		ITA = {
+			capital_scope = {
+				create_unit = { division = "name = \"75° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.8 start_manpower_factor = 0.8" owner = ITA count = 1 }
+				create_unit = { division = "name = \"76° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.8 start_manpower_factor = 0.8" owner = ITA count = 1 }
+				create_unit = { division = "name = \"122° Reggimento Costiero\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+				create_unit = { division = "name = \"123° Reggimento Costiero\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+				create_unit = { division = "name = \"146° Reggimento Costiero\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+				create_unit = { division = "name = \"Grenadier-Regiment 1 Hermann Göring\" division_template = \"Panzergrenadier-Regiment (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA count = 1 }
+				create_unit = { division = "name = \"Grenadier-Regiment 2 Hermann Göring\" division_template = \"Panzergrenadier-Regiment (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA count = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { ITA = { controls_province = 12576 } }
+		331 = {
+			create_unit = { division = "name = \"5° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.8 start_manpower_factor = 0.8" owner = ITA prioritize_location = 12576 count = 1 }
+			create_unit = { division = "name = \"6° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.8 start_manpower_factor = 0.8" owner = ITA prioritize_location = 12576 count = 1 }
+			create_unit = { division = "name = \"133° Reggimento Costiero\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 12576 count = 1 }
+			create_unit = { division = "name = \"147° Reggimento Costiero\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 12576 count = 1 }
+		}
+	}
+	else = {
+		ITA = {
+			capital_scope = {
+				create_unit = { division = "name = \"5° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.8 start_manpower_factor = 0.8" owner = ITA count = 1 }
+				create_unit = { division = "name = \"6° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.8 start_manpower_factor = 0.8" owner = ITA count = 1 }
+				create_unit = { division = "name = \"133° Reggimento Costiero\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+				create_unit = { division = "name = \"147° Reggimento Costiero\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { ITA = { controls_province = 12581 } }
+		331 = {
+			create_unit = { division = "name = \"29° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.8 start_manpower_factor = 0.8" owner = ITA prioritize_location = 12581 count = 1 }
+			create_unit = { division = "name = \"30° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.8 start_manpower_factor = 0.8" owner = ITA prioritize_location = 12581 count = 1 }
+			create_unit = { division = "name = \"124° Reggimento Costiero\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 12581 count = 1 }
+			create_unit = { division = "name = \"142° Reggimento Costiero\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 12581 count = 1 }
+			create_unit = { division = "name = \"138° Reggimento Costiero\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 12581 count = 1 }
+			create_unit = { division = "name = \"139° Reggimento Costiero\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 12581 count = 1 }
+		}
+	}
+	else = {
+		ITA = {
+			capital_scope = {
+				create_unit = { division = "name = \"29° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.8 start_manpower_factor = 0.8" owner = ITA count = 1 }
+				create_unit = { division = "name = \"30° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.8 start_manpower_factor = 0.8" owner = ITA count = 1 }
+				create_unit = { division = "name = \"124° Reggimento Costiero\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+				create_unit = { division = "name = \"142° Reggimento Costiero\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+				create_unit = { division = "name = \"138° Reggimento Costiero\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+				create_unit = { division = "name = \"139° Reggimento Costiero\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { ITA = { controls_province = 12551 } }
+		332 = {
+			create_unit = { division = "name = \"135° Reggimento Costiero\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 12551 count = 1 }
+		}
+	}
+	else = {
+		ITA = {
+			capital_scope = {
+				create_unit = { division = "name = \"135° Reggimento Costiero\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { ITA = { controls_province = 12416 } }
+		330 = {
+			create_unit = { division = "name = \"113° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 12416 count = 1 }
+			create_unit = { division = "name = \"114° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 12416 count = 1 }
+		}
+	}
+	else = {
+		ITA = {
+			capital_scope = {
+				create_unit = { division = "name = \"113° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+				create_unit = { division = "name = \"114° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { ITA = { controls_province = 12123 } }
+		328 = {
+			create_unit = { division = "name = \"235° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 12123 count = 1 }
+			create_unit = { division = "name = \"336° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 12123 count = 1 }
+		}
+	}
+	else = {
+		ITA = {
+			capital_scope = {
+				create_unit = { division = "name = \"235° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+				create_unit = { division = "name = \"336° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { ITA = { controls_province = 11917 } }
+		326 = {
+			create_unit = { division = "name = \"111° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 11917 count = 1 }
+			create_unit = { division = "name = \"112° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 11917 count = 1 }
+			create_unit = { division = "name = \"1° Reggimento Granatieri\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 11917 count = 1 }
+			create_unit = { division = "name = \"2° Reggimento Granatieri\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 11917 count = 1 }
+		}
+	}
+	else = {
+		ITA = {
+			capital_scope = {
+				create_unit = { division = "name = \"111° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+				create_unit = { division = "name = \"112° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+				create_unit = { division = "name = \"1° Reggimento Granatieri\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+				create_unit = { division = "name = \"2° Reggimento Granatieri\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { ITA = { controls_province = 11633 } }
+		325 = {
+			create_unit = { division = "name = \"37° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 11633 count = 1 }
+			create_unit = { division = "name = \"38° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 11633 count = 1 }
+		}
+	}
+	else = {
+		ITA = {
+			capital_scope = {
+				create_unit = { division = "name = \"37° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+				create_unit = { division = "name = \"38° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { ITA = { controls_province = 11438 } }
+		322 = {
+			create_unit = { division = "name = \"89° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 11438 count = 1 }
+			create_unit = { division = "name = \"90° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 11438 count = 1 }
+		}
+	}
+	else = {
+		ITA = {
+			capital_scope = {
+				create_unit = { division = "name = \"89° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+				create_unit = { division = "name = \"90° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { ITA = { controls_province = 11165 } }
+		321 = {
+			create_unit = { division = "name = \"67° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 11165 count = 1 }
+			create_unit = { division = "name = \"68° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 11165 count = 1 }
+		}
+	}
+	else = {
+		ITA = {
+			capital_scope = {
+				create_unit = { division = "name = \"67° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+				create_unit = { division = "name = \"68° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { ITA = { controls_province = 12138 } }
+		327 = {
+			create_unit = { division = "name = \"77° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 12138 count = 1 }
+			create_unit = { division = "name = \"78° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 12138 count = 1 }
+		}
+	}
+	else = {
+		ITA = {
+			capital_scope = {
+				create_unit = { division = "name = \"77° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+				create_unit = { division = "name = \"78° Reggimento Fanteria\" division_template = \"Reggimento Fanteria (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { ITA = { controls_province = 12556 } }
+		330 = {
+			create_unit = { division = "name = \"1° Reggimento Costiero (211ª)\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 12556 count = 1 }
+			create_unit = { division = "name = \"2° Reggimento Costiero (211ª)\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA prioritize_location = 12556 count = 1 }
+		}
+	}
+	else = {
+		ITA = {
+			capital_scope = {
+				create_unit = { division = "name = \"1° Reggimento Costiero (211ª)\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+				create_unit = { division = "name = \"2° Reggimento Costiero (211ª)\" division_template = \"Reggimento Costiero (Italia)\" start_experience_factor = 0.05 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = ITA count = 1 }
+			}
+		}
+	}
+	333 = {
+		create_unit = { division = "name = \"13th Infantry Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12725 count = 1 }
+		create_unit = { division = "name = \"15th Infantry Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12725 count = 1 }
+		create_unit = { division = "name = \"17th Infantry Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12725 count = 1 }
+		create_unit = { division = "name = \"69th Infantry Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12725 count = 1 }
+		create_unit = { division = "name = \"151st Infantry Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12725 count = 1 }
+		create_unit = { division = "name = \"168th Infantry Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12725 count = 1 }
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			create_unit = { division = "name = \"23rd Armoured Brigade\" division_template = \"Armoured Brigade (Italia)\" start_experience_factor = 0.4 start_equipment_factor = 1 start_manpower_factor = 1 force_equipment_variants = { medium_tank_chassis_2 = { owner = \"ENG\" version_name = \"Sherman\" } }" owner = ENG prioritize_location = 12725 count = 1 }
+		}
+		else = {
+			create_unit = { division = "name = \"23rd Armoured Brigade\" division_template = \"Armoured Brigade (Italia)\" start_experience_factor = 0.4 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12725 count = 1 }
+		}
+	}
+	333 = {
+		create_unit = { division = "name = \"152nd Infantry Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12805 count = 1 }
+		create_unit = { division = "name = \"153rd Infantry Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12805 count = 1 }
+		create_unit = { division = "name = \"154th Infantry Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12805 count = 1 }
+		create_unit = { division = "name = \"231st Infantry Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12805 count = 1 }
+	}
+	333 = {
+		create_unit = { division = "name = \"1st Canadian Infantry Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12780 count = 1 }
+		create_unit = { division = "name = \"2nd Canadian Infantry Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12780 count = 1 }
+		create_unit = { division = "name = \"3rd Canadian Infantry Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12780 count = 1 }
+		create_unit = { division = "name = \"157th US Infantry Regiment\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12780 count = 1 }
+		create_unit = { division = "name = \"179th US Infantry Regiment\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12780 count = 1 }
+		create_unit = { division = "name = \"180th US Infantry Regiment\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12780 count = 1 }
+	}
+	333 = {
+		create_unit = { division = "name = \"16th US Infantry Regiment\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12695 count = 1 }
+		create_unit = { division = "name = \"18th US Infantry Regiment\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12695 count = 1 }
+		create_unit = { division = "name = \"26th US Infantry Regiment\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12695 count = 1 }
+		create_unit = { division = "name = \"7th US Infantry Regiment\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12695 count = 1 }
+		create_unit = { division = "name = \"15th US Infantry Regiment\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12695 count = 1 }
+		create_unit = { division = "name = \"30th US Infantry Regiment\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12695 count = 1 }
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			create_unit = { division = "name = \"66th US Armored Regiment\" division_template = \"Armoured Brigade (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1 force_equipment_variants = { medium_tank_chassis_2 = { owner = \"ENG\" version_name = \"Sherman\" } }" owner = ENG prioritize_location = 12695 count = 1 }
+		}
+		else = {
+			create_unit = { division = "name = \"66th US Armored Regiment\" division_template = \"Armoured Brigade (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12695 count = 1 }
+		}
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			create_unit = { division = "name = \"67th US Armored Regiment\" division_template = \"Armoured Brigade (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1 force_equipment_variants = { medium_tank_chassis_2 = { owner = \"ENG\" version_name = \"Sherman\" } }" owner = ENG prioritize_location = 12695 count = 1 }
+		}
+		else = {
+			create_unit = { division = "name = \"67th US Armored Regiment\" division_template = \"Armoured Brigade (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12695 count = 1 }
+		}
+	}
+	ITA = { news_event = { id = jf_italy.3 hours = 6 } }
+}
+
+jf_italy_start_salerno = {
+	ENG = { set_province_controller = 12251 }
+	327 = { set_building_level = { type = naval_base level = 5 province = 12251 instant_build = yes } }
+	ENG = { set_province_controller = 12200 }
+	329 = { set_building_level = { type = naval_base level = 4 province = 12200 instant_build = yes } }
+	ENG = {
+		if = {
+			limit = { NOT = { has_country_flag = jf_italy_armed } }
+			set_country_flag = jf_italy_armed
+			set_technology = {
+				infantry_weapons = 1
+				infantry_weapons1 = 1
+				tech_support = 1
+				tech_engineers = 1
+				tech_recon = 1
+				gw_artillery = 1
+				interwar_artillery = 1
+				interwar_antitank = 1
+				tech_trucks = 1
+				motorised_infantry = 1
+				basic_train = 1
+				infantry_weapons2 = 1
+				support_weapons = 1
+				artillery1 = 1
+				antitank1 = 1
+				interwar_antiair = 1
+				antiair1 = 1
+				popup = no
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				set_technology = {
+					gwtank_chassis = 1
+					basic_light_tank_chassis = 1
+					improved_light_tank_chassis = 1
+					basic_medium_tank_chassis = 1
+					improved_medium_tank_chassis = 1
+					armor_tech_1 = 1
+					engine_tech_1 = 1
+					popup = no
+				}
+				create_equipment_variant = {
+					name = "Sherman"
+					type = medium_tank_chassis_2
+					modules = {
+						main_armament_slot = tank_medium_cannon
+						turret_type_slot = tank_medium_three_man_tank_turret
+						suspension_type_slot = tank_bogie_suspension
+						armor_type_slot = tank_welded_armor
+						engine_type_slot = tank_gasoline_engine
+					}
+					upgrades = {
+						tank_nsb_engine_upgrade = 2
+						tank_nsb_armor_upgrade = 2
+					}
+				}
+			}
+			else = {
+				set_technology = {
+					gwtank = 1
+					basic_light_tank = 1
+					improved_light_tank = 1
+					basic_medium_tank = 1
+					improved_medium_tank = 1
+					popup = no
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_character = USA_mark_clark } }
+			recruit_character = USA_mark_clark
+		}
+		if = {
+			limit = { NOT = { has_character = USA_lucian_truscott } }
+			recruit_character = USA_lucian_truscott
+		}
+		add_manpower = 150000
+		add_fuel = 60000
+		add_equipment_to_stockpile = { type = train_equipment_1 amount = 40 producer = ENG }
+		add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 1500 producer = ENG }
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 15000 producer = ENG }
+		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 800 producer = ENG }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 1000 producer = ENG }
+		add_equipment_to_stockpile = { type = anti_tank_equipment_1 amount = 400 producer = ENG }
+		if = {
+			limit = { has_dlc = "No Step Back" }
+			add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 200 producer = ENG }
+		}
+		else = {
+			add_equipment_to_stockpile = { type = medium_tank_equipment_2 amount = 200 producer = ENG }
+		}
+		if = {
+			limit = { NOT = { has_template = "Infantry Brigade (Italia)" } }
+			division_template = {
+				name = "Infantry Brigade (Italia)"
+				is_locked = yes
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					artillery_brigade = { x = 1 y = 0 }
+				}
+				support = {
+					artillery = { x = 0 y = 0 }
+					engineer = { x = 0 y = 1 }
+					anti_tank = { x = 0 y = 2 }
+					recon = { x = 0 y = 3 }
+				}
+			}
+			set_division_template_cap = { division_template = "Infantry Brigade (Italia)" division_cap = 35 }
+		}
+	}
+	ITA = {
+		add_manpower = 60000
+		add_fuel = 60000
+		add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 300 producer = ITA }
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 5000 producer = ITA }
+		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 200 producer = ITA }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 200 producer = ITA }
+		add_equipment_to_stockpile = { type = anti_tank_equipment_1 amount = 100 producer = ITA }
+		if = {
+			limit = { NOT = { has_template = "Panzergrenadier-Regiment (Italia)" } }
+			division_template = {
+				name = "Panzergrenadier-Regiment (Italia)"
+				is_locked = yes
+				regiments = {
+					motorized = { x = 0 y = 0 }
+					motorized = { x = 0 y = 1 }
+					motorized = { x = 0 y = 2 }
+					artillery_brigade = { x = 1 y = 0 }
+				}
+				support = {
+					artillery = { x = 0 y = 0 }
+					engineer = { x = 0 y = 1 }
+					anti_tank = { x = 0 y = 2 }
+					recon = { x = 0 y = 3 }
+				}
+			}
+			set_division_template_cap = { division_template = "Panzergrenadier-Regiment (Italia)" division_cap = 11 }
+		}
+	}
+	if = {
+		limit = { ITA = { controls_province = 12138 } }
+		327 = {
+			create_unit = { division = "name = \"Panzergrenadier-Regiment 64\" division_template = \"Panzergrenadier-Regiment (Italia)\" start_experience_factor = 0.4 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA prioritize_location = 12138 count = 1 }
+			create_unit = { division = "name = \"Panzergrenadier-Regiment 79\" division_template = \"Panzergrenadier-Regiment (Italia)\" start_experience_factor = 0.4 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA prioritize_location = 12138 count = 1 }
+		}
+	}
+	else = {
+		ITA = {
+			capital_scope = {
+				create_unit = { division = "name = \"Panzergrenadier-Regiment 64\" division_template = \"Panzergrenadier-Regiment (Italia)\" start_experience_factor = 0.4 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA count = 1 }
+				create_unit = { division = "name = \"Panzergrenadier-Regiment 79\" division_template = \"Panzergrenadier-Regiment (Italia)\" start_experience_factor = 0.4 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA count = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { ITA = { controls_province = 12416 } }
+		330 = {
+			create_unit = { division = "name = \"Panzergrenadier-Regiment 9\" division_template = \"Panzergrenadier-Regiment (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA prioritize_location = 12416 count = 1 }
+			create_unit = { division = "name = \"Panzergrenadier-Regiment 67\" division_template = \"Panzergrenadier-Regiment (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA prioritize_location = 12416 count = 1 }
+		}
+	}
+	else = {
+		ITA = {
+			capital_scope = {
+				create_unit = { division = "name = \"Panzergrenadier-Regiment 9\" division_template = \"Panzergrenadier-Regiment (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA count = 1 }
+				create_unit = { division = "name = \"Panzergrenadier-Regiment 67\" division_template = \"Panzergrenadier-Regiment (Italia)\" start_experience_factor = 0.3 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA count = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { ITA = { controls_province = 12157 } }
+		328 = {
+			create_unit = { division = "name = \"Panzergrenadier-Regiment 15\" division_template = \"Panzergrenadier-Regiment (Italia)\" start_experience_factor = 0.4 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA prioritize_location = 12157 count = 1 }
+			create_unit = { division = "name = \"Panzergrenadier-Regiment 71\" division_template = \"Panzergrenadier-Regiment (Italia)\" start_experience_factor = 0.4 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA prioritize_location = 12157 count = 1 }
+		}
+	}
+	else = {
+		ITA = {
+			capital_scope = {
+				create_unit = { division = "name = \"Panzergrenadier-Regiment 15\" division_template = \"Panzergrenadier-Regiment (Italia)\" start_experience_factor = 0.4 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA count = 1 }
+				create_unit = { division = "name = \"Panzergrenadier-Regiment 71\" division_template = \"Panzergrenadier-Regiment (Italia)\" start_experience_factor = 0.4 start_equipment_factor = 0.9 start_manpower_factor = 0.9" owner = ITA count = 1 }
+			}
+		}
+	}
+	327 = {
+		create_unit = { division = "name = \"128th Infantry Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12251 count = 1 }
+		create_unit = { division = "name = \"138th Infantry Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12251 count = 1 }
+		create_unit = { division = "name = \"139th Infantry Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12251 count = 1 }
+		create_unit = { division = "name = \"167th Infantry Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12251 count = 1 }
+		create_unit = { division = "name = \"169th Infantry Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12251 count = 1 }
+		create_unit = { division = "name = \"201st Guards Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12251 count = 1 }
+		create_unit = { division = "name = \"141st US Infantry Regiment\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12251 count = 1 }
+		create_unit = { division = "name = \"142nd US Infantry Regiment\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12251 count = 1 }
+		create_unit = { division = "name = \"143rd US Infantry Regiment\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.2 start_equipment_factor = 1 start_manpower_factor = 1" owner = ENG prioritize_location = 12251 count = 1 }
+	}
+	329 = {
+		create_unit = { division = "name = \"1st Parachute Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.4 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = ENG prioritize_location = 12200 count = 1 }
+		create_unit = { division = "name = \"2nd Parachute Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.4 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = ENG prioritize_location = 12200 count = 1 }
+		create_unit = { division = "name = \"4th Parachute Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.4 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = ENG prioritize_location = 12200 count = 1 }
+		create_unit = { division = "name = \"1st Airlanding Brigade\" division_template = \"Infantry Brigade (Italia)\" start_experience_factor = 0.4 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = ENG prioritize_location = 12200 count = 1 }
+	}
+	ITA = { news_event = { id = jf_italy.4 hours = 6 } }
+}
+
+# Italy leaves the war with the Allies. If it lost its capital to them, it leaves the war in the east too.
+jf_italy_armistice = {
+	every_state = {
+		limit = {
+			is_owned_by = ITA
+			is_controlled_by = ENG
+		}
+		transfer_state_to = ENG
+	}
+	ITA = {
+		if = {
+			limit = {
+				is_in_faction = yes
+				is_faction_leader = no
+			}
+			leave_faction = yes
+		}
+		if = {
+			limit = { has_war_with = SOV }
+			white_peace = { tag = SOV }
+		}
+		white_peace = { tag = ENG }
+	}
+	ENG = {
+		if = {
+			limit = { has_template = "Infantry Brigade (Tunisia)" }
+			delete_unit_template_and_units = { division_template = "Infantry Brigade (Tunisia)" disband = no }
+		}
+		if = {
+			limit = { has_template = "Armoured Brigade (Tunisia)" }
+			delete_unit_template_and_units = { division_template = "Armoured Brigade (Tunisia)" disband = no }
+		}
+	}
+	ITA = { news_event = { id = jf_italy.5 hours = 6 } }
+}
