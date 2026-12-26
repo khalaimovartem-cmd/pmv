@@ -9,22 +9,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/menu/jf_multi_player_button.dds"
 	}
 	spriteType = {
-		name = "GFX_jf_settings_button"
-		texturefile = "gfx/interface/menu/jf_settings_button.dds"
-	}
-	spriteType = {
-		name = "GFX_jf_career_profile_button"
-		texturefile = "gfx/interface/menu/jf_career_profile_button.dds"
-	}
-	spriteType = {
-		name = "GFX_jf_friends_button"
-		texturefile = "gfx/interface/menu/jf_friends_button.dds"
-	}
-	spriteType = {
-		name = "GFX_jf_credits_button"
-		texturefile = "gfx/interface/menu/jf_credits_button.dds"
-	}
-	spriteType = {
 		name = "GFX_jf_exit_button"
 		texturefile = "gfx/interface/menu/jf_exit_button.dds"
 	}
@@ -47,5 +31,49 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_jf_sp_back_button"
 		texturefile = "gfx/interface/menu/jf_sp_back_button.dds"
+	}
+	spriteType = {
+		name = "GFX_jf_mainmenu_panel_bottom"
+		texturefile = "gfx/interface/menu/jf_mainmenu_panel_bottom.dds"
+	}
+	textSpriteType = {
+		name = "GFX_jf_menu_button_112"
+		texturefile = "gfx/interface/menu/jf_menu_button_112.dds"
+		noOfFrames = 3
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+	}
+	spriteType = {
+		name = "GFX_jf_mainmenu_single_player"
+		texturefile = "gfx/interface/menu/jf_mainmenu_single_player.dds"
+	}
+	textSpriteType = {
+		name = "GFX_jf_menu_button_84"
+		texturefile = "gfx/interface/menu/jf_menu_button_84.dds"
+		noOfFrames = 3
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+	}
+	textSpriteType = {
+		name = "GFX_jf_settings_button"
+		texturefile = "gfx/interface/menu/jf_settings_button.dds"
+		noOfFrames = 3
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+	}
+	textSpriteType = {
+		name = "GFX_jf_career_profile_button"
+		texturefile = "gfx/interface/menu/jf_career_profile_button.dds"
+		noOfFrames = 3
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+	}
+	textSpriteType = {
+		name = "GFX_jf_friends_button"
+		texturefile = "gfx/interface/menu/jf_friends_button.dds"
+		noOfFrames = 3
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
+	}
+	textSpriteType = {
+		name = "GFX_jf_credits_button"
+		texturefile = "gfx/interface/menu/jf_credits_button.dds"
+		noOfFrames = 3
+		effectFile = "gfx/FX/buttonstate_onlydisable.lua"
 	}
 }

@@ -278,21 +278,21 @@ guiTypes = {
 	containerWindowType = {
 		name = "mainmenu_single_player"
 		position = { x=0 y =0}
-		size = { width = 442 height = 392 }
+		size = { width = 724 height = 516 }
 		Orientation = CENTER
 		Origo = center
 
 		background = {
 			name = "Background"
-			quadTextureSprite ="GFX_tiled_window"
+			quadTextureSprite = "GFX_jf_mainmenu_single_player"
 		}
 
 		ButtonType = {
 			name = "sp_continue_button"
-			position = { x = 138 y = 30 }
-			quadTextureSprite ="GFX_main_lobby_button"
+			position = { x = 324 y = 20 }
+			quadTextureSprite = "GFX_jf_menu_button_84"
 			buttonText = "FE_CONTINUE"
-			buttonFont = "hoi_24header"
+			buttonFont = "hoi_36header"
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
@@ -300,7 +300,7 @@ guiTypes = {
 		iconType = {
 			name = "sp_continue_flag_left"
 			quadTextureSprite ="GFX_flag_small2_not_masked"
-			position = { x = 157 y = 34 }
+			position = { x = 348 y = 48 }
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
@@ -308,7 +308,7 @@ guiTypes = {
 		iconType = {
 			name = "sp_continue_flag_left_overlay"
 			quadTextureSprite ="GFX_flag_small2_not_masked"
-			position = { x = 157 y = 34 }
+			position = { x = 348 y = 48 }
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
@@ -316,7 +316,7 @@ guiTypes = {
 		iconType = {
 			name = "sp_continue_flag_right"
 			quadTextureSprite ="GFX_flag_small2_not_masked"
-			position = { x = 367 y = 34 }
+			position = { x = 639 y = 48 }
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
@@ -324,47 +324,47 @@ guiTypes = {
 		iconType = {
 			name = "sp_continue_flag_right_overlay"
 			quadTextureSprite ="GFX_flag_small2_not_masked"
-			position = { x = 367 y = 34 }
+			position = { x = 639 y = 48 }
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
 
 		ButtonType = {
 			name = "sp_new_button"
-			position = { x = 138 y = 104 }
-			quadTextureSprite ="GFX_main_lobby_button"
+			position = { x = 324 y = 118 }
+			quadTextureSprite = "GFX_jf_menu_button_84"
 			buttonText = "FE_NEW"
-			buttonFont = "hoi_24header"
+			buttonFont = "hoi_36header"
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
 
 		ButtonType = {
 			name = "sp_load_button"
-			position = { x = 138 y = 178 }
-			quadTextureSprite ="GFX_main_lobby_button"
+			position = { x = 324 y = 216 }
+			quadTextureSprite = "GFX_jf_menu_button_84"
 			buttonText = "MENU_BAR_LOAD"
-			buttonFont = "hoi_24header"
+			buttonFont = "hoi_36header"
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
 
 		ButtonType = {
 			name = "sp_tutorial_button"
-			position = { x = 138 y = 252 }
-			quadTextureSprite ="GFX_main_lobby_button"
+			position = { x = 324 y = 314 }
+			quadTextureSprite = "GFX_jf_menu_button_84"
 			buttonText = "FE_TUTORIAL"
-			buttonFont = "hoi_24header"
+			buttonFont = "hoi_36header"
 			clicksound = click_default
 			oversound = ui_menu_over
 		}
 
 		ButtonType = {
 			name = "sp_back_button"
-			position = { x = 138 y = 326 }
-			quadTextureSprite ="GFX_main_lobby_button"
+			position = { x = 324 y = 412 }
+			quadTextureSprite = "GFX_jf_menu_button_84"
 			buttonText = "BACK"
-			buttonFont = "hoi_24header"
+			buttonFont = "hoi_36header"
 			clicksound = click_close
 			oversound = ui_menu_over
 			shortcut = "ESCAPE"
@@ -372,35 +372,35 @@ guiTypes = {
 
 		iconType = {
 			name = "jf_sp_continue_button"
-			position = { x = 16 y = 16 }
+			position = { x = 20 y = 20 }
 			spriteType = "GFX_jf_sp_continue_button"
 			pdx_tooltip = "JF_QUOTE_sp_continue_button"
 		}
 
 		iconType = {
 			name = "jf_sp_new_button"
-			position = { x = 16 y = 90 }
+			position = { x = 20 y = 118 }
 			spriteType = "GFX_jf_sp_new_button"
 			pdx_tooltip = "JF_QUOTE_sp_new_button"
 		}
 
 		iconType = {
 			name = "jf_sp_load_button"
-			position = { x = 16 y = 164 }
+			position = { x = 20 y = 216 }
 			spriteType = "GFX_jf_sp_load_button"
 			pdx_tooltip = "JF_QUOTE_sp_load_button"
 		}
 
 		iconType = {
 			name = "jf_sp_tutorial_button"
-			position = { x = 16 y = 238 }
+			position = { x = 20 y = 314 }
 			spriteType = "GFX_jf_sp_tutorial_button"
 			pdx_tooltip = "JF_QUOTE_sp_tutorial_button"
 		}
 
 		iconType = {
 			name = "jf_sp_back_button"
-			position = { x = 16 y = 312 }
+			position = { x = 20 y = 412 }
 			spriteType = "GFX_jf_sp_back_button"
 			pdx_tooltip = "JF_QUOTE_sp_back_button"
 		}
@@ -410,25 +410,25 @@ guiTypes = {
 	containerWindowType = {
 		name ="mainmenu_panel_bottom"
 		position = { x=0 y =0}
-		size = { width = 442 height = 540 }
+		size = { width = 810 height = 404 }
 		Orientation = CENTER
 		Origo = center
 
 		positionType = {
 			name = "subscription_size"
-			position = { x = 442 y = 540 }
+			position = { x = 810 y = 404 }
 		}
 
 		background = {
 			name = "Background"
-			quadTextureSprite ="GFX_tiled_window"
+			quadTextureSprite = "GFX_jf_mainmenu_panel_bottom"
 		}
 
 		ButtonType = {
 			name = "single_player_button"
-			position = { x = 138 y = 30 }
-			quadTextureSprite ="GFX_main_lobby_button"
-			font = "hoi_24header"
+			position = { x = 324 y = 20 }
+			quadTextureSprite = "GFX_jf_menu_button_112"
+			font = "hoi_36header"
 			text = "FE_SINGLE_PLAYER"
 			clicksound = click_default
 			oversound = ui_menu_over
@@ -436,9 +436,9 @@ guiTypes = {
 
 		ButtonType = {
 			name = "multi_player_button"
-			position = { x = 138 y = 104 }
-			quadTextureSprite ="GFX_main_lobby_button"
-			font = "hoi_24header"
+			position = { x = 324 y = 146 }
+			quadTextureSprite = "GFX_jf_menu_button_112"
+			font = "hoi_36header"
 			text = "FE_MULTI_PLAYER"
 			clicksound = click_default
 			oversound = ui_menu_over
@@ -447,7 +447,7 @@ guiTypes = {
 		@warn_icon_x = 280
 		iconType = {
 			name = "single_player_button_warn"
-			position = { x = 402 y = 34 }
+			position = { x = 660 y = 30 }
 			spriteType = "GFX_missing_dlc_warning_sign"
 		}
 
@@ -472,9 +472,10 @@ guiTypes = {
 
 		ButtonType = {
 			name = "settings_button"
-			position = { x = 138 y = 178 }
-			quadTextureSprite ="GFX_main_lobby_button"
-			buttonText = "OPTIONS"
+			position = { x = 718 y = 20 }
+			quadTextureSprite = "GFX_jf_settings_button"
+			buttonText = ""
+			pdx_tooltip = "OPTIONS"
 			buttonFont = "hoi_24header"
 			clicksound = click_default
 			oversound = ui_menu_over
@@ -482,9 +483,10 @@ guiTypes = {
 
 		buttonType = {
 			name = "career_profile_button"
-			position = { x = 138 y = 252 }
-			quadTextureSprite ="GFX_main_lobby_button"
-			buttonText = "MENU_BAR_CAREER_PROFILE"
+			position = { x = 718 y = 117 }
+			quadTextureSprite = "GFX_jf_career_profile_button"
+			buttonText = ""
+			pdx_tooltip = "MENU_BAR_CAREER_PROFILE"
 			buttonFont = "hoi_24header"
 			clicksound = click_default
 			oversound = ui_menu_over
@@ -492,7 +494,7 @@ guiTypes = {
 
 		iconType = {
 			name = "career_profile_button_star"
-			position = { x = -37 y = 269 }
+			position = { x = -8 y = 121 }
 			spriteType = "GFX_icon_best_in_career"
 			centerposition = yes
 			orientation = upper_right
@@ -501,9 +503,10 @@ guiTypes = {
 
 		buttonType = {
 			name = "friends_button"
-			position = { x = 138 y = 326 }
-			quadTextureSprite ="GFX_main_lobby_button"
-			buttonText = "MENU_BAR_FRIENDS"
+			position = { x = 718 y = 215 }
+			quadTextureSprite = "GFX_jf_friends_button"
+			buttonText = ""
+			pdx_tooltip = "MENU_BAR_FRIENDS"
 			buttonFont = "hoi_24header"
 			clicksound = click_default
 			oversound = ui_menu_over
@@ -511,9 +514,10 @@ guiTypes = {
 
 		ButtonType = {
 			name = "credits_button"
-			position = { x = 138 y = 400 }
-			quadTextureSprite ="GFX_main_lobby_button"
-			buttonText = "FE_CREDITS"
+			position = { x = 718 y = 312 }
+			quadTextureSprite = "GFX_jf_credits_button"
+			buttonText = ""
+			pdx_tooltip = "FE_CREDITS"
 			buttonFont = "hoi_24header"
 			clicksound = click_default
 			oversound = ui_menu_over
@@ -521,7 +525,7 @@ guiTypes = {
 
 		ButtonType = {
 			name = "nudge_button"
-			position = { x = 138 y = 566 }
+			position = { x = 20 y = 424 }
 			quadTextureSprite ="GFX_main_lobby_button"
 			buttonText = "Nudge!"
 			buttonFont = "hoi_24header"
@@ -529,9 +533,9 @@ guiTypes = {
 
 		ButtonType = {
 			name = "exit_button"
-			position = { x = 138 y = 474 }
-			quadTextureSprite ="GFX_main_lobby_button"
-			font = "hoi_24header"
+			position = { x = 324 y = 272 }
+			quadTextureSprite = "GFX_jf_menu_button_112"
+			font = "hoi_36header"
 			text = "FE_EXIT"
 			clicksound = click_default
 			oversound = ui_menu_over
@@ -595,49 +599,21 @@ guiTypes = {
 
 		iconType = {
 			name = "jf_single_player_button"
-			position = { x = 16 y = 16 }
+			position = { x = 20 y = 20 }
 			spriteType = "GFX_jf_single_player_button"
 			pdx_tooltip = "JF_QUOTE_single_player_button"
 		}
 
 		iconType = {
 			name = "jf_multi_player_button"
-			position = { x = 16 y = 90 }
+			position = { x = 20 y = 146 }
 			spriteType = "GFX_jf_multi_player_button"
 			pdx_tooltip = "JF_QUOTE_multi_player_button"
 		}
 
 		iconType = {
-			name = "jf_settings_button"
-			position = { x = 16 y = 164 }
-			spriteType = "GFX_jf_settings_button"
-			pdx_tooltip = "JF_QUOTE_settings_button"
-		}
-
-		iconType = {
-			name = "jf_career_profile_button"
-			position = { x = 16 y = 238 }
-			spriteType = "GFX_jf_career_profile_button"
-			pdx_tooltip = "JF_QUOTE_career_profile_button"
-		}
-
-		iconType = {
-			name = "jf_friends_button"
-			position = { x = 16 y = 312 }
-			spriteType = "GFX_jf_friends_button"
-			pdx_tooltip = "JF_QUOTE_friends_button"
-		}
-
-		iconType = {
-			name = "jf_credits_button"
-			position = { x = 16 y = 386 }
-			spriteType = "GFX_jf_credits_button"
-			pdx_tooltip = "JF_QUOTE_credits_button"
-		}
-
-		iconType = {
 			name = "jf_exit_button"
-			position = { x = 16 y = 460 }
+			position = { x = 20 y = 272 }
 			spriteType = "GFX_jf_exit_button"
 			pdx_tooltip = "JF_QUOTE_exit_button"
 		}
