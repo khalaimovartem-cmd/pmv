@@ -1,0 +1,652 @@
+# Written by tools/june_focus.py
+focus_tree = {
+	id = jf_ita_focus_tree
+	# The trees of the base game ask for 10 to 50
+	country = {
+		factor = 0
+		modifier = {
+			add = 1000
+			original_tag = ITA
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = { x = 50 y = 1500 }
+	initial_show_position = { x = 7 y = 0 }
+
+	focus = {
+		id = JF_ITA_csir
+		icon = GFX_goal_generic_attack_allies
+		x = 4
+		y = 0
+		cost = 2
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_war_support = 0.03
+			army_experience = 10
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ita_army } } }
+					add_dynamic_modifier = { modifier = jf_ita_army }
+				}
+			}
+			custom_effect_tooltip = jf_ita_army_tt
+			add_to_variable = {
+				jf_ita_army_max_planning_factor = 0.03
+				tooltip = max_planning_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ITA_crusade
+		icon = GFX_focus_ITA_culto_del_duce
+		x = 2
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_ITA_csir }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_political_power = 50
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ita_state } } }
+					add_dynamic_modifier = { modifier = jf_ita_state }
+				}
+			}
+			custom_effect_tooltip = jf_ita_state_tt
+			add_to_variable = {
+				jf_ita_state_war_support_factor = 0.05
+				tooltip = war_support_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ITA_rome_berlin
+		icon = GFX_goal_tripartite_pact
+		x = 6
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_ITA_csir }
+		available = {
+			country_exists = GER
+			is_in_faction_with = GER
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = { country_exists = GER }
+				GER = { add_opinion_modifier = { target = ITA modifier = jf_focus_good } }
+			}
+			add_equipment_to_stockpile = {
+				type = anti_tank_equipment_1
+				amount = 100
+				producer = ITA
+			}
+			add_fuel = 20000
+		}
+	}
+
+	focus = {
+		id = JF_ITA_armir
+		icon = GFX_focus_generic_manpower
+		x = 4
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_ITA_crusade }
+		prerequisite = { focus = JF_ITA_rome_berlin }
+		mutually_exclusive = { focus = JF_ITA_mediterranean }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_manpower = 60000
+			add_stability = -0.03
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ita_army } } }
+					add_dynamic_modifier = { modifier = jf_ita_army }
+				}
+			}
+			custom_effect_tooltip = jf_ita_army_tt
+			add_to_variable = {
+				jf_ita_army_conscription_factor = 0.05
+				tooltip = conscription_factor_tt
+			}
+			add_to_variable = {
+				jf_ita_army_army_attack_factor = 0.03
+				tooltip = army_attack_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ITA_mediterranean
+		icon = GFX_focus_generic_mediterranean_sea_focus
+		x = 6
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_ITA_crusade }
+		prerequisite = { focus = JF_ITA_rome_berlin }
+		mutually_exclusive = { focus = JF_ITA_armir }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			add_stability = 0.05
+			if = {
+				limit = { country_exists = GER }
+				GER = { add_opinion_modifier = { target = ITA modifier = jf_focus_bad } }
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ita_army } } }
+					add_dynamic_modifier = { modifier = jf_ita_army }
+				}
+			}
+			custom_effect_tooltip = jf_ita_army_tt
+			add_to_variable = {
+				jf_ita_army_army_core_defence_factor = 0.1
+				tooltip = army_core_defence_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ITA_regime_crisis
+		icon = GFX_focus_ITA_king_vittorio
+		x = 5
+		y = 3
+		cost = 3
+		prerequisite = { focus = JF_ITA_armir focus = JF_ITA_mediterranean }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_political_power = 75
+			add_stability = -0.03
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ita_state } } }
+					add_dynamic_modifier = { modifier = jf_ita_state }
+				}
+			}
+			custom_effect_tooltip = jf_ita_state_tt
+			add_to_variable = {
+				jf_ita_state_political_power_factor = 0.05
+				tooltip = political_power_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ITA_grand_council
+		icon = GFX_focus_ITA_depose_mussolini
+		x = 5
+		y = 4
+		cost = 5
+		prerequisite = { focus = JF_ITA_regime_crisis }
+		available = {
+			has_war_with = SOV
+			NOT = { has_global_flag = jf_aa_truce_done }
+			OR = {
+				surrender_progress > 0.2
+				SOV = { controls_state = 3 }
+				SOV = { controls_state = 170 }
+				SOV = { controls_state = 4 }
+				SOV = { controls_state = 151 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 20
+		}
+		completion_reward = {
+			custom_effect_tooltip = jf_focus_ask_peace_tt
+			hidden_effect = {
+				SOV = { country_event = { id = jf_focus.1 days = 1 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_ITA_truckless
+		icon = GFX_focus_generic_supply_line
+		x = 11
+		y = 0
+		cost = 2
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ita_army } } }
+					add_dynamic_modifier = { modifier = jf_ita_army }
+				}
+			}
+			custom_effect_tooltip = jf_ita_army_tt
+			add_to_variable = {
+				jf_ita_army_army_speed_factor = 0.05
+				tooltip = army_speed_factor_tt
+			}
+			add_to_variable = {
+				jf_ita_army_supply_consumption_factor = -0.03
+				tooltip = supply_consumption_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ITA_alpini
+		icon = GFX_focus_ITA_alpine_division
+		x = 9
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_ITA_truckless }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_ITA_alpini
+				bonus = 0.5
+				uses = 1
+				category = mountaineers_tech
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ita_army } } }
+					add_dynamic_modifier = { modifier = jf_ita_army }
+				}
+			}
+			custom_effect_tooltip = jf_ita_army_tt
+			add_to_variable = {
+				jf_ita_army_special_forces_attack_factor = 0.1
+				tooltip = special_forces_attack_factor_tt
+			}
+			add_to_variable = {
+				jf_ita_army_winter_attrition_factor = -0.1
+				tooltip = winter_attrition_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ITA_savoia
+		icon = GFX_focus_ITA_cavalry_charge
+		x = 11
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_ITA_truckless }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ita_army } } }
+					add_dynamic_modifier = { modifier = jf_ita_army }
+				}
+			}
+			custom_effect_tooltip = jf_ita_army_tt
+			add_to_variable = {
+				jf_ita_army_cavalry_attack_factor = 0.1
+				tooltip = cavalry_attack_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = JF_ITA_mas
+		icon = GFX_focus_ITA_decima_flottiglia_mas
+		x = 13
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_ITA_truckless }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			navy_experience = 25
+			add_tech_bonus = {
+				name = JF_ITA_mas
+				bonus = 0.5
+				uses = 1
+				category = ss_tech
+			}
+		}
+	}
+
+	focus = {
+		id = JF_ITA_semovente
+		icon = GFX_focus_generic_self_propelled_gun
+		x = 9
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_ITA_alpini }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_ITA_semovente
+				bonus = 0.5
+				uses = 1
+				category = armor
+				category = artillery
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ita_army } } }
+					add_dynamic_modifier = { modifier = jf_ita_army }
+				}
+			}
+			custom_effect_tooltip = jf_ita_army_tt
+			add_to_variable = {
+				jf_ita_army_army_armor_attack_factor = 0.05
+				tooltip = army_armor_attack_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ITA_bersaglieri
+		icon = GFX_focus_ITA_bersaglieri
+		x = 11
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_ITA_savoia }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = JF_ITA_bersaglieri
+				cost_reduction = 0.25
+				uses = 1
+				category = land_doctrine
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ita_army } } }
+					add_dynamic_modifier = { modifier = jf_ita_army }
+				}
+			}
+			custom_effect_tooltip = jf_ita_army_tt
+			add_to_variable = {
+				jf_ita_army_motorized_attack_factor = 0.05
+				tooltip = motorized_attack_factor_tt
+			}
+			add_to_variable = {
+				jf_ita_army_army_morale_factor = 0.05
+				tooltip = army_morale_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ITA_folgore
+		icon = GFX_goal_generic_air_fighter2
+		x = 13
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_ITA_mas }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			air_experience = 20
+			add_tech_bonus = {
+				name = JF_ITA_folgore
+				bonus = 0.5
+				uses = 1
+				category = light_fighter
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ita_air } } }
+					add_dynamic_modifier = { modifier = jf_ita_air }
+				}
+			}
+			custom_effect_tooltip = jf_ita_air_tt
+			add_to_variable = {
+				jf_ita_air_air_agility_factor = 0.05
+				tooltip = air_agility_factor_tt
+			}
+			add_to_variable = {
+				jf_ita_air_air_attack_factor = 0.03
+				tooltip = air_attack_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ITA_autarky
+		icon = GFX_focus_ITA_generic_fascist_workers
+		x = 18
+		y = 0
+		cost = 3
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ita_economy } } }
+					add_dynamic_modifier = { modifier = jf_ita_economy }
+				}
+			}
+			custom_effect_tooltip = jf_ita_economy_tt
+			add_to_variable = {
+				jf_ita_economy_production_lack_of_resource_penalty_factor = -0.1
+				tooltip = production_lack_of_resource_penalty_factor_tt
+			}
+			add_to_variable = {
+				jf_ita_economy_consumer_goods_factor = -0.01
+				tooltip = consumer_goods_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ITA_milan
+		icon = GFX_focus_ITA_northern_industry
+		x = 16
+		y = 1
+		cost = 4
+		prerequisite = { focus = JF_ITA_autarky }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 321
+					owns_state = 321
+				}
+				321 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			add_stability = -0.02
+		}
+	}
+
+	focus = {
+		id = JF_ITA_lorries
+		icon = GFX_focus_generic_truck
+		x = 18
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_ITA_autarky }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = motorized_equipment_1
+				amount = 400
+				producer = ITA
+			}
+			add_tech_bonus = {
+				name = JF_ITA_lorries
+				bonus = 0.5
+				uses = 1
+				category = motorized_equipment
+			}
+		}
+	}
+
+	focus = {
+		id = JF_ITA_terni
+		icon = GFX_focus_generic_steel
+		x = 20
+		y = 1
+		cost = 4
+		prerequisite = { focus = JF_ITA_autarky }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 218
+					owns_state = 218
+				}
+				218 = {
+					add_resource = {
+						type = steel
+						amount = 10
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 218
+					owns_state = 218
+				}
+				218 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JF_ITA_breda
+		icon = GFX_goal_generic_small_arms
+		x = 17
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_ITA_milan }
+		prerequisite = { focus = JF_ITA_lorries }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_ITA_breda
+				bonus = 0.5
+				uses = 1
+				category = infantry_weapons
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 3000
+				producer = ITA
+			}
+		}
+	}
+
+	focus = {
+		id = JF_ITA_war_production
+		icon = GFX_focus_ITA_fiat_ansaldo_duopoly
+		x = 19
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_ITA_lorries }
+		prerequisite = { focus = JF_ITA_terni }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					NOT = { has_idea = war_economy }
+					NOT = { has_idea = tot_economic_mobilisation }
+				}
+				add_ideas = war_economy
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ita_economy } } }
+					add_dynamic_modifier = { modifier = jf_ita_economy }
+				}
+			}
+			custom_effect_tooltip = jf_ita_economy_tt
+			add_to_variable = {
+				jf_ita_economy_industrial_capacity_factory = 0.05
+				tooltip = industrial_capacity_factory_tt
+			}
+			add_to_variable = {
+				jf_ita_economy_production_factory_efficiency_gain_factor = 0.1
+				tooltip = production_factory_efficiency_gain_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+}

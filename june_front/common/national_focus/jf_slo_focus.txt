@@ -1,0 +1,485 @@
+# Written by tools/june_focus.py
+focus_tree = {
+	id = jf_slo_focus_tree
+	# The trees of the base game ask for 10 to 50
+	country = {
+		factor = 0
+		modifier = {
+			add = 1000
+			original_tag = SLO
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = { x = 50 y = 1500 }
+	initial_show_position = { x = 4 y = 0 }
+
+	focus = {
+		id = JF_SLO_protection
+		icon = GFX_focus_generic_treaty
+		x = 3
+		y = 0
+		cost = 2
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_political_power = 50
+			if = {
+				limit = { country_exists = GER }
+				GER = { add_opinion_modifier = { target = SLO modifier = jf_focus_good } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SLO_party_state
+		icon = GFX_focus_CZE_slovak_independence
+		x = 1
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_SLO_protection }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_stability = 0.03
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_slo_state } } }
+					add_dynamic_modifier = { modifier = jf_slo_state }
+				}
+			}
+			custom_effect_tooltip = jf_slo_state_tt
+			add_to_variable = {
+				jf_slo_state_political_power_factor = 0.05
+				tooltip = political_power_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SLO_guard
+		icon = GFX_focus_generic_fascist_troops
+		x = 5
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_SLO_protection }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_slo_state } } }
+					add_dynamic_modifier = { modifier = jf_slo_state }
+				}
+			}
+			custom_effect_tooltip = jf_slo_state_tt
+			add_to_variable = {
+				jf_slo_state_resistance_target = -0.05
+				tooltip = resistance_target_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+			add_stability = -0.02
+		}
+	}
+
+	focus = {
+		id = JF_SLO_uprising
+		icon = GFX_focus_generic_conspiracy
+		x = 2
+		y = 2
+		cost = 5
+		prerequisite = { focus = JF_SLO_party_state }
+		mutually_exclusive = { focus = JF_SLO_with_berlin }
+		available = {
+			has_war_with = SOV
+			NOT = { has_global_flag = jf_aa_truce_done }
+			OR = {
+				surrender_progress > 0.2
+				SOV = { controls_state = 238 }
+				SOV = { controls_state = 296 }
+				SOV = { controls_state = 151 }
+				SOV = { controls_state = 165 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 20
+		}
+		completion_reward = {
+			custom_effect_tooltip = jf_focus_ask_peace_tt
+			hidden_effect = {
+				SOV = { country_event = { id = jf_focus.1 days = 1 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SLO_with_berlin
+		icon = GFX_focus_generic_german_trade
+		x = 4
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_SLO_party_state }
+		mutually_exclusive = { focus = JF_SLO_uprising }
+		available = {
+			country_exists = GER
+			is_in_faction_with = GER
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 1000
+				producer = SLO
+			}
+			add_equipment_to_stockpile = {
+				type = anti_tank_equipment_1
+				amount = 50
+				producer = SLO
+			}
+			if = {
+				limit = { country_exists = GER }
+				GER = { add_opinion_modifier = { target = SLO modifier = jf_focus_good } }
+			}
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = JF_SLO_rapid_group
+		icon = GFX_focus_generic_army_tanks2
+		x = 9
+		y = 0
+		cost = 2
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			army_experience = 10
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_slo_army } } }
+					add_dynamic_modifier = { modifier = jf_slo_army }
+				}
+			}
+			custom_effect_tooltip = jf_slo_army_tt
+			add_to_variable = {
+				jf_slo_army_army_speed_factor = 0.05
+				tooltip = army_speed_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SLO_rapid_division
+		icon = GFX_goal_generic_army_motorized
+		x = 8
+		y = 1
+		cost = 4
+		prerequisite = { focus = JF_SLO_rapid_group }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = motorized_equipment_1
+				amount = 100
+				producer = SLO
+			}
+			add_tech_bonus = {
+				name = JF_SLO_rapid_division
+				bonus = 0.5
+				uses = 1
+				category = motorized_equipment
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_slo_army } } }
+					add_dynamic_modifier = { modifier = jf_slo_army }
+				}
+			}
+			custom_effect_tooltip = jf_slo_army_tt
+			add_to_variable = {
+				jf_slo_army_motorized_attack_factor = 0.07
+				tooltip = motorized_attack_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SLO_security_division
+		icon = GFX_focus_generic_home_defense
+		x = 10
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_SLO_rapid_group }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_manpower = 8000
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_slo_army } } }
+					add_dynamic_modifier = { modifier = jf_slo_army }
+				}
+			}
+			custom_effect_tooltip = jf_slo_army_tt
+			add_to_variable = {
+				jf_slo_army_conscription_factor = 0.1
+				tooltip = conscription_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SLO_carpathians
+		icon = GFX_focus_generic_mountain_fortification
+		x = 8
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_SLO_rapid_division }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = { controls_state = 297 }
+				297 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_slo_army } } }
+					add_dynamic_modifier = { modifier = jf_slo_army }
+				}
+			}
+			custom_effect_tooltip = jf_slo_army_tt
+			add_to_variable = {
+				jf_slo_army_max_dig_in_factor = 0.1
+				tooltip = max_dig_in_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SLO_squadron_13
+		icon = GFX_goal_generic_air_fighter
+		x = 10
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_SLO_security_division }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			air_experience = 15
+			add_tech_bonus = {
+				name = JF_SLO_squadron_13
+				bonus = 0.5
+				uses = 1
+				category = light_fighter
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_slo_air } } }
+					add_dynamic_modifier = { modifier = jf_slo_air }
+				}
+			}
+			custom_effect_tooltip = jf_slo_air_tt
+			add_to_variable = {
+				jf_slo_air_air_attack_factor = 0.05
+				tooltip = air_attack_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SLO_dubnica
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 15
+		y = 0
+		cost = 3
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 168
+					owns_state = 168
+				}
+				168 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_slo_economy } } }
+					add_dynamic_modifier = { modifier = jf_slo_economy }
+				}
+			}
+			custom_effect_tooltip = jf_slo_economy_tt
+			add_to_variable = {
+				jf_slo_economy_production_factory_efficiency_gain_factor = 0.05
+				tooltip = production_factory_efficiency_gain_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SLO_timber
+		icon = GFX_focus_generic_price_controls
+		x = 13
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_SLO_dubnica }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_political_power = 25
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_slo_economy } } }
+					add_dynamic_modifier = { modifier = jf_slo_economy }
+				}
+			}
+			custom_effect_tooltip = jf_slo_economy_tt
+			add_to_variable = {
+				jf_slo_economy_consumer_goods_factor = -0.03
+				tooltip = consumer_goods_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SLO_podbrezova
+		icon = GFX_focus_generic_steel_mill
+		x = 15
+		y = 1
+		cost = 4
+		prerequisite = { focus = JF_SLO_dubnica }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 298
+					owns_state = 298
+				}
+				298 = {
+					add_resource = {
+						type = steel
+						amount = 6
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SLO_transit
+		icon = GFX_focus_generic_railroad
+		x = 17
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_SLO_dubnica }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = train_equipment_1
+				amount = 10
+				producer = SLO
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_slo_army } } }
+					add_dynamic_modifier = { modifier = jf_slo_army }
+				}
+			}
+			custom_effect_tooltip = jf_slo_army_tt
+			add_to_variable = {
+				jf_slo_army_supply_consumption_factor = -0.05
+				tooltip = supply_consumption_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SLO_apollo
+		icon = GFX_goal_generic_oil_refinery
+		x = 16
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_SLO_podbrezova }
+		prerequisite = { focus = JF_SLO_transit }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 169
+					owns_state = 169
+				}
+				169 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = synthetic_refinery
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			add_fuel = 10000
+		}
+	}
+}

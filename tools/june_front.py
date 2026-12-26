@@ -242,6 +242,8 @@ def build():
     june_air.run(MOD, DATA, write=True)
     import june_army
     june_army.write(MOD)
+    import june_focus
+    june_focus.write()
     import june_war
     june_war.write(MOD)
     import june_ai
