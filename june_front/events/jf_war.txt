@@ -78,17 +78,17 @@ country_event = {
 	immediate = {
 		if = {
 			limit = { date < 1943.1.1 }
-			add_manpower = 120000
-			country_event = { id = jf_war.20 days = 30 }
-		}
-		else_if = {
-			limit = { date < 1944.1.1 }
 			add_manpower = 80000
 			country_event = { id = jf_war.20 days = 30 }
 		}
 		else_if = {
+			limit = { date < 1944.1.1 }
+			add_manpower = 60000
+			country_event = { id = jf_war.20 days = 30 }
+		}
+		else_if = {
 			limit = { date < 1945.5.1 }
-			add_manpower = 50000
+			add_manpower = 40000
 			country_event = { id = jf_war.20 days = 30 }
 		}
 	}

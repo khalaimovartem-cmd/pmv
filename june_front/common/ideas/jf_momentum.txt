@@ -100,5 +100,14 @@ ideas = {
 				max_dig_in_factor = -0.4
 			}
 		}
+		# GER, the whole war
+		jf_ger_rear_security = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				required_garrison_factor = -0.6
+			}
+		}
 	}
 }
