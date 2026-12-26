@@ -1,0 +1,63 @@
+# Written by tools/june_truce.py
+
+defined_text = {
+	name = JfAa415
+	text = { trigger = { 415 = { jf_aa_axis_holds = yes } } localization_key = JF_AA_AXIS_HOLDS }
+	text = { localization_key = JF_AA_SOVIET_HOLDS }
+}
+
+defined_text = {
+	name = JfAa562
+	text = { trigger = { 562 = { jf_aa_axis_holds = yes } } localization_key = JF_AA_AXIS_HOLDS }
+	text = { localization_key = JF_AA_SOVIET_HOLDS }
+}
+
+defined_text = {
+	name = JfAa241
+	text = { trigger = { 241 = { jf_aa_axis_holds = yes } } localization_key = JF_AA_AXIS_HOLDS }
+	text = { localization_key = JF_AA_SOVIET_HOLDS }
+}
+
+defined_text = {
+	name = JfAa426
+	text = { trigger = { 426 = { jf_aa_axis_holds = yes } } localization_key = JF_AA_AXIS_HOLDS }
+	text = { localization_key = JF_AA_SOVIET_HOLDS }
+}
+
+defined_text = {
+	name = JfAa596
+	text = { trigger = { 596 = { jf_aa_axis_holds = yes } } localization_key = JF_AA_AXIS_HOLDS }
+	text = { localization_key = JF_AA_SOVIET_HOLDS }
+}
+
+defined_text = {
+	name = JfAa602
+	text = { trigger = { 602 = { jf_aa_axis_holds = yes } } localization_key = JF_AA_AXIS_HOLDS }
+	text = { localization_key = JF_AA_SOVIET_HOLDS }
+}
+
+defined_text = {
+	name = JfAa607
+	text = { trigger = { 607 = { jf_aa_axis_holds = yes } } localization_key = JF_AA_AXIS_HOLDS }
+	text = { localization_key = JF_AA_SOVIET_HOLDS }
+}
+
+defined_text = {
+	name = JfAa565
+	text = { trigger = { 565 = { jf_aa_axis_holds = yes } } localization_key = JF_AA_AXIS_HOLDS }
+	text = { localization_key = JF_AA_SOVIET_HOLDS }
+}
+
+defined_text = {
+	name = JfAa560
+	text = { trigger = { 560 = { jf_aa_axis_holds = yes } } localization_key = JF_AA_AXIS_HOLDS }
+	text = { localization_key = JF_AA_SOVIET_HOLDS }
+}
+
+defined_text = {
+	name = JfAaStatus
+	text = { trigger = { has_country_flag = jf_aa_offered } localization_key = JF_AA_STATUS_OFFER }
+	text = { trigger = { check_variable = { jf_aa_wait > 0 } } localization_key = JF_AA_STATUS_WAIT }
+	text = { trigger = { check_variable = { jf_aa_days > 0 } } localization_key = JF_AA_STATUS_HELD }
+	text = { localization_key = JF_AA_STATUS_FREE }
+}

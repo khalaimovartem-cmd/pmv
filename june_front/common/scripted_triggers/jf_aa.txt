@@ -1,0 +1,44 @@
+# Written by tools/june_truce.py
+
+# Region in scope. Germany or one of its allies controls it.
+jf_aa_axis_holds = {
+	CONTROLLER = { jf_aa_is_axis = yes }
+}
+
+# Country in scope
+jf_aa_is_axis = {
+	OR = {
+		tag = GER
+		is_in_faction_with = GER
+		is_subject_of = GER
+	}
+}
+
+# The first war with Germany, the only one that can end in the truce
+jf_aa_war = {
+	NOT = { has_global_flag = jf_aa_truce_done }
+	SOV = { has_war_with = GER }
+}
+
+jf_aa_line_taken = {
+	415 = { jf_aa_axis_holds = yes }
+	562 = { jf_aa_axis_holds = yes }
+	241 = { jf_aa_axis_holds = yes }
+	count_triggers = {
+		amount = 4
+		426 = { jf_aa_axis_holds = yes }
+		596 = { jf_aa_axis_holds = yes }
+		602 = { jf_aa_axis_holds = yes }
+		607 = { jf_aa_axis_holds = yes }
+		565 = { jf_aa_axis_holds = yes }
+		560 = { jf_aa_axis_holds = yes }
+	}
+}
+
+# Country in scope
+jf_aa_is_soviet = {
+	OR = {
+		tag = SOV
+		is_subject_of = SOV
+	}
+}
