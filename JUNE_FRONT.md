@@ -175,6 +175,7 @@ python tools/june_army.py check  # только проверить
 
 - `gfx/world/*.tga` — цветовые таблицы камеры. Они осветляют карту и слегка приглушают цвета, чистые яркие цвета (стрелки, выделение, снабжение) остаются заметнее. Насыщенность и яркость меняются в `MAP_KEEP` и `MAP_GAMMA`.
 - `common/defines/jf_graphics.lua` — заливка территории цветом страны. `GRADIENT_BORDERS_CAMERA_DISTANCE_OVERRIDE_COUNTRY` задаёт её плотность: чем меньше число, тем сильнее заливка и слабее виден рельеф. Ниже стоят насыщенность и яркость цветов стран.
+- `common/countries/colors.txt` — файл игры 1.20 с другими цветами десяти стран. СССР выделен красным, соседи приглушены до одного уровня. Цвета задаёт `COUNTRIES` в `tools/june_style.py`.
 - `gfx/interface/` — фоны окон, кнопки и рамки. У портретов белая кайма фотокарточки. Цвет оставлен там, где он что-то значит: тревоги, скорость, группы фронтов, строки производства.
 - `interface/core.gfx` — файл игры 1.20 с другими цветами текста. После крупного обновления игры его нужно собрать заново.
 - `gfx/minimap/minimap.dds` — миникарта этого театра вместо карты мира. Она нарисована по файлам карты.
@@ -182,6 +183,7 @@ python tools/june_army.py check  # только проверить
 ```sh
 python tools/june_style.py "A:\SteamLibrary\steamapps\common\Hearts of Iron IV"  # всё заново
 python tools/june_style.py minimap  # только миникарта, после правки границ
+python tools/june_style.py countries  # только цвета стран
 python tools/june_style.py check
 ```
 
