@@ -1,13 +1,14 @@
-"""The look of June Front: a monochrome photograph, like the portraits of its commanders.
+"""The look of June Front: a tinted photograph around the portraits of its commanders.
 
-Three parts. The colour tables of the camera (gfx/world) turn the whole map into a toned print and
-keep a little of the country colours. The windows of the game are toned the same way, and portrait
+Three parts. The colour tables of the camera (gfx/world) lighten the whole map and tone its
+colours a little, like a hand-tinted print. The windows of the game are almost monochrome, and portrait
 frames become white paper borders. The minimap shows this theatre instead of the world.
 
 `python tools/june_style.py "A:\\SteamLibrary\\steamapps\\common\\Hearts of Iron IV"` reads the
 textures of an installed game and writes them into june_front/. Needed after a game update or after
 a change of this file. `minimap` instead of the path draws only the minimap: run it when borders on
-the map change. `check` checks the result. Needs Pillow, NumPy and SciPy.
+the map change. `countries` writes only the colours of countries. `check` checks the result. Needs
+Pillow, NumPy and SciPy.
 """
 import re
 import sys
@@ -25,8 +26,17 @@ SHADOW, LIGHT = np.float32([.985, .995, 1.01]), np.float32([1.03, 1.0, .935])
 PAPER = np.float32([226, 221, 208])
 
 # How much colour is left on the map, by hue: red, yellow, green, cyan, blue, magenta.
-# Pure bright colours keep .35 more: see tone().
-MAP_KEEP = [.40, .30, .30, .22, .26, .34]
+# Pure bright colours keep .20 more: see tone().
+MAP_KEEP = [.85, .80, .80, .75, .75, .80]
+# Lower is lighter: 1 leaves the brightness of the game. The fill of countries with colour is in
+# common/defines/jf_graphics.lua.
+MAP_GAMMA = .88
+# Countries of the theatre: the Soviet Union is the strongest colour, its neighbours are equally calm.
+# Other countries keep the colours of the game.
+COUNTRIES = {
+    'SOV': (165, 22, 30), 'SWE': (84, 126, 168), 'FIN': (196, 202, 212), 'DEN': (150, 118, 98),
+    'SLO': (138, 146, 172), 'HUN': (190, 122, 98), 'ROM': (188, 170, 94), 'BUL': (92, 134, 74),
+    'CRO': (160, 96, 138), 'ITA': (76, 122, 74)}
 UI_KEEP = [.50, 0, 0, 0, 0, .10]
 STATE_KEEP = [.75, .60, .60, .50, .55, .60]
 # Colour tells the player something here: priorities, alerts, states of a line, front groups.
@@ -111,7 +121,7 @@ def tone(rgb, keep, contrast=0., signal=0.):
 
 def grade(rgb):
     """What a colour on the screen looks like in this mod."""
-    return tone(rgb, MAP_KEEP, .35, .35)
+    return tone(255 * (rgb/255)**MAP_GAMMA, MAP_KEEP, .10, .20)
 
 
 def table(source):
@@ -128,6 +138,18 @@ def table(source):
     out = np.clip(out*255, 0, 255).round().astype('uint8')
     data[start:start + 1024*32*3] = out[:, ::-1].tobytes()
     return bytes(data)
+
+
+def countries():
+    """A full copy of the game file: a mod can only replace it whole."""
+    text = (ROOT / 'data/game/colors.txt').read_text(encoding='utf-8-sig')
+    for tag, colour in COUNTRIES.items():
+        text, found = re.subn(r'(?m)^(%s\s*=\s*\{\s*color\s*=\s*)\w+\s*\{[^}]*\}' % tag,
+                              r'\g<1>rgb { %d %d %d }' % colour, text)
+        assert found == 1, tag
+    path = MOD / 'common/countries/colors.txt'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding='utf-8')
 
 
 def paper_border(rgb, alpha):
@@ -233,6 +255,7 @@ def install(game):
     save(texture('border', game / 'gfx/minimap/border.dds'), 'gfx/minimap/border.dds')
     core = (game / 'interface/core.gfx').read_bytes().decode('utf-8')
     (MOD / 'interface/core.gfx').write_bytes(fonts(core).encode('utf-8'))
+    countries()
     minimap()
 
 
@@ -250,6 +273,10 @@ def check():
     bare = re.sub(r'#[^\n]*', '', core)
     assert bare.count('{') == bare.count('}')
     assert not any('%d %d %d' % gold in core for gold in GOLD)
+    colours = (MOD / 'common/countries/colors.txt').read_text(encoding='utf-8')
+    assert colours.count('{') == colours.count('}')
+    for tag, colour in COUNTRIES.items():
+        assert re.search(r'(?m)^%s\s*=\s*\{\s*color\s*=\s*rgb \{ %d %d %d \}' % (tag, *colour), colours), tag
     print(f'OK: {len(names)} textures, {len(WORLD)} colour tables, text colours')
 
 
@@ -258,6 +285,8 @@ if __name__ == '__main__':
         raise SystemExit(__doc__)
     if sys.argv[1] == 'minimap':
         minimap()
+    elif sys.argv[1] == 'countries':
+        countries()
     elif sys.argv[1] != 'check':
         install(sys.argv[1])
     check()
