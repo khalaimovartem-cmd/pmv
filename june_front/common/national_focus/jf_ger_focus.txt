@@ -1,0 +1,2974 @@
+# Written by tools/june_focus.py
+focus_tree = {
+	id = jf_ger_focus_tree
+	# The trees of the base game ask for 10 to 50
+	country = {
+		factor = 0
+		modifier = {
+			add = 1000
+			original_tag = GER
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = { x = 50 y = 1500 }
+	initial_show_position = { x = 18 y = 0 }
+
+	focus = {
+		id = JF_GER_wolfsschanze
+		icon = GFX_focus_generic_national_security
+		x = 5
+		y = 0
+		cost = 2
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_political_power = 75
+			add_command_power = 30
+		}
+	}
+
+	focus = {
+		id = JF_GER_east_ministry
+		icon = GFX_focus_ger_reichskommisariats
+		x = 3
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_GER_wolfsschanze }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_political_power = 50
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_state } } }
+					add_dynamic_modifier = { modifier = jf_ger_state }
+				}
+			}
+			custom_effect_tooltip = jf_ger_state_tt
+			add_to_variable = {
+				jf_ger_state_political_power_factor = 0.05
+				tooltip = political_power_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_allies
+		icon = GFX_goal_generic_alliance
+		x = 8
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_GER_wolfsschanze }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = { country_exists = ROM }
+				ROM = { add_opinion_modifier = { target = GER modifier = jf_focus_good } }
+			}
+			if = {
+				limit = { country_exists = FIN }
+				FIN = { add_opinion_modifier = { target = GER modifier = jf_focus_good } }
+			}
+			if = {
+				limit = { country_exists = HUN }
+				HUN = { add_opinion_modifier = { target = GER modifier = jf_focus_good } }
+			}
+			if = {
+				limit = { country_exists = SLO }
+				SLO = { add_opinion_modifier = { target = GER modifier = jf_focus_good } }
+			}
+			if = {
+				limit = { country_exists = ITA }
+				ITA = { add_opinion_modifier = { target = GER modifier = jf_focus_good } }
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_state } } }
+					add_dynamic_modifier = { modifier = jf_ger_state }
+				}
+			}
+			custom_effect_tooltip = jf_ger_state_tt
+			add_to_variable = {
+				jf_ger_state_war_support_factor = 0.03
+				tooltip = war_support_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_exploitation
+		icon = GFX_focus_generic_farmland
+		x = 2
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_GER_east_ministry }
+		mutually_exclusive = { focus = JF_GER_self_government }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_economy } } }
+					add_dynamic_modifier = { modifier = jf_ger_economy }
+				}
+			}
+			custom_effect_tooltip = jf_ger_economy_tt
+			add_to_variable = {
+				jf_ger_economy_local_resources_factor = 0.1
+				tooltip = local_resources_factor_tt
+			}
+			add_to_variable = {
+				jf_ger_economy_consumer_goods_factor = -0.02
+				tooltip = consumer_goods_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_state } } }
+					add_dynamic_modifier = { modifier = jf_ger_state }
+				}
+			}
+			custom_effect_tooltip = jf_ger_state_tt
+			add_to_variable = {
+				jf_ger_state_resistance_target = 0.1
+				tooltip = resistance_target_tt
+			}
+			add_to_variable = {
+				jf_ger_state_compliance_growth = -0.1
+				tooltip = compliance_growth_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_self_government
+		icon = GFX_focus_generic_self_management
+		x = 4
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_GER_east_ministry }
+		mutually_exclusive = { focus = JF_GER_exploitation }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			add_political_power = -75
+			add_stability = -0.05
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_state } } }
+					add_dynamic_modifier = { modifier = jf_ger_state }
+				}
+			}
+			custom_effect_tooltip = jf_ger_state_tt
+			add_to_variable = {
+				jf_ger_state_resistance_target = -0.1
+				tooltip = resistance_target_tt
+			}
+			add_to_variable = {
+				jf_ger_state_compliance_growth = 0.15
+				tooltip = compliance_growth_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_arms_for_oil
+		icon = GFX_focus_generic_arms_trade
+		x = 7
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_GER_allies }
+		available = {
+			country_exists = ROM
+			ROM = { NOT = { has_war_with = GER } }
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = { country_exists = ROM }
+				send_equipment = {
+					equipment = infantry_equipment
+					amount = 1000
+					target = ROM
+				}
+			}
+			if = {
+				limit = { country_exists = ROM }
+				send_equipment = {
+					equipment = artillery_equipment
+					amount = 50
+					target = ROM
+				}
+			}
+			if = {
+				limit = { country_exists = ROM }
+				ROM = { add_opinion_modifier = { target = GER modifier = jf_focus_good } }
+			}
+			add_fuel = 40000
+		}
+	}
+
+	focus = {
+		id = JF_GER_allied_corps
+		icon = GFX_focus_generic_diverse_army
+		x = 9
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_GER_allies }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = { country_exists = HUN }
+				send_equipment = {
+					equipment = infantry_equipment
+					amount = 500
+					target = HUN
+				}
+			}
+			if = {
+				limit = { country_exists = HUN }
+				send_equipment = {
+					equipment = artillery_equipment
+					amount = 30
+					target = HUN
+				}
+			}
+			if = {
+				limit = { country_exists = ITA }
+				send_equipment = {
+					equipment = infantry_equipment
+					amount = 500
+					target = ITA
+				}
+			}
+			if = {
+				limit = { country_exists = ITA }
+				send_equipment = {
+					equipment = artillery_equipment
+					amount = 30
+					target = ITA
+				}
+			}
+			if = {
+				limit = { country_exists = SLO }
+				send_equipment = {
+					equipment = infantry_equipment
+					amount = 500
+					target = SLO
+				}
+			}
+			if = {
+				limit = { country_exists = SLO }
+				send_equipment = {
+					equipment = artillery_equipment
+					amount = 30
+					target = SLO
+				}
+			}
+			if = {
+				limit = { country_exists = HUN }
+				HUN = { add_opinion_modifier = { target = GER modifier = jf_focus_good } }
+			}
+			if = {
+				limit = { country_exists = ITA }
+				ITA = { add_opinion_modifier = { target = GER modifier = jf_focus_good } }
+			}
+			if = {
+				limit = { country_exists = SLO }
+				SLO = { add_opinion_modifier = { target = GER modifier = jf_focus_good } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_GER_rear_security
+		icon = GFX_focus_generic_home_defense
+		x = 3
+		y = 3
+		cost = 3
+		prerequisite = { focus = JF_GER_exploitation focus = JF_GER_self_government }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_state } } }
+					add_dynamic_modifier = { modifier = jf_ger_state }
+				}
+			}
+			custom_effect_tooltip = jf_ger_state_tt
+			add_to_variable = {
+				jf_ger_state_resistance_damage_to_garrison = -0.15
+				tooltip = resistance_damage_to_garrison_tt
+			}
+			add_to_variable = {
+				jf_ger_state_compliance_growth = -0.05
+				tooltip = compliance_growth_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_supply_consumption_factor = -0.03
+				tooltip = supply_consumption_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_newsreel
+		icon = GFX_focus_generic_printing_press
+		x = 6
+		y = 3
+		cost = 2
+		prerequisite = { focus = JF_GER_east_ministry focus = JF_GER_arms_for_oil }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_state } } }
+					add_dynamic_modifier = { modifier = jf_ger_state }
+				}
+			}
+			custom_effect_tooltip = jf_ger_state_tt
+			add_to_variable = {
+				jf_ger_state_war_support_factor = 0.03
+				tooltip = war_support_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_eastern_battalions
+		icon = GFX_focus_generic_reinforcing_the_supply_network
+		x = 9
+		y = 3
+		cost = 3
+		prerequisite = { focus = JF_GER_allied_corps }
+		available = {
+			OR = {
+				controls_state = 59
+				controls_state = 12
+				controls_state = 91
+				controls_state = 20
+			}
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_manpower = 40000
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_conscription_factor = 0.03
+				tooltip = conscription_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_halt_order
+		icon = GFX_goal_generic_defence
+		x = 3
+		y = 4
+		cost = 3
+		prerequisite = { focus = JF_GER_rear_security }
+		mutually_exclusive = { focus = JF_GER_elastic_command }
+		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_manpower = -20000
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_army_defence_factor = 0.05
+				tooltip = army_defence_factor_tt
+			}
+			add_to_variable = {
+				jf_ger_army_max_dig_in_factor = 0.1
+				tooltip = max_dig_in_factor_tt
+			}
+			add_to_variable = {
+				jf_ger_army_army_speed_factor = -0.03
+				tooltip = army_speed_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_elastic_command
+		icon = GFX_focus_generic_defensive_reorganization
+		x = 5
+		y = 4
+		cost = 3
+		prerequisite = { focus = JF_GER_rear_security }
+		mutually_exclusive = { focus = JF_GER_halt_order }
+		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER }
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			add_stability = -0.05
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_army_org_regain = 0.05
+				tooltip = army_org_regain_tt
+			}
+			add_to_variable = {
+				jf_ger_army_army_speed_factor = 0.05
+				tooltip = army_speed_factor_tt
+			}
+			add_to_variable = {
+				jf_ger_army_army_defence_factor = 0.02
+				tooltip = army_defence_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_total_war
+		icon = GFX_focus_generic_total_war
+		x = 5
+		y = 5
+		cost = 4
+		prerequisite = { focus = JF_GER_halt_order focus = JF_GER_elastic_command }
+		prerequisite = { focus = JF_GER_newsreel }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_stability = -0.03
+			add_war_support = 0.05
+			if = {
+				limit = {
+					NOT = { has_idea = tot_economic_mobilisation }
+				}
+				add_ideas = tot_economic_mobilisation
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_economy } } }
+					add_dynamic_modifier = { modifier = jf_ger_economy }
+				}
+			}
+			custom_effect_tooltip = jf_ger_economy_tt
+			add_to_variable = {
+				jf_ger_economy_consumer_goods_factor = -0.03
+				tooltip = consumer_goods_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_volkssturm
+		icon = GFX_focus_generic_full_social_mobilization
+		x = 4
+		y = 6
+		cost = 3
+		prerequisite = { focus = JF_GER_total_war }
+		available = {
+			OR = {
+				surrender_progress > 0.2
+				SOV = { controls_state = 10 }
+				SOV = { controls_state = 118 }
+				SOV = { controls_state = 151 }
+				SOV = { controls_state = 170 }
+				SOV = { controls_state = 3 }
+				SOV = { controls_state = 117 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_manpower = 200000
+			add_stability = -0.05
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_training_time_factor = -0.15
+				tooltip = training_time_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_fortresses
+		icon = GFX_goal_generic_fortify_city
+		x = 7
+		y = 6
+		cost = 3
+		prerequisite = { focus = JF_GER_total_war }
+		available = {
+			OR = {
+				surrender_progress > 0.2
+				SOV = { controls_state = 10 }
+				SOV = { controls_state = 118 }
+				SOV = { controls_state = 151 }
+				SOV = { controls_state = 170 }
+				SOV = { controls_state = 3 }
+				SOV = { controls_state = 117 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = { controls_state = 118 }
+				118 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 138 }
+				138 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 130 }
+				130 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 125 }
+				125 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JF_GER_directive_21
+		icon = GFX_focus_GER_war_with_the_ussr
+		x = 21
+		y = 0
+		cost = 2
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 30
+		}
+		completion_reward = {
+			army_experience = 20
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_max_planning_factor = 0.05
+				tooltip = max_planning_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_panzer_groups
+		icon = GFX_goal_panzerwaffe
+		x = 18
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_GER_directive_21 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 30
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_army_armor_speed_factor = 0.05
+				tooltip = army_armor_speed_factor_tt
+			}
+			add_to_variable = {
+				jf_ger_army_army_armor_attack_factor = 0.03
+				tooltip = army_armor_attack_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_infantry_march
+		icon = GFX_goal_generic_axis_build_infantry
+		x = 22
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_GER_directive_21 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 30
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_army_speed_factor = 0.03
+				tooltip = army_speed_factor_tt
+			}
+			add_to_variable = {
+				jf_ger_army_army_infantry_attack_factor = 0.03
+				tooltip = army_infantry_attack_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_air_fleets
+		icon = GFX_goal_expand_the_luftwaffe
+		x = 27
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_GER_directive_21 }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			air_experience = 25
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_air } } }
+					add_dynamic_modifier = { modifier = jf_ger_air }
+				}
+			}
+			custom_effect_tooltip = jf_ger_air_tt
+			add_to_variable = {
+				jf_ger_air_air_mission_efficiency = 0.05
+				tooltip = air_mission_efficiency_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_cauldrons
+		icon = GFX_focus_generic_tank_assault
+		x = 17
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_GER_panzer_groups }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 30
+		}
+		completion_reward = {
+			army_experience = 20
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_breakthrough_factor = 0.03
+				tooltip = breakthrough_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_field_repair
+		icon = GFX_focus_generic_motor_cycle
+		x = 19
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_GER_panzer_groups }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 30
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_GER_field_repair
+				bonus = 0.5
+				uses = 1
+				category = maintenance_company_tech
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_attrition = -0.05
+				tooltip = attrition_tt
+			}
+			add_to_variable = {
+				jf_ger_army_equipment_capture_factor = 0.05
+				tooltip = equipment_capture_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_pak
+		icon = GFX_focus_generic_anti_tank_guns
+		x = 22
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_GER_infantry_march }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_GER_pak
+				bonus = 1.0
+				uses = 1
+				category = cat_anti_tank
+			}
+			add_equipment_to_stockpile = {
+				type = anti_tank_equipment_1
+				amount = 200
+				producer = GER
+			}
+		}
+	}
+
+	focus = {
+		id = JF_GER_winter_clothing
+		icon = GFX_focus_generic_winter_warfare
+		x = 24
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_GER_infantry_march }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 30
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_winter_attrition_factor = -0.25
+				tooltip = winter_attrition_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_stukas
+		icon = GFX_focus_GER_sturzkampfbomber_historical
+		x = 26
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_GER_air_fleets }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_GER_stukas
+				bonus = 0.5
+				uses = 1
+				category = cas_bomber
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_air } } }
+					add_dynamic_modifier = { modifier = jf_ger_air }
+				}
+			}
+			custom_effect_tooltip = jf_ger_air_tt
+			add_to_variable = {
+				jf_ger_air_air_cas_efficiency = 0.1
+				tooltip = air_cas_efficiency_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_air_bridge
+		icon = GFX_focus_generic_swooping_falcon
+		x = 28
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_GER_air_fleets }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_GER_air_bridge
+				bonus = 0.5
+				uses = 1
+				category = transport_planes_cat
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_out_of_supply_factor = -0.1
+				tooltip = out_of_supply_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_panzer_armies
+		icon = GFX_goal_generic_army_tanks
+		x = 18
+		y = 3
+		cost = 4
+		prerequisite = { focus = JF_GER_cauldrons }
+		prerequisite = { focus = JF_GER_field_repair }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 30
+		}
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = JF_GER_panzer_armies
+				cost_reduction = 0.25
+				uses = 1
+				category = land_doctrine
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_army_armor_attack_factor = 0.05
+				tooltip = army_armor_attack_factor_tt
+			}
+			add_to_variable = {
+				jf_ger_army_army_armor_defence_factor = 0.05
+				tooltip = army_armor_defence_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_assault_guns
+		icon = GFX_focus_generic_self_propelled_gun
+		x = 21
+		y = 3
+		cost = 3
+		prerequisite = { focus = JF_GER_pak }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_GER_assault_guns
+				bonus = 0.5
+				uses = 1
+				category = cat_medium_armor
+				category = artillery
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_army_infantry_defence_factor = 0.05
+				tooltip = army_infantry_defence_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_mountain_jaeger
+		icon = GFX_focus_GER_gebirgsjager
+		x = 24
+		y = 3
+		cost = 3
+		prerequisite = { focus = JF_GER_winter_clothing }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_GER_mountain_jaeger
+				bonus = 0.5
+				uses = 1
+				category = mountaineers_tech
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_special_forces_attack_factor = 0.1
+				tooltip = special_forces_attack_factor_tt
+			}
+			add_to_variable = {
+				jf_ger_army_special_forces_cap = 0.05
+				tooltip = special_forces_cap_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_fw_190
+		icon = GFX_focus_generic_copy_plane_designs
+		x = 27
+		y = 3
+		cost = 3
+		prerequisite = { focus = JF_GER_stukas }
+		prerequisite = { focus = JF_GER_air_bridge }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_GER_fw_190
+				bonus = 1.0
+				uses = 1
+				category = light_fighter
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_air } } }
+					add_dynamic_modifier = { modifier = jf_ger_air }
+				}
+			}
+			custom_effect_tooltip = jf_ger_air_tt
+			add_to_variable = {
+				jf_ger_air_air_attack_factor = 0.05
+				tooltip = air_attack_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_panther
+		icon = GFX_focus_generic_tank_production
+		x = 17
+		y = 4
+		cost = 4
+		prerequisite = { focus = JF_GER_panzer_armies }
+		mutually_exclusive = { focus = JF_GER_tiger }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 30
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_GER_panther
+				bonus = 1.0
+				uses = 2
+				category = cat_medium_armor
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_economy } } }
+					add_dynamic_modifier = { modifier = jf_ger_economy }
+				}
+			}
+			custom_effect_tooltip = jf_ger_economy_tt
+			add_to_variable = {
+				jf_ger_economy_production_factory_efficiency_gain_factor = -0.05
+				tooltip = production_factory_efficiency_gain_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_tiger
+		icon = GFX_focus_generic_heavy_tank
+		x = 19
+		y = 4
+		cost = 4
+		prerequisite = { focus = JF_GER_panzer_armies }
+		mutually_exclusive = { focus = JF_GER_panther }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_GER_tiger
+				bonus = 1.0
+				uses = 2
+				category = cat_heavy_armor
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_army_armor_defence_factor = 0.03
+				tooltip = army_armor_defence_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_grenadiers
+		icon = GFX_focus_generic_army_attack
+		x = 22
+		y = 4
+		cost = 3
+		prerequisite = { focus = JF_GER_assault_guns }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_GER_grenadiers
+				bonus = 0.5
+				uses = 1
+				category = infantry_weapons
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_army_infantry_defence_factor = 0.05
+				tooltip = army_infantry_defence_factor_tt
+			}
+			add_to_variable = {
+				jf_ger_army_land_reinforce_rate = 0.02
+				tooltip = land_reinforce_rate_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_siege_guns
+		icon = GFX_focus_generic_railway_gun
+		x = 24
+		y = 4
+		cost = 3
+		prerequisite = { focus = JF_GER_mountain_jaeger }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_GER_siege_guns
+				bonus = 0.5
+				uses = 1
+				category = artillery
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_army_artillery_attack_factor = 0.07
+				tooltip = army_artillery_attack_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_reich_defence
+		icon = GFX_focus_generic_air_defense
+		x = 27
+		y = 4
+		cost = 3
+		prerequisite = { focus = JF_GER_fw_190 }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 1
+					owns_state = 1
+				}
+				1 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 277
+					owns_state = 277
+				}
+				277 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 137
+					owns_state = 137
+				}
+				137 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 265
+					owns_state = 265
+				}
+				265 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_economy } } }
+					add_dynamic_modifier = { modifier = jf_ger_economy }
+				}
+			}
+			custom_effect_tooltip = jf_ger_economy_tt
+			add_to_variable = {
+				jf_ger_economy_industry_air_damage_factor = -0.1
+				tooltip = industry_air_damage_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_air } } }
+					add_dynamic_modifier = { modifier = jf_ger_air }
+				}
+			}
+			custom_effect_tooltip = jf_ger_air_tt
+			add_to_variable = {
+				jf_ger_air_air_cas_efficiency = -0.03
+				tooltip = air_cas_efficiency_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_panther_wotan
+		icon = GFX_goal_fortify_the_westwall
+		x = 23
+		y = 5
+		cost = 4
+		prerequisite = { focus = JF_GER_grenadiers }
+		available = {
+			OR = {
+				controls_state = 27
+				controls_state = 31
+				controls_state = 40
+				controls_state = 61
+				controls_state = 62
+				controls_state = 64
+				controls_state = 91
+				controls_state = 103
+				controls_state = 517
+			}
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = { controls_state = 27 }
+				27 = {
+					add_building_construction = {
+						type = bunker
+						level = 1
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 31 }
+				31 = {
+					add_building_construction = {
+						type = bunker
+						level = 1
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 40 }
+				40 = {
+					add_building_construction = {
+						type = bunker
+						level = 1
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 61 }
+				61 = {
+					add_building_construction = {
+						type = bunker
+						level = 1
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 62 }
+				62 = {
+					add_building_construction = {
+						type = bunker
+						level = 1
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 64 }
+				64 = {
+					add_building_construction = {
+						type = bunker
+						level = 1
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 91 }
+				91 = {
+					add_building_construction = {
+						type = bunker
+						level = 1
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 103 }
+				103 = {
+					add_building_construction = {
+						type = bunker
+						level = 1
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 517 }
+				517 = {
+					add_building_construction = {
+						type = bunker
+						level = 1
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JF_GER_jets
+		icon = GFX_focus_generic_jet_planes
+		x = 27
+		y = 5
+		cost = 5
+		prerequisite = { focus = JF_GER_reich_defence }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_GER_jets
+				bonus = 1.0
+				uses = 1
+				category = jet_technology
+			}
+		}
+	}
+
+	focus = {
+		id = JF_GER_mobile_defence
+		icon = GFX_focus_generic_defensive_reorganization
+		x = 22
+		y = 6
+		cost = 4
+		prerequisite = { focus = JF_GER_panther_wotan }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = JF_GER_mobile_defence
+				cost_reduction = 0.25
+				uses = 1
+				category = land_doctrine
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_army_defence_factor = 0.05
+				tooltip = army_defence_factor_tt
+			}
+			add_to_variable = {
+				jf_ger_army_army_org_regain = 0.05
+				tooltip = army_org_regain_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_panzerfaust
+		icon = GFX_focus_generic_home_defense
+		x = 24
+		y = 6
+		cost = 3
+		prerequisite = { focus = JF_GER_panther_wotan }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_GER_panzerfaust
+				bonus = 0.5
+				uses = 1
+				category = cat_anti_tank
+				category = infantry_weapons
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_army_infantry_defence_factor = 0.05
+				tooltip = army_infantry_defence_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_home_soil
+		icon = GFX_focus_generic_mountain_fortification
+		x = 22
+		y = 7
+		cost = 4
+		prerequisite = { focus = JF_GER_mobile_defence }
+		prerequisite = { focus = JF_GER_panzerfaust }
+		available = {
+			OR = {
+				surrender_progress > 0.2
+				SOV = { controls_state = 10 }
+				SOV = { controls_state = 118 }
+				SOV = { controls_state = 151 }
+				SOV = { controls_state = 170 }
+				SOV = { controls_state = 3 }
+				SOV = { controls_state = 117 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_army_core_defence_factor = 0.1
+				tooltip = army_core_defence_factor_tt
+			}
+			add_to_variable = {
+				jf_ger_army_dig_in_speed_factor = 0.15
+				tooltip = dig_in_speed_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+			add_stability = -0.03
+		}
+	}
+
+	focus = {
+		id = JF_GER_blitz_economy
+		icon = GFX_focus_generic_industry_1
+		x = 38
+		y = 0
+		cost = 2
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_economy } } }
+					add_dynamic_modifier = { modifier = jf_ger_economy }
+				}
+			}
+			custom_effect_tooltip = jf_ger_economy_tt
+			add_to_variable = {
+				jf_ger_economy_production_factory_efficiency_gain_factor = 0.05
+				tooltip = production_factory_efficiency_gain_factor_tt
+			}
+			add_to_variable = {
+				jf_ger_economy_consumer_goods_factor = -0.01
+				tooltip = consumer_goods_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_armaments_ministry
+		icon = GFX_focus_GER_plenipotentiary_of_armaments
+		x = 34
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_GER_blitz_economy }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_economy } } }
+					add_dynamic_modifier = { modifier = jf_ger_economy }
+				}
+			}
+			custom_effect_tooltip = jf_ger_economy_tt
+			add_to_variable = {
+				jf_ger_economy_conversion_cost_civ_to_mil_factor = -0.15
+				tooltip = conversion_cost_civ_to_mil_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+			if = {
+				limit = {
+					controls_state = 276
+					owns_state = 276
+				}
+				276 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 273
+					owns_state = 273
+				}
+				273 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JF_GER_gauge
+		icon = GFX_focus_generic_railroad
+		x = 38
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_GER_blitz_economy }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = train_equipment_1
+				amount = 30
+				producer = GER
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_supply_consumption_factor = -0.05
+				tooltip = supply_consumption_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_synthetic_fuel
+		icon = GFX_goal_generic_oil_refinery
+		x = 42
+		y = 1
+		cost = 4
+		prerequisite = { focus = JF_GER_blitz_economy }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 137
+					owns_state = 137
+				}
+				137 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = synthetic_refinery
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 276
+					owns_state = 276
+				}
+				276 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = synthetic_refinery
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			add_tech_bonus = {
+				name = JF_GER_synthetic_fuel
+				bonus = 0.5
+				uses = 1
+				category = synth_resources
+			}
+		}
+	}
+
+	focus = {
+		id = JF_GER_central_planning
+		icon = GFX_focus_GER_ascension_of_speer
+		x = 33
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_GER_armaments_ministry }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_political_power = 50
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_economy } } }
+					add_dynamic_modifier = { modifier = jf_ger_economy }
+				}
+			}
+			custom_effect_tooltip = jf_ger_economy_tt
+			add_to_variable = {
+				jf_ger_economy_production_lack_of_resource_penalty_factor = -0.1
+				tooltip = production_lack_of_resource_penalty_factor_tt
+			}
+			add_to_variable = {
+				jf_ger_economy_industrial_capacity_factory = 0.03
+				tooltip = industrial_capacity_factory_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_forced_labour
+		icon = GFX_focus_generic_workers
+		x = 35
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_GER_armaments_ministry }
+		available = {
+			OR = {
+				controls_state = 59
+				controls_state = 91
+				controls_state = 12
+				controls_state = 20
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_economy } } }
+					add_dynamic_modifier = { modifier = jf_ger_economy }
+				}
+			}
+			custom_effect_tooltip = jf_ger_economy_tt
+			add_to_variable = {
+				jf_ger_economy_industrial_capacity_factory = 0.05
+				tooltip = industrial_capacity_factory_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_state } } }
+					add_dynamic_modifier = { modifier = jf_ger_state }
+				}
+			}
+			custom_effect_tooltip = jf_ger_state_tt
+			add_to_variable = {
+				jf_ger_state_resistance_growth = 0.1
+				tooltip = resistance_growth_tt
+			}
+			add_to_variable = {
+				jf_ger_state_compliance_growth = -0.05
+				tooltip = compliance_growth_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_ukraine
+		icon = GFX_focus_generic_resource_extraction
+		x = 38
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_GER_gauge }
+		available = {
+			controls_state = 104
+			controls_state = 103
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_economy } } }
+					add_dynamic_modifier = { modifier = jf_ger_economy }
+				}
+			}
+			custom_effect_tooltip = jf_ger_economy_tt
+			add_to_variable = {
+				jf_ger_economy_local_resources_factor = 0.1
+				tooltip = local_resources_factor_tt
+			}
+			add_to_variable = {
+				jf_ger_economy_production_lack_of_resource_penalty_factor = -0.05
+				tooltip = production_lack_of_resource_penalty_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_ploesti
+		icon = GFX_focus_ROM_strengthen_oil_exploitation_cooperation
+		x = 41
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_GER_synthetic_fuel }
+		available = {
+			country_exists = ROM
+			ROM = { is_in_faction_with = GER }
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_fuel = 60000
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_economy } } }
+					add_dynamic_modifier = { modifier = jf_ger_economy }
+				}
+			}
+			custom_effect_tooltip = jf_ger_economy_tt
+			add_to_variable = {
+				jf_ger_economy_fuel_gain_factor = 0.05
+				tooltip = fuel_gain_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_petsamo
+		icon = GFX_focus_generic_mineral_prospecting
+		x = 44
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_GER_synthetic_fuel }
+		available = {
+			country_exists = FIN
+			FIN = { is_in_faction_with = GER }
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_economy } } }
+					add_dynamic_modifier = { modifier = jf_ger_economy }
+				}
+			}
+			custom_effect_tooltip = jf_ger_economy_tt
+			add_to_variable = {
+				jf_ger_economy_production_lack_of_resource_penalty_factor = -0.05
+				tooltip = production_lack_of_resource_penalty_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+			if = {
+				limit = { country_exists = FIN }
+				FIN = { add_opinion_modifier = { target = GER modifier = jf_focus_good } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_GER_nibelungenwerk
+		icon = GFX_focus_generic_tank_assembly
+		x = 33
+		y = 3
+		cost = 4
+		prerequisite = { focus = JF_GER_central_planning }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 182
+					owns_state = 182
+				}
+				182 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			add_tech_bonus = {
+				name = JF_GER_nibelungenwerk
+				bonus = 0.5
+				uses = 1
+				category = armor
+			}
+		}
+	}
+
+	focus = {
+		id = JF_GER_silesia
+		icon = GFX_focus_generic_industry_2
+		x = 36
+		y = 3
+		cost = 4
+		prerequisite = { focus = JF_GER_central_planning focus = JF_GER_forced_labour }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 140
+					owns_state = 140
+				}
+				140 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 138
+					owns_state = 138
+				}
+				138 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 140
+					owns_state = 140
+				}
+				140 = {
+					add_resource = {
+						type = steel
+						amount = 10
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JF_GER_br_52
+		icon = GFX_focus_GER_kriegslokomotive
+		x = 39
+		y = 3
+		cost = 3
+		prerequisite = { focus = JF_GER_ukraine }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = train_equipment_1
+				amount = 60
+				producer = GER
+			}
+			add_tech_bonus = {
+				name = JF_GER_br_52
+				bonus = 0.5
+				uses = 1
+				category = train_tech
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_supply_consumption_factor = -0.03
+				tooltip = supply_consumption_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_hydrogenation
+		icon = GFX_focus_generic_energy
+		x = 42
+		y = 3
+		cost = 4
+		prerequisite = { focus = JF_GER_synthetic_fuel }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 139
+					owns_state = 139
+				}
+				139 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = synthetic_refinery
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_economy } } }
+					add_dynamic_modifier = { modifier = jf_ger_economy }
+				}
+			}
+			custom_effect_tooltip = jf_ger_economy_tt
+			add_to_variable = {
+				jf_ger_economy_fuel_gain_factor = 0.05
+				tooltip = fuel_gain_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_committees
+		icon = GFX_focus_generic_industrialists
+		x = 34
+		y = 4
+		cost = 3
+		prerequisite = { focus = JF_GER_nibelungenwerk }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_economy } } }
+					add_dynamic_modifier = { modifier = jf_ger_economy }
+				}
+			}
+			custom_effect_tooltip = jf_ger_economy_tt
+			add_to_variable = {
+				jf_ger_economy_production_factory_max_efficiency_factor = 0.05
+				tooltip = production_factory_max_efficiency_factor_tt
+			}
+			add_to_variable = {
+				jf_ger_economy_production_factory_efficiency_gain_factor = 0.1
+				tooltip = production_factory_efficiency_gain_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_simplify
+		icon = GFX_focus_generic_reorient_production
+		x = 37
+		y = 4
+		cost = 3
+		prerequisite = { focus = JF_GER_silesia }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = motorized_equipment_1
+				amount = 500
+				producer = GER
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_economy } } }
+					add_dynamic_modifier = { modifier = jf_ger_economy }
+				}
+			}
+			custom_effect_tooltip = jf_ger_economy_tt
+			add_to_variable = {
+				jf_ger_economy_line_change_production_efficiency_factor = 0.1
+				tooltip = line_change_production_efficiency_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_attrition = -0.03
+				tooltip = attrition_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_save_fuel
+		icon = GFX_focus_generic_stockpile_fuel
+		x = 42
+		y = 4
+		cost = 3
+		prerequisite = { focus = JF_GER_hydrogenation }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_army } } }
+					add_dynamic_modifier = { modifier = jf_ger_army }
+				}
+			}
+			custom_effect_tooltip = jf_ger_army_tt
+			add_to_variable = {
+				jf_ger_army_army_fuel_consumption_factor = -0.1
+				tooltip = army_fuel_consumption_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+			if = {
+				limit = {
+					controls_state = 137
+					owns_state = 137
+				}
+				137 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = fuel_silo
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JF_GER_underground
+		icon = GFX_focus_generic_mining_industry
+		x = 35
+		y = 5
+		cost = 4
+		prerequisite = { focus = JF_GER_committees }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_economy } } }
+					add_dynamic_modifier = { modifier = jf_ger_economy }
+				}
+			}
+			custom_effect_tooltip = jf_ger_economy_tt
+			add_to_variable = {
+				jf_ger_economy_industry_air_damage_factor = -0.15
+				tooltip = industry_air_damage_factor_tt
+			}
+			add_to_variable = {
+				jf_ger_economy_industry_repair_factor = 0.1
+				tooltip = industry_repair_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_state } } }
+					add_dynamic_modifier = { modifier = jf_ger_state }
+				}
+			}
+			custom_effect_tooltip = jf_ger_state_tt
+			add_to_variable = {
+				jf_ger_state_stability_factor = -0.02
+				tooltip = stability_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_tank_programme
+		icon = GFX_focus_generic_tank_production
+		x = 38
+		y = 5
+		cost = 4
+		prerequisite = { focus = JF_GER_committees }
+		prerequisite = { focus = JF_GER_simplify }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_GER_tank_programme
+				bonus = 0.5
+				uses = 1
+				category = armor
+			}
+			if = {
+				limit = {
+					controls_state = 266
+					owns_state = 266
+				}
+				266 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 1
+					owns_state = 1
+				}
+				1 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JF_GER_wonder_weapons
+		icon = GFX_focus_GER_wunderwaffe
+		x = 41
+		y = 5
+		cost = 5
+		prerequisite = { focus = JF_GER_save_fuel }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_political_power = -50
+			add_tech_bonus = {
+				name = JF_GER_wonder_weapons
+				bonus = 1.0
+				uses = 1
+				category = rocketry
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_economy } } }
+					add_dynamic_modifier = { modifier = jf_ger_economy }
+				}
+			}
+			custom_effect_tooltip = jf_ger_economy_tt
+			add_to_variable = {
+				jf_ger_economy_research_speed_factor = 0.03
+				tooltip = research_speed_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_peak
+		icon = GFX_focus_generic_mass_production
+		x = 37
+		y = 6
+		cost = 5
+		prerequisite = { focus = JF_GER_underground }
+		prerequisite = { focus = JF_GER_tank_programme }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_ger_economy } } }
+					add_dynamic_modifier = { modifier = jf_ger_economy }
+				}
+			}
+			custom_effect_tooltip = jf_ger_economy_tt
+			add_to_variable = {
+				jf_ger_economy_industrial_capacity_factory = 0.07
+				tooltip = industrial_capacity_factory_tt
+			}
+			add_to_variable = {
+				jf_ger_economy_production_factory_max_efficiency_factor = 0.05
+				tooltip = production_factory_max_efficiency_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_okh
+		icon = GFX_focus_generic_commission_uap
+		x = 52
+		y = 0
+		cost = 2
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 30
+		}
+		completion_reward = {
+			army_experience = 10
+			add_command_power = 20
+		}
+	}
+
+	focus = {
+		id = JF_GER_blau
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 52
+		y = 1
+		cost = 4
+		prerequisite = { focus = JF_GER_okh }
+		mutually_exclusive = { focus = JF_GER_nordlicht focus = JF_GER_zarenkrone }
+		available = {
+			has_war_with = SOV
+			date > 1942.4.1
+			OR = {
+				controls_state = 91
+				controls_state = 108
+				controls_state = 104
+				controls_state = 102
+				controls_state = 103
+				controls_state = 517
+				controls_state = 245
+			}
+			has_completed_focus = JF_GER_panzer_armies
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 60
+		}
+		completion_reward = {
+			add_fuel = 50000
+			hidden_effect = {
+				if = {
+					limit = { has_idea = JF_GER_zarenkrone_spirit }
+					remove_ideas = JF_GER_zarenkrone_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_nordlicht_spirit }
+					remove_ideas = JF_GER_nordlicht_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_citadel_spirit }
+					remove_ideas = JF_GER_citadel_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_backhand_spirit }
+					remove_ideas = JF_GER_backhand_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_spring_awakening_spirit }
+					remove_ideas = JF_GER_spring_awakening_spirit
+				}
+			}
+			add_timed_idea = {
+				idea = JF_GER_blau_spirit
+				days = 150
+			}
+			custom_effect_tooltip = JF_GER_blau_tt
+			hidden_effect = {
+				set_country_flag = jf_plan_taken
+				99 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				100 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				101 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				102 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				103 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				104 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				107 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				109 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				110 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				111 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				245 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				246 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				257 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				258 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				259 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				260 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				261 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				262 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				263 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				264 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				483 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				498 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				499 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				502 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				503 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				504 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				517 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				518 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				519 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				520 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				521 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				522 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				523 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				524 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				525 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				526 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				527 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				528 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				529 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				530 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				531 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				532 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				533 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				534 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				535 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				536 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				537 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				538 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				539 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				540 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				541 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				542 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				544 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				545 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				546 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				547 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				548 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				549 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				550 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				553 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				554 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				555 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				556 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				557 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				558 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				559 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				560 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				561 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				562 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				563 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				564 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				565 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				566 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				567 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				569 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				570 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				571 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				572 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				573 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				574 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				575 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				576 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				577 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				578 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				579 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				580 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				581 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				582 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				590 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				610 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_GER_zarenkrone
+		icon = GFX_focus_attack_soviet
+		x = 50
+		y = 1
+		cost = 4
+		prerequisite = { focus = JF_GER_okh }
+		mutually_exclusive = { focus = JF_GER_blau focus = JF_GER_nordlicht }
+		available = {
+			has_war_with = SOV
+			date > 1942.4.1
+			OR = {
+				controls_state = 40
+				controls_state = 61
+				controls_state = 62
+				controls_state = 20
+				controls_state = 39
+				controls_state = 38
+				controls_state = 21
+			}
+			has_completed_focus = JF_GER_winter_clothing
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			add_fuel = 30000
+			hidden_effect = {
+				if = {
+					limit = { has_idea = JF_GER_blau_spirit }
+					remove_ideas = JF_GER_blau_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_nordlicht_spirit }
+					remove_ideas = JF_GER_nordlicht_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_citadel_spirit }
+					remove_ideas = JF_GER_citadel_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_backhand_spirit }
+					remove_ideas = JF_GER_backhand_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_spring_awakening_spirit }
+					remove_ideas = JF_GER_spring_awakening_spirit
+				}
+			}
+			add_timed_idea = {
+				idea = JF_GER_zarenkrone_spirit
+				days = 150
+			}
+			custom_effect_tooltip = JF_GER_zarenkrone_tt
+			hidden_effect = {
+				set_country_flag = jf_plan_taken
+				19 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				20 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				38 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				39 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				241 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				242 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				244 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				252 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				253 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				254 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				255 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				256 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				443 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				444 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				445 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				449 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				450 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				451 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				452 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				453 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				454 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				455 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				456 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				457 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				458 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				459 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				460 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				461 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				462 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				463 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				464 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				465 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				466 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				467 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				473 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				474 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				476 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				477 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_GER_nordlicht
+		icon = GFX_focus_generic_railway_gun
+		x = 54
+		y = 1
+		cost = 4
+		prerequisite = { focus = JF_GER_okh }
+		mutually_exclusive = { focus = JF_GER_blau focus = JF_GER_zarenkrone }
+		available = {
+			has_war_with = SOV
+			date > 1942.4.1
+			OR = {
+				controls_state = 12
+				controls_state = 26
+				controls_state = 27
+				controls_state = 31
+				controls_state = 439
+				controls_state = 33
+				controls_state = 32
+			}
+			has_completed_focus = JF_GER_winter_clothing
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { has_idea = JF_GER_blau_spirit }
+					remove_ideas = JF_GER_blau_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_zarenkrone_spirit }
+					remove_ideas = JF_GER_zarenkrone_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_citadel_spirit }
+					remove_ideas = JF_GER_citadel_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_backhand_spirit }
+					remove_ideas = JF_GER_backhand_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_spring_awakening_spirit }
+					remove_ideas = JF_GER_spring_awakening_spirit
+				}
+			}
+			add_timed_idea = {
+				idea = JF_GER_nordlicht_spirit
+				days = 150
+			}
+			custom_effect_tooltip = JF_GER_nordlicht_tt
+			hidden_effect = {
+				set_country_flag = jf_plan_taken
+				18 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				24 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				27 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				31 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				32 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				33 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				35 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				36 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				37 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				234 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				413 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				414 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				430 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				431 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				432 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				433 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				434 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				435 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				436 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				437 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				439 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				441 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				446 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_GER_citadel
+		icon = GFX_goal_generic_army_doctrines
+		x = 51
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_GER_blau focus = JF_GER_zarenkrone focus = JF_GER_nordlicht }
+		mutually_exclusive = { focus = JF_GER_backhand }
+		available = {
+			has_war_with = SOV
+			date > 1943.3.15
+			OR = {
+				controls_state = 243
+				controls_state = 21
+				controls_state = 99
+				controls_state = 498
+				controls_state = 246
+				controls_state = 245
+				controls_state = 101
+			}
+			OR = {
+				has_completed_focus = JF_GER_panther
+				has_completed_focus = JF_GER_tiger
+			}
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 60
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { has_idea = JF_GER_blau_spirit }
+					remove_ideas = JF_GER_blau_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_zarenkrone_spirit }
+					remove_ideas = JF_GER_zarenkrone_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_nordlicht_spirit }
+					remove_ideas = JF_GER_nordlicht_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_backhand_spirit }
+					remove_ideas = JF_GER_backhand_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_spring_awakening_spirit }
+					remove_ideas = JF_GER_spring_awakening_spirit
+				}
+			}
+			add_timed_idea = {
+				idea = JF_GER_citadel_spirit
+				days = 75
+			}
+			custom_effect_tooltip = JF_GER_citadel_tt
+			hidden_effect = {
+				set_country_flag = jf_plan_taken
+				100 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+				243 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+				246 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+				247 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+				257 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+				478 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+				480 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+				482 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+				483 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+				498 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+				546 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+				547 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_GER_backhand
+		icon = GFX_focus_generic_defensive_reorganization
+		x = 53
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_GER_blau focus = JF_GER_zarenkrone focus = JF_GER_nordlicht }
+		mutually_exclusive = { focus = JF_GER_citadel }
+		available = {
+			has_war_with = SOV
+			date > 1943.3.15
+			OR = {
+				controls_state = 91
+				controls_state = 101
+				controls_state = 103
+				controls_state = 517
+				controls_state = 245
+				controls_state = 260
+			}
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { has_idea = JF_GER_blau_spirit }
+					remove_ideas = JF_GER_blau_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_zarenkrone_spirit }
+					remove_ideas = JF_GER_zarenkrone_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_nordlicht_spirit }
+					remove_ideas = JF_GER_nordlicht_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_citadel_spirit }
+					remove_ideas = JF_GER_citadel_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_spring_awakening_spirit }
+					remove_ideas = JF_GER_spring_awakening_spirit
+				}
+			}
+			add_timed_idea = {
+				idea = JF_GER_backhand_spirit
+				days = 120
+			}
+			custom_effect_tooltip = JF_GER_backhand_tt
+			hidden_effect = {
+				set_country_flag = jf_plan_taken
+				97 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				101 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				102 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				103 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				104 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				105 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				106 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				107 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				111 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				245 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				246 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				258 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				259 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				260 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				261 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				262 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				498 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				501 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				502 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				503 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				517 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				518 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				519 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				520 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				525 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				526 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				527 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				528 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				529 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				530 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				531 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				532 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				533 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				535 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				545 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				547 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_GER_spring_awakening
+		icon = GFX_focus_generic_phoenix
+		x = 52
+		y = 3
+		cost = 4
+		prerequisite = { focus = JF_GER_citadel focus = JF_GER_backhand }
+		available = {
+			has_war_with = SOV
+			OR = {
+				surrender_progress > 0.2
+				SOV = { controls_state = 172 }
+				SOV = { controls_state = 173 }
+				SOV = { controls_state = 171 }
+				SOV = { controls_state = 170 }
+				SOV = { controls_state = 300 }
+				SOV = { controls_state = 301 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 60
+		}
+		completion_reward = {
+			add_war_support = 0.03
+			hidden_effect = {
+				if = {
+					limit = { has_idea = JF_GER_blau_spirit }
+					remove_ideas = JF_GER_blau_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_zarenkrone_spirit }
+					remove_ideas = JF_GER_zarenkrone_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_nordlicht_spirit }
+					remove_ideas = JF_GER_nordlicht_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_citadel_spirit }
+					remove_ideas = JF_GER_citadel_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_backhand_spirit }
+					remove_ideas = JF_GER_backhand_spirit
+				}
+			}
+			add_timed_idea = {
+				idea = JF_GER_spring_awakening_spirit
+				days = 75
+			}
+			custom_effect_tooltip = JF_GER_spring_awakening_tt
+			hidden_effect = {
+				set_country_flag = jf_plan_taken
+				169 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+				170 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+				171 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+				172 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+				173 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+				174 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+				177 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+				191 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+				299 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+				300 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+				301 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+				304 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+			}
+		}
+	}
+}

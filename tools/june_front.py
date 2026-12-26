@@ -198,6 +198,18 @@ FORTS = {'Брест': 4, 'Севастополь': 6, 'Одесса': 2, 'Ки�
          'Псков': 1, 'Каменец-Подольский': 1, 'Коростень': 2}
 
 
+# Countries under occupation. The map keeps their borders and the states keep their cores.
+OCCUPIED = check_map.OCCUPIED = {'DEN': 'GER'}
+
+
+def occupy(mod):
+    for path in (mod / 'history/states').glob('*.txt'):
+        body = path.read_bytes()
+        for tag, holder in OCCUPIED.items():
+            if f'owner = {tag}'.encode() in body:
+                path.write_bytes(body.replace(f'owner = {tag}'.encode(), f'owner = {holder}'.encode()))
+
+
 def build():
     towns = grid.cities()
     by_name = {city.name: sid for sid, city in towns.items()}
@@ -225,12 +237,17 @@ def build():
     index = DATA / 'province_ids.csv'
     if not index.exists():
         index.write_text('\n'.join(centres)+'\n', encoding='utf-8')
+    occupy(MOD)
     june_navy.run(MOD, DATA, write=True)
     june_air.run(MOD, DATA, write=True)
     import june_army
     june_army.write(MOD)
+    import june_focus
+    june_focus.write()
     import june_war
     june_war.write(MOD)
+    import june_ai
+    june_ai.write(MOD)
     check(MOD)
 
 
@@ -246,6 +263,7 @@ def check(mod):
         assert int(row['state_id']) == sid and row['province_id'] == vp, row
         assert row['name'] == towns[sid].name and row['tag'] == towns[sid].tag, row
         assert ('naval_base =' in body) == (row['name'] in PORTS), row
+        assert f'owner = {OCCUPIED.get(row["tag"], row["tag"])}\n' in body, row
     owners = {town.tag for town in towns.values()}
     assert owners == set(CAPITALS)
     for tag in owners:

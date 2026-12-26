@@ -1,0 +1,50 @@
+﻿wave,tag,division,place,template,start_experience,strength,units,confidence
+tunisia,ENG,78th Infantry Division,Ле-Кеф,Infantry Brigade,0.3,1,11th Infantry Brigade; 36th Infantry Brigade; 1st Guards Brigade,B
+tunisia,ENG,6th Armoured Division,Ле-Кеф,Armoured Brigade,0.3,1,26th Armoured Brigade,B
+tunisia,ENG,34th US Infantry Division,Ле-Кеф,Infantry Brigade,0.1,1,168th US Infantry Regiment,B
+tunisia,ENG,50th (Northumbrian) Infantry Division,Сус,Infantry Brigade,0.4,0.9,69th Infantry Brigade (Tunisia); 151st Infantry Brigade (Tunisia),B
+tunisia,ENG,2nd New Zealand Division,Махдия,Infantry Brigade,0.5,0.9,5th New Zealand Brigade; 6th New Zealand Brigade,B
+tunisia,ENG,4th Indian Infantry Division,Махдия,Infantry Brigade,0.5,0.9,5th Indian Brigade; 7th Indian Brigade,B
+tunisia,ENG,7th Armoured Division,Сус,Armoured Brigade,0.5,0.9,22nd Armoured Brigade,B
+tunisia,ITA,1ª Divisione Superga,Энфидавиль,Reggimento Fanteria,0.2,0.9,91° Reggimento Fanteria; 92° Reggimento Fanteria,B
+tunisia,ITA,131ª Divisione Centauro,Энфидавиль,Reggimento Bersaglieri,0.3,0.8,5° Reggimento Bersaglieri,B
+tunisia,ITA,16ª Divisione Pistoia,Хаммам-Лиф,Reggimento Fanteria,0.2,0.8,35° Reggimento Fanteria; 36° Reggimento Fanteria,B
+tunisia,ITA,10. Panzer-Division,Тунис,Panzergrenadier-Regiment,0.4,0.9,Panzergrenadier-Regiment 69; Panzergrenadier-Regiment 86,B
+tunisia,ITA,334. Infanterie-Division,Меджез-эль-Баб,Grenadier-Regiment,0.2,1,Grenadier-Regiment 754; Grenadier-Regiment 755; Gebirgsjäger-Regiment 756,B
+husky,ENG,5th Infantry Division,Сиракузы,Infantry Brigade,0.3,1,13th Infantry Brigade; 15th Infantry Brigade; 17th Infantry Brigade,B
+husky,ENG,50th (Northumbrian) Infantry Division,Сиракузы,Infantry Brigade,0.3,1,69th Infantry Brigade; 151st Infantry Brigade; 168th Infantry Brigade,B
+husky,ENG,51st (Highland) Infantry Division,Пакино,Infantry Brigade,0.3,1,152nd Infantry Brigade; 153rd Infantry Brigade; 154th Infantry Brigade,B
+husky,ENG,231st Infantry Brigade,Пакино,Infantry Brigade,0.3,1,231st Infantry Brigade,B
+husky,ENG,1st Canadian Infantry Division,Рагуза,Infantry Brigade,0.3,1,1st Canadian Infantry Brigade; 2nd Canadian Infantry Brigade; 3rd Canadian Infantry Brigade,B
+husky,ENG,1st US Infantry Division,Джела,Infantry Brigade,0.3,1,16th US Infantry Regiment; 18th US Infantry Regiment; 26th US Infantry Regiment,B
+husky,ENG,3rd US Infantry Division,Джела,Infantry Brigade,0.3,1,7th US Infantry Regiment; 15th US Infantry Regiment; 30th US Infantry Regiment,B
+husky,ENG,45th US Infantry Division,Рагуза,Infantry Brigade,0.3,1,157th US Infantry Regiment; 179th US Infantry Regiment; 180th US Infantry Regiment,B
+husky,ENG,23rd Armoured Brigade,Сиракузы,Armoured Brigade,0.4,1,23rd Armoured Brigade,B
+husky,ENG,2nd US Armored Division,Джела,Armoured Brigade,0.2,1,66th US Armored Regiment; 67th US Armored Regiment,B
+husky,ITA,4ª Divisione Livorno,Энна,Reggimento Fanteria,0.2,0.8,33° Reggimento Fanteria; 34° Reggimento Fanteria,B
+husky,ITA,54ª Divisione Napoli,Катания,Reggimento Fanteria,0.2,0.8,75° Reggimento Fanteria; 76° Reggimento Fanteria,B
+husky,ITA,28ª Divisione Aosta,Палермо,Reggimento Fanteria,0.2,0.8,5° Reggimento Fanteria; 6° Reggimento Fanteria,B
+husky,ITA,26ª Divisione Assietta,Агридженто,Reggimento Fanteria,0.2,0.8,29° Reggimento Fanteria; 30° Reggimento Fanteria,B
+husky,ITA,202ª Divisione Costiera,Агридженто,Reggimento Costiero,0.05,0.7,124° Reggimento Costiero; 142° Reggimento Costiero,B
+husky,ITA,206ª Divisione Costiera,Катания,Reggimento Costiero,0.05,0.7,122° Reggimento Costiero; 123° Reggimento Costiero; 146° Reggimento Costiero,B
+husky,ITA,207ª Divisione Costiera,Агридженто,Reggimento Costiero,0.05,0.7,138° Reggimento Costiero; 139° Reggimento Costiero,B
+husky,ITA,208ª Divisione Costiera,Палермо,Reggimento Costiero,0.05,0.7,133° Reggimento Costiero; 147° Reggimento Costiero,B
+husky,ITA,213ª Divisione Costiera,Мессина,Reggimento Costiero,0.05,0.7,135° Reggimento Costiero,B
+husky,ITA,15. Panzergrenadier-Division,Энна,Panzergrenadier-Regiment,0.4,0.9,Panzergrenadier-Regiment 104; Panzergrenadier-Regiment 115; Panzergrenadier-Regiment 129,B
+husky,ITA,Panzer-Division Hermann Göring,Катания,Panzergrenadier-Regiment,0.3,0.9,Grenadier-Regiment 1 Hermann Göring; Grenadier-Regiment 2 Hermann Göring,C
+husky,ITA,104ª Divisione Mantova,Козенца,Reggimento Fanteria,0.2,0.7,113° Reggimento Fanteria; 114° Reggimento Fanteria,C
+husky,ITA,152ª Divisione Piceno,Бари,Reggimento Fanteria,0.2,0.7,235° Reggimento Fanteria; 336° Reggimento Fanteria,C
+husky,ITA,103ª Divisione Piacenza,Рим,Reggimento Fanteria,0.2,0.7,111° Reggimento Fanteria; 112° Reggimento Fanteria,C
+husky,ITA,21ª Divisione Granatieri di Sardegna,Рим,Reggimento Fanteria,0.2,0.7,1° Reggimento Granatieri; 2° Reggimento Granatieri,C
+husky,ITA,3ª Divisione Ravenna,Флоренция,Reggimento Fanteria,0.2,0.7,37° Reggimento Fanteria; 38° Reggimento Fanteria,C
+husky,ITA,5ª Divisione Cosseria,Болонья,Reggimento Fanteria,0.2,0.7,89° Reggimento Fanteria; 90° Reggimento Fanteria,C
+husky,ITA,58ª Divisione Legnano,Милан,Reggimento Fanteria,0.2,0.7,67° Reggimento Fanteria; 68° Reggimento Fanteria,C
+husky,ITA,7ª Divisione Lupi di Toscana,Неаполь,Reggimento Fanteria,0.2,0.7,77° Reggimento Fanteria; 78° Reggimento Fanteria,C
+husky,ITA,211ª Divisione Costiera,Реджо-ди-Калабрия,Reggimento Costiero,0.05,0.7,1° Reggimento Costiero (211ª); 2° Reggimento Costiero (211ª),C
+salerno,ENG,46th Infantry Division,Салерно,Infantry Brigade,0.2,1,128th Infantry Brigade; 138th Infantry Brigade; 139th Infantry Brigade,B
+salerno,ENG,56th (London) Infantry Division,Салерно,Infantry Brigade,0.2,1,167th Infantry Brigade; 169th Infantry Brigade; 201st Guards Brigade,B
+salerno,ENG,36th US Infantry Division,Салерно,Infantry Brigade,0.2,1,141st US Infantry Regiment; 142nd US Infantry Regiment; 143rd US Infantry Regiment,B
+salerno,ENG,1st Airborne Division,Таранто,Infantry Brigade,0.4,0.6,1st Parachute Brigade; 2nd Parachute Brigade; 4th Parachute Brigade; 1st Airlanding Brigade,B
+salerno,ITA,16. Panzer-Division,Неаполь,Panzergrenadier-Regiment,0.4,0.9,Panzergrenadier-Regiment 64; Panzergrenadier-Regiment 79,B
+salerno,ITA,26. Panzer-Division,Козенца,Panzergrenadier-Regiment,0.3,0.9,Panzergrenadier-Regiment 9; Panzergrenadier-Regiment 67,B
+salerno,ITA,29. Panzergrenadier-Division,Потенца,Panzergrenadier-Regiment,0.4,0.9,Panzergrenadier-Regiment 15; Panzergrenadier-Regiment 71,B

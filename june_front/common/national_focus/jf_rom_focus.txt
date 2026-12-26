@@ -1,0 +1,877 @@
+# Written by tools/june_focus.py
+focus_tree = {
+	id = jf_rom_focus_tree
+	# The trees of the base game ask for 10 to 50
+	country = {
+		factor = 0
+		modifier = {
+			add = 1000
+			original_tag = ROM
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = { x = 50 y = 1500 }
+	initial_show_position = { x = 7 y = 0 }
+
+	focus = {
+		id = JF_ROM_prut
+		icon = GFX_goal_generic_attack_allies
+		x = 4
+		y = 0
+		cost = 2
+		available = {
+			has_war_with = SOV
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			add_timed_idea = {
+				idea = JF_ROM_prut_spirit
+				days = 60
+			}
+		}
+	}
+
+	focus = {
+		id = JF_ROM_bessarabia
+		icon = GFX_focus_ROM_in_defense_of_greater_romania
+		x = 2
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_ROM_prut }
+		available = {
+			controls_state = 112
+			controls_state = 164
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			112 = { add_core_of = ROM }
+			113 = { add_core_of = ROM }
+			114 = { add_core_of = ROM }
+			164 = { add_core_of = ROM }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_rom_state } } }
+					add_dynamic_modifier = { modifier = jf_rom_state }
+				}
+			}
+			custom_effect_tooltip = jf_rom_state_tt
+			add_to_variable = {
+				jf_rom_state_war_support_factor = 0.05
+				tooltip = war_support_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ROM_conducator
+		icon = GFX_focus_rom_royal_dictatorship
+		x = 6
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_ROM_prut }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_political_power = 75
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_rom_state } } }
+					add_dynamic_modifier = { modifier = jf_rom_state }
+				}
+			}
+			custom_effect_tooltip = jf_rom_state_tt
+			add_to_variable = {
+				jf_rom_state_political_power_factor = 0.05
+				tooltip = political_power_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ROM_dniester
+		icon = GFX_goal_generic_neutrality_focus
+		x = 1
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_ROM_bessarabia }
+		mutually_exclusive = { focus = JF_ROM_to_the_volga }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			add_stability = 0.1
+			if = {
+				limit = { country_exists = GER }
+				GER = { add_opinion_modifier = { target = ROM modifier = jf_focus_bad } }
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_rom_army } } }
+					add_dynamic_modifier = { modifier = jf_rom_army }
+				}
+			}
+			custom_effect_tooltip = jf_rom_army_tt
+			add_to_variable = {
+				jf_rom_army_army_core_defence_factor = 0.1
+				tooltip = army_core_defence_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ROM_to_the_volga
+		icon = GFX_goal_generic_dangerous_deal
+		x = 3
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_ROM_bessarabia }
+		mutually_exclusive = { focus = JF_ROM_dniester }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_stability = -0.03
+			if = {
+				limit = { country_exists = GER }
+				GER = { add_opinion_modifier = { target = ROM modifier = jf_focus_good } }
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_rom_army } } }
+					add_dynamic_modifier = { modifier = jf_rom_army }
+				}
+			}
+			custom_effect_tooltip = jf_rom_army_tt
+			add_to_variable = {
+				jf_rom_army_army_attack_factor = 0.03
+				tooltip = army_attack_factor_tt
+			}
+			add_to_variable = {
+				jf_rom_army_supply_consumption_factor = -0.05
+				tooltip = supply_consumption_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ROM_vienna
+		icon = GFX_focus_ROM_the_transylvanian_redoubt
+		x = 6
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_ROM_conducator }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = { country_exists = HUN }
+				HUN = { add_opinion_modifier = { target = ROM modifier = jf_focus_bad } }
+			}
+			add_war_support = 0.05
+			add_manpower = 20000
+		}
+	}
+
+	focus = {
+		id = JF_ROM_transnistria
+		icon = GFX_focus_generic_improve_the_administration
+		x = 3
+		y = 3
+		cost = 4
+		prerequisite = { focus = JF_ROM_to_the_volga }
+		available = {
+			controls_state = 108
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_rom_economy } } }
+					add_dynamic_modifier = { modifier = jf_rom_economy }
+				}
+			}
+			custom_effect_tooltip = jf_rom_economy_tt
+			add_to_variable = {
+				jf_rom_economy_local_resources_factor = 0.05
+				tooltip = local_resources_factor_tt
+			}
+			add_to_variable = {
+				jf_rom_economy_consumer_goods_factor = -0.02
+				tooltip = consumer_goods_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_rom_state } } }
+					add_dynamic_modifier = { modifier = jf_rom_state }
+				}
+			}
+			custom_effect_tooltip = jf_rom_state_tt
+			add_to_variable = {
+				jf_rom_state_resistance_target = 0.05
+				tooltip = resistance_target_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ROM_king
+		icon = GFX_focus_ROM_bulwark_of_monarchism
+		x = 6
+		y = 3
+		cost = 3
+		prerequisite = { focus = JF_ROM_vienna }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_stability = 0.05
+			if = {
+				limit = { country_exists = ENG }
+				ENG = { add_opinion_modifier = { target = ROM modifier = jf_focus_good } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_ROM_august_23
+		icon = GFX_focus_ROM_the_palace_coup
+		x = 5
+		y = 4
+		cost = 5
+		prerequisite = { focus = JF_ROM_king }
+		available = {
+			has_war_with = SOV
+			NOT = { has_global_flag = jf_aa_truce_done }
+			OR = {
+				surrender_progress > 0.2
+				SOV = { controls_state = 210 }
+				SOV = { controls_state = 211 }
+				SOV = { controls_state = 209 }
+				SOV = { controls_state = 212 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 20
+		}
+		completion_reward = {
+			custom_effect_tooltip = jf_focus_ask_peace_tt
+			hidden_effect = {
+				SOV = { country_event = { id = jf_focus.1 days = 1 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_ROM_two_armies
+		icon = GFX_goal_generic_position_armies
+		x = 11
+		y = 0
+		cost = 2
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			army_experience = 15
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_rom_army } } }
+					add_dynamic_modifier = { modifier = jf_rom_army }
+				}
+			}
+			custom_effect_tooltip = jf_rom_army_tt
+			add_to_variable = {
+				jf_rom_army_max_planning_factor = 0.05
+				tooltip = max_planning_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ROM_mountain_corps
+		icon = GFX_focus_ROM_expand_the_vanatore_de_munte
+		x = 9
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_ROM_two_armies }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_ROM_mountain_corps
+				bonus = 0.5
+				uses = 1
+				category = mountaineers_tech
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_rom_army } } }
+					add_dynamic_modifier = { modifier = jf_rom_army }
+				}
+			}
+			custom_effect_tooltip = jf_rom_army_tt
+			add_to_variable = {
+				jf_rom_army_special_forces_attack_factor = 0.1
+				tooltip = special_forces_attack_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ROM_cavalry
+		icon = GFX_goal_generic_cavalry
+		x = 11
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_ROM_two_armies }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_rom_army } } }
+					add_dynamic_modifier = { modifier = jf_rom_army }
+				}
+			}
+			custom_effect_tooltip = jf_rom_army_tt
+			add_to_variable = {
+				jf_rom_army_cavalry_attack_factor = 0.1
+				tooltip = cavalry_attack_factor_tt
+			}
+			add_to_variable = {
+				jf_rom_army_cavalry_defence_factor = 0.05
+				tooltip = cavalry_defence_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ROM_resita_gun
+		icon = GFX_focus_generic_anti_tank_guns
+		x = 13
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_ROM_two_armies }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_ROM_resita_gun
+				bonus = 1.0
+				uses = 1
+				category = cat_anti_tank
+			}
+			add_equipment_to_stockpile = {
+				type = anti_tank_equipment_1
+				amount = 100
+				producer = ROM
+			}
+		}
+	}
+
+	focus = {
+		id = JF_ROM_odessa_lessons
+		icon = GFX_focus_generic_advanced_military_studies
+		x = 9
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_ROM_mountain_corps focus = JF_ROM_cavalry }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = JF_ROM_odessa_lessons
+				cost_reduction = 0.25
+				uses = 1
+				category = land_doctrine
+			}
+			add_tech_bonus = {
+				name = JF_ROM_odessa_lessons
+				bonus = 0.5
+				uses = 1
+				category = artillery
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_rom_army } } }
+					add_dynamic_modifier = { modifier = jf_rom_army }
+				}
+			}
+			custom_effect_tooltip = jf_rom_army_tt
+			add_to_variable = {
+				jf_rom_army_army_infantry_attack_factor = 0.05
+				tooltip = army_infantry_attack_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ROM_first_armoured
+		icon = GFX_focus_generic_army_tanks2
+		x = 11
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_ROM_cavalry }
+		prerequisite = { focus = JF_ROM_resita_gun }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_ROM_first_armoured
+				bonus = 0.5
+				uses = 1
+				category = armor
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_rom_army } } }
+					add_dynamic_modifier = { modifier = jf_rom_army }
+				}
+			}
+			custom_effect_tooltip = jf_rom_army_tt
+			add_to_variable = {
+				jf_rom_army_army_armor_attack_factor = 0.05
+				tooltip = army_armor_attack_factor_tt
+			}
+			add_to_variable = {
+				jf_rom_army_army_armor_defence_factor = 0.05
+				tooltip = army_armor_defence_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ROM_iar_80
+		icon = GFX_focus_ROM_the_iar_80_and_iar_81
+		x = 13
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_ROM_resita_gun }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			air_experience = 20
+			add_tech_bonus = {
+				name = JF_ROM_iar_80
+				bonus = 0.5
+				uses = 1
+				category = light_fighter
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_rom_air } } }
+					add_dynamic_modifier = { modifier = jf_rom_air }
+				}
+			}
+			custom_effect_tooltip = jf_rom_air_tt
+			add_to_variable = {
+				jf_rom_air_air_attack_factor = 0.05
+				tooltip = air_attack_factor_tt
+			}
+			add_to_variable = {
+				jf_rom_air_air_defence_factor = 0.05
+				tooltip = air_defence_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ROM_focsani
+		icon = GFX_focus_ROM_build_the_carol_line
+		x = 10
+		y = 3
+		cost = 4
+		prerequisite = { focus = JF_ROM_odessa_lessons }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = { controls_state = 212 }
+				212 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 209 }
+				209 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_rom_army } } }
+					add_dynamic_modifier = { modifier = jf_rom_army }
+				}
+			}
+			custom_effect_tooltip = jf_rom_army_tt
+			add_to_variable = {
+				jf_rom_army_dig_in_speed_factor = 0.1
+				tooltip = dig_in_speed_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ROM_maresal
+		icon = GFX_focus_ROM_domestic_tank_designs
+		x = 12
+		y = 3
+		cost = 4
+		prerequisite = { focus = JF_ROM_first_armoured }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_ROM_maresal
+				bonus = 0.5
+				uses = 1
+				category = cat_light_armor
+				category = cat_anti_tank
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_rom_army } } }
+					add_dynamic_modifier = { modifier = jf_rom_army }
+				}
+			}
+			custom_effect_tooltip = jf_rom_army_tt
+			add_to_variable = {
+				jf_rom_army_army_infantry_defence_factor = 0.05
+				tooltip = army_infantry_defence_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ROM_axis_oil
+		icon = GFX_focus_ROM_strengthen_oil_exploitation_cooperation
+		x = 18
+		y = 0
+		cost = 2
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_fuel = 20000
+			if = {
+				limit = { country_exists = GER }
+				GER = { add_opinion_modifier = { target = ROM modifier = jf_focus_good } }
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_rom_economy } } }
+					add_dynamic_modifier = { modifier = jf_rom_economy }
+				}
+			}
+			custom_effect_tooltip = jf_rom_economy_tt
+			add_to_variable = {
+				jf_rom_economy_fuel_gain_factor = 0.05
+				tooltip = fuel_gain_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ROM_ploesti_flak
+		icon = GFX_focus_generic_air_defense
+		x = 16
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_ROM_axis_oil }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 213
+					owns_state = 213
+				}
+				213 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 3
+					owns_state = 3
+				}
+				3 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_rom_economy } } }
+					add_dynamic_modifier = { modifier = jf_rom_economy }
+				}
+			}
+			custom_effect_tooltip = jf_rom_economy_tt
+			add_to_variable = {
+				jf_rom_economy_industry_air_damage_factor = -0.1
+				tooltip = industry_air_damage_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ROM_prahova
+		icon = GFX_focus_ROM_increased_oil_extraction_efforts
+		x = 18
+		y = 1
+		cost = 4
+		prerequisite = { focus = JF_ROM_axis_oil }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 213
+					owns_state = 213
+				}
+				213 = {
+					add_resource = {
+						type = oil
+						amount = 8
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 213
+					owns_state = 213
+				}
+				213 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = fuel_silo
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JF_ROM_brasov
+		icon = GFX_focus_ROM_new_iar_production_facilities
+		x = 20
+		y = 1
+		cost = 4
+		prerequisite = { focus = JF_ROM_axis_oil }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 180
+					owns_state = 180
+				}
+				180 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			add_tech_bonus = {
+				name = JF_ROM_brasov
+				bonus = 0.5
+				uses = 1
+				category = air_equipment
+			}
+		}
+	}
+
+	focus = {
+		id = JF_ROM_oil_price
+		icon = GFX_focus_generic_arms_trade
+		x = 16
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_ROM_ploesti_flak }
+		prerequisite = { focus = JF_ROM_prahova }
+		available = {
+			country_exists = GER
+			is_in_faction_with = GER
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 100
+				producer = ROM
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 2000
+				producer = ROM
+			}
+			add_equipment_to_stockpile = {
+				type = motorized_equipment_1
+				amount = 200
+				producer = ROM
+			}
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = JF_ROM_malaxa
+		icon = GFX_focus_ROM_romanian_machinery
+		x = 20
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_ROM_brasov }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 3
+					owns_state = 3
+				}
+				3 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = train_equipment_1
+				amount = 15
+				producer = ROM
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_rom_economy } } }
+					add_dynamic_modifier = { modifier = jf_rom_economy }
+				}
+			}
+			custom_effect_tooltip = jf_rom_economy_tt
+			add_to_variable = {
+				jf_rom_economy_production_factory_efficiency_gain_factor = 0.1
+				tooltip = production_factory_efficiency_gain_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_ROM_harvest
+		icon = GFX_focus_ROM_agricultural_powerhouse_of_balkans
+		x = 18
+		y = 3
+		cost = 3
+		prerequisite = { focus = JF_ROM_oil_price focus = JF_ROM_malaxa }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_stability = 0.03
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_rom_economy } } }
+					add_dynamic_modifier = { modifier = jf_rom_economy }
+				}
+			}
+			custom_effect_tooltip = jf_rom_economy_tt
+			add_to_variable = {
+				jf_rom_economy_consumer_goods_factor = -0.03
+				tooltip = consumer_goods_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+}

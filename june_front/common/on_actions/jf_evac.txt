@@ -1,0 +1,8 @@
+# Written by tools/june_evac.py
+on_actions = {
+	on_daily_SOV = {
+		effect = {
+			jf_evac_daily = yes
+		}
+	}
+}

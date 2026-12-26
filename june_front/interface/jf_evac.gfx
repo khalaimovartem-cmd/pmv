@@ -1,0 +1,15 @@
+# Written by tools/june_evac.py
+spriteTypes = {
+	spriteType = {
+		name = "GFX_report_event_jf_evac_council"
+		texturefile = "gfx/event_pictures/jf_evac_council.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_jf_evac_trophy"
+		texturefile = "gfx/event_pictures/jf_evac_trophy.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_cat_jf_evac"
+		texturefile = "gfx/interface/decisions/jf_evac_category.dds"
+	}
+}

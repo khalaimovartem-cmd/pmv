@@ -1,0 +1,4 @@
+﻿file,texture,width,height,focus_x,focus_y,caption,date,author,license,source
+tank_assembly.jpg,gfx/event_pictures/jf_evac_council.dds,210,176,.42,.5,Конвейерная сборка танков на одном из уральских заводов,февраль 1942,Жан Берланд / Фотохроника ТАСС,Public domain (Россия),https://commons.wikimedia.org/wiki/File:Конвейерная_сборка_танков_на_одном_из_уральских_заводов.jpg
+tank_assembly.jpg,gfx/interface/decisions/jf_evac_category.dds,114,101,.42,.4,Конвейерная сборка танков на одном из уральских заводов,февраль 1942,Жан Берланд / Фотохроника ТАСС,Public domain (Россия),https://commons.wikimedia.org/wiki/File:Конвейерная_сборка_танков_на_одном_из_уральских_заводов.jpg
+kharkov_station.jpg,gfx/event_pictures/jf_evac_trophy.dds,210,176,.45,.5,Разрушенный вокзал в Харькове,октябрь 1941,Reindl / Bundesarchiv Bild 183-B16515,CC BY-SA 3.0 de,"https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-B16515,_Russland,_zerstörter_Bahnhof_von_Charkow.jpg"

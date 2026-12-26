@@ -1,0 +1,104 @@
+# Written by tools/june_war.py
+ideas = {
+	country = {
+		# SOV, 1941-06-22 - 1941-07-10
+		jf_sov_surprise = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = GER } }
+			modifier = {
+				army_org_factor = -0.25
+				army_morale_factor = -0.25
+				army_attack_factor = -0.25
+				army_defence_factor = -0.1
+				army_speed_factor = -0.1
+				planning_speed = -0.5
+				land_reinforce_rate = -0.01
+				mobilization_speed = -0.5
+			}
+		}
+		# SOV, 1941-07-10 - 1941-12-05
+		jf_sov_disorder = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = GER } }
+			modifier = {
+				army_org_factor = -0.1
+				army_morale_factor = -0.1
+				army_attack_factor = -0.15
+				planning_speed = -0.25
+				mobilization_speed = -0.25
+			}
+		}
+		# GER, 1941-06-22 - 1941-09-30
+		jf_ger_blitzkrieg = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = SOV } }
+			modifier = {
+				army_attack_factor = 0.15
+				army_speed_factor = 0.1
+				army_morale_factor = 0.1
+				planning_speed = 0.5
+				max_planning = 0.1
+			}
+		}
+		# GER, 1941-09-30 - 1941-12-05
+		jf_ger_blitzkrieg_waning = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = SOV } }
+			modifier = {
+				army_attack_factor = 0.05
+				army_speed_factor = 0.05
+				planning_speed = 0.25
+			}
+		}
+		# GER, 1941-06-22 - 1941-12-05
+		jf_ger_spearheads = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = SOV } }
+			modifier = {
+				army_attack_factor = 0.1
+				breakthrough_factor = 0.2
+				army_speed_factor = 0.1
+				army_org_factor = 0.1
+				army_morale_factor = 0.15
+				supply_consumption_factor = -0.15
+			}
+		}
+		# GER, 1941-09-30 - 1941-11-15
+		jf_ger_typhoon = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = SOV } }
+			modifier = {
+				army_attack_factor = 0.1
+				army_speed_factor = 0.05
+				army_morale_factor = 0.1
+			}
+		}
+		# SOV, 1941-06-22 - 1941-12-05
+		jf_sov_encirclements = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = GER } }
+			modifier = {
+				army_org_factor = -0.05
+				army_morale_factor = -0.1
+				army_attack_factor = -0.05
+				army_defence_factor = -0.1
+				dig_in_speed_factor = -0.5
+				max_dig_in_factor = -0.4
+			}
+		}
+	}
+}

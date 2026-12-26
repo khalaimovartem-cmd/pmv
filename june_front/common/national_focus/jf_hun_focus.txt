@@ -1,0 +1,711 @@
+# Written by tools/june_focus.py
+focus_tree = {
+	id = jf_hun_focus_tree
+	# The trees of the base game ask for 10 to 50
+	country = {
+		factor = 0
+		modifier = {
+			add = 1000
+			original_tag = HUN
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = { x = 50 y = 1500 }
+	initial_show_position = { x = 7 y = 0 }
+
+	focus = {
+		id = JF_HUN_kassa
+		icon = GFX_focus_generic_radio_communication
+		x = 4
+		y = 0
+		cost = 2
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_war_support = 0.07
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = JF_HUN_regent
+		icon = GFX_focus_HUN_strengthen_horthys_reign
+		x = 2
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_HUN_kassa }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_stability = 0.05
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_hun_state } } }
+					add_dynamic_modifier = { modifier = jf_hun_state }
+				}
+			}
+			custom_effect_tooltip = jf_hun_state_tt
+			add_to_variable = {
+				jf_hun_state_stability_factor = 0.03
+				tooltip = stability_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_HUN_bardossy
+		icon = GFX_focus_HUN_government_of_national_unity
+		x = 6
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_HUN_kassa }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_political_power = 50
+			if = {
+				limit = { country_exists = GER }
+				GER = { add_opinion_modifier = { target = HUN modifier = jf_focus_good } }
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_hun_state } } }
+					add_dynamic_modifier = { modifier = jf_hun_state }
+				}
+			}
+			custom_effect_tooltip = jf_hun_state_tt
+			add_to_variable = {
+				jf_hun_state_war_support_factor = 0.05
+				tooltip = war_support_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_HUN_kallay
+		icon = GFX_focus_generic_conspiracy
+		x = 2
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_HUN_regent }
+		prerequisite = { focus = JF_HUN_bardossy }
+		mutually_exclusive = { focus = JF_HUN_loyal }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = { country_exists = ENG }
+				ENG = { add_opinion_modifier = { target = HUN modifier = jf_focus_good } }
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_hun_state } } }
+					add_dynamic_modifier = { modifier = jf_hun_state }
+				}
+			}
+			custom_effect_tooltip = jf_hun_state_tt
+			add_to_variable = {
+				jf_hun_state_political_power_factor = 0.05
+				tooltip = political_power_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_hun_army } } }
+					add_dynamic_modifier = { modifier = jf_hun_army }
+				}
+			}
+			custom_effect_tooltip = jf_hun_army_tt
+			add_to_variable = {
+				jf_hun_army_army_core_defence_factor = 0.05
+				tooltip = army_core_defence_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_HUN_loyal
+		icon = GFX_focus_generic_german_trade
+		x = 4
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_HUN_regent }
+		prerequisite = { focus = JF_HUN_bardossy }
+		mutually_exclusive = { focus = JF_HUN_kallay }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			add_stability = -0.05
+			if = {
+				limit = { country_exists = GER }
+				GER = { add_opinion_modifier = { target = HUN modifier = jf_focus_good } }
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 100
+				producer = HUN
+			}
+			add_equipment_to_stockpile = {
+				type = anti_tank_equipment_1
+				amount = 100
+				producer = HUN
+			}
+			add_equipment_to_stockpile = {
+				type = motorized_equipment_1
+				amount = 200
+				producer = HUN
+			}
+		}
+	}
+
+	focus = {
+		id = JF_HUN_horthy_armistice
+		icon = GFX_focus_generic_surrender
+		x = 3
+		y = 3
+		cost = 5
+		prerequisite = { focus = JF_HUN_kallay }
+		available = {
+			has_war_with = SOV
+			NOT = { has_global_flag = jf_aa_truce_done }
+			OR = {
+				surrender_progress > 0.2
+				SOV = { controls_state = 165 }
+				SOV = { controls_state = 172 }
+				SOV = { controls_state = 173 }
+				SOV = { controls_state = 177 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 20
+		}
+		completion_reward = {
+			custom_effect_tooltip = jf_focus_ask_peace_tt
+			hidden_effect = {
+				SOV = { country_event = { id = jf_focus.1 days = 1 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_HUN_rapid_corps
+		icon = GFX_focus_HUN_expand_the_army
+		x = 11
+		y = 0
+		cost = 2
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			army_experience = 15
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_hun_army } } }
+					add_dynamic_modifier = { modifier = jf_hun_army }
+				}
+			}
+			custom_effect_tooltip = jf_hun_army_tt
+			add_to_variable = {
+				jf_hun_army_army_speed_factor = 0.05
+				tooltip = army_speed_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_HUN_second_army
+		icon = GFX_focus_generic_manpower
+		x = 9
+		y = 1
+		cost = 4
+		prerequisite = { focus = JF_HUN_rapid_corps }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_manpower = 50000
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_hun_army } } }
+					add_dynamic_modifier = { modifier = jf_hun_army }
+				}
+			}
+			custom_effect_tooltip = jf_hun_army_tt
+			add_to_variable = {
+				jf_hun_army_conscription_factor = 0.1
+				tooltip = conscription_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+			if = {
+				limit = { country_exists = GER }
+				GER = { add_opinion_modifier = { target = HUN modifier = jf_focus_good } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_HUN_border_guards
+		icon = GFX_focus_generic_mountain_troops
+		x = 11
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_HUN_rapid_corps }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_HUN_border_guards
+				bonus = 0.5
+				uses = 1
+				category = mountaineers_tech
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_hun_army } } }
+					add_dynamic_modifier = { modifier = jf_hun_army }
+				}
+			}
+			custom_effect_tooltip = jf_hun_army_tt
+			add_to_variable = {
+				jf_hun_army_special_forces_attack_factor = 0.07
+				tooltip = special_forces_attack_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_HUN_pumas
+		icon = GFX_focus_HUN_make_the_magyar_legiero_known
+		x = 13
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_HUN_rapid_corps }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			air_experience = 20
+			add_tech_bonus = {
+				name = JF_HUN_pumas
+				bonus = 0.5
+				uses = 1
+				category = light_fighter
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_hun_air } } }
+					add_dynamic_modifier = { modifier = jf_hun_air }
+				}
+			}
+			custom_effect_tooltip = jf_hun_air_tt
+			add_to_variable = {
+				jf_hun_air_air_attack_factor = 0.05
+				tooltip = air_attack_factor_tt
+			}
+			add_to_variable = {
+				jf_hun_air_air_agility_factor = 0.03
+				tooltip = air_agility_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_HUN_turan
+		icon = GFX_focus_generic_tank_production
+		x = 9
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_HUN_second_army }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_HUN_turan
+				bonus = 1.0
+				uses = 1
+				category = cat_medium_armor
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_hun_army } } }
+					add_dynamic_modifier = { modifier = jf_hun_army }
+				}
+			}
+			custom_effect_tooltip = jf_hun_army_tt
+			add_to_variable = {
+				jf_hun_army_army_armor_attack_factor = 0.05
+				tooltip = army_armor_attack_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_HUN_arpad
+		icon = GFX_focus_generic_mountain_fortification
+		x = 11
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_HUN_border_guards }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = { controls_state = 165 }
+				165 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 166 }
+				166 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_hun_army } } }
+					add_dynamic_modifier = { modifier = jf_hun_army }
+				}
+			}
+			custom_effect_tooltip = jf_hun_army_tt
+			add_to_variable = {
+				jf_hun_army_max_dig_in_factor = 0.1
+				tooltip = max_dig_in_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_HUN_szent_laszlo
+		icon = GFX_focus_HUN_szent_laszlo_infantry_division
+		x = 13
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_HUN_pumas }
+		prerequisite = { focus = JF_HUN_border_guards }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = JF_HUN_szent_laszlo
+				cost_reduction = 0.25
+				uses = 1
+				category = land_doctrine
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_hun_army } } }
+					add_dynamic_modifier = { modifier = jf_hun_army }
+				}
+			}
+			custom_effect_tooltip = jf_hun_army_tt
+			add_to_variable = {
+				jf_hun_army_army_infantry_defence_factor = 0.05
+				tooltip = army_infantry_defence_factor_tt
+			}
+			add_to_variable = {
+				jf_hun_army_army_morale_factor = 0.05
+				tooltip = army_morale_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_HUN_zrinyi
+		icon = GFX_focus_generic_self_propelled_gun
+		x = 9
+		y = 3
+		cost = 4
+		prerequisite = { focus = JF_HUN_turan }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_HUN_zrinyi
+				bonus = 0.5
+				uses = 1
+				category = artillery
+				category = cat_medium_armor
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_hun_army } } }
+					add_dynamic_modifier = { modifier = jf_hun_army }
+				}
+			}
+			custom_effect_tooltip = jf_hun_army_tt
+			add_to_variable = {
+				jf_hun_army_army_artillery_attack_factor = 0.05
+				tooltip = army_artillery_attack_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_HUN_gyor
+		icon = GFX_focus_generic_industry_2
+		x = 18
+		y = 0
+		cost = 3
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 299
+					owns_state = 299
+				}
+				299 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_hun_economy } } }
+					add_dynamic_modifier = { modifier = jf_hun_economy }
+				}
+			}
+			custom_effect_tooltip = jf_hun_economy_tt
+			add_to_variable = {
+				jf_hun_economy_production_factory_efficiency_gain_factor = 0.05
+				tooltip = production_factory_efficiency_gain_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_HUN_csepel
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 16
+		y = 1
+		cost = 4
+		prerequisite = { focus = JF_HUN_gyor }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 170
+					owns_state = 170
+				}
+				170 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 2000
+				producer = HUN
+			}
+		}
+	}
+
+	focus = {
+		id = JF_HUN_bauxite
+		icon = GFX_focus_generic_aluminum
+		x = 18
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_HUN_gyor }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 301
+					owns_state = 301
+				}
+				301 = {
+					add_resource = {
+						type = aluminium
+						amount = 12
+					}
+				}
+			}
+			if = {
+				limit = { country_exists = GER }
+				GER = { add_opinion_modifier = { target = HUN modifier = jf_focus_good } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_HUN_zala
+		icon = GFX_focus_ROM_increased_oil_extraction_efforts
+		x = 20
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_HUN_gyor }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 300
+					owns_state = 300
+				}
+				300 = {
+					add_resource = {
+						type = oil
+						amount = 6
+					}
+				}
+			}
+			add_fuel = 10000
+		}
+	}
+
+	focus = {
+		id = JF_HUN_diosgyor
+		icon = GFX_focus_HUN_expand_the_diosgyor_machinery_factory
+		x = 16
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_HUN_csepel }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 171
+					owns_state = 171
+				}
+				171 = {
+					add_resource = {
+						type = steel
+						amount = 6
+					}
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 100
+				producer = HUN
+			}
+			add_tech_bonus = {
+				name = JF_HUN_diosgyor
+				bonus = 0.5
+				uses = 1
+				category = artillery
+			}
+		}
+	}
+
+	focus = {
+		id = JF_HUN_danube_aircraft
+		icon = GFX_focus_generic_license_production
+		x = 19
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_HUN_bauxite }
+		prerequisite = { focus = JF_HUN_zala }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 170
+					owns_state = 170
+				}
+				170 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			add_tech_bonus = {
+				name = JF_HUN_danube_aircraft
+				bonus = 0.5
+				uses = 1
+				category = air_equipment
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_hun_economy } } }
+					add_dynamic_modifier = { modifier = jf_hun_economy }
+				}
+			}
+			custom_effect_tooltip = jf_hun_economy_tt
+			add_to_variable = {
+				jf_hun_economy_industrial_capacity_factory = 0.03
+				tooltip = industrial_capacity_factory_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+}

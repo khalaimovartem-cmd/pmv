@@ -1,0 +1,5 @@
+# Written by tools/june_truce.py
+JFO = "countries/jf_aa_Ostland.txt"
+JFU = "countries/jf_aa_Ukraine.txt"
+JFM = "countries/jf_aa_Muscovy.txt"
+JFK = "countries/jf_aa_Caucasus.txt"

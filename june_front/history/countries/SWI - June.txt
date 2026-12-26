@@ -1,4 +1,10 @@
 capital = 340
+# vanilla characters: begin
+recruit_character = SWI_federal_council
+recruit_character = SWI_federal_assembly
+recruit_character = SWI_robert_tobler
+recruit_character = SWI_rolf_henne
+# vanilla characters: end
 set_politics = { ruling_party = democratic elections_allowed = no }
 set_popularities = { democratic = 100 }
 add_ideas = { low_economic_mobilisation export_focus }

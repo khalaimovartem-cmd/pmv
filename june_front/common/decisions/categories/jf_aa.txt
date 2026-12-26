@@ -1,0 +1,19 @@
+# Written by tools/june_truce.py
+
+jf_aa_line_category = {
+	priority = 200
+	icon = GFX_decision_category_generic_crisis
+	visible_when_empty = yes
+	allowed = { OR = { original_tag = SOV original_tag = GER original_tag = ROM original_tag = FIN original_tag = HUN original_tag = ITA original_tag = SLO } }
+	visible = {
+		jf_aa_war = yes
+		OR = { tag = SOV has_war_with = SOV }
+	}
+}
+
+jf_aa_after_category = {
+	priority = 200
+	icon = GFX_decision_category_generic_crisis
+	allowed = { OR = { original_tag = SOV original_tag = GER } }
+	visible = { has_global_flag = jf_aa_truce_over }
+}

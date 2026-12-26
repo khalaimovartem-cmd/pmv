@@ -1,0 +1,993 @@
+# Written by tools/june_truce.py
+
+# Every day, Soviet scope
+jf_aa_daily = {
+	if = {
+		limit = { jf_aa_war = yes }
+		if = {
+			limit = { NOT = { has_idea = jf_aa_no_surrender } }
+			add_ideas = jf_aa_no_surrender
+		}
+		if = {
+			limit = {
+				18 = { jf_aa_axis_holds = yes }
+				NOT = { has_idea = jf_aa_leningrad_lost }
+			}
+			add_ideas = jf_aa_leningrad_lost
+		}
+		else_if = {
+			limit = {
+				18 = { is_controlled_by = SOV }
+				has_idea = jf_aa_leningrad_lost
+			}
+			remove_ideas = jf_aa_leningrad_lost
+		}
+		if = {
+			limit = {
+				560 = { jf_aa_axis_holds = yes }
+				NOT = { has_idea = jf_aa_stalingrad_lost }
+			}
+			add_ideas = jf_aa_stalingrad_lost
+		}
+		else_if = {
+			limit = {
+				560 = { is_controlled_by = SOV }
+				has_idea = jf_aa_stalingrad_lost
+			}
+			remove_ideas = jf_aa_stalingrad_lost
+		}
+		# The government leaves a lost capital.
+		if = {
+			limit = { capital_scope = { NOT = { is_controlled_by = SOV } } }
+			if = {
+				limit = { 607 = { is_owned_by = SOV is_controlled_by = SOV } }
+				set_capital = { state = 607 remember_old_capital = no }
+			}
+			else_if = {
+				limit = { 621 = { is_owned_by = SOV is_controlled_by = SOV } }
+				set_capital = { state = 621 remember_old_capital = no }
+			}
+			else_if = {
+				limit = { 628 = { is_owned_by = SOV is_controlled_by = SOV } }
+				set_capital = { state = 628 remember_old_capital = no }
+			}
+		}
+		if = {
+			limit = { check_variable = { jf_aa_wait > 0 } }
+			subtract_from_variable = { jf_aa_wait = 1 }
+		}
+		if = {
+			limit = { jf_aa_line_taken = yes }
+			if = {
+				limit = { check_variable = { jf_aa_days < 14 } }
+				add_to_variable = { jf_aa_days = 1 }
+			}
+		}
+		else = {
+			set_variable = { jf_aa_days = 0 }
+		}
+		set_variable = { jf_aa_left = 14 }
+		subtract_from_variable = { jf_aa_left = jf_aa_days }
+		if = {
+			limit = {
+				check_variable = { jf_aa_days > 13 }
+				NOT = { check_variable = { jf_aa_wait > 0 } }
+				NOT = { has_country_flag = jf_aa_offered }
+			}
+			set_country_flag = jf_aa_offered
+			country_event = { id = jf_aa.1 }
+		}
+	}
+	else = {
+		jf_aa_clear_ideas = yes
+	}
+}
+
+jf_aa_clear_ideas = {
+	if = {
+		limit = { has_idea = jf_aa_no_surrender }
+		remove_ideas = jf_aa_no_surrender
+	}
+	if = {
+		limit = { has_idea = jf_aa_leningrad_lost }
+		remove_ideas = jf_aa_leningrad_lost
+	}
+	if = {
+		limit = { has_idea = jf_aa_stalingrad_lost }
+		remove_ideas = jf_aa_stalingrad_lost
+	}
+	if = {
+		limit = { has_idea = jf_aa_beyond_urals }
+		remove_ideas = jf_aa_beyond_urals
+	}
+}
+
+# Soviet scope. Runs once.
+jf_aa_truce = {
+	if = {
+		limit = { jf_aa_war = yes }
+		set_global_flag = jf_aa_truce_done
+		every_country = {
+			limit = { jf_aa_is_axis = yes }
+			set_country_flag = jf_aa_axis
+		}
+		# The Caucasus changes hands only where the Axis stands: look before the peace moves the front.
+		jf_aa_mark_caucasus = yes
+		every_country = {
+			limit = {
+				has_country_flag = jf_aa_axis
+				has_war_with = SOV
+			}
+			white_peace = SOV
+		}
+		every_country = {
+			limit = { is_subject_of = SOV }
+			every_other_country = {
+				limit = {
+					has_country_flag = jf_aa_axis
+					has_war_with = PREV
+				}
+				white_peace = PREV
+			}
+		}
+		jf_aa_hand_over = yes
+		jf_aa_subjects = yes
+		jf_aa_withdraw = yes
+		jf_aa_rename_all = yes
+		if = {
+			limit = { 621 = { is_owned_by = SOV is_controlled_by = SOV } }
+			set_capital = { state = 621 remember_old_capital = no }
+		}
+		else_if = {
+			limit = { 607 = { is_owned_by = SOV is_controlled_by = SOV } }
+			set_capital = { state = 607 remember_old_capital = no }
+		}
+		else_if = {
+			limit = { 628 = { is_owned_by = SOV is_controlled_by = SOV } }
+			set_capital = { state = 628 remember_old_capital = no }
+		}
+		every_country = {
+			limit = {
+				has_country_flag = jf_aa_axis
+				NOT = { is_subject_of = GER }
+			}
+			SOV = { set_truce = { target = PREV days = 365 } }
+			diplomatic_relation = { country = SOV relation = non_aggression_pact active = yes }
+			country_event = { id = jf_aa.2 hours = 1 }
+		}
+		jf_aa_clear_ideas = yes
+		country_event = { id = jf_aa.2 hours = 1 }
+		country_event = { id = jf_aa.4 days = 365 }
+	}
+}
+
+jf_aa_mark_caucasus = {
+	every_state = {
+		limit = {
+			OR = { state = 262 state = 264 state = 534 state = 535 state = 536 state = 537 state = 538 state = 539 state = 540 state = 541 state = 563 state = 569 state = 570 state = 571 state = 572 state = 573 state = 574 state = 575 state = 576 state = 577 state = 578 state = 579 state = 580 state = 581 state = 582 state = 583 state = 584 state = 585 state = 586 state = 587 state = 588 state = 589 state = 590 state = 591 state = 592 state = 593 state = 594 state = 595 }
+			jf_aa_axis_holds = yes
+		}
+		set_state_flag = jf_aa_taken
+	}
+}
+
+jf_aa_hand_over = {
+	# GER
+	every_state = {
+		limit = { OR = { state = 69 state = 70 state = 71 state = 155 state = 157 state = 158 state = 159 state = 160 state = 161 state = 162 state = 163 state = 237 state = 240 } }
+		transfer_state_to = GER
+		add_compliance = 25
+	}
+	# FIN
+	if = {
+		limit = {
+			country_exists = FIN
+			FIN = { has_country_flag = jf_aa_axis has_capitulated = no }
+		}
+		every_state = {
+			limit = { OR = { state = 24 state = 401 state = 402 state = 403 state = 404 state = 405 state = 406 state = 407 state = 408 state = 409 state = 410 state = 411 state = 412 state = 413 state = 414 } }
+			transfer_state_to = FIN
+			add_compliance = 25
+		}
+	}
+	else = {
+		every_state = {
+			limit = { OR = { state = 24 state = 401 state = 402 state = 403 state = 404 state = 405 state = 406 state = 407 state = 408 state = 409 state = 410 state = 411 state = 412 state = 413 state = 414 } }
+			transfer_state_to = GER
+			add_compliance = 25
+		}
+	}
+	# ROM
+	if = {
+		limit = {
+			country_exists = ROM
+			ROM = { has_country_flag = jf_aa_axis has_capitulated = no }
+		}
+		every_state = {
+			limit = { OR = { state = 108 state = 112 state = 113 state = 114 state = 164 state = 513 state = 514 state = 515 state = 516 } }
+			transfer_state_to = ROM
+			add_compliance = 25
+		}
+	}
+	else = {
+		every_state = {
+			limit = { OR = { state = 108 state = 112 state = 113 state = 114 state = 164 state = 513 state = 514 state = 515 state = 516 } }
+			transfer_state_to = GER
+			add_compliance = 25
+		}
+	}
+	# JFO
+	every_state = {
+		limit = { OR = { state = 11 state = 12 state = 26 state = 27 state = 28 state = 29 state = 30 state = 40 state = 41 state = 42 state = 43 state = 44 state = 45 state = 46 state = 47 state = 48 state = 49 state = 50 state = 51 state = 52 state = 53 state = 55 state = 56 state = 57 state = 58 state = 59 state = 60 state = 61 state = 62 state = 63 state = 66 state = 235 state = 484 state = 485 state = 488 state = 489 state = 490 state = 491 state = 492 state = 493 state = 494 state = 495 state = 496 state = 497 } }
+		transfer_state_to = JFO
+		add_compliance = 25
+	}
+	# JFU
+	every_state = {
+		limit = { OR = { state = 64 state = 65 state = 67 state = 68 state = 85 state = 86 state = 87 state = 88 state = 89 state = 90 state = 91 state = 92 state = 93 state = 94 state = 95 state = 96 state = 97 state = 98 state = 99 state = 101 state = 102 state = 103 state = 104 state = 105 state = 106 state = 107 state = 109 state = 110 state = 111 state = 236 state = 245 state = 246 state = 257 state = 258 state = 259 state = 260 state = 261 state = 263 state = 486 state = 487 state = 498 state = 499 state = 500 state = 501 state = 502 state = 503 state = 504 state = 505 state = 506 state = 507 state = 508 state = 509 state = 510 state = 511 state = 512 state = 517 state = 518 state = 519 state = 520 state = 521 state = 522 state = 523 state = 524 state = 525 state = 526 state = 527 state = 528 state = 529 state = 530 state = 531 state = 532 state = 533 } }
+		transfer_state_to = JFU
+		add_compliance = 25
+	}
+	# JFM
+	every_state = {
+		limit = { OR = { state = 18 state = 19 state = 20 state = 21 state = 31 state = 32 state = 33 state = 34 state = 35 state = 36 state = 37 state = 38 state = 39 state = 100 state = 233 state = 234 state = 241 state = 242 state = 243 state = 244 state = 247 state = 248 state = 249 state = 250 state = 251 state = 252 state = 253 state = 254 state = 255 state = 256 state = 415 state = 416 state = 417 state = 419 state = 426 state = 427 state = 429 state = 430 state = 431 state = 432 state = 433 state = 434 state = 435 state = 436 state = 437 state = 438 state = 439 state = 440 state = 441 state = 442 state = 443 state = 444 state = 445 state = 446 state = 447 state = 448 state = 449 state = 450 state = 451 state = 452 state = 453 state = 454 state = 455 state = 456 state = 457 state = 458 state = 459 state = 460 state = 461 state = 462 state = 463 state = 464 state = 465 state = 466 state = 467 state = 468 state = 469 state = 470 state = 471 state = 472 state = 473 state = 474 state = 475 state = 476 state = 477 state = 478 state = 479 state = 480 state = 481 state = 482 state = 483 state = 542 state = 543 state = 544 state = 545 state = 546 state = 547 state = 548 state = 549 state = 550 state = 551 state = 552 state = 553 state = 554 state = 555 state = 556 state = 557 state = 558 state = 559 state = 560 state = 561 state = 562 state = 564 state = 565 state = 566 state = 567 state = 568 state = 596 state = 597 state = 598 state = 599 state = 600 state = 601 state = 602 state = 603 state = 604 state = 605 state = 606 state = 607 state = 610 state = 613 } }
+		transfer_state_to = JFM
+		add_compliance = 25
+	}
+	# JFK, only what the Axis has taken
+	every_state = {
+		limit = { OR = { state = 262 state = 264 state = 534 state = 535 state = 536 state = 537 state = 538 state = 539 state = 540 state = 541 state = 563 state = 569 state = 570 state = 571 state = 572 state = 573 state = 574 state = 575 state = 576 state = 577 state = 578 state = 579 state = 580 state = 581 state = 582 state = 583 state = 584 state = 585 state = 586 state = 587 state = 588 state = 589 state = 590 state = 591 state = 592 state = 593 state = 594 state = 595 } has_state_flag = jf_aa_taken }
+		transfer_state_to = JFK
+		add_compliance = 25
+	}
+	# Everything beyond the line returns
+	every_state = {
+		limit = {
+			OR = {
+				OR = { state = 418 state = 420 state = 421 state = 422 state = 423 state = 424 state = 425 state = 428 state = 608 state = 609 state = 611 state = 612 state = 614 state = 615 state = 616 state = 617 state = 618 state = 619 state = 620 state = 621 state = 622 state = 623 state = 624 state = 625 state = 626 state = 627 state = 628 state = 629 state = 630 state = 631 state = 632 state = 633 state = 634 state = 635 state = 636 state = 637 state = 638 state = 639 state = 640 state = 641 state = 642 state = 643 state = 644 state = 645 state = 646 state = 647 state = 648 state = 649 state = 650 state = 651 state = 652 }
+				AND = { OR = { state = 262 state = 264 state = 534 state = 535 state = 536 state = 537 state = 538 state = 539 state = 540 state = 541 state = 563 state = 569 state = 570 state = 571 state = 572 state = 573 state = 574 state = 575 state = 576 state = 577 state = 578 state = 579 state = 580 state = 581 state = 582 state = 583 state = 584 state = 585 state = 586 state = 587 state = 588 state = 589 state = 590 state = 591 state = 592 state = 593 state = 594 state = 595 } NOT = { has_state_flag = jf_aa_taken } }
+			}
+		}
+		transfer_state_to = SOV
+	}
+	# Land of the Axis that the Red Army had entered
+	every_state = {
+		limit = {
+			is_controlled_by = SOV
+			NOT = { is_owned_by = SOV }
+		}
+		OWNER = { transfer_state = PREV }
+	}
+}
+
+# Troops walk home at once: a region is emptied into the nearest one of their own side.
+jf_aa_withdraw = {
+	if = { limit = { NOT = { 11 = { is_owned_by = SOV } } } 11 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 12 = { is_owned_by = SOV } } } 12 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 18 = { is_owned_by = SOV } } } 18 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 19 = { is_owned_by = SOV } } } 19 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 20 = { is_owned_by = SOV } } } 20 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 21 = { is_owned_by = SOV } } } 21 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 24 = { is_owned_by = SOV } } } 24 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 26 = { is_owned_by = SOV } } } 26 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 27 = { is_owned_by = SOV } } } 27 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 28 = { is_owned_by = SOV } } } 28 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 29 = { is_owned_by = SOV } } } 29 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 30 = { is_owned_by = SOV } } } 30 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 31 = { is_owned_by = SOV } } } 31 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 32 = { is_owned_by = SOV } } } 32 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 33 = { is_owned_by = SOV } } } 33 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 34 = { is_owned_by = SOV } } } 34 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 35 = { is_owned_by = SOV } } } 35 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 36 = { is_owned_by = SOV } } } 36 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 37 = { is_owned_by = SOV } } } 37 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 38 = { is_owned_by = SOV } } } 38 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 39 = { is_owned_by = SOV } } } 39 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 40 = { is_owned_by = SOV } } } 40 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 41 = { is_owned_by = SOV } } } 41 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 42 = { is_owned_by = SOV } } } 42 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 43 = { is_owned_by = SOV } } } 43 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 44 = { is_owned_by = SOV } } } 44 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 45 = { is_owned_by = SOV } } } 45 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 46 = { is_owned_by = SOV } } } 46 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 47 = { is_owned_by = SOV } } } 47 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 48 = { is_owned_by = SOV } } } 48 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 49 = { is_owned_by = SOV } } } 49 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 50 = { is_owned_by = SOV } } } 50 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 51 = { is_owned_by = SOV } } } 51 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 52 = { is_owned_by = SOV } } } 52 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 53 = { is_owned_by = SOV } } } 53 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 55 = { is_owned_by = SOV } } } 55 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 56 = { is_owned_by = SOV } } } 56 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 57 = { is_owned_by = SOV } } } 57 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 58 = { is_owned_by = SOV } } } 58 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 59 = { is_owned_by = SOV } } } 59 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 60 = { is_owned_by = SOV } } } 60 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 61 = { is_owned_by = SOV } } } 61 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 62 = { is_owned_by = SOV } } } 62 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 63 = { is_owned_by = SOV } } } 63 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 64 = { is_owned_by = SOV } } } 64 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 65 = { is_owned_by = SOV } } } 65 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 66 = { is_owned_by = SOV } } } 66 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 67 = { is_owned_by = SOV } } } 67 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 68 = { is_owned_by = SOV } } } 68 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 69 = { is_owned_by = SOV } } } 69 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 70 = { is_owned_by = SOV } } } 70 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 71 = { is_owned_by = SOV } } } 71 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 85 = { is_owned_by = SOV } } } 85 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 616 } } }
+	if = { limit = { NOT = { 86 = { is_owned_by = SOV } } } 86 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 87 = { is_owned_by = SOV } } } 87 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 88 = { is_owned_by = SOV } } } 88 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 89 = { is_owned_by = SOV } } } 89 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 90 = { is_owned_by = SOV } } } 90 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 91 = { is_owned_by = SOV } } } 91 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 92 = { is_owned_by = SOV } } } 92 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 93 = { is_owned_by = SOV } } } 93 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 616 } } }
+	if = { limit = { NOT = { 94 = { is_owned_by = SOV } } } 94 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 616 } } }
+	if = { limit = { NOT = { 95 = { is_owned_by = SOV } } } 95 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 96 = { is_owned_by = SOV } } } 96 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 97 = { is_owned_by = SOV } } } 97 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 98 = { is_owned_by = SOV } } } 98 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 99 = { is_owned_by = SOV } } } 99 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 100 = { is_owned_by = SOV } } } 100 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 101 = { is_owned_by = SOV } } } 101 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 102 = { is_owned_by = SOV } } } 102 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 103 = { is_owned_by = SOV } } } 103 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 104 = { is_owned_by = SOV } } } 104 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 105 = { is_owned_by = SOV } } } 105 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 637 } } }
+	if = { limit = { NOT = { 106 = { is_owned_by = SOV } } } 106 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 637 } } }
+	if = { limit = { NOT = { 107 = { is_owned_by = SOV } } } 107 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 637 } } }
+	if = { limit = { NOT = { 108 = { is_owned_by = SOV } } } 108 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 637 } } }
+	if = { limit = { NOT = { 109 = { is_owned_by = SOV } } } 109 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 637 } } }
+	if = { limit = { NOT = { 110 = { is_owned_by = SOV } } } 110 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 111 = { is_owned_by = SOV } } } 111 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 112 = { is_owned_by = SOV } } } 112 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 637 } } }
+	if = { limit = { NOT = { 113 = { is_owned_by = SOV } } } 113 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 637 } } }
+	if = { limit = { NOT = { 114 = { is_owned_by = SOV } } } 114 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 637 } } }
+	if = { limit = { NOT = { 155 = { is_owned_by = SOV } } } 155 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 616 } } }
+	if = { limit = { NOT = { 157 = { is_owned_by = SOV } } } 157 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 616 } } }
+	if = { limit = { NOT = { 158 = { is_owned_by = SOV } } } 158 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 616 } } }
+	if = { limit = { NOT = { 159 = { is_owned_by = SOV } } } 159 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 616 } } }
+	if = { limit = { NOT = { 160 = { is_owned_by = SOV } } } 160 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 616 } } }
+	if = { limit = { NOT = { 161 = { is_owned_by = SOV } } } 161 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 616 } } }
+	if = { limit = { NOT = { 162 = { is_owned_by = SOV } } } 162 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 616 } } }
+	if = { limit = { NOT = { 163 = { is_owned_by = SOV } } } 163 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 616 } } }
+	if = { limit = { NOT = { 164 = { is_owned_by = SOV } } } 164 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 616 } } }
+	if = { limit = { NOT = { 233 = { is_owned_by = SOV } } } 233 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 234 = { is_owned_by = SOV } } } 234 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 235 = { is_owned_by = SOV } } } 235 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 236 = { is_owned_by = SOV } } } 236 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 237 = { is_owned_by = SOV } } } 237 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 616 } } }
+	if = { limit = { NOT = { 240 = { is_owned_by = SOV } } } 240 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 241 = { is_owned_by = SOV } } } 241 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 242 = { is_owned_by = SOV } } } 242 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 243 = { is_owned_by = SOV } } } 243 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 244 = { is_owned_by = SOV } } } 244 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 245 = { is_owned_by = SOV } } } 245 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 246 = { is_owned_by = SOV } } } 246 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 247 = { is_owned_by = SOV } } } 247 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 248 = { is_owned_by = SOV } } } 248 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 249 = { is_owned_by = SOV } } } 249 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 250 = { is_owned_by = SOV } } } 250 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 251 = { is_owned_by = SOV } } } 251 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 252 = { is_owned_by = SOV } } } 252 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 253 = { is_owned_by = SOV } } } 253 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 254 = { is_owned_by = SOV } } } 254 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 255 = { is_owned_by = SOV } } } 255 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 256 = { is_owned_by = SOV } } } 256 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 257 = { is_owned_by = SOV } } } 257 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 258 = { is_owned_by = SOV } } } 258 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 259 = { is_owned_by = SOV } } } 259 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 260 = { is_owned_by = SOV } } } 260 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 261 = { is_owned_by = SOV } } } 261 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 262 = { is_owned_by = SOV } } } 262 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 263 = { is_owned_by = SOV } } } 263 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 637 } } }
+	if = { limit = { NOT = { 264 = { is_owned_by = SOV } } } 264 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 637 } } }
+	if = { limit = { NOT = { 401 = { is_owned_by = SOV } } } 401 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 402 = { is_owned_by = SOV } } } 402 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 403 = { is_owned_by = SOV } } } 403 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 404 = { is_owned_by = SOV } } } 404 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 405 = { is_owned_by = SOV } } } 405 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 406 = { is_owned_by = SOV } } } 406 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 407 = { is_owned_by = SOV } } } 407 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 408 = { is_owned_by = SOV } } } 408 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 409 = { is_owned_by = SOV } } } 409 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 410 = { is_owned_by = SOV } } } 410 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 411 = { is_owned_by = SOV } } } 411 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 412 = { is_owned_by = SOV } } } 412 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 413 = { is_owned_by = SOV } } } 413 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 414 = { is_owned_by = SOV } } } 414 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 415 = { is_owned_by = SOV } } } 415 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 416 = { is_owned_by = SOV } } } 416 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 417 = { is_owned_by = SOV } } } 417 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 419 = { is_owned_by = SOV } } } 419 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 426 = { is_owned_by = SOV } } } 426 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 427 = { is_owned_by = SOV } } } 427 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 429 = { is_owned_by = SOV } } } 429 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 430 = { is_owned_by = SOV } } } 430 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 431 = { is_owned_by = SOV } } } 431 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 432 = { is_owned_by = SOV } } } 432 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 433 = { is_owned_by = SOV } } } 433 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 434 = { is_owned_by = SOV } } } 434 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 435 = { is_owned_by = SOV } } } 435 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 436 = { is_owned_by = SOV } } } 436 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 437 = { is_owned_by = SOV } } } 437 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 438 = { is_owned_by = SOV } } } 438 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 439 = { is_owned_by = SOV } } } 439 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 440 = { is_owned_by = SOV } } } 440 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 441 = { is_owned_by = SOV } } } 441 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 442 = { is_owned_by = SOV } } } 442 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 443 = { is_owned_by = SOV } } } 443 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 444 = { is_owned_by = SOV } } } 444 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 445 = { is_owned_by = SOV } } } 445 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 446 = { is_owned_by = SOV } } } 446 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 447 = { is_owned_by = SOV } } } 447 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 448 = { is_owned_by = SOV } } } 448 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 449 = { is_owned_by = SOV } } } 449 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 450 = { is_owned_by = SOV } } } 450 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 451 = { is_owned_by = SOV } } } 451 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 452 = { is_owned_by = SOV } } } 452 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 453 = { is_owned_by = SOV } } } 453 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 454 = { is_owned_by = SOV } } } 454 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 455 = { is_owned_by = SOV } } } 455 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 418 } } }
+	if = { limit = { NOT = { 456 = { is_owned_by = SOV } } } 456 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 457 = { is_owned_by = SOV } } } 457 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 458 = { is_owned_by = SOV } } } 458 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 459 = { is_owned_by = SOV } } } 459 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 460 = { is_owned_by = SOV } } } 460 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 428 } } }
+	if = { limit = { NOT = { 461 = { is_owned_by = SOV } } } 461 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 462 = { is_owned_by = SOV } } } 462 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 463 = { is_owned_by = SOV } } } 463 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 464 = { is_owned_by = SOV } } } 464 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 465 = { is_owned_by = SOV } } } 465 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 466 = { is_owned_by = SOV } } } 466 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 467 = { is_owned_by = SOV } } } 467 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 468 = { is_owned_by = SOV } } } 468 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 469 = { is_owned_by = SOV } } } 469 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 470 = { is_owned_by = SOV } } } 470 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 471 = { is_owned_by = SOV } } } 471 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 472 = { is_owned_by = SOV } } } 472 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 473 = { is_owned_by = SOV } } } 473 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 474 = { is_owned_by = SOV } } } 474 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 475 = { is_owned_by = SOV } } } 475 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 476 = { is_owned_by = SOV } } } 476 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 477 = { is_owned_by = SOV } } } 477 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 478 = { is_owned_by = SOV } } } 478 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 479 = { is_owned_by = SOV } } } 479 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 480 = { is_owned_by = SOV } } } 480 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 481 = { is_owned_by = SOV } } } 481 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 482 = { is_owned_by = SOV } } } 482 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 483 = { is_owned_by = SOV } } } 483 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 484 = { is_owned_by = SOV } } } 484 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 485 = { is_owned_by = SOV } } } 485 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 486 = { is_owned_by = SOV } } } 486 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 487 = { is_owned_by = SOV } } } 487 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 488 = { is_owned_by = SOV } } } 488 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 489 = { is_owned_by = SOV } } } 489 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 490 = { is_owned_by = SOV } } } 490 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 491 = { is_owned_by = SOV } } } 491 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 492 = { is_owned_by = SOV } } } 492 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 493 = { is_owned_by = SOV } } } 493 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 494 = { is_owned_by = SOV } } } 494 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 495 = { is_owned_by = SOV } } } 495 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 496 = { is_owned_by = SOV } } } 496 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 497 = { is_owned_by = SOV } } } 497 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 614 } } }
+	if = { limit = { NOT = { 498 = { is_owned_by = SOV } } } 498 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 499 = { is_owned_by = SOV } } } 499 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 611 } } }
+	if = { limit = { NOT = { 500 = { is_owned_by = SOV } } } 500 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 501 = { is_owned_by = SOV } } } 501 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 502 = { is_owned_by = SOV } } } 502 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 503 = { is_owned_by = SOV } } } 503 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 504 = { is_owned_by = SOV } } } 504 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 505 = { is_owned_by = SOV } } } 505 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 506 = { is_owned_by = SOV } } } 506 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 507 = { is_owned_by = SOV } } } 507 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 508 = { is_owned_by = SOV } } } 508 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 509 = { is_owned_by = SOV } } } 509 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 510 = { is_owned_by = SOV } } } 510 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 511 = { is_owned_by = SOV } } } 511 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 615 } } }
+	if = { limit = { NOT = { 512 = { is_owned_by = SOV } } } 512 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 637 } } }
+	if = { limit = { NOT = { 513 = { is_owned_by = SOV } } } 513 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 637 } } }
+	if = { limit = { NOT = { 514 = { is_owned_by = SOV } } } 514 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 637 } } }
+	if = { limit = { NOT = { 515 = { is_owned_by = SOV } } } 515 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 637 } } }
+	if = { limit = { NOT = { 516 = { is_owned_by = SOV } } } 516 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 616 } } }
+	if = { limit = { NOT = { 517 = { is_owned_by = SOV } } } 517 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 518 = { is_owned_by = SOV } } } 518 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 519 = { is_owned_by = SOV } } } 519 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 520 = { is_owned_by = SOV } } } 520 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 521 = { is_owned_by = SOV } } } 521 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 522 = { is_owned_by = SOV } } } 522 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 637 } } }
+	if = { limit = { NOT = { 523 = { is_owned_by = SOV } } } 523 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 637 } } }
+	if = { limit = { NOT = { 524 = { is_owned_by = SOV } } } 524 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 525 = { is_owned_by = SOV } } } 525 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 526 = { is_owned_by = SOV } } } 526 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 527 = { is_owned_by = SOV } } } 527 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 528 = { is_owned_by = SOV } } } 528 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 529 = { is_owned_by = SOV } } } 529 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 530 = { is_owned_by = SOV } } } 530 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 531 = { is_owned_by = SOV } } } 531 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 532 = { is_owned_by = SOV } } } 532 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 533 = { is_owned_by = SOV } } } 533 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 534 = { is_owned_by = SOV } } } 534 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 535 = { is_owned_by = SOV } } } 535 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 536 = { is_owned_by = SOV } } } 536 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 537 = { is_owned_by = SOV } } } 537 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 538 = { is_owned_by = SOV } } } 538 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 539 = { is_owned_by = SOV } } } 539 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 540 = { is_owned_by = SOV } } } 540 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 541 = { is_owned_by = SOV } } } 541 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 542 = { is_owned_by = SOV } } } 542 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 543 = { is_owned_by = SOV } } } 543 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 544 = { is_owned_by = SOV } } } 544 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 545 = { is_owned_by = SOV } } } 545 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 546 = { is_owned_by = SOV } } } 546 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 547 = { is_owned_by = SOV } } } 547 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 548 = { is_owned_by = SOV } } } 548 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 549 = { is_owned_by = SOV } } } 549 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 550 = { is_owned_by = SOV } } } 550 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 551 = { is_owned_by = SOV } } } 551 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 552 = { is_owned_by = SOV } } } 552 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 553 = { is_owned_by = SOV } } } 553 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 554 = { is_owned_by = SOV } } } 554 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 555 = { is_owned_by = SOV } } } 555 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 556 = { is_owned_by = SOV } } } 556 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 557 = { is_owned_by = SOV } } } 557 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 558 = { is_owned_by = SOV } } } 558 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 559 = { is_owned_by = SOV } } } 559 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 560 = { is_owned_by = SOV } } } 560 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 561 = { is_owned_by = SOV } } } 561 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 562 = { is_owned_by = SOV } } } 562 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 563 = { is_owned_by = SOV } } } 563 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 564 = { is_owned_by = SOV } } } 564 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 565 = { is_owned_by = SOV } } } 565 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 566 = { is_owned_by = SOV } } } 566 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 567 = { is_owned_by = SOV } } } 567 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 568 = { is_owned_by = SOV } } } 568 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 569 = { is_owned_by = SOV } } } 569 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 570 = { is_owned_by = SOV } } } 570 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 571 = { is_owned_by = SOV } } } 571 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 572 = { is_owned_by = SOV } } } 572 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 573 = { is_owned_by = SOV } } } 573 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 574 = { is_owned_by = SOV } } } 574 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 575 = { is_owned_by = SOV } } } 575 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 637 } } }
+	if = { limit = { NOT = { 576 = { is_owned_by = SOV } } } 576 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 577 = { is_owned_by = SOV } } } 577 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 578 = { is_owned_by = SOV } } } 578 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 579 = { is_owned_by = SOV } } } 579 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 580 = { is_owned_by = SOV } } } 580 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 581 = { is_owned_by = SOV } } } 581 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 582 = { is_owned_by = SOV } } } 582 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 583 = { is_owned_by = SOV } } } 583 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 584 = { is_owned_by = SOV } } } 584 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 585 = { is_owned_by = SOV } } } 585 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 586 = { is_owned_by = SOV } } } 586 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 587 = { is_owned_by = SOV } } } 587 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 588 = { is_owned_by = SOV } } } 588 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 589 = { is_owned_by = SOV } } } 589 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 590 = { is_owned_by = SOV } } } 590 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 591 = { is_owned_by = SOV } } } 591 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 592 = { is_owned_by = SOV } } } 592 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 593 = { is_owned_by = SOV } } } 593 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 594 = { is_owned_by = SOV } } } 594 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 640 } } }
+	if = { limit = { NOT = { 595 = { is_owned_by = SOV } } } 595 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 637 } } }
+	if = { limit = { NOT = { 596 = { is_owned_by = SOV } } } 596 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 597 = { is_owned_by = SOV } } } 597 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 598 = { is_owned_by = SOV } } } 598 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 599 = { is_owned_by = SOV } } } 599 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 600 = { is_owned_by = SOV } } } 600 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 601 = { is_owned_by = SOV } } } 601 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 602 = { is_owned_by = SOV } } } 602 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 603 = { is_owned_by = SOV } } } 603 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 604 = { is_owned_by = SOV } } } 604 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	if = { limit = { NOT = { 605 = { is_owned_by = SOV } } } 605 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 609 } } }
+	if = { limit = { NOT = { 606 = { is_owned_by = SOV } } } 606 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 607 = { is_owned_by = SOV } } } 607 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 } } }
+	if = { limit = { NOT = { 610 = { is_owned_by = SOV } } } 610 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 639 } } }
+	if = { limit = { NOT = { 613 = { is_owned_by = SOV } } } 613 = { teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 612 } } }
+	every_state = {
+		limit = { OWNER = { has_country_flag = jf_aa_axis } }
+		teleport_armies = { limit = { jf_aa_is_soviet = yes } to_state = 608 }
+	}
+	if = { limit = { 262 = { is_owned_by = SOV } } 262 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 261 } } }
+	if = { limit = { 264 = { is_owned_by = SOV } } 264 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 263 } } }
+	if = { limit = { 418 = { is_owned_by = SOV } } 418 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 417 } } }
+	if = { limit = { 420 = { is_owned_by = SOV } } 420 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 415 } } }
+	if = { limit = { 421 = { is_owned_by = SOV } } 421 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 417 } } }
+	if = { limit = { 422 = { is_owned_by = SOV } } 422 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 415 } } }
+	if = { limit = { 423 = { is_owned_by = SOV } } 423 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 415 } } }
+	if = { limit = { 424 = { is_owned_by = SOV } } 424 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 415 } } }
+	if = { limit = { 425 = { is_owned_by = SOV } } 425 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 415 } } }
+	if = { limit = { 428 = { is_owned_by = SOV } } 428 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 417 } } }
+	if = { limit = { 534 = { is_owned_by = SOV } } 534 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 525 } } }
+	if = { limit = { 535 = { is_owned_by = SOV } } 535 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 261 } } }
+	if = { limit = { 536 = { is_owned_by = SOV } } 536 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 525 } } }
+	if = { limit = { 537 = { is_owned_by = SOV } } 537 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 559 } } }
+	if = { limit = { 538 = { is_owned_by = SOV } } 538 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 525 } } }
+	if = { limit = { 539 = { is_owned_by = SOV } } 539 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 525 } } }
+	if = { limit = { 540 = { is_owned_by = SOV } } 540 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 559 } } }
+	if = { limit = { 541 = { is_owned_by = SOV } } 541 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 559 } } }
+	if = { limit = { 563 = { is_owned_by = SOV } } 563 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 559 } } }
+	if = { limit = { 569 = { is_owned_by = SOV } } 569 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 263 } } }
+	if = { limit = { 570 = { is_owned_by = SOV } } 570 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 559 } } }
+	if = { limit = { 571 = { is_owned_by = SOV } } 571 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 263 } } }
+	if = { limit = { 572 = { is_owned_by = SOV } } 572 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 261 } } }
+	if = { limit = { 573 = { is_owned_by = SOV } } 573 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 263 } } }
+	if = { limit = { 574 = { is_owned_by = SOV } } 574 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 263 } } }
+	if = { limit = { 575 = { is_owned_by = SOV } } 575 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 263 } } }
+	if = { limit = { 576 = { is_owned_by = SOV } } 576 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 261 } } }
+	if = { limit = { 577 = { is_owned_by = SOV } } 577 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 559 } } }
+	if = { limit = { 578 = { is_owned_by = SOV } } 578 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 559 } } }
+	if = { limit = { 579 = { is_owned_by = SOV } } 579 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 559 } } }
+	if = { limit = { 580 = { is_owned_by = SOV } } 580 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 562 } } }
+	if = { limit = { 581 = { is_owned_by = SOV } } 581 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 562 } } }
+	if = { limit = { 582 = { is_owned_by = SOV } } 582 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 562 } } }
+	if = { limit = { 583 = { is_owned_by = SOV } } 583 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 562 } } }
+	if = { limit = { 584 = { is_owned_by = SOV } } 584 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 562 } } }
+	if = { limit = { 585 = { is_owned_by = SOV } } 585 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 562 } } }
+	if = { limit = { 586 = { is_owned_by = SOV } } 586 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 562 } } }
+	if = { limit = { 587 = { is_owned_by = SOV } } 587 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 562 } } }
+	if = { limit = { 588 = { is_owned_by = SOV } } 588 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 263 } } }
+	if = { limit = { 589 = { is_owned_by = SOV } } 589 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 263 } } }
+	if = { limit = { 590 = { is_owned_by = SOV } } 590 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 263 } } }
+	if = { limit = { 591 = { is_owned_by = SOV } } 591 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 559 } } }
+	if = { limit = { 592 = { is_owned_by = SOV } } 592 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 562 } } }
+	if = { limit = { 593 = { is_owned_by = SOV } } 593 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 562 } } }
+	if = { limit = { 594 = { is_owned_by = SOV } } 594 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 562 } } }
+	if = { limit = { 595 = { is_owned_by = SOV } } 595 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 562 } } }
+	if = { limit = { 608 = { is_owned_by = SOV } } 608 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 607 } } }
+	if = { limit = { 609 = { is_owned_by = SOV } } 609 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 607 } } }
+	if = { limit = { 611 = { is_owned_by = SOV } } 611 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 613 } } }
+	if = { limit = { 612 = { is_owned_by = SOV } } 612 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 613 } } }
+	if = { limit = { 614 = { is_owned_by = SOV } } 614 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 604 } } }
+	if = { limit = { 615 = { is_owned_by = SOV } } 615 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 602 } } }
+	if = { limit = { 616 = { is_owned_by = SOV } } 616 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 602 } } }
+	if = { limit = { 617 = { is_owned_by = SOV } } 617 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 602 } } }
+	if = { limit = { 618 = { is_owned_by = SOV } } 618 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 604 } } }
+	if = { limit = { 619 = { is_owned_by = SOV } } 619 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 604 } } }
+	if = { limit = { 620 = { is_owned_by = SOV } } 620 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 602 } } }
+	if = { limit = { 621 = { is_owned_by = SOV } } 621 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 602 } } }
+	if = { limit = { 622 = { is_owned_by = SOV } } 622 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 602 } } }
+	if = { limit = { 623 = { is_owned_by = SOV } } 623 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 602 } } }
+	if = { limit = { 624 = { is_owned_by = SOV } } 624 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 602 } } }
+	if = { limit = { 625 = { is_owned_by = SOV } } 625 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 602 } } }
+	if = { limit = { 626 = { is_owned_by = SOV } } 626 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 602 } } }
+	if = { limit = { 627 = { is_owned_by = SOV } } 627 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 602 } } }
+	if = { limit = { 628 = { is_owned_by = SOV } } 628 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 607 } } }
+	if = { limit = { 629 = { is_owned_by = SOV } } 629 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 607 } } }
+	if = { limit = { 630 = { is_owned_by = SOV } } 630 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 607 } } }
+	if = { limit = { 631 = { is_owned_by = SOV } } 631 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 607 } } }
+	if = { limit = { 632 = { is_owned_by = SOV } } 632 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 607 } } }
+	if = { limit = { 633 = { is_owned_by = SOV } } 633 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 607 } } }
+	if = { limit = { 634 = { is_owned_by = SOV } } 634 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 607 } } }
+	if = { limit = { 635 = { is_owned_by = SOV } } 635 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 607 } } }
+	if = { limit = { 636 = { is_owned_by = SOV } } 636 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 607 } } }
+	if = { limit = { 637 = { is_owned_by = SOV } } 637 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 607 } } }
+	if = { limit = { 638 = { is_owned_by = SOV } } 638 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 607 } } }
+	if = { limit = { 639 = { is_owned_by = SOV } } 639 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 607 } } }
+	if = { limit = { 640 = { is_owned_by = SOV } } 640 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 562 } } }
+	if = { limit = { 641 = { is_owned_by = SOV } } 641 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 607 } } }
+	if = { limit = { 642 = { is_owned_by = SOV } } 642 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 607 } } }
+	if = { limit = { 643 = { is_owned_by = SOV } } 643 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 607 } } }
+	if = { limit = { 644 = { is_owned_by = SOV } } 644 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 562 } } }
+	if = { limit = { 645 = { is_owned_by = SOV } } 645 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 562 } } }
+	if = { limit = { 646 = { is_owned_by = SOV } } 646 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 562 } } }
+	if = { limit = { 647 = { is_owned_by = SOV } } 647 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 562 } } }
+	if = { limit = { 648 = { is_owned_by = SOV } } 648 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 562 } } }
+	if = { limit = { 649 = { is_owned_by = SOV } } 649 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 562 } } }
+	if = { limit = { 650 = { is_owned_by = SOV } } 650 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 562 } } }
+	if = { limit = { 651 = { is_owned_by = SOV } } 651 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 562 } } }
+	if = { limit = { 652 = { is_owned_by = SOV } } 652 = { teleport_armies = { limit = { has_country_flag = jf_aa_axis } to_state = 562 } } }
+}
+
+jf_aa_subjects = {
+	if = {
+		limit = { country_exists = JFO }
+		JFO = { jf_aa_found_JFO = yes }
+	}
+	if = {
+		limit = { country_exists = JFU }
+		JFU = { jf_aa_found_JFU = yes }
+	}
+	if = {
+		limit = { country_exists = JFM }
+		JFM = { jf_aa_found_JFM = yes }
+	}
+	if = {
+		limit = { country_exists = JFK }
+		JFK = { jf_aa_found_JFK = yes }
+	}
+}
+
+# Country in scope: a German subject with a small garrison
+jf_aa_found = {
+	set_politics = { ruling_party = fascism elections_allowed = no }
+	set_popularities = { fascism = 100 }
+	add_stability = 0.4
+	add_war_support = 0.3
+	inherit_technology = GER
+	add_manpower = 50000
+	add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = GER }
+	add_equipment_to_stockpile = { type = support_equipment amount = 300 producer = GER }
+	division_template = {
+		name = "Sicherungs-Regiment"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+		}
+	}
+	GER = {
+		if = {
+			limit = { has_dlc = "Death or Dishonor" }
+			set_autonomy = { target = PREV autonomy_state = autonomy_reichskommissariat }
+		}
+		else = {
+			set_autonomy = { target = PREV autonomy_state = autonomy_puppet }
+		}
+		if = {
+			limit = {
+				is_faction_leader = yes
+				PREV = { is_in_faction = no }
+			}
+			add_to_faction = PREV
+		}
+	}
+}
+
+jf_aa_found_JFO = {
+	jf_aa_found = yes
+	set_capital = { state = 12 remember_old_capital = no }
+	create_country_leader = {
+		name = jf_aa_hinrich_lohse
+		picture = "GFX_portrait_GER_hinrich_lohse"
+		expire = "1965.1.1"
+		ideology = nazism
+		traits = { }
+	}
+	capital_scope = {
+		create_unit = { division = "name = \"Sicherungs-Regiment 1 (Ostland)\" division_template = \"Sicherungs-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 1.0" owner = JFO prioritize_location = 4187 count = 1 }
+		create_unit = { division = "name = \"Sicherungs-Regiment 2 (Ostland)\" division_template = \"Sicherungs-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 1.0" owner = JFO prioritize_location = 5980 count = 1 }
+		create_unit = { division = "name = \"Sicherungs-Regiment 3 (Ostland)\" division_template = \"Sicherungs-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 1.0" owner = JFO prioritize_location = 5439 count = 1 }
+		create_unit = { division = "name = \"Sicherungs-Regiment 4 (Ostland)\" division_template = \"Sicherungs-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 1.0" owner = JFO prioritize_location = 3101 count = 1 }
+	}
+}
+
+jf_aa_found_JFU = {
+	jf_aa_found = yes
+	set_capital = { state = 87 remember_old_capital = no }
+	create_country_leader = {
+		name = jf_aa_erich_koch
+		picture = "GFX_portrait_GER_erich_koch"
+		expire = "1965.1.1"
+		ideology = nazism
+		traits = { }
+	}
+	capital_scope = {
+		create_unit = { division = "name = \"Sicherungs-Regiment 1 (Ukraine)\" division_template = \"Sicherungs-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 1.0" owner = JFU prioritize_location = 8170 count = 1 }
+		create_unit = { division = "name = \"Sicherungs-Regiment 2 (Ukraine)\" division_template = \"Sicherungs-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 1.0" owner = JFU prioritize_location = 8269 count = 1 }
+		create_unit = { division = "name = \"Sicherungs-Regiment 3 (Ukraine)\" division_template = \"Sicherungs-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 1.0" owner = JFU prioritize_location = 9738 count = 1 }
+		create_unit = { division = "name = \"Sicherungs-Regiment 4 (Ukraine)\" division_template = \"Sicherungs-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 1.0" owner = JFU prioritize_location = 8624 count = 1 }
+		create_unit = { division = "name = \"Sicherungs-Regiment 5 (Ukraine)\" division_template = \"Sicherungs-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 1.0" owner = JFU prioritize_location = 11417 count = 1 }
+		create_unit = { division = "name = \"Sicherungs-Regiment 6 (Ukraine)\" division_template = \"Sicherungs-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 1.0" owner = JFU prioritize_location = 10074 count = 1 }
+	}
+}
+
+jf_aa_found_JFM = {
+	jf_aa_found = yes
+	set_capital = { state = 241 remember_old_capital = no }
+	create_country_leader = {
+		name = jf_aa_siegfried_kasche
+		picture = "GFX_portrait_GER_siegfried_kasche"
+		expire = "1965.1.1"
+		ideology = nazism
+		traits = { }
+	}
+	capital_scope = {
+		create_unit = { division = "name = \"Sicherungs-Regiment 1 (Muscovy)\" division_template = \"Sicherungs-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 1.0" owner = JFM prioritize_location = 4897 count = 1 }
+		create_unit = { division = "name = \"Sicherungs-Regiment 2 (Muscovy)\" division_template = \"Sicherungs-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 1.0" owner = JFM prioritize_location = 2919 count = 1 }
+		create_unit = { division = "name = \"Sicherungs-Regiment 3 (Muscovy)\" division_template = \"Sicherungs-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 1.0" owner = JFM prioritize_location = 5441 count = 1 }
+		create_unit = { division = "name = \"Sicherungs-Regiment 4 (Muscovy)\" division_template = \"Sicherungs-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 1.0" owner = JFM prioritize_location = 1461 count = 1 }
+		create_unit = { division = "name = \"Sicherungs-Regiment 5 (Muscovy)\" division_template = \"Sicherungs-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 1.0" owner = JFM prioritize_location = 4512 count = 1 }
+		create_unit = { division = "name = \"Sicherungs-Regiment 6 (Muscovy)\" division_template = \"Sicherungs-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 1.0" owner = JFM prioritize_location = 9556 count = 1 }
+		create_unit = { division = "name = \"Sicherungs-Regiment 7 (Muscovy)\" division_template = \"Sicherungs-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 1.0" owner = JFM prioritize_location = 10863 count = 1 }
+		create_unit = { division = "name = \"Sicherungs-Regiment 8 (Muscovy)\" division_template = \"Sicherungs-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 1.0" owner = JFM prioritize_location = 7255 count = 1 }
+	}
+}
+
+jf_aa_found_JFK = {
+	jf_aa_found = yes
+	if = { limit = { 587 = { is_owned_by = JFK } } set_capital = { state = 587 remember_old_capital = no } }
+	else_if = { limit = { 569 = { is_owned_by = JFK } } set_capital = { state = 569 remember_old_capital = no } }
+	else_if = { limit = { 534 = { is_owned_by = JFK } } set_capital = { state = 534 remember_old_capital = no } }
+	else_if = { limit = { 586 = { is_owned_by = JFK } } set_capital = { state = 586 remember_old_capital = no } }
+	else = { random_owned_state = { JFK = { set_capital = { state = PREV remember_old_capital = no } } } }
+	create_country_leader = {
+		name = jf_aa_arno_schickedanz
+		picture = "GFX_portrait_GER_arno_schickedanz"
+		expire = "1965.1.1"
+		ideology = nazism
+		traits = { }
+	}
+	capital_scope = {
+		create_unit = { division = "name = \"Sicherungs-Regiment 1 (Caucasus)\" division_template = \"Sicherungs-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 1.0" owner = JFK count = 1 }
+		create_unit = { division = "name = \"Sicherungs-Regiment 2 (Caucasus)\" division_template = \"Sicherungs-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 1.0" owner = JFK count = 1 }
+		create_unit = { division = "name = \"Sicherungs-Regiment 3 (Caucasus)\" division_template = \"Sicherungs-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 1.0" owner = JFK count = 1 }
+		create_unit = { division = "name = \"Sicherungs-Regiment 4 (Caucasus)\" division_template = \"Sicherungs-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 0.9 start_manpower_factor = 1.0" owner = JFK count = 1 }
+	}
+}
+
+# Region in scope
+jf_aa_new_name = {
+	if = { limit = { state = 11 } set_state_name = JF_AA_NAME_5365 set_province_name = { id = 5365 name = JF_AA_NAME_5365 } }
+	if = { limit = { state = 18 } set_state_name = JF_AA_NAME_2919 set_province_name = { id = 2919 name = JF_AA_NAME_2919 } }
+	if = { limit = { state = 24 } set_state_name = JF_AA_NAME_2626 set_province_name = { id = 2626 name = JF_AA_NAME_2626 } }
+	if = { limit = { state = 26 } set_state_name = JF_AA_NAME_3101 set_province_name = { id = 3101 name = JF_AA_NAME_3101 } }
+	if = { limit = { state = 27 } set_state_name = JF_AA_NAME_3128 set_province_name = { id = 3128 name = JF_AA_NAME_3128 } }
+	if = { limit = { state = 28 } set_state_name = JF_AA_NAME_3588 set_province_name = { id = 3588 name = JF_AA_NAME_3588 } }
+	if = { limit = { state = 29 } set_state_name = JF_AA_NAME_3573 set_province_name = { id = 3573 name = JF_AA_NAME_3573 } }
+	if = { limit = { state = 42 } set_state_name = JF_AA_NAME_4823 set_province_name = { id = 4823 name = JF_AA_NAME_4823 } }
+	if = { limit = { state = 46 } set_state_name = JF_AA_NAME_4398 set_province_name = { id = 4398 name = JF_AA_NAME_4398 } }
+	if = { limit = { state = 47 } set_state_name = JF_AA_NAME_3992 set_province_name = { id = 3992 name = JF_AA_NAME_3992 } }
+	if = { limit = { state = 48 } set_state_name = JF_AA_NAME_4354 set_province_name = { id = 4354 name = JF_AA_NAME_4354 } }
+	if = { limit = { state = 50 } set_state_name = JF_AA_NAME_4799 set_province_name = { id = 4799 name = JF_AA_NAME_4799 } }
+	if = { limit = { state = 53 } set_state_name = JF_AA_NAME_5439 set_province_name = { id = 5439 name = JF_AA_NAME_5439 } }
+	if = { limit = { state = 103 } set_state_name = JF_AA_NAME_9738 set_province_name = { id = 9738 name = JF_AA_NAME_9738 } }
+	if = { limit = { state = 105 } set_state_name = JF_AA_NAME_9693 set_province_name = { id = 9693 name = JF_AA_NAME_9693 } }
+	if = { limit = { state = 109 } set_state_name = JF_AA_NAME_11503 set_province_name = { id = 11503 name = JF_AA_NAME_11503 } }
+	if = { limit = { state = 110 } set_state_name = JF_AA_NAME_11417 set_province_name = { id = 11417 name = JF_AA_NAME_11417 } }
+	if = { limit = { state = 112 } set_state_name = JF_AA_NAME_10570 set_province_name = { id = 10570 name = JF_AA_NAME_10570 } }
+	if = { limit = { state = 113 } set_state_name = JF_AA_NAME_10144 set_province_name = { id = 10144 name = JF_AA_NAME_10144 } }
+	if = { limit = { state = 158 } set_state_name = JF_AA_NAME_8727 set_province_name = { id = 8727 name = JF_AA_NAME_8727 } }
+	if = { limit = { state = 162 } set_state_name = JF_AA_NAME_9368 set_province_name = { id = 9368 name = JF_AA_NAME_9368 } }
+	if = { limit = { state = 164 } set_state_name = JF_AA_NAME_9845 set_province_name = { id = 9845 name = JF_AA_NAME_9845 } }
+	if = { limit = { state = 241 } set_state_name = JF_AA_NAME_4897 set_province_name = { id = 4897 name = JF_AA_NAME_4897 } }
+	if = { limit = { state = 244 } set_state_name = JF_AA_NAME_4235 set_province_name = { id = 4235 name = JF_AA_NAME_4235 } }
+	if = { limit = { state = 260 } set_state_name = JF_AA_NAME_10074 set_province_name = { id = 10074 name = JF_AA_NAME_10074 } }
+	if = { limit = { state = 403 } set_state_name = JF_AA_NAME_926 set_province_name = { id = 926 name = JF_AA_NAME_926 } }
+	if = { limit = { state = 407 } set_state_name = JF_AA_NAME_2320 set_province_name = { id = 2320 name = JF_AA_NAME_2320 } }
+	if = { limit = { state = 408 } set_state_name = JF_AA_NAME_1383 set_province_name = { id = 1383 name = JF_AA_NAME_1383 } }
+	if = { limit = { state = 410 } set_state_name = JF_AA_NAME_1949 set_province_name = { id = 1949 name = JF_AA_NAME_1949 } }
+	if = { limit = { state = 413 } set_state_name = JF_AA_NAME_2536 set_province_name = { id = 2536 name = JF_AA_NAME_2536 } }
+	if = { limit = { state = 414 } set_state_name = JF_AA_NAME_2520 set_province_name = { id = 2520 name = JF_AA_NAME_2520 } }
+	if = { limit = { state = 430 } set_state_name = JF_AA_NAME_3046 set_province_name = { id = 3046 name = JF_AA_NAME_3046 } }
+	if = { limit = { state = 462 } set_state_name = JF_AA_NAME_4576 set_province_name = { id = 4576 name = JF_AA_NAME_4576 } }
+	if = { limit = { state = 473 } set_state_name = JF_AA_NAME_5946 set_province_name = { id = 5946 name = JF_AA_NAME_5946 } }
+	if = { limit = { state = 506 } set_state_name = JF_AA_NAME_8218 set_province_name = { id = 8218 name = JF_AA_NAME_8218 } }
+	if = { limit = { state = 514 } set_state_name = JF_AA_NAME_10183 set_province_name = { id = 10183 name = JF_AA_NAME_10183 } }
+	if = { limit = { state = 525 } set_state_name = JF_AA_NAME_9717 set_province_name = { id = 9717 name = JF_AA_NAME_9717 } }
+	if = { limit = { state = 560 } set_state_name = JF_AA_NAME_9556 set_province_name = { id = 9556 name = JF_AA_NAME_9556 } }
+	if = { limit = { state = 565 } set_state_name = JF_AA_NAME_7411 set_province_name = { id = 7411 name = JF_AA_NAME_7411 } }
+	if = { limit = { state = 566 } set_state_name = JF_AA_NAME_7447 set_province_name = { id = 7447 name = JF_AA_NAME_7447 } }
+	if = { limit = { state = 569 } set_state_name = JF_AA_NAME_11404 set_province_name = { id = 11404 name = JF_AA_NAME_11404 } }
+	if = { limit = { state = 577 } set_state_name = JF_AA_NAME_11356 set_province_name = { id = 11356 name = JF_AA_NAME_11356 } }
+	if = { limit = { state = 580 } set_state_name = JF_AA_NAME_11820 set_province_name = { id = 11820 name = JF_AA_NAME_11820 } }
+	if = { limit = { state = 593 } set_state_name = JF_AA_NAME_12177 set_province_name = { id = 12177 name = JF_AA_NAME_12177 } }
+	if = { limit = { state = 594 } set_state_name = JF_AA_NAME_12188 set_province_name = { id = 12188 name = JF_AA_NAME_12188 } }
+	if = { limit = { state = 596 } set_state_name = JF_AA_NAME_4512 set_province_name = { id = 4512 name = JF_AA_NAME_4512 } }
+	if = { limit = { state = 607 } set_state_name = JF_AA_NAME_6354 set_province_name = { id = 6354 name = JF_AA_NAME_6354 } }
+	if = { limit = { state = 566 } set_province_name = { id = 7363 name = JF_AA_NAME_7363 } }
+	if = { limit = { state = 10 } set_state_name = JF_AA_NAME_7027 set_province_name = { id = 7027 name = JF_AA_NAME_7027 } }
+	if = { limit = { state = 151 } set_state_name = JF_AA_NAME_8572 set_province_name = { id = 8572 name = JF_AA_NAME_8572 } }
+	if = { limit = { state = 76 } set_state_name = JF_AA_NAME_7359 set_province_name = { id = 7359 name = JF_AA_NAME_7359 } }
+	if = { limit = { state = 73 } set_state_name = JF_AA_NAME_6835 set_province_name = { id = 6835 name = JF_AA_NAME_6835 } }
+	if = { limit = { state = 72 } set_state_name = JF_AA_NAME_6526 set_province_name = { id = 6526 name = JF_AA_NAME_6526 } }
+	if = { limit = { state = 78 } set_state_name = JF_AA_NAME_8012 set_province_name = { id = 8012 name = JF_AA_NAME_8012 } }
+	if = { limit = { state = 54 } set_state_name = JF_AA_NAME_5847 set_province_name = { id = 5847 name = JF_AA_NAME_5847 } }
+	if = { limit = { state = 295 } set_state_name = JF_AA_NAME_6520 set_province_name = { id = 6520 name = JF_AA_NAME_6520 } }
+	if = { limit = { state = 154 } set_state_name = JF_AA_NAME_8596 set_province_name = { id = 8596 name = JF_AA_NAME_8596 } }
+	if = { limit = { state = 83 } set_state_name = JF_AA_NAME_7803 set_province_name = { id = 7803 name = JF_AA_NAME_7803 } }
+	if = { limit = { state = 156 } set_state_name = JF_AA_NAME_8540 set_province_name = { id = 8540 name = JF_AA_NAME_8540 } }
+	if = { limit = { state = 144 } set_state_name = JF_AA_NAME_8454 set_province_name = { id = 8454 name = JF_AA_NAME_8454 } }
+	if = { limit = { state = 145 } set_state_name = JF_AA_NAME_8657 set_province_name = { id = 8657 name = JF_AA_NAME_8657 } }
+	if = { limit = { state = 150 } set_state_name = JF_AA_NAME_8695 set_province_name = { id = 8695 name = JF_AA_NAME_8695 } }
+	if = { limit = { state = 125 } set_province_name = { id = 5567 name = JF_AA_NAME_5567 } }
+}
+
+jf_aa_old_name = {
+	if = { limit = { state = 11 } reset_state_name = yes reset_province_name = 5365 }
+	if = { limit = { state = 18 } reset_state_name = yes reset_province_name = 2919 }
+	if = { limit = { state = 24 } reset_state_name = yes reset_province_name = 2626 }
+	if = { limit = { state = 26 } reset_state_name = yes reset_province_name = 3101 }
+	if = { limit = { state = 27 } reset_state_name = yes reset_province_name = 3128 }
+	if = { limit = { state = 28 } reset_state_name = yes reset_province_name = 3588 }
+	if = { limit = { state = 29 } reset_state_name = yes reset_province_name = 3573 }
+	if = { limit = { state = 42 } reset_state_name = yes reset_province_name = 4823 }
+	if = { limit = { state = 46 } reset_state_name = yes reset_province_name = 4398 }
+	if = { limit = { state = 47 } reset_state_name = yes reset_province_name = 3992 }
+	if = { limit = { state = 48 } reset_state_name = yes reset_province_name = 4354 }
+	if = { limit = { state = 50 } reset_state_name = yes reset_province_name = 4799 }
+	if = { limit = { state = 53 } reset_state_name = yes reset_province_name = 5439 }
+	if = { limit = { state = 103 } reset_state_name = yes reset_province_name = 9738 }
+	if = { limit = { state = 105 } reset_state_name = yes reset_province_name = 9693 }
+	if = { limit = { state = 109 } reset_state_name = yes reset_province_name = 11503 }
+	if = { limit = { state = 110 } reset_state_name = yes reset_province_name = 11417 }
+	if = { limit = { state = 112 } reset_state_name = yes reset_province_name = 10570 }
+	if = { limit = { state = 113 } reset_state_name = yes reset_province_name = 10144 }
+	if = { limit = { state = 158 } reset_state_name = yes reset_province_name = 8727 }
+	if = { limit = { state = 162 } reset_state_name = yes reset_province_name = 9368 }
+	if = { limit = { state = 164 } reset_state_name = yes reset_province_name = 9845 }
+	if = { limit = { state = 241 } reset_state_name = yes reset_province_name = 4897 }
+	if = { limit = { state = 244 } reset_state_name = yes reset_province_name = 4235 }
+	if = { limit = { state = 260 } reset_state_name = yes reset_province_name = 10074 }
+	if = { limit = { state = 403 } reset_state_name = yes reset_province_name = 926 }
+	if = { limit = { state = 407 } reset_state_name = yes reset_province_name = 2320 }
+	if = { limit = { state = 408 } reset_state_name = yes reset_province_name = 1383 }
+	if = { limit = { state = 410 } reset_state_name = yes reset_province_name = 1949 }
+	if = { limit = { state = 413 } reset_state_name = yes reset_province_name = 2536 }
+	if = { limit = { state = 414 } reset_state_name = yes reset_province_name = 2520 }
+	if = { limit = { state = 430 } reset_state_name = yes reset_province_name = 3046 }
+	if = { limit = { state = 462 } reset_state_name = yes reset_province_name = 4576 }
+	if = { limit = { state = 473 } reset_state_name = yes reset_province_name = 5946 }
+	if = { limit = { state = 506 } reset_state_name = yes reset_province_name = 8218 }
+	if = { limit = { state = 514 } reset_state_name = yes reset_province_name = 10183 }
+	if = { limit = { state = 525 } reset_state_name = yes reset_province_name = 9717 }
+	if = { limit = { state = 560 } reset_state_name = yes reset_province_name = 9556 }
+	if = { limit = { state = 565 } reset_state_name = yes reset_province_name = 7411 }
+	if = { limit = { state = 566 } reset_state_name = yes reset_province_name = 7447 }
+	if = { limit = { state = 569 } reset_state_name = yes reset_province_name = 11404 }
+	if = { limit = { state = 577 } reset_state_name = yes reset_province_name = 11356 }
+	if = { limit = { state = 580 } reset_state_name = yes reset_province_name = 11820 }
+	if = { limit = { state = 593 } reset_state_name = yes reset_province_name = 12177 }
+	if = { limit = { state = 594 } reset_state_name = yes reset_province_name = 12188 }
+	if = { limit = { state = 596 } reset_state_name = yes reset_province_name = 4512 }
+	if = { limit = { state = 607 } reset_state_name = yes reset_province_name = 6354 }
+	if = { limit = { state = 566 } reset_province_name = 7363 }
+	if = { limit = { state = 10 } reset_state_name = yes reset_province_name = 7027 }
+	if = { limit = { state = 151 } reset_state_name = yes reset_province_name = 8572 }
+	if = { limit = { state = 76 } reset_state_name = yes reset_province_name = 7359 }
+	if = { limit = { state = 73 } reset_state_name = yes reset_province_name = 6835 }
+	if = { limit = { state = 72 } reset_state_name = yes reset_province_name = 6526 }
+	if = { limit = { state = 78 } reset_state_name = yes reset_province_name = 8012 }
+	if = { limit = { state = 54 } reset_state_name = yes reset_province_name = 5847 }
+	if = { limit = { state = 295 } reset_state_name = yes reset_province_name = 6520 }
+	if = { limit = { state = 154 } reset_state_name = yes reset_province_name = 8596 }
+	if = { limit = { state = 83 } reset_state_name = yes reset_province_name = 7803 }
+	if = { limit = { state = 156 } reset_state_name = yes reset_province_name = 8540 }
+	if = { limit = { state = 144 } reset_state_name = yes reset_province_name = 8454 }
+	if = { limit = { state = 145 } reset_state_name = yes reset_province_name = 8657 }
+	if = { limit = { state = 150 } reset_state_name = yes reset_province_name = 8695 }
+	if = { limit = { state = 125 } reset_province_name = 5567 }
+}
+
+# The names change together with the owner.
+jf_aa_rename_all = {
+	every_state = {
+		limit = {
+			OR = { state = 11 state = 18 state = 24 state = 26 state = 27 state = 28 state = 29 state = 42 state = 46 state = 47 state = 48 state = 50 state = 53 state = 103 state = 105 state = 109 state = 110 state = 112 state = 113 state = 158 state = 162 state = 164 state = 241 state = 244 state = 260 state = 403 state = 407 state = 408 state = 410 state = 413 state = 414 state = 430 state = 462 state = 473 state = 506 state = 514 state = 525 state = 560 state = 565 state = 566 state = 569 state = 577 state = 580 state = 593 state = 594 state = 596 state = 607 }
+			NOT = { is_owned_by = SOV }
+		}
+		jf_aa_new_name = yes
+	}
+}
+
+# Cities that were German before the war begin the game with German names.
+jf_aa_start = {
+	set_victory_points = { province = 7363 value = 1 }
+	every_state = {
+		limit = { OR = { state = 10 state = 151 state = 76 state = 73 state = 72 state = 78 state = 54 state = 295 state = 154 state = 83 state = 156 state = 144 state = 145 state = 150 state = 125 } }
+		jf_aa_new_name = yes
+	}
+}
+
+# Region in scope. Moscow gives a city its Soviet name back, the Axis takes it away again.
+jf_aa_control_changed = {
+	if = {
+		limit = {
+			OR = {
+				OR = { state = 10 state = 151 state = 76 state = 73 state = 72 state = 78 state = 54 state = 295 state = 154 state = 83 state = 156 state = 144 state = 145 state = 150 state = 125 }
+				AND = { has_global_flag = jf_aa_truce_done OR = { state = 11 state = 18 state = 24 state = 26 state = 27 state = 28 state = 29 state = 42 state = 46 state = 47 state = 48 state = 50 state = 53 state = 103 state = 105 state = 109 state = 110 state = 112 state = 113 state = 158 state = 162 state = 164 state = 241 state = 244 state = 260 state = 403 state = 407 state = 408 state = 410 state = 413 state = 414 state = 430 state = 462 state = 473 state = 506 state = 514 state = 525 state = 560 state = 565 state = 566 state = 569 state = 577 state = 580 state = 593 state = 594 state = 596 state = 607 } }
+			}
+		}
+		if = {
+			limit = { is_controlled_by = SOV }
+			jf_aa_old_name = yes
+		}
+		else_if = {
+			limit = {
+				jf_aa_axis_holds = yes
+				NOT = { is_owned_by = SOV }
+			}
+			jf_aa_new_name = yes
+		}
+	}
+}

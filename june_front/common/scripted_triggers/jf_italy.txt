@@ -1,0 +1,57 @@
+# Written by tools/june_italy.py
+
+# All in the scope of Italy. The side front needs Italy in the alliance of Germany.
+jf_italy_ready = {
+	has_capitulated = no
+	country_exists = ENG
+	ENG = { has_capitulated = no }
+	country_exists = GER
+	is_in_faction_with = GER
+	NOT = { is_in_faction_with = ENG }
+}
+
+jf_italy_can_start_tunisia = {
+	date > 1942.11.16
+	date < 1943.4.1
+	NOT = { has_global_flag = jf_italy_tunisia }
+	335 = { is_owned_by = FRA is_controlled_by = FRA }
+	336 = { is_owned_by = FRA is_controlled_by = FRA }
+	jf_italy_ready = yes
+}
+
+jf_italy_can_start_husky = {
+	date > 1943.7.9
+	NOT = { has_global_flag = jf_italy_husky }
+	333 = { is_controlled_by = ITA }
+	326 = { is_controlled_by = ITA }
+	jf_italy_ready = yes
+}
+
+jf_italy_can_start_salerno = {
+	date > 1943.9.8
+	has_global_flag = jf_italy_husky
+	NOT = { has_global_flag = jf_italy_salerno }
+	has_war_with = ENG
+	327 = { is_controlled_by = ITA }
+	329 = { is_controlled_by = ITA }
+	jf_italy_ready = yes
+}
+
+# A player at the head of Italy decides alone when a lost Rome ends the war.
+jf_italy_must_stop = {
+	has_war_with = ENG
+	has_capitulated = no
+	OR = {
+		NOT = { is_in_faction_with = GER }
+		AND = {
+			is_ai = yes
+			326 = { is_controlled_by = ENG }
+			322 = { is_controlled_by = ENG }
+		}
+	}
+}
+
+jf_italy_keeps_tunis = {
+	is_ai = no
+	335 = { is_controlled_by = ITA }
+}

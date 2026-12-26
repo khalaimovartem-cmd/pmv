@@ -33,6 +33,31 @@ OPPOSITE = [{'trait_cautious', 'trait_reckless'}, {'brilliant_strategist', 'infl
 LICENCES = r'Public domain|CC0|No restrictions|No known (copyright )?restrictions|CC BY(-SA)? \d|Attribution'
 CAP = 36  # units of one general
 BEGIN, END = '# generals: begin', '# generals: end'
+VANILLA_BEGIN, VANILLA_END = '# vanilla characters: begin', '# vanilla characters: end'
+# The focus trees come from the base game. A tooltip of add_field_marshal_role and its kin with
+# `character = X` crashes the game when X is not recruited, so everybody those focuses name joins here.
+# The first recruit of a party leads it: rulers of 1941 stand first, after our own people.
+VANILLA = {
+    'AFG': 'AFG_mohammed_zahir_shah AFG_mohammad_hashim_khan AFG_mohammed_daoud_khan AFG_sardar_shah_wali_khan '
+           'AFG_provisional_government',
+    'BUL': 'BUL_boris_iii BUL_georgi_ivanov_kyoseivanov BUL_ferdinand_i',
+    'FIN': 'FIN_kyosti_kallio FIN_carl_mannerheim FIN_vilho_annala FIN_prince_wolfgang_von_hesse',
+    'FRA': 'FRA_leon_blum FRA_rene_nicod',
+    'GER': 'GER_vincenz_muller',
+    'HUN': 'HUN_miklos_horthy HUN_otto_von_habsburg HUN_franz_friedrich HUN_joseph_august_von_habsburg HUN_mihaly_karolyi',
+    'IRQ': 'IRQ_faisal_ii IRQ_ghazi_i IRQ_ahmed_barzani IRQ_mustafa_barzani',
+    'ITA': 'ITA_benito_mussolini ITA_grand_council ITA_vittorio_emanuele_iii ITA_alcide_de_gasperi ITA_dino_grandi '
+           'ITA_italo_balbo ITA_prince_umberto ITA_antonio_gramsci ITA_comitato_di_liberazione_nazionale',
+    'PER': 'PER_davud_monshizadeh',
+    'ROM': 'ROM_ion_antonescu ROM_king_michael ROM_constantin_bratianu ROM_constantin_ion_parhon ROM_petru_groza',
+    'SOV': 'SOV_iosif_stalin SOV_lev_trotsky SOV_supreme_soviet SOV_konstantin_rodzayevsky SOV_metropolitan_meletius',
+    'SWE': 'SWE_per_albin_hansson SWE_nordic_defense_council_leader SWE_king_gustaf_v',
+    'SWI': 'SWI_federal_council SWI_federal_assembly SWI_robert_tobler SWI_rolf_henne',
+    'TUR': 'TUR_ismet_inonu TUR_fevzi_cakmak TUR_sevket_sureyya_aydemir TUR_abdulmejid_ii TUR_hazi_aslanov',
+}
+# They command under our own names already, or were dead by June 1941.
+NO_COMMAND = {'FIN': ['FIN_carl_mannerheim'], 'HUN': ['HUN_miklos_horthy'], 'ITA': ['ITA_benito_mussolini', 'ITA_italo_balbo'],
+              'ROM': ['ROM_ion_antonescu']}
 
 
 def table(name):
@@ -50,6 +75,18 @@ def of(tag):
 
 def recruits(tag):
     return ''.join(f'recruit_character = {person["key"]}\n' for person in of(tag))
+
+
+def vanilla(tag):
+    text = ''.join(f'recruit_character = {key}\n' for key in VANILLA[tag].split())
+    text += ''.join(f'{key} = {{ remove_unit_leader_role = yes }}\n' for key in NO_COMMAND.get(tag, []))
+    # The flag of the base game hides him from the advisors.
+    return text + ('set_global_flag = trotsky_dead\n' if tag == 'SOV' else '')
+
+
+def blocks(tag):
+    text = f'{BEGIN}\n{recruits(tag)}{END}\n' if tag in IDEOLOGIES else ''
+    return text + (f'{VANILLA_BEGIN}\n{vanilla(tag)}{VANILLA_END}\n' if tag in VANILLA else '')
 
 
 def sprite(key):
@@ -106,14 +143,15 @@ def country(mod, tag):
 
 
 def install(mod):
-    """Adds everybody to a built mod. Only the block between the marks in history/countries is replaced."""
+    """Adds everybody to a built mod. Only the blocks between the marks in history/countries are replaced."""
     write(mod)
-    for tag in IDEOLOGIES:
+    for tag in sorted(set(IDEOLOGIES) | set(VANILLA)):
         with open(country(mod, tag), encoding='utf-8', newline='') as file:
             text = file.read()
         end = '\r\n' if '\r\n' in text else '\n'
-        text = re.sub(f'{BEGIN}.*?{END}\r?\n', '', text, flags=re.S)
-        block = f'{BEGIN}\n{recruits(tag)}{END}\n'.replace('\n', end)
+        for begin, finish in ((BEGIN, END), (VANILLA_BEGIN, VANILLA_END)):
+            text = re.sub(f'{begin}.*?{finish}\r?\n', '', text, flags=re.S)
+        block = blocks(tag).replace('\n', end)
         text, count = re.subn(r'^capital = \d+\r?\n', lambda line: line[0] + block, text, count=1, flags=re.M)
         assert count, f'{tag}: no capital'
         with open(country(mod, tag), 'w', encoding='utf-8', newline='') as file:
@@ -136,11 +174,14 @@ def check_mod(mod):
     for tag, ideology in IDEOLOGIES.items():
         with open(country(mod, tag), encoding='utf-8') as file:
             text = file.read()
-        if re.findall(r'recruit_character = (\w+)', text) != [person['key'] for person in of(tag)]:
-            errors.append(f'{tag}: recruits')
         party = re.search(r'ruling_party = (\w+)', text)[1]
         if party != PARTIES[ideology]:
             errors.append(f'{tag}: {ideology} does not rule, {party} does')
+    for tag in sorted(set(IDEOLOGIES) | set(VANILLA)):
+        with open(country(mod, tag), encoding='utf-8') as file:
+            text = file.read()
+        if blocks(tag) not in text or text.count('recruit_character') != blocks(tag).count('recruit_character'):
+            errors.append(f'{tag}: recruits')
     return errors
 
 

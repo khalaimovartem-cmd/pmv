@@ -135,3 +135,168 @@ country_event = {
 		jf_army_wave_15 = yes
 	}
 }
+
+country_event = {
+	id = jf_army.16
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				is_historical_focus_on = yes
+				has_war_with = SOV
+			}
+			jf_army_wave_16 = yes
+		}
+	}
+}
+
+country_event = {
+	id = jf_army.17
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				is_historical_focus_on = yes
+				has_war_with = SOV
+			}
+			jf_army_wave_17 = yes
+		}
+	}
+}
+
+country_event = {
+	id = jf_army.18
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				is_historical_focus_on = yes
+				has_war_with = SOV
+			}
+			jf_army_wave_18 = yes
+		}
+	}
+}
+
+country_event = {
+	id = jf_army.19
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				is_historical_focus_on = yes
+				has_war_with = SOV
+			}
+			jf_army_wave_19 = yes
+		}
+	}
+}
+
+country_event = {
+	id = jf_army.20
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				is_historical_focus_on = yes
+				has_war_with = SOV
+			}
+			jf_army_wave_20 = yes
+		}
+	}
+}
+
+country_event = {
+	id = jf_army.21
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				is_historical_focus_on = yes
+				has_war_with = SOV
+			}
+			jf_army_wave_21 = yes
+		}
+	}
+}
+
+country_event = {
+	id = jf_army.22
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				is_historical_focus_on = yes
+				has_war_with = SOV
+			}
+			jf_army_wave_22 = yes
+		}
+	}
+}
+
+country_event = {
+	id = jf_army.23
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				is_historical_focus_on = yes
+				has_war_with = SOV
+			}
+			jf_army_wave_23 = yes
+		}
+	}
+}
+
+country_event = {
+	id = jf_army.24
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				is_historical_focus_on = yes
+				has_war_with = SOV
+			}
+			jf_army_wave_24 = yes
+		}
+	}
+}
+
+country_event = {
+	id = jf_army.25
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				is_historical_focus_on = yes
+				has_war_with = SOV
+			}
+			jf_army_wave_25 = yes
+		}
+	}
+}
+
+country_event = {
+	id = jf_army.26
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				is_historical_focus_on = yes
+				has_war_with = SOV
+			}
+			jf_army_wave_26 = yes
+		}
+	}
+}

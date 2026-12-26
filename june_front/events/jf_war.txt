@@ -30,3 +30,66 @@ country_event = {
 		jf_war_HUN = yes
 	}
 }
+
+# jf_sov_disorder, 1941-07-10
+country_event = {
+	id = jf_war.10
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { GER = { has_war_with = SOV } }
+			SOV = { add_timed_idea = { idea = jf_sov_disorder days = 148 } }
+		}
+	}
+}
+
+# jf_ger_blitzkrieg_waning, 1941-09-30
+country_event = {
+	id = jf_war.11
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { GER = { has_war_with = SOV } }
+			GER = { add_timed_idea = { idea = jf_ger_blitzkrieg_waning days = 66 } }
+		}
+	}
+}
+
+# jf_ger_typhoon, 1941-09-30
+country_event = {
+	id = jf_war.12
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { GER = { has_war_with = SOV } }
+			if = { limit = { is_historical_focus_on = yes } GER = { add_timed_idea = { idea = jf_ger_typhoon days = 46 } } }
+		}
+	}
+}
+
+# Recruits from the lands behind the edge of the map, every 30 days
+country_event = {
+	id = jf_war.20
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { date < 1943.1.1 }
+			add_manpower = 120000
+			country_event = { id = jf_war.20 days = 30 }
+		}
+		else_if = {
+			limit = { date < 1944.1.1 }
+			add_manpower = 80000
+			country_event = { id = jf_war.20 days = 30 }
+		}
+		else_if = {
+			limit = { date < 1945.5.1 }
+			add_manpower = 50000
+			country_event = { id = jf_war.20 days = 30 }
+		}
+	}
+}

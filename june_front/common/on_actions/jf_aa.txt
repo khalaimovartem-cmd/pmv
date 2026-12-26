@@ -1,0 +1,23 @@
+# Written by tools/june_truce.py
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = jf_aa_started } }
+				set_global_flag = jf_aa_started
+				jf_aa_start = yes
+			}
+		}
+	}
+	on_daily_SOV = {
+		effect = {
+			jf_aa_daily = yes
+		}
+	}
+	# ROOT is the new controller, FROM.FROM the region
+	on_state_control_changed = {
+		effect = {
+			FROM.FROM = { jf_aa_control_changed = yes }
+		}
+	}
+}

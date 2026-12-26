@@ -162,6 +162,14 @@ recruit_character = ND41_biryuzov
 recruit_character = ND41_russiyanov
 recruit_character = ND41_krylov
 # generals: end
+# vanilla characters: begin
+recruit_character = SOV_iosif_stalin
+recruit_character = SOV_lev_trotsky
+recruit_character = SOV_supreme_soviet
+recruit_character = SOV_konstantin_rodzayevsky
+recruit_character = SOV_metropolitan_meletius
+set_global_flag = trotsky_dead
+# vanilla characters: end
 set_politics = { ruling_party = communism elections_allowed = no }
 set_popularities = { communism = 100 }
 add_ideas = { partial_economic_mobilisation limited_exports }
@@ -437,6 +445,7 @@ if = {
 }
 # END June Front air
 # army: begin, written by tools/june_army.py
+add_ideas = extensive_conscription
 set_technology = {
 	infantry_weapons = 1
 	infantry_weapons1 = 1
@@ -459,6 +468,22 @@ set_technology = {
 	antiair1 = 1
 	paratroopers = 1
 	popup = no
+}
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 600 producer = SOV }
+add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 3000 producer = SOV }
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 40000 producer = SOV }
+add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 2000 producer = SOV }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 1500 producer = SOV }
+set_grand_doctrine = mass_assault
+set_sub_doctrine = large_unit_tactics
+add_mastery = {
+	amount = 100
+	sub_doctrine = large_unit_tactics
+}
+set_sub_doctrine = fire_concentration
+add_mastery = {
+	amount = 100
+	sub_doctrine = fire_concentration
 }
 if = {
 	limit = { has_dlc = "No Step Back" }

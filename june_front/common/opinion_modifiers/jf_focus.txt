@@ -1,0 +1,9 @@
+# Written by tools/june_focus.py
+opinion_modifiers = {
+	jf_focus_good = {
+		value = 20
+	}
+	jf_focus_bad = {
+		value = -20
+	}
+}

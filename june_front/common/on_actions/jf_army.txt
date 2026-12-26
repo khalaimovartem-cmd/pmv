@@ -20,6 +20,17 @@ on_actions = {
 				GER = { country_event = { id = jf_army.13 days = 18 } }
 				SOV = { country_event = { id = jf_army.14 days = 18 } }
 				ITA = { country_event = { id = jf_army.15 days = 28 } }
+				GER = { country_event = { id = jf_army.16 days = 44 } }
+				GER = { country_event = { id = jf_army.17 days = 95 } }
+				GER = { country_event = { id = jf_army.18 days = 105 } }
+				GER = { country_event = { id = jf_army.19 days = 202 } }
+				GER = { country_event = { id = jf_army.20 days = 233 } }
+				GER = { country_event = { id = jf_army.21 days = 261 } }
+				GER = { country_event = { id = jf_army.22 days = 287 } }
+				GER = { country_event = { id = jf_army.23 days = 322 } }
+				GER = { country_event = { id = jf_army.24 days = 358 } }
+				GER = { country_event = { id = jf_army.25 days = 436 } }
+				GER = { country_event = { id = jf_army.26 days = 589 } }
 			}
 		}
 	}

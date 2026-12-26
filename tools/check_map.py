@@ -25,6 +25,8 @@ from scipy import ndimage as ndi
 import civil_war
 from map_grid import DATA, WIDTH, HEIGHT, borders, cities, crosses
 
+OCCUPIED = {}  # country -> the one that holds its land, set by june_front.py
+
 
 def read_grid(directory):
     definitions = [line.split(';') for line in (directory / 'definition.csv').read_text().splitlines()]
@@ -82,7 +84,7 @@ def check(mod):
     assert towns.keys() == histories.keys()
     for sid, body in histories.items():
         owner = re.search(r'owner\s*=\s*(\w+)', body)[1]
-        assert owner == towns[sid].tag
+        assert owner == OCCUPIED.get(towns[sid].tag, towns[sid].tag)
         vp = int(re.search(r'victory_points\s*=\s*\{\s*(\d+)', body)[1])
         assert state[vp] == sid
         assert len({region[p] for p in state if state[p] == sid}) == 1
@@ -113,6 +115,16 @@ def check(mod):
     # Only empty water may touch the seam, and no adjacency may span the map.
     assert not (land | sea) & set(np.unique(grid[:, [0, -1]]).tolist())
     centre = [(cols.start+cols.stop)/2 for cols in columns]
+    # The game takes the mean of the province centres. When it lies in another region, the game
+    # looks for a place along the line to the middle of the region's box, and divides by
+    # their horizontal distance: zero crashes it on loading.
+    boxes = ndi.find_objects(grid)
+    for rid in sectors:
+        ids = [p-1 for p in region if region[p] == rid]
+        x = int(np.mean([centre[p] for p in ids]))
+        y = int(np.mean([HEIGHT - (boxes[p][0].start+boxes[p][0].stop)/2 for p in ids]))
+        low, high = min(columns[p].start for p in ids), max(columns[p].stop for p in ids)
+        assert region[int(grid[HEIGHT-1-y, x])] == rid or x != low-1 + (high-low+1)//2, f'region {rid} crashes the game'
     for line in (directory / 'adjacencies.csv').read_text().splitlines()[1:-1]:
         a, b = map(int, line.split(';')[:2])
         assert abs(centre[a-1]-centre[b-1]) < WIDTH/8, line
