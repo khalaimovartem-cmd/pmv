@@ -44,7 +44,7 @@ country_event = {
 	}
 }
 
-# jf_ger_blitzkrieg_waning, 1941-09-30
+# jf_ger_blitzkrieg_waning, 1941-10-31
 country_event = {
 	id = jf_war.11
 	hidden = yes
@@ -52,7 +52,7 @@ country_event = {
 	immediate = {
 		if = {
 			limit = { GER = { has_war_with = SOV } }
-			GER = { add_timed_idea = { idea = jf_ger_blitzkrieg_waning days = 66 } }
+			GER = { add_timed_idea = { idea = jf_ger_blitzkrieg_waning days = 35 } }
 		}
 	}
 }

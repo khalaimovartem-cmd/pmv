@@ -19,10 +19,11 @@ ALLIES = {'GER', 'FIN', 'ROM', 'HUN', 'SLO', 'ITA'}
 # name -> ({battalion type: number}, support companies)
 TEMPLATES = {
     # German regiments carry their share of the divisional artillery, reconnaissance and replacement battalion.
+    # A panzer regiment fights with its motorcycle and rifle battalions: tanks alone have no organisation to attack for long.
     'GER': {'Infanterie-Regiment': ({'infantry': 4, 'artillery_brigade': 1}, ['artillery', 'engineer', 'anti_tank', 'recon']),
             'Infanterie-Regiment (mot)': ({'motorized': 4}, ['artillery', 'engineer', 'anti_tank', 'recon']),
             'SS-Infanterie-Regiment (mot)': ({'motorized': 4}, ['artillery', 'engineer', 'anti_tank', 'recon']),
-            'Panzer-Regiment': ({'light_armor': 2, 'medium_armor': 2}, ['artillery', 'engineer', 'anti_tank', 'recon']),
+            'Panzer-Regiment': ({'light_armor': 2, 'medium_armor': 2, 'motorized': 3}, ['artillery', 'engineer', 'anti_tank', 'recon']),
             'Schützen-Regiment': ({'motorized': 3}, ['artillery', 'engineer', 'anti_tank', 'recon']),
             'Jäger-Regiment': ({'infantry': 4, 'artillery_brigade': 1}, ['artillery', 'engineer', 'anti_tank', 'recon']),
             'Gebirgsjäger-Regiment': ({'mountaineers': 4, 'artillery_brigade': 1}, ['artillery', 'engineer', 'anti_tank', 'recon']),
@@ -50,7 +51,8 @@ TEMPLATES = {
             'Vanatori Moto': ({'motorized': 2}, ['artillery'])},
     'HUN': {'Gépkocsizó Dandár': ({'motorized': 4}, ['artillery', 'engineer', 'recon']),
             'Lovasdandár': ({'cavalry': 4}, ['artillery', 'recon']),
-            'Hegyi Dandár': ({'mountaineers': 4}, ['artillery', 'engineer'])},
+            'Hegyi Dandár': ({'mountaineers': 4}, ['artillery', 'engineer']),
+            'Gyalogdandár': ({'infantry': 4, 'artillery_brigade': 1}, ['artillery', 'engineer'])},
     'SLO': {'Rychla Brigada': ({'motorized': 2}, ['artillery']),
             'Pesi Pluk': ({'infantry': 4, 'artillery_brigade': 1}, ['artillery', 'engineer'])},
     'ITA': {'Reggimento Fanteria': ({'infantry': 4, 'artillery_brigade': 1}, ['artillery', 'engineer', 'anti_tank', 'recon']),
@@ -109,7 +111,7 @@ def check():
             errors.append(f'{name}: confidence')
     errors += [f'unused place {name}' for name in places.keys() - {row['place'] for row in divisions}]
     for name, place in places.items():
-        if not (18 <= float(place['lon']) <= 41 and 44 <= float(place['lat']) <= 70):
+        if not (16 <= float(place['lon']) <= 41 and 44 <= float(place['lat']) <= 70):
             errors.append(f'{name}: coordinates')
     total = defaultdict(Counter)
     for unit in listed:

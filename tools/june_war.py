@@ -27,14 +27,16 @@ ENTRY = {
 # Timed ideas of the first campaign: country, first day, day after the last, modifiers
 MOMENTUM = {
     'jf_sov_surprise': ('SOV', START, date(1941, 7, 10), {
-        'army_org_factor': -.25, 'army_morale_factor': -.25, 'army_attack_factor': -.25, 'army_defence_factor': -.1,
-        'army_speed_factor': -.1, 'planning_speed': -.5, 'land_reinforce_rate': -.01, 'mobilization_speed': -.5}),
+        'army_org_factor': -.25, 'army_morale_factor': -.25, 'army_attack_factor': -.25, 'army_defence_factor': -.15,
+        'army_speed_factor': -.1, 'dig_in_speed_factor': -.5, 'max_dig_in_factor': -.5, 'planning_speed': -.5, 'land_reinforce_rate': -.01, 'mobilization_speed': -.5}),
     'jf_sov_disorder': ('SOV', date(1941, 7, 10), date(1941, 12, 5), {
-        'army_org_factor': -.1, 'army_morale_factor': -.1, 'army_attack_factor': -.15, 'planning_speed': -.25, 'mobilization_speed': -.25}),
-    'jf_ger_blitzkrieg': ('GER', START, date(1941, 9, 30), {
-        'army_attack_factor': .15, 'army_speed_factor': .1, 'army_morale_factor': .1, 'planning_speed': .5, 'max_planning': .1}),
-    'jf_ger_blitzkrieg_waning': ('GER', date(1941, 9, 30), date(1941, 12, 5), {
-        'army_attack_factor': .05, 'army_speed_factor': .05, 'planning_speed': .25}),
+        'army_org_factor': -.15, 'army_morale_factor': -.2, 'army_attack_factor': -.2, 'army_defence_factor': -.15,
+        'dig_in_speed_factor': -.5, 'max_dig_in_factor': -.4, 'planning_speed': -.25, 'mobilization_speed': -.25}),
+    'jf_ger_blitzkrieg': ('GER', START, date(1941, 10, 31), {
+        'army_attack_factor': .25, 'breakthrough_factor': .2, 'army_speed_factor': .2, 'army_org_factor': .1, 'army_morale_factor': .25,
+        'planning_speed': .5, 'max_planning': .1, 'supply_consumption_factor': -.15}),
+    'jf_ger_blitzkrieg_waning': ('GER', date(1941, 10, 31), date(1941, 12, 5), {
+        'army_attack_factor': .1, 'breakthrough_factor': .1, 'army_speed_factor': .05, 'army_morale_factor': .1, 'planning_speed': .25}),
 }
 FIRST_IDEA_EVENT = 10
 HEAD = '# Written by tools/june_war.py\n'

@@ -42,5 +42,48 @@ division_template = {
 	}
 }
 
+division_template = {
+	name = "Gyalogdandár"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		artillery = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+	}
+}
+
 units = {
+	# Армия в метрополии
+	division = { name = "1. gyalogdandár" location = 10248 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "2. gyalogdandár" location = 10248 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "3. gyalogdandár" location = 10506 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "4. gyalogdandár" location = 10248 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "5. gyalogdandár" location = 10246 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "6. gyalogdandár" location = 10132 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "7. gyalogdandár" location = 10271 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "8. gyalogdandár" location = 10435 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "9. gyalogdandár" location = 10878 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "10. gyalogdandár" location = 10897 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "11. gyalogdandár" location = 11050 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "12. gyalogdandár" location = 10506 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "13. gyalogdandár" location = 10619 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "14. gyalogdandár" location = 10965 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "15. gyalogdandár" location = 10879 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "16. gyalogdandár" location = 10413 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "17. gyalogdandár" location = 10303 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "18. gyalogdandár" location = 10673 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "19. gyalogdandár" location = 9956 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "20. gyalogdandár" location = 10109 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "21. gyalogdandár" location = 9852 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "22. gyalogdandár" location = 10152 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "23. gyalogdandár" location = 9567 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "24. gyalogdandár" location = 9611 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "25. gyalogdandár" location = 10559 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "26. gyalogdandár" location = 10698 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "27. gyalogdandár" location = 10814 division_template = "Gyalogdandár" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
 }

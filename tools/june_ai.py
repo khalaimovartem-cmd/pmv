@@ -30,6 +30,7 @@ SECTORS = {
     'pskov': 'Псков Остров Луга Новгород Старая Русса Таллин Нарва',
     'smolensk': 'Витебск Полоцк Орша Могилёв Смоленск Ельня Ярцево Рославль',
     'kiev': 'Житомир Бердичев Белая Церковь Винница Умань Киев Кировоград',
+    'polesye': 'Пинск Лунинец Сарны Коростень Мозырь Бобруйск Гомель',
     'black_sea': 'Тирасполь Раздельная Одесса Николаев Херсон',
     # Autumn
     'leningrad': 'Красногвардейск Шлиссельбург Волхов Ленинград Тихвин',
@@ -43,10 +44,12 @@ SECTORS = {
     # Finland
     'karelia': 'Выборг Кексгольм Сортавала Суоярви Олонец Петрозаводск Лодейное Поле Медвежьегорск',
 }
+# An offensive also covers the sectors of the earlier ones: a request for a district far behind
+# the front moves nobody, so a delay would leave the army without a direction.
 Campaign = namedtuple('Campaign', 'tag start end execution attack sectors note')
 CAMPAIGNS = [Campaign(*row) for row in (
     ('GER', '1941-06-22', '1941-07-09', 'rush', 'yes', 'baltic belarus volhynia', 'Battles of the frontier'),
-    ('GER', '1941-07-10', '1941-08-24', 'rush', 'yes', 'pskov smolensk kiev', 'Luga, Smolensk and Uman'),
+    ('GER', '1941-07-10', '1941-08-24', 'rush', 'yes', 'pskov smolensk kiev polesye', 'Luga, Smolensk and Uman'),
     ('GER', '1941-08-25', '1941-09-29', 'rush', 'yes', 'kiev_ring leningrad', 'Encirclement at Kiev'),
     ('GER', '1941-09-30', '1941-12-05', 'rush', 'yes', 'moscow donbass crimea', 'Typhoon'),
     ('GER', '1941-12-06', '1942-05-07', 'careful', 'no', '', 'Winter on the defensive'),
@@ -64,6 +67,7 @@ CAMPAIGNS = [Campaign(*row) for row in (
 )]
 ENEMIES = {'SOV': ('GER', 'ROM', 'FIN', 'HUN')}  # everybody else fights the Soviet Union
 HELPERS = ('ROM', 'HUN', 'SLO', 'ITA')  # their troops go to the German front
+HOME = {'HUN': .8, 'SLO': .4}  # share of the army that guards the country itself
 
 # Role -> template of tools/ww2_oob.py that the AI should form
 ROLES = {
@@ -71,7 +75,7 @@ ROLES = {
     'SOV': {'infantry': 'Strelkovyi Polk', 'armor': 'Tankovyi Polk', 'motorized': 'Motostrelkovyi Polk', 'cavalry': 'Kavaleriyskaya Brigada'},
     'FIN': {'infantry': 'Jalkaväkirykmentti'},
     'ROM': {'infantry': 'Regiment de Infanterie', 'mountaineers': 'Brigada Munte', 'cavalry': 'Brigada de Cavalerie'},
-    'HUN': {'motorized': 'Gépkocsizó Dandár', 'mountaineers': 'Hegyi Dandár'},
+    'HUN': {'infantry': 'Gyalogdandár', 'motorized': 'Gépkocsizó Dandár', 'mountaineers': 'Hegyi Dandár'},
     'SLO': {'infantry': 'Pesi Pluk'},
     'ITA': {'infantry': 'Reggimento Fanteria', 'motorized': 'Reggimento Bersaglieri'},
 }
@@ -80,6 +84,10 @@ SHARES = {'infantry': 70, 'armor': 10, 'motorized': 12, 'cavalry': 4, 'mountaine
 
 def cities():
     return {row['city']: int(row['id']) for row in map_grid.table('cities.csv')}
+
+
+def owners():
+    return {int(row['id']): row['owner'] for row in map_grid.table('cities.csv')}
 
 
 def strategy(**fields):
@@ -124,15 +132,24 @@ def fronts():
         body = ''.join(strategy(type='front_control', tag=enemy, ratio=0.25, priority=100, ordertype='front',
                                 execution_type=c.execution, execute_order=c.attack, manual_attack='yes') for enemy in enemies)
         if c.sectors:
-            area = list(dict.fromkeys(towns[name] for sector in c.sectors.split() for name in names(SECTORS[sector])))
-            body += strategy(type='front_unit_request', state=area, value=60)
-            body += strategy(type='force_concentration_target_weight', state=area, value=100)
+            districts = lambda sectors: dict.fromkeys(towns[name] for sector in sectors for name in names(SECTORS[sector]))
+            now = districts(c.sectors.split())
+            past = districts(sector for old in CAMPAIGNS[:number-1] if old.tag == c.tag for sector in old.sectors.split())
+            for area, request, weight in ((list(now), 60, 100), ([state for state in past if state not in now], 25, 40)):
+                if area:
+                    body += strategy(type='front_unit_request', state=area, value=request)
+                    body += strategy(type='force_concentration_target_weight', state=area, value=weight)
             body += strategy(type='force_concentration_front_factor', tag=enemies[0], value=50)
             body += strategy(type='force_concentration_factor', value=20 if c.execution == 'rush' else 10)
         text += block(f'jf_{c.tag}_campaign_{number}', enable, body, c.tag, f'{c.note}, {c.start} - {c.end}')
     for tag in HELPERS:
         text += block(f'jf_{tag}_helps_GER', ['has_war_with = SOV', 'is_in_faction_with = GER'],
                       strategy(type='force_defend_ally_borders', id='GER', value=100), tag)
+    for tag, share in HOME.items():
+        home = sorted(state for state, owner in owners().items() if owner == tag)
+        text += block(f'jf_{tag}_home', ['always = yes'],
+                      strategy(type='put_unit_buffers', order_id=1, ratio=share, states='{ ' + ' '.join(map(str, home)) + ' }',
+                               subtract_invasions_from_need='no', subtract_fronts_from_need='no'), tag, 'The home army')
     return text
 
 

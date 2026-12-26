@@ -24,7 +24,7 @@ jf_armor_GER = {
 		upgrade_prio = { base = 1 }
 		target_template = {
 			support = { artillery = 1 engineer = 1 anti_tank = 1 recon = 1 }
-			regiments = { light_armor = 2 medium_armor = 2 }
+			regiments = { light_armor = 2 medium_armor = 2 motorized = 3 }
 		}
 	}
 }
@@ -165,6 +165,20 @@ jf_cavalry_ROM = {
 		target_template = {
 			support = { artillery = 1 recon = 1 }
 			regiments = { cavalry = 4 }
+		}
+	}
+}
+
+jf_infantry_HUN = {
+	available_for = { HUN }
+	role = infantry
+	upgrade_prio = { base = 5 }
+
+	jf_infantry_HUN_1941 = {
+		upgrade_prio = { base = 1 }
+		target_template = {
+			support = { artillery = 1 engineer = 1 }
+			regiments = { infantry = 4 artillery_brigade = 1 }
 		}
 	}
 }
