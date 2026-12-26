@@ -3,7 +3,7 @@ bookmarks = {
         name = JF_JUNE
         desc = JF_DESCRIPTION
         date = 1941.6.22.4
-        picture = GFX_select_date_1939
+        picture = GFX_select_date_jf
         default_country = SOV
         default = yes
         SOV = { history = JF_SOV ideology = communism }
