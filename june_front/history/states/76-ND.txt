@@ -1,0 +1,19 @@
+state = {
+    id = 76
+    name = "ND_DISTRICT_76"
+    manpower = 721400
+    state_category = metropolis
+    provinces = { 7097 7098 7169 7183 7232 7248 7270 7359 7372 7393 7478 7490 7542 7677 }
+    history = {
+        owner = GER
+        add_core_of = GER
+		add_core_of = POL
+        victory_points = { 7359 20 }
+        buildings = {
+            air_base = 5
+            infrastructure = 4
+            arms_factory = 3
+            industrial_complex = 3
+        }
+    }
+}

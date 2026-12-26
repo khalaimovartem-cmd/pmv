@@ -1,0 +1,21 @@
+state = {
+    id = 7
+    name = "ND_DISTRICT_7"
+    manpower = 860600
+    state_category = metropolis
+    resources = {
+        coal = 8
+    }
+    provinces = { 11711 11780 11869 11870 11901 11924 }
+    history = {
+        owner = BUL
+        add_core_of = BUL
+        victory_points = { 11869 25 }
+        buildings = {
+            air_base = 6
+            infrastructure = 4
+            arms_factory = 3
+            industrial_complex = 3
+        }
+    }
+}

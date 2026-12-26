@@ -1,0 +1,21 @@
+state = {
+    id = 362
+    name = "ND_DISTRICT_362"
+    manpower = 324400
+    state_category = town
+    resources = {
+        oil = 20
+    }
+    provinces = { 12846 12854 12877 12911 12916 12925 12945 12952 12959 }
+    history = {
+        owner = IRQ
+        add_core_of = IRQ
+        victory_points = { 12925 8 }
+        buildings = {
+            air_base = 2
+            infrastructure = 2
+            arms_factory = 1
+            industrial_complex = 1
+        }
+    }
+}

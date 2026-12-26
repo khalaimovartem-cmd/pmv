@@ -6,6 +6,10 @@ from pathlib import Path
 # The western profile must set the projection before map_grid binds its constants.
 if __name__ == '__main__':
     sys.path.insert(0, str(Path(__file__).resolve().parent))
+    if len(sys.argv) > 1 and Path(sys.argv[1]).name == 'june_front':
+        import june_front
+        june_front.check(Path(sys.argv[1]))
+        sys.exit(0)
     if len(sys.argv) > 1 and Path(sys.argv[1]).name == 'november_dawn_west':
         import western_front
         western_front.check(Path(sys.argv[1]))

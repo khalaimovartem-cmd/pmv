@@ -1,0 +1,19 @@
+state = {
+    id = 8
+    name = "ND_DISTRICT_8"
+    manpower = 1180600
+    state_category = metropolis
+    provinces = { 2889 3044 3078 3133 3386 3417 }
+    history = {
+        owner = SWE
+        add_core_of = SWE
+        victory_points = { 3078 35 }
+        buildings = {
+            air_base = 8
+            infrastructure = 5
+            arms_factory = 3
+            industrial_complex = 3
+            3078 = { naval_base = 5 }
+        }
+    }
+}

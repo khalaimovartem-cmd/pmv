@@ -1,0 +1,17 @@
+state = {
+    id = 302
+    name = "ND_DISTRICT_302"
+    manpower = 207600
+    state_category = town
+    provinces = { 11252 }
+    history = {
+        owner = ROM
+        add_core_of = ROM
+        victory_points = { 11252 5 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+        }
+    }
+}

@@ -1,0 +1,19 @@
+state = {
+    id = 220
+    name = "ND_DISTRICT_220"
+    manpower = 444600
+    state_category = city
+    provinces = { 4489 4516 4648 4750 4817 5002 }
+    history = {
+        owner = SWE
+        add_core_of = SWE
+        victory_points = { 4817 12 }
+        buildings = {
+            air_base = 3
+            infrastructure = 3
+            arms_factory = 1
+            industrial_complex = 1
+            4817 = { naval_base = 2 }
+        }
+    }
+}

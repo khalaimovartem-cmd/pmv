@@ -1,0 +1,17 @@
+state = {
+    id = 208
+    name = "ND_DISTRICT_208"
+    manpower = 210200
+    state_category = town
+    provinces = { 11501 11523 }
+    history = {
+        owner = ROM
+        add_core_of = ROM
+        victory_points = { 11523 5 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+        }
+    }
+}

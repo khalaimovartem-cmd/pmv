@@ -1,0 +1,17 @@
+state = {
+    id = 400
+    name = "ND_DISTRICT_400"
+    manpower = 283000
+    state_category = town
+    provinces = { 286 299 303 322 335 366 367 378 379 381 382 398 399 407 413 418 450 456 460 466 478 500 507 519 553 557 581 613 643 687 }
+    history = {
+        owner = FIN
+        add_core_of = FIN
+        victory_points = { 299 5 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+        }
+    }
+}

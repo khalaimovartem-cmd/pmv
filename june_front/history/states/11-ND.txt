@@ -1,0 +1,20 @@
+state = {
+    id = 11
+    name = "ND_DISTRICT_11"
+    manpower = 561400
+    state_category = city
+    provinces = { 5097 5146 5214 5225 5245 5293 5320 5325 5341 5342 5365 5438 5445 5457 }
+    history = {
+        owner = SOV
+        add_core_of = SOV
+		add_core_of = LIT
+        victory_points = { 5365 15 }
+        buildings = {
+            air_base = 4
+            infrastructure = 3
+            arms_factory = 1
+            industrial_complex = 1
+            5365 = { bunker = 2 }
+        }
+    }
+}

@@ -1,0 +1,18 @@
+state = {
+    id = 157
+    name = "ND_DISTRICT_157"
+    manpower = 238800
+    state_category = town
+    provinces = { 8157 8259 8328 8349 8385 8394 8395 8425 8438 8496 8556 8589 8679 }
+    history = {
+        owner = SOV
+        add_core_of = SOV
+        victory_points = { 8425 5 }
+        victory_points = { 8259 1 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+        }
+    }
+}

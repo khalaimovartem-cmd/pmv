@@ -1,2 +1,4 @@
 november_dawn/map/*.csv text eol=crlf
 november_dawn/map/*.txt text eol=crlf
+june_front/map/*.csv text eol=crlf
+june_front/map/*.txt text eol=crlf

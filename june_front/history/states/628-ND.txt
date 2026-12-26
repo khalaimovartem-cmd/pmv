@@ -1,0 +1,22 @@
+state = {
+    id = 628
+    name = "ND_DISTRICT_628"
+    manpower = 878800
+    state_category = metropolis
+    resources = {
+        steel = 22
+        coal = 25
+    }
+    provinces = { 4794 4816 4860 4973 4974 5009 5023 5163 5189 5202 5300 5383 5410 }
+    history = {
+        owner = SOV
+        add_core_of = SOV
+        victory_points = { 5163 25 }
+        buildings = {
+            air_base = 6
+            infrastructure = 4
+            arms_factory = 3
+            industrial_complex = 3
+        }
+    }
+}
