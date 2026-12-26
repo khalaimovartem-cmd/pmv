@@ -1,0 +1,3126 @@
+# Written by tools/city_events.py
+# Called when a state changes hands. ROOT is the new controller, FROM the old one.
+nd_city_check = {
+	# Варшава
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_10 }
+			10 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_10
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_10 }
+				SOV = { has_capitulated = no }
+				NOT = { 10 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_10 days = 45 value = 1 }
+			if = {
+				limit = { SOV = { NOT = { has_country_flag = nd_rus_warsaw_lost } NOT = { has_country_flag = nd_rus_february_happened } } }
+				SOV = { set_country_flag = { flag = nd_city_told_10 days = 5 value = 1 } }
+			}
+			news_event = { id = nd_city.10 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_10
+			NOT = { 10 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_10
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_10 }
+				FROM = { has_war_with = SOV }
+				10 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_10 days = 45 value = 1 }
+			news_event = { id = nd_city.310 hours = 6 }
+		}
+	}
+	# Вильно
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_53 }
+			53 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_53
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_53 }
+				SOV = { has_capitulated = no }
+				NOT = { 53 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_53 days = 45 value = 1 }
+			news_event = { id = nd_city.53 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_53
+			NOT = { 53 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_53
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_53 }
+				FROM = { has_war_with = SOV }
+				53 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_53 days = 45 value = 1 }
+			news_event = { id = nd_city.353 hours = 6 }
+		}
+	}
+	# Ковно
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_11 }
+			11 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_11
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_11 }
+				SOV = { has_capitulated = no }
+				NOT = { 11 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_11 days = 45 value = 1 }
+			11 = { CONTROLLER = { news_event = { id = nd_city.11 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.11 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_11
+			NOT = { 11 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_11
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_11 }
+				FROM = { has_war_with = SOV }
+				11 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_11 days = 45 value = 1 }
+			11 = { CONTROLLER = { news_event = { id = nd_city.311 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.311 hours = 6 } }
+		}
+	}
+	# Гродно
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_56 }
+			56 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_56
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_56 }
+				SOV = { has_capitulated = no }
+				NOT = { 56 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_56 days = 45 value = 1 }
+			56 = { CONTROLLER = { news_event = { id = nd_city.56 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.56 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_56
+			NOT = { 56 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_56
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_56 }
+				FROM = { has_war_with = SOV }
+				56 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_56 days = 45 value = 1 }
+			56 = { CONTROLLER = { news_event = { id = nd_city.356 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.356 hours = 6 } }
+		}
+	}
+	# Белосток
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_69 }
+			69 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_69
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_69 }
+				SOV = { has_capitulated = no }
+				NOT = { 69 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_69 days = 45 value = 1 }
+			69 = { CONTROLLER = { news_event = { id = nd_city.69 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.69 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_69
+			NOT = { 69 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_69
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_69 }
+				FROM = { has_war_with = SOV }
+				69 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_69 days = 45 value = 1 }
+			69 = { CONTROLLER = { news_event = { id = nd_city.369 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.369 hours = 6 } }
+		}
+	}
+	# Брест-Литовск
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_68 }
+			68 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_68
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_68 }
+				SOV = { has_capitulated = no }
+				NOT = { 68 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_68 days = 45 value = 1 }
+			news_event = { id = nd_city.68 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_68
+			NOT = { 68 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_68
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_68 }
+				FROM = { has_war_with = SOV }
+				68 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_68 days = 45 value = 1 }
+			news_event = { id = nd_city.368 hours = 6 }
+		}
+	}
+	# Осовец
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_70 }
+			70 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_70
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_70 }
+				SOV = { has_capitulated = no }
+				NOT = { 70 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_70 days = 45 value = 1 }
+			70 = { CONTROLLER = { news_event = { id = nd_city.70 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.70 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_70
+			NOT = { 70 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_70
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_70 }
+				FROM = { has_war_with = SOV }
+				70 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_70 days = 45 value = 1 }
+			70 = { CONTROLLER = { news_event = { id = nd_city.370 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.370 hours = 6 } }
+		}
+	}
+	# Модлин
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_74 }
+			74 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_74
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_74 }
+				SOV = { has_capitulated = no }
+				NOT = { 74 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_74 days = 45 value = 1 }
+			74 = { CONTROLLER = { news_event = { id = nd_city.74 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.74 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_74
+			NOT = { 74 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_74
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_74 }
+				FROM = { has_war_with = SOV }
+				74 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_74 days = 45 value = 1 }
+			74 = { CONTROLLER = { news_event = { id = nd_city.374 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.374 hours = 6 } }
+		}
+	}
+	# Ивангород
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_81 }
+			81 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_81
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_81 }
+				SOV = { has_capitulated = no }
+				NOT = { 81 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_81 days = 45 value = 1 }
+			81 = { CONTROLLER = { news_event = { id = nd_city.81 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.81 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_81
+			NOT = { 81 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_81
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_81 }
+				FROM = { has_war_with = SOV }
+				81 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_81 days = 45 value = 1 }
+			81 = { CONTROLLER = { news_event = { id = nd_city.381 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.381 hours = 6 } }
+		}
+	}
+	# Лодзь
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_76 }
+			76 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_76
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_76 }
+				SOV = { has_capitulated = no }
+				NOT = { 76 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_76 days = 45 value = 1 }
+			76 = { CONTROLLER = { news_event = { id = nd_city.76 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.76 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_76
+			NOT = { 76 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_76
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_76 }
+				FROM = { has_war_with = SOV }
+				76 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_76 days = 45 value = 1 }
+			76 = { CONTROLLER = { news_event = { id = nd_city.376 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.376 hours = 6 } }
+		}
+	}
+	# Люблин
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_82 }
+			82 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_82
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_82 }
+				SOV = { has_capitulated = no }
+				NOT = { 82 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_82 days = 45 value = 1 }
+			82 = { CONTROLLER = { news_event = { id = nd_city.82 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.82 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_82
+			NOT = { 82 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_82
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_82 }
+				FROM = { has_war_with = SOV }
+				82 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_82 days = 45 value = 1 }
+			82 = { CONTROLLER = { news_event = { id = nd_city.382 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.382 hours = 6 } }
+		}
+	}
+	# Либава
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_46 }
+			46 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_46
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_46 }
+				SOV = { has_capitulated = no }
+				NOT = { 46 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_46 days = 45 value = 1 }
+			46 = { CONTROLLER = { news_event = { id = nd_city.46 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.46 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_46
+			NOT = { 46 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_46
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_46 }
+				FROM = { has_war_with = SOV }
+				46 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_46 days = 45 value = 1 }
+			46 = { CONTROLLER = { news_event = { id = nd_city.346 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.346 hours = 6 } }
+		}
+	}
+	# Митава
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_48 }
+			48 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_48
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_48 }
+				SOV = { has_capitulated = no }
+				NOT = { 48 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_48 days = 45 value = 1 }
+			48 = { CONTROLLER = { news_event = { id = nd_city.48 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.48 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_48
+			NOT = { 48 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_48
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_48 }
+				FROM = { has_war_with = SOV }
+				48 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_48 days = 45 value = 1 }
+			48 = { CONTROLLER = { news_event = { id = nd_city.348 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.348 hours = 6 } }
+		}
+	}
+	# Рига
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_12 }
+			12 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_12
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_12 }
+				SOV = { has_capitulated = no }
+				NOT = { 12 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_12 days = 45 value = 1 }
+			news_event = { id = nd_city.12 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_12
+			NOT = { 12 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_12
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_12 }
+				FROM = { has_war_with = SOV }
+				12 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_12 days = 45 value = 1 }
+			news_event = { id = nd_city.312 hours = 6 }
+		}
+	}
+	# Двинск
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_42 }
+			42 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_42
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_42 }
+				SOV = { has_capitulated = no }
+				NOT = { 42 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_42 days = 45 value = 1 }
+			42 = { CONTROLLER = { news_event = { id = nd_city.42 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.42 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_42
+			NOT = { 42 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_42
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_42 }
+				FROM = { has_war_with = SOV }
+				42 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_42 days = 45 value = 1 }
+			42 = { CONTROLLER = { news_event = { id = nd_city.342 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.342 hours = 6 } }
+		}
+	}
+	# Минск
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_59 }
+			59 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_59
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_59 }
+				SOV = { has_capitulated = no }
+				NOT = { 59 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_59 days = 45 value = 1 }
+			news_event = { id = nd_city.59 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_59
+			NOT = { 59 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_59
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_59 }
+				FROM = { has_war_with = SOV }
+				59 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_59 days = 45 value = 1 }
+			news_event = { id = nd_city.359 hours = 6 }
+		}
+	}
+	# Барановичи
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_66 }
+			66 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_66
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_66 }
+				SOV = { has_capitulated = no }
+				NOT = { 66 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_66 days = 45 value = 1 }
+			66 = { CONTROLLER = { news_event = { id = nd_city.66 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.66 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_66
+			NOT = { 66 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_66
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_66 }
+				FROM = { has_war_with = SOV }
+				66 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_66 days = 45 value = 1 }
+			66 = { CONTROLLER = { news_event = { id = nd_city.366 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.366 hours = 6 } }
+		}
+	}
+	# Могилёв
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_62 }
+			62 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_62
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_62 }
+				SOV = { has_capitulated = no }
+				NOT = { 62 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_62 days = 45 value = 1 }
+			62 = { CONTROLLER = { news_event = { id = nd_city.62 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.62 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_62
+			NOT = { 62 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_62
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_62 }
+				FROM = { has_war_with = SOV }
+				62 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_62 days = 45 value = 1 }
+			62 = { CONTROLLER = { news_event = { id = nd_city.362 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.362 hours = 6 } }
+		}
+	}
+	# Витебск
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_40 }
+			40 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_40
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_40 }
+				SOV = { has_capitulated = no }
+				NOT = { 40 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_40 days = 45 value = 1 }
+			40 = { CONTROLLER = { news_event = { id = nd_city.40 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.40 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_40
+			NOT = { 40 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_40
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_40 }
+				FROM = { has_war_with = SOV }
+				40 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_40 days = 45 value = 1 }
+			40 = { CONTROLLER = { news_event = { id = nd_city.340 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.340 hours = 6 } }
+		}
+	}
+	# Смоленск
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_20 }
+			20 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_20
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_20 }
+				SOV = { has_capitulated = no }
+				NOT = { 20 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_20 days = 45 value = 1 }
+			news_event = { id = nd_city.20 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_20
+			NOT = { 20 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_20
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_20 }
+				FROM = { has_war_with = SOV }
+				20 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_20 days = 45 value = 1 }
+			news_event = { id = nd_city.320 hours = 6 }
+		}
+	}
+	# Псков
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_31 }
+			31 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_31
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_31 }
+				SOV = { has_capitulated = no }
+				NOT = { 31 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_31 days = 45 value = 1 }
+			31 = { CONTROLLER = { news_event = { id = nd_city.31 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.31 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_31
+			NOT = { 31 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_31
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_31 }
+				FROM = { has_war_with = SOV }
+				31 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_31 days = 45 value = 1 }
+			31 = { CONTROLLER = { news_event = { id = nd_city.331 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.331 hours = 6 } }
+		}
+	}
+	# Ревель
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_26 }
+			26 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_26
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_26 }
+				SOV = { has_capitulated = no }
+				NOT = { 26 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_26 days = 45 value = 1 }
+			26 = { CONTROLLER = { news_event = { id = nd_city.26 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.26 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_26
+			NOT = { 26 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_26
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_26 }
+				FROM = { has_war_with = SOV }
+				26 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_26 days = 45 value = 1 }
+			26 = { CONTROLLER = { news_event = { id = nd_city.326 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.326 hours = 6 } }
+		}
+	}
+	# Гельсингфорс
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_22 }
+			22 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_22
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_22 }
+				SOV = { has_capitulated = no }
+				NOT = { 22 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_22 days = 45 value = 1 }
+			news_event = { id = nd_city.22 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_22
+			NOT = { 22 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_22
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_22 }
+				FROM = { has_war_with = SOV }
+				22 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_22 days = 45 value = 1 }
+			news_event = { id = nd_city.322 hours = 6 }
+		}
+	}
+	# Санкт-Петербург
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_18 }
+			18 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_18
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_18 }
+				SOV = { has_capitulated = no }
+				NOT = { 18 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_18 days = 45 value = 1 }
+			news_event = { id = nd_city.18 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_18
+			NOT = { 18 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_18
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_18 }
+				FROM = { has_war_with = SOV }
+				18 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_18 days = 45 value = 1 }
+			news_event = { id = nd_city.318 hours = 6 }
+		}
+	}
+	# Москва
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_241 }
+			241 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_241
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_241 }
+				SOV = { has_capitulated = no }
+				NOT = { 241 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_241 days = 45 value = 1 }
+			news_event = { id = nd_city.241 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_241
+			NOT = { 241 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_241
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_241 }
+				FROM = { has_war_with = SOV }
+				241 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_241 days = 45 value = 1 }
+			news_event = { id = nd_city.541 hours = 6 }
+		}
+	}
+	# Киев
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_91 }
+			91 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_91
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_91 }
+				SOV = { has_capitulated = no }
+				NOT = { 91 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_91 days = 45 value = 1 }
+			news_event = { id = nd_city.91 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_91
+			NOT = { 91 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_91
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_91 }
+				FROM = { has_war_with = SOV }
+				91 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_91 days = 45 value = 1 }
+			news_event = { id = nd_city.391 hours = 6 }
+		}
+	}
+	# Житомир
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_90 }
+			90 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_90
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_90 }
+				SOV = { has_capitulated = no }
+				NOT = { 90 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_90 days = 45 value = 1 }
+			90 = { CONTROLLER = { news_event = { id = nd_city.90 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.90 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_90
+			NOT = { 90 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_90
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_90 }
+				FROM = { has_war_with = SOV }
+				90 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_90 days = 45 value = 1 }
+			90 = { CONTROLLER = { news_event = { id = nd_city.390 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.390 hours = 6 } }
+		}
+	}
+	# Луцк
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_86 }
+			86 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_86
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_86 }
+				SOV = { has_capitulated = no }
+				NOT = { 86 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_86 days = 45 value = 1 }
+			86 = { CONTROLLER = { news_event = { id = nd_city.86 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.86 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_86
+			NOT = { 86 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_86
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_86 }
+				FROM = { has_war_with = SOV }
+				86 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_86 days = 45 value = 1 }
+			86 = { CONTROLLER = { news_event = { id = nd_city.386 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.386 hours = 6 } }
+		}
+	}
+	# Ровно
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_87 }
+			87 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_87
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_87 }
+				SOV = { has_capitulated = no }
+				NOT = { 87 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_87 days = 45 value = 1 }
+			87 = { CONTROLLER = { news_event = { id = nd_city.87 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.87 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_87
+			NOT = { 87 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_87
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_87 }
+				FROM = { has_war_with = SOV }
+				87 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_87 days = 45 value = 1 }
+			87 = { CONTROLLER = { news_event = { id = nd_city.387 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.387 hours = 6 } }
+		}
+	}
+	# Каменец-Подольский
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_94 }
+			94 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_94
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_94 }
+				SOV = { has_capitulated = no }
+				NOT = { 94 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_94 days = 45 value = 1 }
+			94 = { CONTROLLER = { news_event = { id = nd_city.94 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.94 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_94
+			NOT = { 94 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_94
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_94 }
+				FROM = { has_war_with = SOV }
+				94 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_94 days = 45 value = 1 }
+			94 = { CONTROLLER = { news_event = { id = nd_city.394 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.394 hours = 6 } }
+		}
+	}
+	# Кишинёв
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_112 }
+			112 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_112
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_112 }
+				SOV = { has_capitulated = no }
+				NOT = { 112 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_112 days = 45 value = 1 }
+			112 = { CONTROLLER = { news_event = { id = nd_city.112 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.112 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_112
+			NOT = { 112 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_112
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_112 }
+				FROM = { has_war_with = SOV }
+				112 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_112 days = 45 value = 1 }
+			112 = { CONTROLLER = { news_event = { id = nd_city.412 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.412 hours = 6 } }
+		}
+	}
+	# Одесса
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_108 }
+			108 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_108
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_108 }
+				SOV = { has_capitulated = no }
+				NOT = { 108 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_108 days = 45 value = 1 }
+			news_event = { id = nd_city.108 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_108
+			NOT = { 108 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_108
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_108 }
+				FROM = { has_war_with = SOV }
+				108 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_108 days = 45 value = 1 }
+			news_event = { id = nd_city.408 hours = 6 }
+		}
+	}
+	# Севастополь
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_109 }
+			109 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_109
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_109 }
+				SOV = { has_capitulated = no }
+				NOT = { 109 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_109 days = 45 value = 1 }
+			109 = { CONTROLLER = { news_event = { id = nd_city.109 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.109 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_109
+			NOT = { 109 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_109
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_109 }
+				FROM = { has_war_with = SOV }
+				109 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_109 days = 45 value = 1 }
+			109 = { CONTROLLER = { news_event = { id = nd_city.409 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.409 hours = 6 } }
+		}
+	}
+	# Екатеринослав
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_103 }
+			103 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_103
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_103 }
+				SOV = { has_capitulated = no }
+				NOT = { 103 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_103 days = 45 value = 1 }
+			103 = { CONTROLLER = { news_event = { id = nd_city.103 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.103 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_103
+			NOT = { 103 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_103
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_103 }
+				FROM = { has_war_with = SOV }
+				103 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_103 days = 45 value = 1 }
+			103 = { CONTROLLER = { news_event = { id = nd_city.403 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.403 hours = 6 } }
+		}
+	}
+	# Харьков
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_245 }
+			245 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } }
+		}
+		set_global_flag = nd_city_lost_245
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_245 }
+				SOV = { has_capitulated = no }
+				NOT = { 245 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_245 days = 45 value = 1 }
+			245 = { CONTROLLER = { news_event = { id = nd_city.245 hours = 6 } } }
+			SOV = { news_event = { id = nd_city.245 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_245
+			NOT = { 245 = { CONTROLLER = { has_war_with = SOV } } }
+		}
+		clr_global_flag = nd_city_lost_245
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_245 }
+				FROM = { has_war_with = SOV }
+				245 = { is_owned_by = SOV CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_245 days = 45 value = 1 }
+			245 = { CONTROLLER = { news_event = { id = nd_city.545 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.545 hours = 6 } }
+		}
+	}
+	# Кёнигсберг
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_118 }
+			118 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } }
+		}
+		set_global_flag = nd_city_lost_118
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_118 }
+				GER = { has_capitulated = no }
+				NOT = { 118 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_118 days = 45 value = 1 }
+			news_event = { id = nd_city.118 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_118
+			NOT = { 118 = { CONTROLLER = { has_war_with = GER } } }
+		}
+		clr_global_flag = nd_city_lost_118
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_118 }
+				FROM = { has_war_with = GER }
+				118 = { is_owned_by = GER CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_118 days = 45 value = 1 }
+			news_event = { id = nd_city.418 hours = 6 }
+		}
+	}
+	# Инстербург
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_117 }
+			117 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } }
+		}
+		set_global_flag = nd_city_lost_117
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_117 }
+				GER = { has_capitulated = no }
+				NOT = { 117 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_117 days = 45 value = 1 }
+			117 = { CONTROLLER = { news_event = { id = nd_city.117 hours = 6 } } }
+			GER = { news_event = { id = nd_city.117 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_117
+			NOT = { 117 = { CONTROLLER = { has_war_with = GER } } }
+		}
+		clr_global_flag = nd_city_lost_117
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_117 }
+				FROM = { has_war_with = GER }
+				117 = { is_owned_by = GER CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_117 days = 45 value = 1 }
+			117 = { CONTROLLER = { news_event = { id = nd_city.417 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.417 hours = 6 } }
+		}
+	}
+	# Тильзит
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_116 }
+			116 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } }
+		}
+		set_global_flag = nd_city_lost_116
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_116 }
+				GER = { has_capitulated = no }
+				NOT = { 116 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_116 days = 45 value = 1 }
+			116 = { CONTROLLER = { news_event = { id = nd_city.116 hours = 6 } } }
+			GER = { news_event = { id = nd_city.116 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_116
+			NOT = { 116 = { CONTROLLER = { has_war_with = GER } } }
+		}
+		clr_global_flag = nd_city_lost_116
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_116 }
+				FROM = { has_war_with = GER }
+				116 = { is_owned_by = GER CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_116 days = 45 value = 1 }
+			116 = { CONTROLLER = { news_event = { id = nd_city.416 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.416 hours = 6 } }
+		}
+	}
+	# Мемель
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_115 }
+			115 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } }
+		}
+		set_global_flag = nd_city_lost_115
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_115 }
+				GER = { has_capitulated = no }
+				NOT = { 115 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_115 days = 45 value = 1 }
+			115 = { CONTROLLER = { news_event = { id = nd_city.115 hours = 6 } } }
+			GER = { news_event = { id = nd_city.115 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_115
+			NOT = { 115 = { CONTROLLER = { has_war_with = GER } } }
+		}
+		clr_global_flag = nd_city_lost_115
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_115 }
+				FROM = { has_war_with = GER }
+				115 = { is_owned_by = GER CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_115 days = 45 value = 1 }
+			115 = { CONTROLLER = { news_event = { id = nd_city.415 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.415 hours = 6 } }
+		}
+	}
+	# Алленштейн
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_5 }
+			5 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } }
+		}
+		set_global_flag = nd_city_lost_5
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_5 }
+				GER = { has_capitulated = no }
+				NOT = { 5 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_5 days = 45 value = 1 }
+			5 = { CONTROLLER = { news_event = { id = nd_city.5 hours = 6 } } }
+			GER = { news_event = { id = nd_city.5 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_5
+			NOT = { 5 = { CONTROLLER = { has_war_with = GER } } }
+		}
+		clr_global_flag = nd_city_lost_5
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_5 }
+				FROM = { has_war_with = GER }
+				5 = { is_owned_by = GER CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_5 days = 45 value = 1 }
+			5 = { CONTROLLER = { news_event = { id = nd_city.305 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.305 hours = 6 } }
+		}
+	}
+	# Торн
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_128 }
+			128 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } }
+		}
+		set_global_flag = nd_city_lost_128
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_128 }
+				GER = { has_capitulated = no }
+				NOT = { 128 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_128 days = 45 value = 1 }
+			128 = { CONTROLLER = { news_event = { id = nd_city.128 hours = 6 } } }
+			GER = { news_event = { id = nd_city.128 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_128
+			NOT = { 128 = { CONTROLLER = { has_war_with = GER } } }
+		}
+		clr_global_flag = nd_city_lost_128
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_128 }
+				FROM = { has_war_with = GER }
+				128 = { is_owned_by = GER CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_128 days = 45 value = 1 }
+			128 = { CONTROLLER = { news_event = { id = nd_city.428 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.428 hours = 6 } }
+		}
+	}
+	# Данциг
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_125 }
+			125 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } }
+		}
+		set_global_flag = nd_city_lost_125
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_125 }
+				GER = { has_capitulated = no }
+				NOT = { 125 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_125 days = 45 value = 1 }
+			news_event = { id = nd_city.125 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_125
+			NOT = { 125 = { CONTROLLER = { has_war_with = GER } } }
+		}
+		clr_global_flag = nd_city_lost_125
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_125 }
+				FROM = { has_war_with = GER }
+				125 = { is_owned_by = GER CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_125 days = 45 value = 1 }
+			news_event = { id = nd_city.425 hours = 6 }
+		}
+	}
+	# Позен
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_130 }
+			130 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } }
+		}
+		set_global_flag = nd_city_lost_130
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_130 }
+				GER = { has_capitulated = no }
+				NOT = { 130 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_130 days = 45 value = 1 }
+			130 = { CONTROLLER = { news_event = { id = nd_city.130 hours = 6 } } }
+			GER = { news_event = { id = nd_city.130 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_130
+			NOT = { 130 = { CONTROLLER = { has_war_with = GER } } }
+		}
+		clr_global_flag = nd_city_lost_130
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_130 }
+				FROM = { has_war_with = GER }
+				130 = { is_owned_by = GER CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_130 days = 45 value = 1 }
+			130 = { CONTROLLER = { news_event = { id = nd_city.430 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.430 hours = 6 } }
+		}
+	}
+	# Бреслау
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_138 }
+			138 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } }
+		}
+		set_global_flag = nd_city_lost_138
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_138 }
+				GER = { has_capitulated = no }
+				NOT = { 138 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_138 days = 45 value = 1 }
+			news_event = { id = nd_city.138 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_138
+			NOT = { 138 = { CONTROLLER = { has_war_with = GER } } }
+		}
+		clr_global_flag = nd_city_lost_138
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_138 }
+				FROM = { has_war_with = GER }
+				138 = { is_owned_by = GER CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_138 days = 45 value = 1 }
+			news_event = { id = nd_city.438 hours = 6 }
+		}
+	}
+	# Катовиц
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_140 }
+			140 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } }
+		}
+		set_global_flag = nd_city_lost_140
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_140 }
+				GER = { has_capitulated = no }
+				NOT = { 140 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_140 days = 45 value = 1 }
+			140 = { CONTROLLER = { news_event = { id = nd_city.140 hours = 6 } } }
+			GER = { news_event = { id = nd_city.140 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_140
+			NOT = { 140 = { CONTROLLER = { has_war_with = GER } } }
+		}
+		clr_global_flag = nd_city_lost_140
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_140 }
+				FROM = { has_war_with = GER }
+				140 = { is_owned_by = GER CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_140 days = 45 value = 1 }
+			140 = { CONTROLLER = { news_event = { id = nd_city.440 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.440 hours = 6 } }
+		}
+	}
+	# Дрезден
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_136 }
+			136 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } }
+		}
+		set_global_flag = nd_city_lost_136
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_136 }
+				GER = { has_capitulated = no }
+				NOT = { 136 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_136 days = 45 value = 1 }
+			136 = { CONTROLLER = { news_event = { id = nd_city.136 hours = 6 } } }
+			GER = { news_event = { id = nd_city.136 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_136
+			NOT = { 136 = { CONTROLLER = { has_war_with = GER } } }
+		}
+		clr_global_flag = nd_city_lost_136
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_136 }
+				FROM = { has_war_with = GER }
+				136 = { is_owned_by = GER CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_136 days = 45 value = 1 }
+			136 = { CONTROLLER = { news_event = { id = nd_city.436 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.436 hours = 6 } }
+		}
+	}
+	# Берлин
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_1 }
+			1 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } }
+		}
+		set_global_flag = nd_city_lost_1
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_1 }
+				GER = { has_capitulated = no }
+				NOT = { 1 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_1 days = 45 value = 1 }
+			news_event = { id = nd_city.1 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_1
+			NOT = { 1 = { CONTROLLER = { has_war_with = GER } } }
+		}
+		clr_global_flag = nd_city_lost_1
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_1 }
+				FROM = { has_war_with = GER }
+				1 = { is_owned_by = GER CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_1 days = 45 value = 1 }
+			news_event = { id = nd_city.301 hours = 6 }
+		}
+	}
+	# Львов
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_158 }
+			158 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } }
+		}
+		set_global_flag = nd_city_lost_158
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_158 }
+				AUS = { has_capitulated = no }
+				NOT = { 158 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_158 days = 45 value = 1 }
+			if = {
+				limit = { SOV = { NOT = { has_country_flag = nd_rus_lvov_taken } NOT = { has_country_flag = nd_rus_february_happened } } }
+				SOV = { set_country_flag = { flag = nd_city_told_158 days = 5 value = 1 } }
+			}
+			if = {
+				limit = { AUS = { NOT = { has_country_flag = nd_aus_galicia_lost } NOT = { has_country_flag = nd_aus_collapse } } }
+				AUS = { set_country_flag = { flag = nd_city_told_158 days = 5 value = 1 } }
+			}
+			news_event = { id = nd_city.158 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_158
+			NOT = { 158 = { CONTROLLER = { has_war_with = AUS } } }
+		}
+		clr_global_flag = nd_city_lost_158
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_158 }
+				FROM = { has_war_with = AUS }
+				158 = { is_owned_by = AUS CONTROLLER = { OR = { tag = AUS is_in_faction_with = AUS } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_158 days = 45 value = 1 }
+			news_event = { id = nd_city.458 hours = 6 }
+		}
+	}
+	# Перемышль
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_155 }
+			155 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } }
+		}
+		set_global_flag = nd_city_lost_155
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_155 }
+				AUS = { has_capitulated = no }
+				NOT = { 155 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_155 days = 45 value = 1 }
+			news_event = { id = nd_city.155 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_155
+			NOT = { 155 = { CONTROLLER = { has_war_with = AUS } } }
+		}
+		clr_global_flag = nd_city_lost_155
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_155 }
+				FROM = { has_war_with = AUS }
+				155 = { is_owned_by = AUS CONTROLLER = { OR = { tag = AUS is_in_faction_with = AUS } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_155 days = 45 value = 1 }
+			news_event = { id = nd_city.455 hours = 6 }
+		}
+	}
+	# Краков
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_151 }
+			151 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } }
+		}
+		set_global_flag = nd_city_lost_151
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_151 }
+				AUS = { has_capitulated = no }
+				NOT = { 151 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_151 days = 45 value = 1 }
+			news_event = { id = nd_city.151 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_151
+			NOT = { 151 = { CONTROLLER = { has_war_with = AUS } } }
+		}
+		clr_global_flag = nd_city_lost_151
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_151 }
+				FROM = { has_war_with = AUS }
+				151 = { is_owned_by = AUS CONTROLLER = { OR = { tag = AUS is_in_faction_with = AUS } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_151 days = 45 value = 1 }
+			news_event = { id = nd_city.451 hours = 6 }
+		}
+	}
+	# Черновицы
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_164 }
+			164 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } }
+		}
+		set_global_flag = nd_city_lost_164
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_164 }
+				AUS = { has_capitulated = no }
+				NOT = { 164 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_164 days = 45 value = 1 }
+			164 = { CONTROLLER = { news_event = { id = nd_city.164 hours = 6 } } }
+			AUS = { news_event = { id = nd_city.164 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_164
+			NOT = { 164 = { CONTROLLER = { has_war_with = AUS } } }
+		}
+		clr_global_flag = nd_city_lost_164
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_164 }
+				FROM = { has_war_with = AUS }
+				164 = { is_owned_by = AUS CONTROLLER = { OR = { tag = AUS is_in_faction_with = AUS } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_164 days = 45 value = 1 }
+			164 = { CONTROLLER = { news_event = { id = nd_city.464 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.464 hours = 6 } }
+		}
+	}
+	# Тарнополь
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_160 }
+			160 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } }
+		}
+		set_global_flag = nd_city_lost_160
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_160 }
+				AUS = { has_capitulated = no }
+				NOT = { 160 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_160 days = 45 value = 1 }
+			160 = { CONTROLLER = { news_event = { id = nd_city.160 hours = 6 } } }
+			AUS = { news_event = { id = nd_city.160 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_160
+			NOT = { 160 = { CONTROLLER = { has_war_with = AUS } } }
+		}
+		clr_global_flag = nd_city_lost_160
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_160 }
+				FROM = { has_war_with = AUS }
+				160 = { is_owned_by = AUS CONTROLLER = { OR = { tag = AUS is_in_faction_with = AUS } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_160 days = 45 value = 1 }
+			160 = { CONTROLLER = { news_event = { id = nd_city.460 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.460 hours = 6 } }
+		}
+	}
+	# Станиславов
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_162 }
+			162 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } }
+		}
+		set_global_flag = nd_city_lost_162
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_162 }
+				AUS = { has_capitulated = no }
+				NOT = { 162 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_162 days = 45 value = 1 }
+			162 = { CONTROLLER = { news_event = { id = nd_city.162 hours = 6 } } }
+			AUS = { news_event = { id = nd_city.162 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_162
+			NOT = { 162 = { CONTROLLER = { has_war_with = AUS } } }
+		}
+		clr_global_flag = nd_city_lost_162
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_162 }
+				FROM = { has_war_with = AUS }
+				162 = { is_owned_by = AUS CONTROLLER = { OR = { tag = AUS is_in_faction_with = AUS } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_162 days = 45 value = 1 }
+			162 = { CONTROLLER = { news_event = { id = nd_city.462 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.462 hours = 6 } }
+		}
+	}
+	# Горлице
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_153 }
+			153 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } }
+		}
+		set_global_flag = nd_city_lost_153
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_153 }
+				AUS = { has_capitulated = no }
+				NOT = { 153 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_153 days = 45 value = 1 }
+			153 = { CONTROLLER = { news_event = { id = nd_city.153 hours = 6 } } }
+			AUS = { news_event = { id = nd_city.153 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_153
+			NOT = { 153 = { CONTROLLER = { has_war_with = AUS } } }
+		}
+		clr_global_flag = nd_city_lost_153
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_153 }
+				FROM = { has_war_with = AUS }
+				153 = { is_owned_by = AUS CONTROLLER = { OR = { tag = AUS is_in_faction_with = AUS } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_153 days = 45 value = 1 }
+			153 = { CONTROLLER = { news_event = { id = nd_city.453 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.453 hours = 6 } }
+		}
+	}
+	# Кашша
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_167 }
+			167 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } }
+		}
+		set_global_flag = nd_city_lost_167
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_167 }
+				AUS = { has_capitulated = no }
+				NOT = { 167 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_167 days = 45 value = 1 }
+			167 = { CONTROLLER = { news_event = { id = nd_city.167 hours = 6 } } }
+			AUS = { news_event = { id = nd_city.167 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_167
+			NOT = { 167 = { CONTROLLER = { has_war_with = AUS } } }
+		}
+		clr_global_flag = nd_city_lost_167
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_167 }
+				FROM = { has_war_with = AUS }
+				167 = { is_owned_by = AUS CONTROLLER = { OR = { tag = AUS is_in_faction_with = AUS } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_167 days = 45 value = 1 }
+			167 = { CONTROLLER = { news_event = { id = nd_city.467 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.467 hours = 6 } }
+		}
+	}
+	# Пресбург
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_169 }
+			169 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } }
+		}
+		set_global_flag = nd_city_lost_169
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_169 }
+				AUS = { has_capitulated = no }
+				NOT = { 169 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_169 days = 45 value = 1 }
+			169 = { CONTROLLER = { news_event = { id = nd_city.169 hours = 6 } } }
+			AUS = { news_event = { id = nd_city.169 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_169
+			NOT = { 169 = { CONTROLLER = { has_war_with = AUS } } }
+		}
+		clr_global_flag = nd_city_lost_169
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_169 }
+				FROM = { has_war_with = AUS }
+				169 = { is_owned_by = AUS CONTROLLER = { OR = { tag = AUS is_in_faction_with = AUS } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_169 days = 45 value = 1 }
+			169 = { CONTROLLER = { news_event = { id = nd_city.469 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.469 hours = 6 } }
+		}
+	}
+	# Будапешт
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_170 }
+			170 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } }
+		}
+		set_global_flag = nd_city_lost_170
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_170 }
+				AUS = { has_capitulated = no }
+				NOT = { 170 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_170 days = 45 value = 1 }
+			news_event = { id = nd_city.170 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_170
+			NOT = { 170 = { CONTROLLER = { has_war_with = AUS } } }
+		}
+		clr_global_flag = nd_city_lost_170
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_170 }
+				FROM = { has_war_with = AUS }
+				170 = { is_owned_by = AUS CONTROLLER = { OR = { tag = AUS is_in_faction_with = AUS } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_170 days = 45 value = 1 }
+			news_event = { id = nd_city.470 hours = 6 }
+		}
+	}
+	# Вена
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_2 }
+			2 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } }
+		}
+		set_global_flag = nd_city_lost_2
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_2 }
+				AUS = { has_capitulated = no }
+				NOT = { 2 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_2 days = 45 value = 1 }
+			news_event = { id = nd_city.2 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_2
+			NOT = { 2 = { CONTROLLER = { has_war_with = AUS } } }
+		}
+		clr_global_flag = nd_city_lost_2
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_2 }
+				FROM = { has_war_with = AUS }
+				2 = { is_owned_by = AUS CONTROLLER = { OR = { tag = AUS is_in_faction_with = AUS } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_2 days = 45 value = 1 }
+			news_event = { id = nd_city.302 hours = 6 }
+		}
+	}
+	# Прага
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_144 }
+			144 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } }
+		}
+		set_global_flag = nd_city_lost_144
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_144 }
+				AUS = { has_capitulated = no }
+				NOT = { 144 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_144 days = 45 value = 1 }
+			news_event = { id = nd_city.144 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_144
+			NOT = { 144 = { CONTROLLER = { has_war_with = AUS } } }
+		}
+		clr_global_flag = nd_city_lost_144
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_144 }
+				FROM = { has_war_with = AUS }
+				144 = { is_owned_by = AUS CONTROLLER = { OR = { tag = AUS is_in_faction_with = AUS } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_144 days = 45 value = 1 }
+			news_event = { id = nd_city.444 hours = 6 }
+		}
+	}
+	# Кронштадт
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_180 }
+			180 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } }
+		}
+		set_global_flag = nd_city_lost_180
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_180 }
+				AUS = { has_capitulated = no }
+				NOT = { 180 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_180 days = 45 value = 1 }
+			180 = { CONTROLLER = { news_event = { id = nd_city.180 hours = 6 } } }
+			AUS = { news_event = { id = nd_city.180 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_180
+			NOT = { 180 = { CONTROLLER = { has_war_with = AUS } } }
+		}
+		clr_global_flag = nd_city_lost_180
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_180 }
+				FROM = { has_war_with = AUS }
+				180 = { is_owned_by = AUS CONTROLLER = { OR = { tag = AUS is_in_faction_with = AUS } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_180 days = 45 value = 1 }
+			180 = { CONTROLLER = { news_event = { id = nd_city.480 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.480 hours = 6 } }
+		}
+	}
+	# Сараево
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_192 }
+			192 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } }
+		}
+		set_global_flag = nd_city_lost_192
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_192 }
+				AUS = { has_capitulated = no }
+				NOT = { 192 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_192 days = 45 value = 1 }
+			192 = { CONTROLLER = { news_event = { id = nd_city.192 hours = 6 } } }
+			AUS = { news_event = { id = nd_city.192 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_192
+			NOT = { 192 = { CONTROLLER = { has_war_with = AUS } } }
+		}
+		clr_global_flag = nd_city_lost_192
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_192 }
+				FROM = { has_war_with = AUS }
+				192 = { is_owned_by = AUS CONTROLLER = { OR = { tag = AUS is_in_faction_with = AUS } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_192 days = 45 value = 1 }
+			192 = { CONTROLLER = { news_event = { id = nd_city.492 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.492 hours = 6 } }
+		}
+	}
+	# Лайбах
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_186 }
+			186 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } }
+		}
+		set_global_flag = nd_city_lost_186
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_186 }
+				AUS = { has_capitulated = no }
+				NOT = { 186 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_186 days = 45 value = 1 }
+			186 = { CONTROLLER = { news_event = { id = nd_city.186 hours = 6 } } }
+			AUS = { news_event = { id = nd_city.186 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_186
+			NOT = { 186 = { CONTROLLER = { has_war_with = AUS } } }
+		}
+		clr_global_flag = nd_city_lost_186
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_186 }
+				FROM = { has_war_with = AUS }
+				186 = { is_owned_by = AUS CONTROLLER = { OR = { tag = AUS is_in_faction_with = AUS } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_186 days = 45 value = 1 }
+			186 = { CONTROLLER = { news_event = { id = nd_city.486 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.486 hours = 6 } }
+		}
+	}
+	# Триест
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_187 }
+			187 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } }
+		}
+		set_global_flag = nd_city_lost_187
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_187 }
+				AUS = { has_capitulated = no }
+				NOT = { 187 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_187 days = 45 value = 1 }
+			news_event = { id = nd_city.187 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_187
+			NOT = { 187 = { CONTROLLER = { has_war_with = AUS } } }
+		}
+		clr_global_flag = nd_city_lost_187
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_187 }
+				FROM = { has_war_with = AUS }
+				187 = { is_owned_by = AUS CONTROLLER = { OR = { tag = AUS is_in_faction_with = AUS } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_187 days = 45 value = 1 }
+			news_event = { id = nd_city.487 hours = 6 }
+		}
+	}
+	# Белград
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_4 }
+			4 = { is_owned_by = SER CONTROLLER = { has_war_with = SER } }
+		}
+		set_global_flag = nd_city_lost_4
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_4 }
+				SER = { has_capitulated = no }
+				NOT = { 4 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_4 days = 45 value = 1 }
+			news_event = { id = nd_city.4 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_4
+			NOT = { 4 = { CONTROLLER = { has_war_with = SER } } }
+		}
+		clr_global_flag = nd_city_lost_4
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_4 }
+				FROM = { has_war_with = SER }
+				4 = { is_owned_by = SER CONTROLLER = { OR = { tag = SER is_in_faction_with = SER } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_4 days = 45 value = 1 }
+			news_event = { id = nd_city.304 hours = 6 }
+		}
+	}
+	# Ниш
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_197 }
+			197 = { is_owned_by = SER CONTROLLER = { has_war_with = SER } }
+		}
+		set_global_flag = nd_city_lost_197
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_197 }
+				SER = { has_capitulated = no }
+				NOT = { 197 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_197 days = 45 value = 1 }
+			197 = { CONTROLLER = { news_event = { id = nd_city.197 hours = 6 } } }
+			SER = { news_event = { id = nd_city.197 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_197
+			NOT = { 197 = { CONTROLLER = { has_war_with = SER } } }
+		}
+		clr_global_flag = nd_city_lost_197
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_197 }
+				FROM = { has_war_with = SER }
+				197 = { is_owned_by = SER CONTROLLER = { OR = { tag = SER is_in_faction_with = SER } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_197 days = 45 value = 1 }
+			197 = { CONTROLLER = { news_event = { id = nd_city.497 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.497 hours = 6 } }
+		}
+	}
+	# Крагуевац
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_198 }
+			198 = { is_owned_by = SER CONTROLLER = { has_war_with = SER } }
+		}
+		set_global_flag = nd_city_lost_198
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_198 }
+				SER = { has_capitulated = no }
+				NOT = { 198 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_198 days = 45 value = 1 }
+			198 = { CONTROLLER = { news_event = { id = nd_city.198 hours = 6 } } }
+			SER = { news_event = { id = nd_city.198 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_198
+			NOT = { 198 = { CONTROLLER = { has_war_with = SER } } }
+		}
+		clr_global_flag = nd_city_lost_198
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_198 }
+				FROM = { has_war_with = SER }
+				198 = { is_owned_by = SER CONTROLLER = { OR = { tag = SER is_in_faction_with = SER } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_198 days = 45 value = 1 }
+			198 = { CONTROLLER = { news_event = { id = nd_city.498 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.498 hours = 6 } }
+		}
+	}
+	# Цетине
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_6 }
+			6 = { is_owned_by = MNT CONTROLLER = { has_war_with = MNT } }
+		}
+		set_global_flag = nd_city_lost_6
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_6 }
+				MNT = { has_capitulated = no }
+				NOT = { 6 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_6 days = 45 value = 1 }
+			6 = { CONTROLLER = { news_event = { id = nd_city.6 hours = 6 } } }
+			MNT = { news_event = { id = nd_city.6 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_6
+			NOT = { 6 = { CONTROLLER = { has_war_with = MNT } } }
+		}
+		clr_global_flag = nd_city_lost_6
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_6 }
+				FROM = { has_war_with = MNT }
+				6 = { is_owned_by = MNT CONTROLLER = { OR = { tag = MNT is_in_faction_with = MNT } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_6 days = 45 value = 1 }
+			6 = { CONTROLLER = { news_event = { id = nd_city.306 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.306 hours = 6 } }
+		}
+	}
+	# Бухарест
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_3 }
+			3 = { is_owned_by = ROM CONTROLLER = { has_war_with = ROM } }
+		}
+		set_global_flag = nd_city_lost_3
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_3 }
+				ROM = { has_capitulated = no }
+				NOT = { 3 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_3 days = 45 value = 1 }
+			news_event = { id = nd_city.3 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_3
+			NOT = { 3 = { CONTROLLER = { has_war_with = ROM } } }
+		}
+		clr_global_flag = nd_city_lost_3
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_3 }
+				FROM = { has_war_with = ROM }
+				3 = { is_owned_by = ROM CONTROLLER = { OR = { tag = ROM is_in_faction_with = ROM } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_3 days = 45 value = 1 }
+			news_event = { id = nd_city.303 hours = 6 }
+		}
+	}
+	# Яссы
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_210 }
+			210 = { is_owned_by = ROM CONTROLLER = { has_war_with = ROM } }
+		}
+		set_global_flag = nd_city_lost_210
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_210 }
+				ROM = { has_capitulated = no }
+				NOT = { 210 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_210 days = 45 value = 1 }
+			210 = { CONTROLLER = { news_event = { id = nd_city.210 hours = 6 } } }
+			ROM = { news_event = { id = nd_city.210 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_210
+			NOT = { 210 = { CONTROLLER = { has_war_with = ROM } } }
+		}
+		clr_global_flag = nd_city_lost_210
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_210 }
+				FROM = { has_war_with = ROM }
+				210 = { is_owned_by = ROM CONTROLLER = { OR = { tag = ROM is_in_faction_with = ROM } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_210 days = 45 value = 1 }
+			210 = { CONTROLLER = { news_event = { id = nd_city.510 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.510 hours = 6 } }
+		}
+	}
+	# Констанца
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_206 }
+			206 = { is_owned_by = ROM CONTROLLER = { has_war_with = ROM } }
+		}
+		set_global_flag = nd_city_lost_206
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_206 }
+				ROM = { has_capitulated = no }
+				NOT = { 206 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_206 days = 45 value = 1 }
+			206 = { CONTROLLER = { news_event = { id = nd_city.206 hours = 6 } } }
+			ROM = { news_event = { id = nd_city.206 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_206
+			NOT = { 206 = { CONTROLLER = { has_war_with = ROM } } }
+		}
+		clr_global_flag = nd_city_lost_206
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_206 }
+				FROM = { has_war_with = ROM }
+				206 = { is_owned_by = ROM CONTROLLER = { OR = { tag = ROM is_in_faction_with = ROM } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_206 days = 45 value = 1 }
+			206 = { CONTROLLER = { news_event = { id = nd_city.506 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.506 hours = 6 } }
+		}
+	}
+	# София
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_7 }
+			7 = { is_owned_by = BUL CONTROLLER = { has_war_with = BUL } }
+		}
+		set_global_flag = nd_city_lost_7
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_7 }
+				BUL = { has_capitulated = no }
+				NOT = { 7 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_7 days = 45 value = 1 }
+			news_event = { id = nd_city.7 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_7
+			NOT = { 7 = { CONTROLLER = { has_war_with = BUL } } }
+		}
+		clr_global_flag = nd_city_lost_7
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_7 }
+				FROM = { has_war_with = BUL }
+				7 = { is_owned_by = BUL CONTROLLER = { OR = { tag = BUL is_in_faction_with = BUL } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_7 days = 45 value = 1 }
+			news_event = { id = nd_city.307 hours = 6 }
+		}
+	}
+	# Варна
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_201 }
+			201 = { is_owned_by = BUL CONTROLLER = { has_war_with = BUL } }
+		}
+		set_global_flag = nd_city_lost_201
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_201 }
+				BUL = { has_capitulated = no }
+				NOT = { 201 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_201 days = 45 value = 1 }
+			201 = { CONTROLLER = { news_event = { id = nd_city.201 hours = 6 } } }
+			BUL = { news_event = { id = nd_city.201 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_201
+			NOT = { 201 = { CONTROLLER = { has_war_with = BUL } } }
+		}
+		clr_global_flag = nd_city_lost_201
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_201 }
+				FROM = { has_war_with = BUL }
+				201 = { is_owned_by = BUL CONTROLLER = { OR = { tag = BUL is_in_faction_with = BUL } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_201 days = 45 value = 1 }
+			201 = { CONTROLLER = { news_event = { id = nd_city.501 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.501 hours = 6 } }
+		}
+	}
+	# Удине
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_217 }
+			217 = { is_owned_by = ITA CONTROLLER = { has_war_with = ITA } }
+		}
+		set_global_flag = nd_city_lost_217
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_217 }
+				ITA = { has_capitulated = no }
+				NOT = { 217 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_217 days = 45 value = 1 }
+			217 = { CONTROLLER = { news_event = { id = nd_city.217 hours = 6 } } }
+			ITA = { news_event = { id = nd_city.217 hours = 6 } }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_217
+			NOT = { 217 = { CONTROLLER = { has_war_with = ITA } } }
+		}
+		clr_global_flag = nd_city_lost_217
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_217 }
+				FROM = { has_war_with = ITA }
+				217 = { is_owned_by = ITA CONTROLLER = { OR = { tag = ITA is_in_faction_with = ITA } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_217 days = 45 value = 1 }
+			217 = { CONTROLLER = { news_event = { id = nd_city.517 hours = 6 } } }
+			FROM = { news_event = { id = nd_city.517 hours = 6 } }
+		}
+	}
+	# Венеция
+	if = {
+		limit = {
+			NOT = { has_global_flag = nd_city_lost_13 }
+			13 = { is_owned_by = ITA CONTROLLER = { has_war_with = ITA } }
+		}
+		set_global_flag = nd_city_lost_13
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_13 }
+				ITA = { has_capitulated = no }
+				NOT = { 13 = { is_controlled_by = WRS } }
+			}
+			set_global_flag = { flag = nd_city_quiet_13 days = 45 value = 1 }
+			news_event = { id = nd_city.13 hours = 6 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_flag = nd_city_lost_13
+			NOT = { 13 = { CONTROLLER = { has_war_with = ITA } } }
+		}
+		clr_global_flag = nd_city_lost_13
+		if = {
+			limit = {
+				NOT = { has_global_flag = nd_city_quiet_13 }
+				FROM = { has_war_with = ITA }
+				13 = { is_owned_by = ITA CONTROLLER = { OR = { tag = ITA is_in_faction_with = ITA } } }
+			}
+			set_global_flag = { flag = nd_city_quiet_13 days = 45 value = 1 }
+			news_event = { id = nd_city.313 hours = 6 }
+		}
+	}
+}
+# Cities that are occupied when the game starts are no news. Scope: any.
+nd_city_mark = {
+	if = {
+		limit = { 10 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_10
+	}
+	if = {
+		limit = { 53 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_53
+	}
+	if = {
+		limit = { 11 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_11
+	}
+	if = {
+		limit = { 56 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_56
+	}
+	if = {
+		limit = { 69 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_69
+	}
+	if = {
+		limit = { 68 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_68
+	}
+	if = {
+		limit = { 70 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_70
+	}
+	if = {
+		limit = { 74 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_74
+	}
+	if = {
+		limit = { 81 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_81
+	}
+	if = {
+		limit = { 76 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_76
+	}
+	if = {
+		limit = { 82 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_82
+	}
+	if = {
+		limit = { 46 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_46
+	}
+	if = {
+		limit = { 48 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_48
+	}
+	if = {
+		limit = { 12 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_12
+	}
+	if = {
+		limit = { 42 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_42
+	}
+	if = {
+		limit = { 59 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_59
+	}
+	if = {
+		limit = { 66 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_66
+	}
+	if = {
+		limit = { 62 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_62
+	}
+	if = {
+		limit = { 40 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_40
+	}
+	if = {
+		limit = { 20 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_20
+	}
+	if = {
+		limit = { 31 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_31
+	}
+	if = {
+		limit = { 26 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_26
+	}
+	if = {
+		limit = { 22 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_22
+	}
+	if = {
+		limit = { 18 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_18
+	}
+	if = {
+		limit = { 241 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_241
+	}
+	if = {
+		limit = { 91 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_91
+	}
+	if = {
+		limit = { 90 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_90
+	}
+	if = {
+		limit = { 86 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_86
+	}
+	if = {
+		limit = { 87 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_87
+	}
+	if = {
+		limit = { 94 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_94
+	}
+	if = {
+		limit = { 112 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_112
+	}
+	if = {
+		limit = { 108 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_108
+	}
+	if = {
+		limit = { 109 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_109
+	}
+	if = {
+		limit = { 103 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_103
+	}
+	if = {
+		limit = { 245 = { is_owned_by = SOV CONTROLLER = { has_war_with = SOV } } }
+		set_global_flag = nd_city_lost_245
+	}
+	if = {
+		limit = { 118 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } } }
+		set_global_flag = nd_city_lost_118
+	}
+	if = {
+		limit = { 117 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } } }
+		set_global_flag = nd_city_lost_117
+	}
+	if = {
+		limit = { 116 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } } }
+		set_global_flag = nd_city_lost_116
+	}
+	if = {
+		limit = { 115 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } } }
+		set_global_flag = nd_city_lost_115
+	}
+	if = {
+		limit = { 5 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } } }
+		set_global_flag = nd_city_lost_5
+	}
+	if = {
+		limit = { 128 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } } }
+		set_global_flag = nd_city_lost_128
+	}
+	if = {
+		limit = { 125 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } } }
+		set_global_flag = nd_city_lost_125
+	}
+	if = {
+		limit = { 130 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } } }
+		set_global_flag = nd_city_lost_130
+	}
+	if = {
+		limit = { 138 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } } }
+		set_global_flag = nd_city_lost_138
+	}
+	if = {
+		limit = { 140 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } } }
+		set_global_flag = nd_city_lost_140
+	}
+	if = {
+		limit = { 136 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } } }
+		set_global_flag = nd_city_lost_136
+	}
+	if = {
+		limit = { 1 = { is_owned_by = GER CONTROLLER = { has_war_with = GER } } }
+		set_global_flag = nd_city_lost_1
+	}
+	if = {
+		limit = { 158 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } } }
+		set_global_flag = nd_city_lost_158
+	}
+	if = {
+		limit = { 155 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } } }
+		set_global_flag = nd_city_lost_155
+	}
+	if = {
+		limit = { 151 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } } }
+		set_global_flag = nd_city_lost_151
+	}
+	if = {
+		limit = { 164 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } } }
+		set_global_flag = nd_city_lost_164
+	}
+	if = {
+		limit = { 160 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } } }
+		set_global_flag = nd_city_lost_160
+	}
+	if = {
+		limit = { 162 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } } }
+		set_global_flag = nd_city_lost_162
+	}
+	if = {
+		limit = { 153 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } } }
+		set_global_flag = nd_city_lost_153
+	}
+	if = {
+		limit = { 167 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } } }
+		set_global_flag = nd_city_lost_167
+	}
+	if = {
+		limit = { 169 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } } }
+		set_global_flag = nd_city_lost_169
+	}
+	if = {
+		limit = { 170 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } } }
+		set_global_flag = nd_city_lost_170
+	}
+	if = {
+		limit = { 2 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } } }
+		set_global_flag = nd_city_lost_2
+	}
+	if = {
+		limit = { 144 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } } }
+		set_global_flag = nd_city_lost_144
+	}
+	if = {
+		limit = { 180 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } } }
+		set_global_flag = nd_city_lost_180
+	}
+	if = {
+		limit = { 192 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } } }
+		set_global_flag = nd_city_lost_192
+	}
+	if = {
+		limit = { 186 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } } }
+		set_global_flag = nd_city_lost_186
+	}
+	if = {
+		limit = { 187 = { is_owned_by = AUS CONTROLLER = { has_war_with = AUS } } }
+		set_global_flag = nd_city_lost_187
+	}
+	if = {
+		limit = { 4 = { is_owned_by = SER CONTROLLER = { has_war_with = SER } } }
+		set_global_flag = nd_city_lost_4
+	}
+	if = {
+		limit = { 197 = { is_owned_by = SER CONTROLLER = { has_war_with = SER } } }
+		set_global_flag = nd_city_lost_197
+	}
+	if = {
+		limit = { 198 = { is_owned_by = SER CONTROLLER = { has_war_with = SER } } }
+		set_global_flag = nd_city_lost_198
+	}
+	if = {
+		limit = { 6 = { is_owned_by = MNT CONTROLLER = { has_war_with = MNT } } }
+		set_global_flag = nd_city_lost_6
+	}
+	if = {
+		limit = { 3 = { is_owned_by = ROM CONTROLLER = { has_war_with = ROM } } }
+		set_global_flag = nd_city_lost_3
+	}
+	if = {
+		limit = { 210 = { is_owned_by = ROM CONTROLLER = { has_war_with = ROM } } }
+		set_global_flag = nd_city_lost_210
+	}
+	if = {
+		limit = { 206 = { is_owned_by = ROM CONTROLLER = { has_war_with = ROM } } }
+		set_global_flag = nd_city_lost_206
+	}
+	if = {
+		limit = { 7 = { is_owned_by = BUL CONTROLLER = { has_war_with = BUL } } }
+		set_global_flag = nd_city_lost_7
+	}
+	if = {
+		limit = { 201 = { is_owned_by = BUL CONTROLLER = { has_war_with = BUL } } }
+		set_global_flag = nd_city_lost_201
+	}
+	if = {
+		limit = { 217 = { is_owned_by = ITA CONTROLLER = { has_war_with = ITA } } }
+		set_global_flag = nd_city_lost_217
+	}
+	if = {
+		limit = { 13 = { is_owned_by = ITA CONTROLLER = { has_war_with = ITA } } }
+		set_global_flag = nd_city_lost_13
+	}
+}
+# Effects of the answers, scope: the country that answers.
+nd_city_success_small = {
+	if = {
+		limit = { tag = SOV }
+		custom_effect_tooltip = nd_front_tension_down_1
+		custom_effect_tooltip = nd_front_trust_up_1
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = -1 }
+			set_temp_variable = { nd_trust_change = 1 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	if = {
+		limit = { tag = GER }
+		custom_effect_tooltip = nd_front_exhaustion_down_1
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = -1 }
+			nd_ger_change_crisis = yes
+		}
+	}
+	if = {
+		limit = { tag = AUS }
+		custom_effect_tooltip = nd_front_discord_down_1
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = -1 }
+			nd_aus_change_crisis = yes
+		}
+	}
+	if = {
+		limit = { tag = SER }
+		custom_effect_tooltip = nd_front_spirit_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_ser_change = 2 }
+			nd_ser_change_crisis = yes
+		}
+	}
+}
+nd_city_assault_small = {
+	if = {
+		limit = { tag = SOV }
+		custom_effect_tooltip = nd_front_trust_down_1
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = -1 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	if = {
+		limit = { tag = GER }
+		custom_effect_tooltip = nd_front_exhaustion_up_1
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = 1 }
+			nd_ger_change_crisis = yes
+		}
+	}
+	if = {
+		limit = { tag = AUS }
+		custom_effect_tooltip = nd_front_discord_up_1
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 1 }
+			nd_aus_change_crisis = yes
+		}
+	}
+	if = {
+		limit = { tag = SER }
+		custom_effect_tooltip = nd_front_spirit_down_1
+		hidden_effect = {
+			set_temp_variable = { nd_ser_change = -1 }
+			nd_ser_change_crisis = yes
+		}
+	}
+}
+nd_city_retreat_small = {
+	if = {
+		limit = { tag = SOV }
+		custom_effect_tooltip = nd_front_tension_up_1
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 1 }
+			set_temp_variable = { nd_trust_change = 0 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	if = {
+		limit = { tag = SER }
+		custom_effect_tooltip = nd_front_spirit_down_1
+		hidden_effect = {
+			set_temp_variable = { nd_ser_change = -1 }
+			nd_ser_change_crisis = yes
+		}
+	}
+}
+nd_city_rifles_small = {
+	if = {
+		limit = { tag = SOV }
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 400 producer = SOV }
+	}
+	if = {
+		limit = { tag = GER }
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 400 producer = GER }
+	}
+	if = {
+		limit = { tag = AUS }
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 400 producer = AUS }
+	}
+	if = {
+		limit = { tag = SER }
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 400 producer = SER }
+	}
+	if = {
+		limit = { tag = ITA }
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 400 producer = ITA }
+	}
+	if = {
+		limit = { tag = ROM }
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 400 producer = ROM }
+	}
+	if = {
+		limit = { tag = BUL }
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 400 producer = BUL }
+	}
+	if = {
+		limit = { tag = TUR }
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 400 producer = TUR }
+	}
+	if = {
+		limit = { tag = MNT }
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 400 producer = MNT }
+	}
+}
+nd_city_success_big = {
+	if = {
+		limit = { tag = SOV }
+		custom_effect_tooltip = nd_front_tension_down_2
+		custom_effect_tooltip = nd_front_trust_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = -2 }
+			set_temp_variable = { nd_trust_change = 2 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	if = {
+		limit = { tag = GER }
+		custom_effect_tooltip = nd_front_exhaustion_down_2
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = -2 }
+			nd_ger_change_crisis = yes
+		}
+	}
+	if = {
+		limit = { tag = AUS }
+		custom_effect_tooltip = nd_front_discord_down_2
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = -2 }
+			nd_aus_change_crisis = yes
+		}
+	}
+	if = {
+		limit = { tag = SER }
+		custom_effect_tooltip = nd_front_spirit_up_4
+		hidden_effect = {
+			set_temp_variable = { nd_ser_change = 4 }
+			nd_ser_change_crisis = yes
+		}
+	}
+}
+nd_city_assault_big = {
+	if = {
+		limit = { tag = SOV }
+		custom_effect_tooltip = nd_front_trust_down_2
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 0 }
+			set_temp_variable = { nd_trust_change = -2 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	if = {
+		limit = { tag = GER }
+		custom_effect_tooltip = nd_front_exhaustion_up_1
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = 1 }
+			nd_ger_change_crisis = yes
+		}
+	}
+	if = {
+		limit = { tag = AUS }
+		custom_effect_tooltip = nd_front_discord_up_1
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 1 }
+			nd_aus_change_crisis = yes
+		}
+	}
+	if = {
+		limit = { tag = SER }
+		custom_effect_tooltip = nd_front_spirit_down_2
+		hidden_effect = {
+			set_temp_variable = { nd_ser_change = -2 }
+			nd_ser_change_crisis = yes
+		}
+	}
+}
+nd_city_retreat_big = {
+	if = {
+		limit = { tag = SOV }
+		custom_effect_tooltip = nd_front_tension_up_2
+		hidden_effect = {
+			set_temp_variable = { nd_tension_change = 2 }
+			set_temp_variable = { nd_trust_change = 0 }
+			nd_rus_change_crisis = yes
+		}
+	}
+	if = {
+		limit = { tag = GER }
+		custom_effect_tooltip = nd_front_exhaustion_up_1
+		hidden_effect = {
+			set_temp_variable = { nd_ger_change = 1 }
+			nd_ger_change_crisis = yes
+		}
+	}
+	if = {
+		limit = { tag = AUS }
+		custom_effect_tooltip = nd_front_discord_up_1
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 1 }
+			nd_aus_change_crisis = yes
+		}
+	}
+	if = {
+		limit = { tag = SER }
+		custom_effect_tooltip = nd_front_spirit_down_2
+		hidden_effect = {
+			set_temp_variable = { nd_ser_change = -2 }
+			nd_ser_change_crisis = yes
+		}
+	}
+}
+nd_city_rifles_big = {
+	if = {
+		limit = { tag = SOV }
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1200 producer = SOV }
+	}
+	if = {
+		limit = { tag = GER }
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1200 producer = GER }
+	}
+	if = {
+		limit = { tag = AUS }
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1200 producer = AUS }
+	}
+	if = {
+		limit = { tag = SER }
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1200 producer = SER }
+	}
+	if = {
+		limit = { tag = ITA }
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1200 producer = ITA }
+	}
+	if = {
+		limit = { tag = ROM }
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1200 producer = ROM }
+	}
+	if = {
+		limit = { tag = BUL }
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1200 producer = BUL }
+	}
+	if = {
+		limit = { tag = TUR }
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1200 producer = TUR }
+	}
+	if = {
+		limit = { tag = MNT }
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1200 producer = MNT }
+	}
+}

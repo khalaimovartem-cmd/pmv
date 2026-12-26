@@ -1,0 +1,607 @@
+# Written by tools/staff.py.
+guiTypes = {
+	containerWindowType = {
+		name = "nd_staff_button_window"
+		position = { x = 1036 y = 4 }
+		size = { width = 150 height = 34 }
+		buttonType = {
+			name = "nd_staff_toggle"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_nd_staff_button"
+			buttonFont = "hoi_18mbs"
+			buttonText = "ND_staff_open_button"
+			clicksound = click_default
+			pdx_tooltip = "ND_staff_open_tt"
+		}
+	}
+	containerWindowType = {
+		name = "nd_staff_window"
+		orientation = center
+		position = { x = -500 y = -356 }
+		size = { width = 1000 height = 712 }
+		moveable = yes
+		clipping = no
+		iconType = {
+			name = "nd_staff_back"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_nd_staff_window"
+		}
+		instantTextBoxType = {
+			name = "nd_staff_title"
+			position = { x = 100 y = 22 }
+			font = "hoi_36header"
+			text = "ND_staff_window_title"
+			maxWidth = 800
+			maxHeight = 40
+			format = center
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "nd_staff_close"
+			position = { x = 948 y = 20 }
+			quadTextureSprite = "GFX_closebutton"
+			clicksound = click_close
+			pdx_tooltip = "ND_staff_close_tt"
+		}
+		buttonType = {
+			name = "nd_staff_post_1"
+			position = { x = 18 y = 78 }
+			quadTextureSprite = "GFX_nd_staff_card"
+			clicksound = click_default
+			pdx_tooltip = "ND_staff_post_1_tt"
+		}
+		iconType = {
+			name = "nd_staff_mark_1"
+			position = { x = 18 y = 78 }
+			spriteType = "GFX_nd_staff_card_chosen"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_post_1_title"
+			position = { x = 23 y = 86 }
+			font = "hoi_16mbs"
+			text = "ND_staff_title_supreme"
+			maxWidth = 120
+			maxHeight = 40
+			format = center
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "nd_staff_post_1_photo"
+			position = { x = 44 y = 130 }
+			spriteType = "GFX_nd_portrait_placeholder"
+			scale = 0.5
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_post_1_name"
+			position = { x = 23 y = 240 }
+			font = "hoi_16mbs"
+			text = "[get_staff_post_1_name]"
+			maxWidth = 120
+			maxHeight = 40
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_post_1_bonus"
+			position = { x = 22 y = 284 }
+			font = "hoi_16mbs"
+			text = "[get_staff_post_1_bonus]"
+			maxWidth = 122
+			maxHeight = 100
+			format = center
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "nd_staff_post_2"
+			position = { x = 156 y = 78 }
+			quadTextureSprite = "GFX_nd_staff_card"
+			clicksound = click_default
+			pdx_tooltip = "ND_staff_post_2_tt"
+		}
+		iconType = {
+			name = "nd_staff_mark_2"
+			position = { x = 156 y = 78 }
+			spriteType = "GFX_nd_staff_card_chosen"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_post_2_title"
+			position = { x = 161 y = 86 }
+			font = "hoi_16mbs"
+			text = "ND_staff_title_chief"
+			maxWidth = 120
+			maxHeight = 40
+			format = center
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "nd_staff_post_2_photo"
+			position = { x = 182 y = 130 }
+			spriteType = "GFX_nd_portrait_placeholder"
+			scale = 0.5
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_post_2_name"
+			position = { x = 161 y = 240 }
+			font = "hoi_16mbs"
+			text = "[get_staff_post_2_name]"
+			maxWidth = 120
+			maxHeight = 40
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_post_2_bonus"
+			position = { x = 160 y = 284 }
+			font = "hoi_16mbs"
+			text = "[get_staff_post_2_bonus]"
+			maxWidth = 122
+			maxHeight = 100
+			format = center
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "nd_staff_post_3"
+			position = { x = 294 y = 78 }
+			quadTextureSprite = "GFX_nd_staff_card"
+			clicksound = click_default
+			pdx_tooltip = "ND_staff_post_3_tt"
+		}
+		iconType = {
+			name = "nd_staff_mark_3"
+			position = { x = 294 y = 78 }
+			spriteType = "GFX_nd_staff_card_chosen"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_post_3_title"
+			position = { x = 299 y = 86 }
+			font = "hoi_16mbs"
+			text = "ND_staff_title_quarter"
+			maxWidth = 120
+			maxHeight = 40
+			format = center
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "nd_staff_post_3_photo"
+			position = { x = 320 y = 130 }
+			spriteType = "GFX_nd_portrait_placeholder"
+			scale = 0.5
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_post_3_name"
+			position = { x = 299 y = 240 }
+			font = "hoi_16mbs"
+			text = "[get_staff_post_3_name]"
+			maxWidth = 120
+			maxHeight = 40
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_post_3_bonus"
+			position = { x = 298 y = 284 }
+			font = "hoi_16mbs"
+			text = "[get_staff_post_3_bonus]"
+			maxWidth = 122
+			maxHeight = 100
+			format = center
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "nd_staff_post_4"
+			position = { x = 432 y = 78 }
+			quadTextureSprite = "GFX_nd_staff_card"
+			clicksound = click_default
+			pdx_tooltip = "ND_staff_post_4_tt"
+		}
+		iconType = {
+			name = "nd_staff_mark_4"
+			position = { x = 432 y = 78 }
+			spriteType = "GFX_nd_staff_card_chosen"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_post_4_title"
+			position = { x = 437 y = 86 }
+			font = "hoi_16mbs"
+			text = "ND_staff_title_general"
+			maxWidth = 120
+			maxHeight = 40
+			format = center
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "nd_staff_post_4_photo"
+			position = { x = 458 y = 130 }
+			spriteType = "GFX_nd_portrait_placeholder"
+			scale = 0.5
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_post_4_name"
+			position = { x = 437 y = 240 }
+			font = "hoi_16mbs"
+			text = "[get_staff_post_4_name]"
+			maxWidth = 120
+			maxHeight = 40
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_post_4_bonus"
+			position = { x = 436 y = 284 }
+			font = "hoi_16mbs"
+			text = "[get_staff_post_4_bonus]"
+			maxWidth = 122
+			maxHeight = 100
+			format = center
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "nd_staff_post_5"
+			position = { x = 570 y = 78 }
+			quadTextureSprite = "GFX_nd_staff_card"
+			clicksound = click_default
+			pdx_tooltip = "ND_staff_post_5_tt"
+		}
+		iconType = {
+			name = "nd_staff_mark_5"
+			position = { x = 570 y = 78 }
+			spriteType = "GFX_nd_staff_card_chosen"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_post_5_title"
+			position = { x = 575 y = 86 }
+			font = "hoi_16mbs"
+			text = "ND_staff_title_minister"
+			maxWidth = 120
+			maxHeight = 40
+			format = center
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "nd_staff_post_5_photo"
+			position = { x = 596 y = 130 }
+			spriteType = "GFX_nd_portrait_placeholder"
+			scale = 0.5
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_post_5_name"
+			position = { x = 575 y = 240 }
+			font = "hoi_16mbs"
+			text = "[get_staff_post_5_name]"
+			maxWidth = 120
+			maxHeight = 40
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_post_5_bonus"
+			position = { x = 574 y = 284 }
+			font = "hoi_16mbs"
+			text = "[get_staff_post_5_bonus]"
+			maxWidth = 122
+			maxHeight = 100
+			format = center
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "nd_staff_post_6"
+			position = { x = 708 y = 78 }
+			quadTextureSprite = "GFX_nd_staff_card"
+			clicksound = click_default
+			pdx_tooltip = "ND_staff_post_6_tt"
+		}
+		iconType = {
+			name = "nd_staff_mark_6"
+			position = { x = 708 y = 78 }
+			spriteType = "GFX_nd_staff_card_chosen"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_post_6_title"
+			position = { x = 713 y = 86 }
+			font = "hoi_16mbs"
+			text = "ND_staff_title_guns"
+			maxWidth = 120
+			maxHeight = 40
+			format = center
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "nd_staff_post_6_photo"
+			position = { x = 734 y = 130 }
+			spriteType = "GFX_nd_portrait_placeholder"
+			scale = 0.5
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_post_6_name"
+			position = { x = 713 y = 240 }
+			font = "hoi_16mbs"
+			text = "[get_staff_post_6_name]"
+			maxWidth = 120
+			maxHeight = 40
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_post_6_bonus"
+			position = { x = 712 y = 284 }
+			font = "hoi_16mbs"
+			text = "[get_staff_post_6_bonus]"
+			maxWidth = 122
+			maxHeight = 100
+			format = center
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "nd_staff_post_7"
+			position = { x = 846 y = 78 }
+			quadTextureSprite = "GFX_nd_staff_card"
+			clicksound = click_default
+			pdx_tooltip = "ND_staff_post_7_tt"
+		}
+		iconType = {
+			name = "nd_staff_mark_7"
+			position = { x = 846 y = 78 }
+			spriteType = "GFX_nd_staff_card_chosen"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_post_7_title"
+			position = { x = 851 y = 86 }
+			font = "hoi_16mbs"
+			text = "ND_staff_title_roads"
+			maxWidth = 120
+			maxHeight = 40
+			format = center
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "nd_staff_post_7_photo"
+			position = { x = 872 y = 130 }
+			spriteType = "GFX_nd_portrait_placeholder"
+			scale = 0.5
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_post_7_name"
+			position = { x = 851 y = 240 }
+			font = "hoi_16mbs"
+			text = "[get_staff_post_7_name]"
+			maxWidth = 120
+			maxHeight = 40
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_post_7_bonus"
+			position = { x = 850 y = 284 }
+			font = "hoi_16mbs"
+			text = "[get_staff_post_7_bonus]"
+			maxWidth = 122
+			maxHeight = 100
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_chosen_title"
+			position = { x = 30 y = 400 }
+			font = "hoi_20bs"
+			text = "ND_staff_choose"
+			maxWidth = 940
+			maxHeight = 26
+			format = center
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "nd_staff_officer_1_card"
+			position = { x = 18 y = 428 }
+			spriteType = "GFX_nd_staff_officer"
+		}
+		iconType = {
+			name = "nd_staff_officer_1_photo"
+			position = { x = 28 y = 440 }
+			spriteType = "GFX_nd_portrait_placeholder"
+			scale = 0.6
+		}
+		instantTextBoxType = {
+			name = "nd_staff_officer_1_name"
+			position = { x = 126 y = 442 }
+			font = "hoi_18mbs"
+			text = "[get_staff_officer_1_name]"
+			maxWidth = 120
+			maxHeight = 120
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_officer_1_bonus"
+			position = { x = 28 y = 574 }
+			font = "hoi_16mbs"
+			text = "[get_staff_officer_1_bonus]"
+			maxWidth = 215
+			maxHeight = 66
+			format = center
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "nd_staff_hire_1"
+			position = { x = 60 y = 650 }
+			quadTextureSprite = "GFX_nd_staff_button"
+			buttonFont = "hoi_18mbs"
+			buttonText = "ND_staff_hire"
+			clicksound = click_default
+			pdx_tooltip = "ND_staff_hire_tt"
+		}
+		instantTextBoxType = {
+			name = "nd_staff_serves_1"
+			position = { x = 28 y = 656 }
+			font = "hoi_18mbs"
+			text = "ND_staff_serves"
+			maxWidth = 215
+			maxHeight = 24
+			format = center
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "nd_staff_officer_2_card"
+			position = { x = 260 y = 428 }
+			spriteType = "GFX_nd_staff_officer"
+		}
+		iconType = {
+			name = "nd_staff_officer_2_photo"
+			position = { x = 270 y = 440 }
+			spriteType = "GFX_nd_portrait_placeholder"
+			scale = 0.6
+		}
+		instantTextBoxType = {
+			name = "nd_staff_officer_2_name"
+			position = { x = 368 y = 442 }
+			font = "hoi_18mbs"
+			text = "[get_staff_officer_2_name]"
+			maxWidth = 120
+			maxHeight = 120
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_officer_2_bonus"
+			position = { x = 270 y = 574 }
+			font = "hoi_16mbs"
+			text = "[get_staff_officer_2_bonus]"
+			maxWidth = 215
+			maxHeight = 66
+			format = center
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "nd_staff_hire_2"
+			position = { x = 302 y = 650 }
+			quadTextureSprite = "GFX_nd_staff_button"
+			buttonFont = "hoi_18mbs"
+			buttonText = "ND_staff_hire"
+			clicksound = click_default
+			pdx_tooltip = "ND_staff_hire_tt"
+		}
+		instantTextBoxType = {
+			name = "nd_staff_serves_2"
+			position = { x = 270 y = 656 }
+			font = "hoi_18mbs"
+			text = "ND_staff_serves"
+			maxWidth = 215
+			maxHeight = 24
+			format = center
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "nd_staff_officer_3_card"
+			position = { x = 502 y = 428 }
+			spriteType = "GFX_nd_staff_officer"
+		}
+		iconType = {
+			name = "nd_staff_officer_3_photo"
+			position = { x = 512 y = 440 }
+			spriteType = "GFX_nd_portrait_placeholder"
+			scale = 0.6
+		}
+		instantTextBoxType = {
+			name = "nd_staff_officer_3_name"
+			position = { x = 610 y = 442 }
+			font = "hoi_18mbs"
+			text = "[get_staff_officer_3_name]"
+			maxWidth = 120
+			maxHeight = 120
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_officer_3_bonus"
+			position = { x = 512 y = 574 }
+			font = "hoi_16mbs"
+			text = "[get_staff_officer_3_bonus]"
+			maxWidth = 215
+			maxHeight = 66
+			format = center
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "nd_staff_hire_3"
+			position = { x = 544 y = 650 }
+			quadTextureSprite = "GFX_nd_staff_button"
+			buttonFont = "hoi_18mbs"
+			buttonText = "ND_staff_hire"
+			clicksound = click_default
+			pdx_tooltip = "ND_staff_hire_tt"
+		}
+		instantTextBoxType = {
+			name = "nd_staff_serves_3"
+			position = { x = 512 y = 656 }
+			font = "hoi_18mbs"
+			text = "ND_staff_serves"
+			maxWidth = 215
+			maxHeight = 24
+			format = center
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "nd_staff_officer_4_card"
+			position = { x = 744 y = 428 }
+			spriteType = "GFX_nd_staff_officer"
+		}
+		iconType = {
+			name = "nd_staff_officer_4_photo"
+			position = { x = 754 y = 440 }
+			spriteType = "GFX_nd_portrait_placeholder"
+			scale = 0.6
+		}
+		instantTextBoxType = {
+			name = "nd_staff_officer_4_name"
+			position = { x = 852 y = 442 }
+			font = "hoi_18mbs"
+			text = "[get_staff_officer_4_name]"
+			maxWidth = 120
+			maxHeight = 120
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "nd_staff_officer_4_bonus"
+			position = { x = 754 y = 574 }
+			font = "hoi_16mbs"
+			text = "[get_staff_officer_4_bonus]"
+			maxWidth = 215
+			maxHeight = 66
+			format = center
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "nd_staff_hire_4"
+			position = { x = 786 y = 650 }
+			quadTextureSprite = "GFX_nd_staff_button"
+			buttonFont = "hoi_18mbs"
+			buttonText = "ND_staff_hire"
+			clicksound = click_default
+			pdx_tooltip = "ND_staff_hire_tt"
+		}
+		instantTextBoxType = {
+			name = "nd_staff_serves_4"
+			position = { x = 754 y = 656 }
+			font = "hoi_18mbs"
+			text = "ND_staff_serves"
+			maxWidth = 215
+			maxHeight = 24
+			format = center
+			alwaystransparent = yes
+		}
+	}
+}

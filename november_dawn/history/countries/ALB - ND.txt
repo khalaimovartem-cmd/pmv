@@ -1,0 +1,21 @@
+capital = 14
+
+recruit_character = ND_wilhelm_wied
+recruit_character = ND_essad
+recruit_character = ND_prenk_bib_doda
+recruit_character = ND_boletini
+recruit_character = ND_adv_turhan
+recruit_character = ND_adv_bib_doda
+
+set_politics = { ruling_party = neutrality elections_allowed = no }
+set_popularities = { neutrality = 100 }
+set_stability = 0.6
+set_war_support = 0.4
+
+set_technology = {
+	nd_rifles_1914 = 1
+	nd_support_1914 = 1
+	nd_field_guns_1914 = 1
+	nd_trains_1914 = 1
+}
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 10 producer = ALB }

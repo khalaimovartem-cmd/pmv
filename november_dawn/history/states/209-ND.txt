@@ -1,0 +1,43 @@
+state = {
+    id = 209
+    name = "ND_DISTRICT_209"
+    manpower = 453400
+    state_category = city
+    provinces = { 13596 13651 13728 13734 13788 13815 13843 13852 13905 13927 13975 13985 14031 14047 14059 14064 14089 14125 14152 14157 14163 14182 14202 14248 14249 14260 14281 14292 14293 14310 14332 14349 14391 14400 }
+    history = {
+        owner = ROM
+        add_core_of = ROM
+        victory_points = { 13985 10 }
+        buildings = {
+            infrastructure = 3
+            arms_factory = 1
+            industrial_complex = 1
+            13985 = { bunker = 3 }
+        }
+        1917.2.28 = {
+            controller = ROM
+            GER = {
+                set_province_controller = 13975
+                set_province_controller = 14064
+                set_province_controller = 14089
+                set_province_controller = 14125
+                set_province_controller = 14152
+                set_province_controller = 14157
+                set_province_controller = 14163
+                set_province_controller = 14182
+                set_province_controller = 14202
+                set_province_controller = 14248
+                set_province_controller = 14249
+                set_province_controller = 14260
+                set_province_controller = 14281
+                set_province_controller = 14292
+                set_province_controller = 14293
+                set_province_controller = 14310
+                set_province_controller = 14332
+                set_province_controller = 14349
+                set_province_controller = 14391
+                set_province_controller = 14400
+            }
+        }
+    }
+}

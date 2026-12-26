@@ -1,0 +1,28 @@
+state = {
+    id = 170
+    name = "ND_DISTRICT_170"
+    manpower = 1215600
+    state_category = metropolis
+    resources = {
+        steel = 10
+        coal = 12
+    }
+    provinces = { 12097 12178 12195 12196 12197 12212 12229 12244 12265 12278 12279 12280 12281 12282 12301 12324 12325 12326 12327 12345 12378 12424 12428 12441 12469 12477 12538 12546 12554 12583 12602 12607 12630 12640 12641 12666 12668 12669 12679 12732 12762 12767 12779 12787 12804 12805 12815 12818 12840 12841 12854 12855 12880 12891 12896 12900 12917 12945 12949 12961 12990 13003 13007 13008 13011 13068 13071 13073 13081 13084 13096 13129 13151 13167 13175 13205 13210 13219 13220 13302 13364 }
+    history = {
+        owner = AUS
+        add_core_of = AUS
+        victory_points = { 12815 30 }
+        victory_points = { 12779 5 }
+        victory_points = { 12679 3 }
+        victory_points = { 12732 3 }
+        victory_points = { 12840 3 }
+        victory_points = { 12854 3 }
+        victory_points = { 12607 1 }
+        buildings = {
+            infrastructure = 5
+            arms_factory = 3
+            industrial_complex = 3
+            12607 = { bunker = 4 }
+        }
+    }
+}

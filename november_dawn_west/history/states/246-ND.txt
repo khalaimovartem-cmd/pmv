@@ -1,0 +1,17 @@
+state = {
+    id = 246
+    name = "ND_DISTRICT_246"
+    manpower = 551200
+    state_category = city
+    provinces = { 12802 12814 12820 12821 12862 12864 12880 12885 12886 12889 12894 12928 12929 12930 12940 12941 12949 12950 12951 12963 12987 13005 13012 13026 13027 13038 13042 13050 13066 13070 13092 13093 13099 13102 13108 13142 13154 13159 13160 13179 13180 13219 13230 13244 13258 13275 13312 }
+    history = {
+        owner = SWI
+        add_core_of = SWI
+        victory_points = { 12814 12 }
+        buildings = {
+            infrastructure = 3
+            arms_factory = 1
+            industrial_complex = 1
+        }
+    }
+}

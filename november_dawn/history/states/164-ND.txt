@@ -1,0 +1,76 @@
+state = {
+    id = 164
+    name = "ND_DISTRICT_164"
+    manpower = 637000
+    state_category = city
+    provinces = { 11668 11711 11735 11736 11737 11738 11794 11804 11842 11843 11866 11885 11886 11916 11917 11926 11927 11973 11980 12035 12036 12052 12073 12074 12128 12129 12148 12164 12182 12205 12222 12261 12272 12291 12292 12337 12357 12375 12394 12395 12401 12416 12420 12425 12450 12480 12507 12511 12525 12531 12547 12573 12581 12599 12604 12620 12638 12645 12649 12652 12671 12692 12705 12706 12707 12710 12711 12730 12741 12751 12752 12798 12801 12807 12810 12822 12823 12859 12871 12903 }
+    history = {
+        owner = AUS
+        add_core_of = AUS
+        victory_points = { 12357 12 }
+        victory_points = { 11885 1 }
+        victory_points = { 12751 1 }
+        victory_points = { 12871 1 }
+        buildings = {
+            infrastructure = 3
+            arms_factory = 1
+            industrial_complex = 1
+            11885 = { bunker = 1 }
+        }
+        1915.12.31 = {
+            SOV = {
+                set_province_controller = 11668
+                set_province_controller = 11711
+                set_province_controller = 11735
+                set_province_controller = 11736
+                set_province_controller = 11737
+                set_province_controller = 11738
+                set_province_controller = 11794
+                set_province_controller = 11804
+                set_province_controller = 11842
+                set_province_controller = 11843
+                set_province_controller = 11866
+                set_province_controller = 11885
+                set_province_controller = 11886
+                set_province_controller = 11917
+                set_province_controller = 11926
+                set_province_controller = 11927
+                set_province_controller = 11980
+                set_province_controller = 12052
+                set_province_controller = 12073
+                set_province_controller = 12074
+            }
+        }
+        1917.2.28 = {
+            controller = SOV
+            SOV = {
+                set_province_controller = 11668
+                set_province_controller = 11711
+                set_province_controller = 11735
+                set_province_controller = 11736
+                set_province_controller = 11737
+                set_province_controller = 11738
+                set_province_controller = 11794
+                set_province_controller = 11804
+                set_province_controller = 11842
+                set_province_controller = 11843
+                set_province_controller = 11866
+                set_province_controller = 11885
+                set_province_controller = 11886
+                set_province_controller = 11917
+                set_province_controller = 11926
+                set_province_controller = 11927
+                set_province_controller = 11980
+                set_province_controller = 12052
+                set_province_controller = 12073
+                set_province_controller = 12074
+            }
+            AUS = {
+                set_province_controller = 12798
+                set_province_controller = 12859
+                set_province_controller = 12871
+                set_province_controller = 12903
+            }
+        }
+    }
+}

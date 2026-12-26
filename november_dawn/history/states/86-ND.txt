@@ -1,0 +1,60 @@
+state = {
+    id = 86
+    name = "ND_DISTRICT_86"
+    manpower = 606800
+    state_category = city
+    provinces = { 8249 8250 8310 8355 8380 8390 8400 8415 8435 8452 8475 8479 8512 8513 8548 8552 8569 8586 8606 8625 8626 8627 8628 8666 8677 8678 8704 8705 8724 8737 8738 8757 8776 8777 8823 8824 8834 8835 8849 8850 8856 8868 8869 8870 8884 8885 8911 8912 8953 8968 8982 8983 8999 9000 9001 9002 9003 9004 9034 9040 9056 9071 9072 9073 9094 9111 9123 9139 9160 9175 9176 9177 9198 9199 9208 9220 9229 9261 9274 9275 9276 9307 9308 9336 9337 9345 9363 9391 9392 9430 9441 9442 9499 }
+    history = {
+        owner = SOV
+        add_core_of = SOV
+		add_core_of = UKR
+        victory_points = { 8911 10 }
+        victory_points = { 8666 1 }
+        buildings = {
+            infrastructure = 3
+            arms_factory = 1
+            industrial_complex = 1
+        }
+        1915.12.31 = {
+            controller = AUS
+            SOV = {
+                set_province_controller = 8400
+                set_province_controller = 8475
+                set_province_controller = 8586
+                set_province_controller = 8628
+                set_province_controller = 8678
+                set_province_controller = 8757
+                set_province_controller = 8912
+            }
+        }
+        1917.2.28 = {
+            controller = SOV
+            SOV = {
+                set_province_controller = 8400
+                set_province_controller = 8475
+                set_province_controller = 8586
+                set_province_controller = 8628
+                set_province_controller = 8678
+                set_province_controller = 8757
+                set_province_controller = 8912
+            }
+            AUS = {
+                set_province_controller = 8868
+                set_province_controller = 8999
+                set_province_controller = 9000
+                set_province_controller = 9071
+                set_province_controller = 9072
+                set_province_controller = 9123
+                set_province_controller = 9175
+                set_province_controller = 9176
+                set_province_controller = 9198
+                set_province_controller = 9220
+                set_province_controller = 9274
+                set_province_controller = 9307
+                set_province_controller = 9345
+                set_province_controller = 9391
+                set_province_controller = 9499
+            }
+        }
+    }
+}

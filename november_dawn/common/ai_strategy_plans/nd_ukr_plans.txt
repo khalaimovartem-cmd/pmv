@@ -1,0 +1,33 @@
+nd_ukr_historical_plan = {
+	name = nd_ukr_historical_plan
+	desc = nd_ukr_historical_plan_desc
+	enable = {
+		original_tag = UKR
+		has_global_flag = nd_scenario_1914
+		is_historical_focus_on = yes
+	}
+	ai_national_focuses = {
+		ND_UKR_general_secretariat
+		ND_UKR_land_to_village
+		ND_UKR_free_cossacks
+		ND_UKR_fourth_universal
+		ND_UKR_blue_coats
+		ND_UKR_sich_riflemen
+		ND_UKR_regular_army
+		ND_UKR_own_money
+		ND_UKR_directory
+		ND_UKR_grain_for_guns
+		ND_UKR_crimean_march
+		ND_UKR_act_of_unity
+		ND_UKR_kiev_arsenal
+		ND_UKR_iron_division
+		ND_UKR_treaty_with_warsaw
+		ND_UKR_odessa_depots
+		ND_UKR_winter_campaign
+		ND_UKR_academy
+		ND_UKR_sugar_industry
+	}
+	weight = {
+		factor = 1.0
+	}
+}

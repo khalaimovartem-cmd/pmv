@@ -1,0 +1,18 @@
+state = {
+    id = 230
+    name = "ND_DISTRICT_230"
+    manpower = 551000
+    state_category = city
+    provinces = { 714 740 790 795 824 827 865 879 897 918 }
+    history = {
+        owner = HOL
+        add_core_of = HOL
+        victory_points = { 827 15 }
+        buildings = {
+            infrastructure = 3
+            arms_factory = 1
+            industrial_complex = 1
+            827 = { naval_base = 2 }
+        }
+    }
+}

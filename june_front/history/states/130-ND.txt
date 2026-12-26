@@ -1,0 +1,18 @@
+state = {
+    id = 130
+    name = "ND_DISTRICT_130"
+    manpower = 566600
+    state_category = city
+    provinces = { 6708 6726 6804 6816 6821 6871 6908 6946 6959 6996 6997 7003 7096 7106 7189 7247 }
+    history = {
+        owner = GER
+        add_core_of = GER
+        victory_points = { 6908 15 }
+        buildings = {
+            air_base = 4
+            infrastructure = 3
+            arms_factory = 1
+            industrial_complex = 1
+        }
+    }
+}

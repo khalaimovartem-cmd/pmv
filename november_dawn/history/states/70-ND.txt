@@ -1,0 +1,31 @@
+state = {
+    id = 70
+    name = "ND_DISTRICT_70"
+    manpower = 368800
+    state_category = town
+    provinces = { 4696 4774 4799 4800 4833 4864 4865 4889 4900 4901 4916 4943 4944 4964 4965 4980 5012 5024 5032 5038 5052 5074 5075 5076 5077 5078 5098 5139 5154 5169 5170 5185 5186 5199 5200 5201 5202 5206 5238 5239 5251 5270 5271 5272 5300 5310 5321 5322 5337 5366 5382 5383 5405 5406 5412 5457 5482 5592 5593 5594 5609 5632 5742 }
+    history = {
+        owner = SOV
+        add_core_of = SOV
+		add_core_of = POL
+        victory_points = { 5206 5 }
+        victory_points = { 5076 1 }
+        victory_points = { 5239 1 }
+        victory_points = { 5310 1 }
+        victory_points = { 5199 1 }
+        victory_points = { 4916 1 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+            5206 = { bunker = 7 }
+            5076 = { bunker = 6 }
+            5239 = { bunker = 5 }
+            5310 = { bunker = 5 }
+            5199 = { bunker = 3 }
+        }
+        1915.12.31 = {
+            controller = GER
+        }
+    }
+}

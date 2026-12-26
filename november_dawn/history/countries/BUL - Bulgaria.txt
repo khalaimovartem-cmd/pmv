@@ -1,0 +1,100 @@
+# November Dawn. Replaces the vanilla file with the same name.
+# Undated part = 1914. A dated block runs only when the start date is not earlier than its date.
+
+capital = 7
+oob = "ND_BUL_1914"
+
+set_research_slots = 2
+set_stability = 0.5
+set_war_support = 0.5
+
+set_technology = {
+	nd_rifles_1914 = 1
+	nd_support_1914 = 1
+	nd_field_guns_1914 = 1
+	nd_cavalry_1914 = 1
+	nd_trains_1914 = 1
+	nd_telegraph_1914 = 1
+	nd_machine_guns_1914 = 1
+	nd_engineers_1914 = 1
+	nd_recon_plane_1914 = 1
+}
+
+add_ideas = { limited_conscription }
+
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 6000 producer = BUL }
+add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 120 producer = BUL }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 80 producer = BUL }
+
+recruit_character = ND_ferdinand_i
+recruit_character = ND_zhekov
+recruit_character = ND_boyadzhiev
+recruit_character = ND_todorov
+recruit_character = ND_toshev
+recruit_character = ND_zhostov
+recruit_character = ND_kolev
+recruit_character = ND_kiselov
+recruit_character = ND_vazov
+recruit_character = ND_nerezov
+recruit_character = ND_draganov
+recruit_character = ND_geshov
+recruit_character = ND_ribarov
+recruit_character = ND_barnev
+recruit_character = ND_papadopov
+recruit_character = ND_vasilev
+recruit_character = ND_mitov
+recruit_character = ND_zlatarev
+recruit_character = ND_tanev
+recruit_character = ND_adv_radoslavov
+recruit_character = ND_adv_tonchev
+recruit_character = ND_adv_malinov
+recruit_character = ND_adv_stamboliyski
+recruit_character = ND_boris_iii
+recruit_character = ND_stamboliyski
+promote_character = ND_ferdinand_i
+
+set_popularities = {
+	democratic = 30
+	fascism = 0
+	communism = 10
+	neutrality = 60
+}
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1914.3.8"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_cosmetic_tag = ND_BUL_KINGDOM
+
+# Second scenario, 1 January 1916: tools/scenario_1916.py
+1915.12.31 = {
+	set_technology = {
+		nd_grenades_1915 = 1
+		nd_machine_guns_1915 = 1
+		nd_masks_1915 = 1
+	}
+	set_oob = "ND_BUL_1916"
+	set_stability = 0.55
+	set_war_support = 0.65
+	add_ideas = { extensive_conscription war_economy }
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 2000 producer = BUL }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 30 producer = BUL }
+}
+
+# Third scenario, 1 March 1917: tools/scenario_1917.py
+1917.2.28 = {
+	set_technology = {
+		nd_engineers_1915 = 1
+		nd_shells_1915 = 1
+		nd_fighter_1915 = 1
+		nd_fortresses_1914 = 1
+		nd_trench_lines_1915 = 1
+	}
+	set_oob = "ND_BUL_1917"
+	set_stability = 0.45
+	set_war_support = 0.5
+	add_equipment_to_stockpile = { type = infantry_equipment_0 amount = -1000 producer = BUL }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 50 producer = BUL }
+}

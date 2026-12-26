@@ -1,0 +1,27 @@
+capital = 6
+
+recruit_character = ND_nikola_i
+recruit_character = ND_vukotic
+recruit_character = ND_martinovic
+recruit_character = ND_petrovic_djuro
+recruit_character = ND_vesovic
+recruit_character = ND_gojnic
+recruit_character = ND_vucinic
+recruit_character = ND_bozovic
+recruit_character = ND_becir
+recruit_character = ND_adv_plamenac
+recruit_character = ND_adv_mijuskovic
+
+set_politics = { ruling_party = neutrality elections_allowed = no }
+set_popularities = { neutrality = 100 }
+set_stability = 0.6
+set_war_support = 0.4
+
+set_technology = {
+	nd_rifles_1914 = 1
+	nd_support_1914 = 1
+	nd_field_guns_1914 = 1
+	nd_cavalry_1914 = 1
+	nd_trains_1914 = 1
+}
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 10 producer = MNT }

@@ -1,0 +1,4 @@
+map/*.csv text eol=crlf
+map/*.txt text eol=crlf
+*.bmp binary
+*.dds binary

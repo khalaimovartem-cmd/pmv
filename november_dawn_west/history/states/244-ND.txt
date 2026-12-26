@@ -1,0 +1,17 @@
+state = {
+    id = 244
+    name = "ND_DISTRICT_244"
+    manpower = 446600
+    state_category = town
+    provinces = { 1966 2057 2093 2186 2205 2214 2317 2318 2335 2350 2363 2376 2394 2401 2441 2452 2482 2486 2520 2521 2530 2547 2609 2618 2619 2620 2629 2630 2675 2676 2683 2698 2702 2712 2719 2724 2753 2776 2777 2795 2796 2809 2820 2843 2844 2853 2894 2895 2901 2926 2951 2952 2956 2958 2971 2972 }
+    history = {
+        owner = HOL
+        add_core_of = HOL
+        victory_points = { 2683 8 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 1
+            industrial_complex = 1
+        }
+    }
+}

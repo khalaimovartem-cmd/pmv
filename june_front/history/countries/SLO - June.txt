@@ -1,0 +1,3 @@
+capital = 169
+set_politics = { ruling_party = fascism elections_allowed = no }
+set_popularities = { fascism = 100 }

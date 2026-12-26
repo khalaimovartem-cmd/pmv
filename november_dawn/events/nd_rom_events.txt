@@ -1,0 +1,132 @@
+add_namespace = nd_rom
+
+country_event = {
+	id = nd_rom.1
+	title = nd_rom.1.t
+	desc = nd_rom.1.d
+	picture = GFX_nd_report_king_carol
+	is_triggered_only = yes
+	option = {
+		name = nd_rom.1.a
+		ai_chance = { base = 1 }
+		set_country_flag = nd_rom_new_king_crowned
+		promote_character = ND_ferdinand_of_romania
+		add_stability = -0.03
+	}
+}
+
+country_event = {
+	id = nd_rom.2
+	title = nd_rom.2.t
+	desc = nd_rom.2.d
+	picture = GFX_nd_report_jassy
+	is_triggered_only = yes
+	option = {
+		name = nd_rom.2.a
+		ai_chance = { base = 1 }
+		add_manpower = -30000
+		add_political_power = 25
+		custom_effect_tooltip = nd_rom_resolve_down_25
+		hidden_effect = {
+			set_temp_variable = { nd_rom_change = -25 }
+			nd_rom_change_crisis = yes
+		}
+	}
+}
+
+country_event = {
+	id = nd_rom.3
+	title = nd_rom.3.t
+	desc = nd_rom.3.d
+	picture = GFX_nd_report_marasesti_veterans
+	is_triggered_only = yes
+	option = {
+		name = nd_rom.3.a
+		ai_chance = { base = 80 }
+		nd_rom_make_peace = yes
+	}
+	option = {
+		name = nd_rom.3.b
+		ai_chance = { base = 20 }
+		custom_effect_tooltip = nd_rom_resolve_up_15
+		hidden_effect = {
+			set_temp_variable = { nd_rom_change = 15 }
+			nd_rom_change_crisis = yes
+		}
+		add_stability = -0.15
+		add_manpower = -40000
+	}
+}
+
+country_event = {
+	id = nd_rom.5
+	title = nd_rom.5.t
+	desc = nd_rom.5.d
+	picture = GFX_nd_report_june_1917
+	is_triggered_only = yes
+	option = {
+		name = nd_rom.5.a
+		ai_chance = { base = 1 }
+		add_political_power = 50
+		custom_effect_tooltip = nd_rom_resolve_down_5
+		hidden_effect = {
+			set_temp_variable = { nd_rom_change = -5 }
+			nd_rom_change_crisis = yes
+		}
+	}
+}
+
+country_event = {
+	id = nd_rom.30
+	title = nd_rom.30.t
+	desc = nd_rom.30.d
+	picture = GFX_nd_report_chisinau_guard
+	is_triggered_only = yes
+	option = {
+		name = nd_rom.30.a
+		ai_chance = { base = 75 }
+		ROM = { nd_rom_take_bessarabia = yes country_event = { id = nd_rom.31 } }
+		add_political_power = -25
+	}
+	option = {
+		name = nd_rom.30.b
+		ai_chance = { base = 25 }
+		add_war_support = 0.05
+		ROM = { country_event = { id = nd_rom.32 } }
+	}
+}
+
+country_event = {
+	id = nd_rom.31
+	title = nd_rom.31.t
+	desc = nd_rom.31.d
+	picture = GFX_nd_report_chisinau_guard
+	is_triggered_only = yes
+	option = {
+		name = nd_rom.31.a
+		ai_chance = { base = 1 }
+		add_stability = 0.05
+		add_war_support = 0.05
+		custom_effect_tooltip = nd_rom_resolve_up_10
+		hidden_effect = {
+			set_temp_variable = { nd_rom_change = 10 }
+			nd_rom_change_crisis = yes
+		}
+	}
+}
+
+country_event = {
+	id = nd_rom.32
+	title = nd_rom.32.t
+	desc = nd_rom.32.d
+	picture = GFX_nd_report_october
+	is_triggered_only = yes
+	option = {
+		name = nd_rom.32.a
+		ai_chance = { base = 1 }
+		112 = { add_claim_by = ROM }
+		113 = { add_claim_by = ROM }
+		114 = { add_claim_by = ROM }
+		add_war_support = 0.05
+	}
+}

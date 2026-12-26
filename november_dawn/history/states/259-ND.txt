@@ -1,0 +1,21 @@
+state = {
+    id = 259
+    name = "ND_DISTRICT_259"
+    manpower = 314000
+    state_category = town
+    resources = {
+        coal = 90
+    }
+    provinces = { 11181 11293 11319 11603 11756 }
+    history = {
+        owner = SOV
+        add_core_of = SOV
+		add_core_of = UKR
+        victory_points = { 11603 8 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 1
+            industrial_complex = 1
+        }
+    }
+}

@@ -1,0 +1,24 @@
+state = {
+    id = 103
+    name = "ND_DISTRICT_103"
+    manpower = 566600
+    state_category = city
+    resources = {
+        steel = 40
+        coal = 30
+    }
+    provinces = { 10856 11270 11291 11292 11755 11787 11899 11944 11987 12110 12226 12406 12422 12508 12537 12568 }
+    history = {
+        owner = SOV
+        add_core_of = SOV
+		add_core_of = UKR
+        victory_points = { 11987 15 }
+        victory_points = { 11787 1 }
+        victory_points = { 12110 1 }
+        buildings = {
+            infrastructure = 3
+            arms_factory = 1
+            industrial_complex = 1
+        }
+    }
+}

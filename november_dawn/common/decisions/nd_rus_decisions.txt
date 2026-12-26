@@ -3,13 +3,12 @@ nd_rus_crisis_category = {
 		icon = generic_political_discourse
 		allowed = { original_tag = SOV }
 		visible = { has_completed_focus = ND_RUS_decree_on_peace }
-		available = { has_war_with = GER }
+		available = { has_war_with = GER NOT = { has_completed_focus = ND_RUS_brest_peace } NOT = { has_completed_focus = ND_RUS_revolutionary_war } }
 		cost = 25
 		fire_only_once = yes
 		ai_will_do = { base = 10 }
 		complete_effect = {
-			add_timed_idea = { idea = ND_RUS_armistice days = 90 }
-			GER = { add_timed_idea = { idea = ND_GER_armistice days = 90 } }
+			nd_civ_armistice = yes
 		}
 	}
 }

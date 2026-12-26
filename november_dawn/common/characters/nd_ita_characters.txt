@@ -1,0 +1,14 @@
+characters = {
+	ND_turati = {
+		name = ND_turati
+		portraits = {
+			civilian = { large = GFX_nd_portrait_turati }
+		}
+		country_leader = {
+			ideology = socialism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

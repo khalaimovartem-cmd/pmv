@@ -1,0 +1,68 @@
+﻿id,title,x,y,cost,days,prerequisite_and_groups,mutually_exclusive,start_condition,variable_change,historical_ai
+ND_ITA_neutrality,Нейтралитет,5,0,3,21,,,,0,1
+ND_ITA_talks_with_vienna,Торг с Веной,3,1,4,28,(ND_ITA_neutrality),,Италия ещё не выбрала сторону; Европа воюет третий месяц,0,1
+ND_ITA_talks_with_london,Письма в Лондон,7,1,4,28,(ND_ITA_neutrality),,Италия ещё не выбрала сторону; Европа воюет третий месяц,0,1
+ND_ITA_triple_alliance,Верность Тройственному союзу,1,2,3,21,(ND_ITA_talks_with_vienna OR ND_ITA_talks_with_london),ND_ITA_parecchio ND_ITA_treaty_of_london,Италия ещё не выбрала сторону; Европа воюет восьмой месяц,0,0
+ND_ITA_parecchio,«Немало»,3,2,3,21,(ND_ITA_talks_with_vienna OR ND_ITA_talks_with_london),ND_ITA_treaty_of_london ND_ITA_triple_alliance,Италия ещё не выбрала сторону; Европа воюет восьмой месяц,-3,0
+ND_ITA_treaty_of_london,Лондонский договор,5,2,3,21,(ND_ITA_talks_with_vienna OR ND_ITA_talks_with_london),ND_ITA_parecchio ND_ITA_triple_alliance,Италия ещё не выбрала сторону; Европа воюет восьмой месяц,0,1
+ND_ITA_join_central,Старые союзники,1,3,3,21,(ND_ITA_triple_alliance),ND_ITA_armed_neutrality ND_ITA_war_on_austria,"Италия нейтральна, Германия возглавляет союз и воюет с Россией",0,0
+ND_ITA_armed_neutrality,Вооружённый нейтралитет,3,3,4,28,(ND_ITA_parecchio),ND_ITA_join_central ND_ITA_war_on_austria,Италия ещё не выбрала сторону,0,0
+ND_ITA_war_on_austria,Час Триеста,5,3,3,21,(ND_ITA_treaty_of_london),ND_ITA_armed_neutrality ND_ITA_join_central,"Италия нейтральна, Россия возглавляет Антанту и воюет с Австро-Венгрией",0,0
+ND_ITA_peace_broker,Посредник,3,4,5,35,(ND_ITA_armed_neutrality),,Италия ещё не выбрала сторону; Европа воюет второй год,0,0
+ND_ITA_isonzo,Через Изонцо,6,4,3,21,(ND_ITA_war_on_austria),,война: Австро-Венгрия,1,1
+ND_ITA_cadorna_hammer,Молот Кадорны,5,5,4,28,(ND_ITA_isonzo),ND_ITA_spare_infantry,война: Австро-Венгрия,4,1
+ND_ITA_spare_infantry,Беречь пехоту,7,5,4,28,(ND_ITA_isonzo),ND_ITA_cadorna_hammer,война: Австро-Венгрия,-4,0
+ND_ITA_white_war,Белая война,9,5,5,35,(ND_ITA_isonzo),,война: Австро-Венгрия,0,1
+ND_ITA_gorizia,Гориция,4,6,4,28,(ND_ITA_cadorna_hammer OR ND_ITA_spare_infantry),,война: Австро-Венгрия; Идёт второй год войны,-3,1
+ND_ITA_altipiani,Удержать плоскогорья,6,6,4,28,(ND_ITA_cadorna_hammer OR ND_ITA_spare_infantry),,война: Австро-Венгрия; Идёт десятый месяц войны,0,1
+ND_ITA_war_on_germany,Счёт Берлину,8,6,3,21,(ND_ITA_cadorna_hammer OR ND_ITA_spare_infantry),,Италия в союзе с Россией; Идёт второй год войны,0,1
+ND_ITA_valona,Валона,8,7,4,28,(ND_ITA_war_on_germany OR ND_ITA_white_war),,Италия воюет,0,1
+ND_ITA_bainsizza,Плато Баинзицца,4,7,4,28,(ND_ITA_gorizia),,война: Австро-Венгрия; Идёт третий год войны,3,1
+ND_ITA_arditi,Ардити,6,7,5,35,(ND_ITA_gorizia OR ND_ITA_altipiani),,война: Австро-Венгрия; Идёт третий год войны,0,1
+ND_ITA_diaz,Диас вместо Кадорны,4,8,3,21,(ND_ITA_arditi OR ND_ITA_bainsizza),ND_ITA_keep_cadorna,Произошло событие «Кто ответит за поражение»,-10,1
+ND_ITA_keep_cadorna,Оставить Кадорну,6,8,3,21,(ND_ITA_arditi OR ND_ITA_bainsizza),ND_ITA_diaz,Произошло событие «Кто ответит за поражение»,6,0
+ND_ITA_piave_line,Стоять на Пьяве,3,9,3,21,(ND_ITA_diaz OR ND_ITA_keep_cadorna),,Венеция под контролем; Италия воюет,0,1
+ND_ITA_class_of_99,Мальчики девяносто девятого,5,9,3,21,(ND_ITA_diaz OR ND_ITA_keep_cadorna),,Италия воюет,2,1
+ND_ITA_allied_divisions,Помощь из Франции,7,9,4,28,(ND_ITA_diaz OR ND_ITA_keep_cadorna),,Италия воюет на стороне Антанты,0,1
+ND_ITA_vittorio_veneto,Витторио-Венето,4,10,4,28,(ND_ITA_piave_line) AND (ND_ITA_class_of_99),,война: Австро-Венгрия; Идёт четвёртый год войны,-5,1
+ND_ITA_trieste,Триест наш,4,11,4,28,(ND_ITA_vittorio_veneto OR ND_ITA_piave_line),,Триест под контролем или Австро-Венгрия распалась,-10,1
+ND_ITA_london_borders,"Всё, что обещано",3,12,5,35,(ND_ITA_trieste),ND_ITA_wilson_line,,0,1
+ND_ITA_wilson_line,Линия Вильсона,5,12,5,35,(ND_ITA_trieste),ND_ITA_london_borders,,-5,0
+ND_ITA_fiume,Город Фиуме,4,13,5,35,(ND_ITA_london_borders OR ND_ITA_wilson_line),,Фиуме под контролем или Австро-Венгрия распалась,0,1
+ND_ITA_empty_depots,Наполнить склады,15,0,5,35,,,,0,1
+ND_ITA_terni_steel,Сталь Терни,13,1,5,35,(ND_ITA_empty_depots),,Перуджа под контролем,0,1
+ND_ITA_fiat_ansaldo,«Фиат» и «Ансальдо»,15,1,5,35,(ND_ITA_empty_depots),,,0,1
+ND_ITA_national_loan,Национальный заём,17,1,5,35,(ND_ITA_empty_depots),,,0,1
+ND_ITA_industrial_mobilisation,Промышленная мобилизация,13,2,5,35,(ND_ITA_terni_steel OR ND_ITA_fiat_ansaldo),,Италия воюет,2,1
+ND_ITA_caproni,Самолёты Капрони,15,2,5,35,(ND_ITA_fiat_ansaldo),,,0,1
+ND_ITA_english_coal,Английский уголь,17,2,5,35,(ND_ITA_national_loan),,Италия в союзе с Россией,0,1
+ND_ITA_women_at_work,Женщины у станков,13,3,5,35,(ND_ITA_industrial_mobilisation),,Италия воюет,0,1
+ND_ITA_heavy_guns,Тяжёлые батареи,15,3,5,35,(ND_ITA_industrial_mobilisation OR ND_ITA_caproni),,,0,1
+ND_ITA_bread_cards,Хлебные карточки,17,3,5,35,(ND_ITA_national_loan),ND_ITA_free_prices,Италия воюет,-6,1
+ND_ITA_free_prices,Вольные цены,19,3,5,35,(ND_ITA_national_loan),ND_ITA_bread_cards,Италия воюет,3,0
+ND_ITA_mountain_roads,Дороги в камне,13,4,5,35,(ND_ITA_women_at_work),,Италия воюет,0,1
+ND_ITA_american_credit,Американские кредиты,16,4,5,35,(ND_ITA_heavy_guns) AND (ND_ITA_bread_cards OR ND_ITA_free_prices),,Италия в союзе с Россией или воюет с Австро-Венгрией; Идёт третий год войны,-3,1
+ND_ITA_sacred_egoism,Священный эгоизм,27,0,3,21,,,,0,1
+ND_ITA_radiant_days,Лучезарный май,25,1,3,21,(ND_ITA_sacred_egoism),ND_ITA_giolitti_cards,Европа воюет седьмой месяц,3,1
+ND_ITA_giolitti_cards,Триста визитных карточек,29,1,3,21,(ND_ITA_sacred_egoism),ND_ITA_radiant_days,Европа воюет седьмой месяц,-5,0
+ND_ITA_censorship,Чрезвычайные полномочия,24,2,4,28,(ND_ITA_radiant_days OR ND_ITA_giolitti_cards),,Италия воюет,2,1
+ND_ITA_catholics,Католики в правительстве,27,2,4,28,(ND_ITA_radiant_days OR ND_ITA_giolitti_cards),,,-2,1
+ND_ITA_neither_support,"Ни поддержки, ни саботажа",30,2,4,28,(ND_ITA_radiant_days OR ND_ITA_giolitti_cards),,,-4,0
+ND_ITA_boselli,Кабинет Бозелли,26,3,4,28,(ND_ITA_censorship OR ND_ITA_catholics OR ND_ITA_neither_support),,Италия воюет; Идёт десятый месяц войны,-3,1
+ND_ITA_battisti,Чезаре Баттисти,30,3,4,28,(ND_ITA_catholics OR ND_ITA_neither_support),,война: Австро-Венгрия; Идёт второй год войны,-2,1
+ND_ITA_machine_guns,Броневики на улицах Турина,24,4,3,21,(ND_ITA_boselli),ND_ITA_flour_for_turin,Произошло событие «Хлебный бунт в Турине»,4,1
+ND_ITA_flour_for_turin,Муку в Турин,28,4,3,21,(ND_ITA_boselli),ND_ITA_machine_guns,Произошло событие «Хлебный бунт в Турине»,-6,0
+ND_ITA_orlando,Кабинет Орландо,26,5,4,28,(ND_ITA_machine_guns OR ND_ITA_flour_for_turin),,Произошло событие «Кто ответит за поражение»,-8,1
+ND_ITA_trench_newspapers,Служба «П»,24,6,4,28,(ND_ITA_orlando),,,-5,1
+ND_ITA_land_for_veterans,Земля фронтовикам,26,6,4,28,(ND_ITA_orlando),,,-6,1
+ND_ITA_oppressed_nations,Конгресс угнетённых народов,28,6,4,28,(ND_ITA_orlando),,война: Австро-Венгрия,0,1
+ND_ITA_victory_parade,Неизвестный солдат,26,7,5,35,(ND_ITA_trench_newspapers OR ND_ITA_land_for_veterans OR ND_ITA_oppressed_nations),,"Италия больше не воюет с Австро-Венгрией, а Триест под контролем или монархия распалась",-10,1
+ND_ITA_provisional_government,Временное правительство,38,0,3,21,,,,-10,1
+ND_ITA_minimum_programme,Программа-минимум,37,1,4,28,(ND_ITA_provisional_government),ND_ITA_maximum_programme,,0,1
+ND_ITA_maximum_programme,Сделать как в России,41,1,4,28,(ND_ITA_provisional_government),ND_ITA_minimum_programme,,0,0
+ND_ITA_constituent_assembly,Учредительное собрание,36,2,5,35,(ND_ITA_minimum_programme),,,-15,1
+ND_ITA_land_leagues,Крестьянские лиги,38,2,5,35,(ND_ITA_minimum_programme),,,-5,1
+ND_ITA_factory_councils,Фабричные советы,40,2,5,35,(ND_ITA_maximum_programme),,,-8,0
+ND_ITA_red_guards,Красная гвардия,42,2,5,35,(ND_ITA_maximum_programme),,,0,0
+ND_ITA_adriatic_brotherhood,Братство на Адриатике,38,3,5,35,(ND_ITA_constituent_assembly OR ND_ITA_land_leagues),,,0,1
+ND_ITA_hands_to_moscow,Телеграмма в Москву,41,3,5,35,(ND_ITA_factory_councils OR ND_ITA_red_guards),,В России победил Октябрьский переворот,0,0

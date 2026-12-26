@@ -1,0 +1,205 @@
+# Ceasefire orders are independent of historical AI settings.
+nd_truce_SOV_ROM = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_war_with = ROM
+		SOV = { has_idea = nd_civ_truce_ROM }
+		ROM = { has_idea = nd_civ_armistice }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_control
+		tag = ROM
+		priority = 500
+		ordertype = front
+		execute_order = no
+		manual_attack = no
+	}
+}
+nd_truce_ROM_SOV = {
+	allowed = { original_tag = ROM }
+	enable = {
+		has_war_with = SOV
+		SOV = { has_idea = nd_civ_truce_ROM }
+		ROM = { has_idea = nd_civ_armistice }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		priority = 500
+		ordertype = front
+		execute_order = no
+		manual_attack = no
+	}
+}
+nd_truce_SOV_ITA = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_war_with = ITA
+		SOV = { has_idea = nd_civ_truce_ITA }
+		ITA = { has_idea = nd_civ_armistice }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_control
+		tag = ITA
+		priority = 500
+		ordertype = front
+		execute_order = no
+		manual_attack = no
+	}
+}
+nd_truce_ITA_SOV = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_war_with = SOV
+		SOV = { has_idea = nd_civ_truce_ITA }
+		ITA = { has_idea = nd_civ_armistice }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		priority = 500
+		ordertype = front
+		execute_order = no
+		manual_attack = no
+	}
+}
+nd_truce_SOV_BUL = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_war_with = BUL
+		SOV = { has_idea = nd_civ_truce_BUL }
+		BUL = { has_idea = nd_civ_armistice }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_control
+		tag = BUL
+		priority = 500
+		ordertype = front
+		execute_order = no
+		manual_attack = no
+	}
+}
+nd_truce_BUL_SOV = {
+	allowed = { original_tag = BUL }
+	enable = {
+		has_war_with = SOV
+		SOV = { has_idea = nd_civ_truce_BUL }
+		BUL = { has_idea = nd_civ_armistice }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		priority = 500
+		ordertype = front
+		execute_order = no
+		manual_attack = no
+	}
+}
+nd_truce_SOV_TUR = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_war_with = TUR
+		SOV = { has_idea = nd_civ_truce_TUR }
+		TUR = { has_idea = nd_civ_armistice }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_control
+		tag = TUR
+		priority = 500
+		ordertype = front
+		execute_order = no
+		manual_attack = no
+	}
+}
+nd_truce_TUR_SOV = {
+	allowed = { original_tag = TUR }
+	enable = {
+		has_war_with = SOV
+		SOV = { has_idea = nd_civ_truce_TUR }
+		TUR = { has_idea = nd_civ_armistice }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		priority = 500
+		ordertype = front
+		execute_order = no
+		manual_attack = no
+	}
+}
+nd_truce_SOV_AUS = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_war_with = AUS
+		SOV = { has_idea = nd_civ_truce_AUS }
+		AUS = { has_idea = nd_civ_armistice }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_control
+		tag = AUS
+		priority = 500
+		ordertype = front
+		execute_order = no
+		manual_attack = no
+	}
+}
+nd_truce_AUS_SOV = {
+	allowed = { original_tag = AUS }
+	enable = {
+		has_war_with = SOV
+		SOV = { has_idea = nd_civ_truce_AUS }
+		AUS = { has_idea = nd_civ_armistice }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		priority = 500
+		ordertype = front
+		execute_order = no
+		manual_attack = no
+	}
+}
+nd_truce_SOV_GER = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_war_with = GER
+		SOV = { has_idea = nd_civ_truce_GER }
+		GER = { has_idea = nd_civ_armistice }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_control
+		tag = GER
+		priority = 500
+		ordertype = front
+		execute_order = no
+		manual_attack = no
+	}
+}
+nd_truce_GER_SOV = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_war_with = SOV
+		SOV = { has_idea = nd_civ_truce_GER }
+		GER = { has_idea = nd_civ_armistice }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		priority = 500
+		ordertype = front
+		execute_order = no
+		manual_attack = no
+	}
+}

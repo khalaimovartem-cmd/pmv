@@ -1,0 +1,21 @@
+state = {
+    id = 275
+    name = "ND_DISTRICT_275"
+    manpower = 548400
+    state_category = city
+    resources = {
+        steel = 12
+    }
+    provinces = { 6575 6596 6648 6717 6855 6903 7143 7173 7182 }
+    history = {
+        owner = GER
+        add_core_of = GER
+        victory_points = { 6855 15 }
+        buildings = {
+            air_base = 4
+            infrastructure = 3
+            arms_factory = 1
+            industrial_complex = 1
+        }
+    }
+}

@@ -1,0 +1,17 @@
+state = {
+    id = 235
+    name = "ND_DISTRICT_235"
+    manpower = 463800
+    state_category = city
+    provinces = { 138 161 182 183 192 196 199 210 249 254 257 259 261 265 275 291 297 298 304 311 324 325 336 337 343 344 370 377 380 384 390 394 409 416 424 428 474 482 }
+    history = {
+        owner = HOL
+        add_core_of = HOL
+        victory_points = { 259 10 }
+        buildings = {
+            infrastructure = 3
+            arms_factory = 1
+            industrial_complex = 1
+        }
+    }
+}

@@ -1,0 +1,27 @@
+﻿id,title,x,y,cost,days,prerequisite_and_groups,mutually_exclusive,start_condition,variable_change,historical_ai
+ND_WRS_volunteer_army,Добровольческая армия,5,0,2,14,,,,0,1
+ND_WRS_coloured_regiments,Цветные полки,3,1,4,28,(ND_WRS_volunteer_army),,Юзовка под контролем,3,1
+ND_WRS_cossack_alliance,Союз с казачеством,7,1,4,28,(ND_WRS_volunteer_army),,Юзовка под контролем,3,1
+ND_WRS_unified_command,Вооружённые силы Юга России,5,2,4,28,(ND_WRS_coloured_regiments OR ND_WRS_cossack_alliance),,,8,1
+ND_WRS_tsaritsyn,Через Царицын,3,3,4,28,(ND_WRS_unified_command),ND_WRS_kharkov_first,война: Советская Россия,4,0
+ND_WRS_kharkov_first,На Харьков и Курск,7,3,4,28,(ND_WRS_unified_command),ND_WRS_tsaritsyn,война: Советская Россия,2,1
+ND_WRS_mamontov_raid,Рейд Мамонтова,7,4,3,21,(ND_WRS_kharkov_first OR ND_WRS_tsaritsyn),,война: Советская Россия,-4,1
+ND_WRS_moscow_directive,Московская директива,5,5,5,35,(ND_WRS_mamontov_raid OR ND_WRS_tank_school),ND_WRS_fortress_south,"война: Советская Россия; Под контролем хотя бы один город: Харьков, Купянск, Бахмут",5,1
+ND_WRS_fortress_south,Крепость Юг,3,5,5,35,(ND_WRS_mamontov_raid OR ND_WRS_tank_school),ND_WRS_moscow_directive,война: Советская Россия,0,0
+ND_WRS_russian_army,Русская армия,4,6,5,35,(ND_WRS_moscow_directive OR ND_WRS_fortress_south),,Юзовка под контролем,10,1
+ND_WRS_donbass_coal,Донецкий уголь,13,0,5,35,,,Юзовка под контролем,0,1
+ND_WRS_taganrog_works,Таганрогские заводы,12,1,5,35,(ND_WRS_donbass_coal),,Мариуполь под контролем,0,0
+ND_WRS_armoured_trains,Бронепоезда,14,1,5,35,(ND_WRS_donbass_coal),,,0,1
+ND_WRS_allied_convoys,Английские транспорты,13,2,4,28,(ND_WRS_taganrog_works OR ND_WRS_armoured_trains),,Действует национальный дух «Помощь союзников»,3,1
+ND_WRS_tank_school,Школа английских танков,12,3,5,35,(ND_WRS_allied_convoys),,,0,1
+ND_WRS_air_division,Авиаотряды генерала Кравцевича,14,3,5,35,(ND_WRS_allied_convoys),,,0,0
+ND_WRS_clean_the_rear,Чистка тыла,13,4,5,35,(ND_WRS_tank_school OR ND_WRS_air_division),,,10,1
+ND_WRS_bykhov_programme,Быховская программа,21,0,3,21,,,,0,1
+ND_WRS_undivided_russia,Единая и неделимая,19,1,5,35,(ND_WRS_bykhov_programme),ND_WRS_recognise_borderlands,,5,1
+ND_WRS_recognise_borderlands,Признать окраины,23,1,5,35,(ND_WRS_bykhov_programme),ND_WRS_undivided_russia,,-10,0
+ND_WRS_special_conference,Особое совещание,21,2,5,35,(ND_WRS_undivided_russia OR ND_WRS_recognise_borderlands),,,3,1
+ND_WRS_constituent_oath,Земский собор решит,19,3,5,35,(ND_WRS_special_conference),ND_WRS_crown,,5,1
+ND_WRS_crown,За царя,23,3,5,35,(ND_WRS_special_conference),ND_WRS_constituent_oath,,-5,0
+ND_WRS_osvag,ОСВАГ,21,4,4,28,(ND_WRS_constituent_oath OR ND_WRS_crown),,,3,1
+ND_WRS_land_law,Закон о земле,20,5,6,42,(ND_WRS_osvag),,,15,1
+ND_WRS_supreme_ruler,Признать Верховного правителя,22,5,5,35,(ND_WRS_osvag),,Колчак принял власть в Омске,10,1

@@ -1,0 +1,146 @@
+﻿arrival,corps,division,template,unit,state_id,start_experience,confidence
+1914-09-02,XI,22. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 82,124,0.3,A
+1914-09-02,XI,22. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 83,124,0.3,A
+1914-09-02,XI,22. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 32,124,0.3,A
+1914-09-02,XI,22. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 167,124,0.3,A
+1914-09-02,XI,38. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 71,124,0.3,A
+1914-09-02,XI,38. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 95,124,0.3,A
+1914-09-02,XI,38. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 94,124,0.3,A
+1914-09-02,XI,38. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 96,124,0.3,A
+1914-09-02,Гвардейский резервный,3. Garde-Infanterie-Division,Infanterie-Division,5. Garde-Regiment zu Fuß,126,0.35,A
+1914-09-02,Гвардейский резервный,3. Garde-Infanterie-Division,Infanterie-Division,5. Garde-Grenadier-Regiment,126,0.35,A
+1914-09-02,Гвардейский резервный,3. Garde-Infanterie-Division,Infanterie-Division,Garde-Füsilier-Regiment,126,0.35,A
+1914-09-02,Гвардейский резервный,3. Garde-Infanterie-Division,Infanterie-Division,Lehr-Infanterie-Regiment,126,0.35,A
+1914-09-02,Гвардейский резервный,1. Garde-Reserve-Division,Reserve-Division,1. Garde-Reserve-Regiment zu Fuß,126,0.35,A
+1914-09-02,Гвардейский резервный,1. Garde-Reserve-Division,Reserve-Division,2. Garde-Reserve-Regiment zu Fuß,126,0.35,A
+1914-09-02,Гвардейский резервный,1. Garde-Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 64,126,0.35,A
+1914-09-02,Гвардейский резервный,1. Garde-Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 93,126,0.35,A
+1914-09-02,Конница,8. Kavallerie-Division,Kavallerie-Division,"8. Kavallerie-Division, 1-я бригада",124,0.3,A
+1914-09-02,Конница,8. Kavallerie-Division,Kavallerie-Division,"8. Kavallerie-Division, 2-я бригада",124,0.3,A
+1914-10-10,XXV резервный,49. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 225,5,0.05,B
+1914-10-10,XXV резервный,49. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 226,5,0.05,B
+1914-10-10,XXV резервный,49. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 227,5,0.05,B
+1914-10-10,XXV резервный,49. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 228,5,0.05,B
+1914-10-10,XXV резервный,50. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 229,5,0.05,B
+1914-10-10,XXV резервный,50. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 230,5,0.05,B
+1914-10-10,XXV резервный,50. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 231,5,0.05,B
+1914-10-10,XXV резервный,50. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 232,5,0.05,B
+1914-11-27,Конница,5. Kavallerie-Division,Kavallerie-Division,"5. Kavallerie-Division, 1-я бригада",130,0.3,B
+1914-11-27,Конница,5. Kavallerie-Division,Kavallerie-Division,"5. Kavallerie-Division, 2-я бригада",130,0.3,B
+1914-11-27,Конница,6. Kavallerie-Division,Kavallerie-Division,"6. Kavallerie-Division, 1-я бригада",130,0.3,B
+1914-11-27,Конница,6. Kavallerie-Division,Kavallerie-Division,"6. Kavallerie-Division, 2-я бригада",130,0.3,B
+1914-11-27,Конница,9. Kavallerie-Division,Kavallerie-Division,"9. Kavallerie-Division, 1-я бригада",130,0.3,B
+1914-11-27,Конница,9. Kavallerie-Division,Kavallerie-Division,"9. Kavallerie-Division, 2-я бригада",130,0.3,B
+1914-11-27,Конница,2. Kavallerie-Division,Kavallerie-Division,"2. Kavallerie-Division, 1-я бригада",128,0.3,B
+1914-11-27,Конница,2. Kavallerie-Division,Kavallerie-Division,"2. Kavallerie-Division, 2-я бригада",128,0.3,B
+1914-11-27,Конница,4. Kavallerie-Division,Kavallerie-Division,"4. Kavallerie-Division, 1-я бригада",128,0.3,B
+1914-11-27,Конница,4. Kavallerie-Division,Kavallerie-Division,"4. Kavallerie-Division, 2-я бригада",128,0.3,B
+1914-12-02,III резервный,5. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 8,128,0.25,B
+1914-12-02,III резервный,5. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 48,128,0.25,B
+1914-12-02,III резервный,5. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 12,128,0.25,B
+1914-12-02,III резервный,5. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 52,128,0.25,B
+1914-12-02,III резервный,6. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 20,128,0.25,B
+1914-12-02,III резервный,6. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 24,128,0.25,B
+1914-12-02,III резервный,6. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 26,128,0.25,B
+1914-12-02,III резервный,6. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 35,128,0.25,B
+1914-12-02,XIII,26. Infanterie-Division,Infanterie-Division,Grenadier-Regiment Nr. 119,129,0.3,B
+1914-12-02,XIII,26. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 125,129,0.3,B
+1914-12-02,XIII,26. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 121,129,0.3,B
+1914-12-02,XIII,26. Infanterie-Division,Infanterie-Division,Füsilier-Regiment Nr. 122,129,0.3,B
+1914-12-02,XIII,25. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 116,129,0.3,B
+1914-12-02,XIII,25. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 118,129,0.3,B
+1914-12-02,XIII,25. Reserve-Division,Reserve-Division,Infanterie-Regiment Nr. 168,129,0.3,B
+1914-12-02,XIII,25. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 83,129,0.3,B
+1914-12-02,II,3. Infanterie-Division,Infanterie-Division,Grenadier-Regiment Nr. 2,138,0.3,B
+1914-12-02,II,3. Infanterie-Division,Infanterie-Division,Grenadier-Regiment Nr. 9,138,0.3,B
+1914-12-02,II,3. Infanterie-Division,Infanterie-Division,Füsilier-Regiment Nr. 34,138,0.3,B
+1914-12-02,II,3. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 42,138,0.3,B
+1914-12-02,II,4. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 14,138,0.3,B
+1914-12-02,II,4. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 149,138,0.3,B
+1914-12-02,II,4. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 49,138,0.3,B
+1914-12-02,II,4. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 140,138,0.3,B
+1914-12-02,XXIV резервный,47. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 217,140,0.1,B
+1914-12-02,XXIV резервный,47. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 218,140,0.1,B
+1914-12-02,XXIV резервный,47. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 219,140,0.1,B
+1914-12-02,XXIV резервный,47. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 220,140,0.1,B
+1914-12-02,XXIV резервный,48. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 221,140,0.1,B
+1914-12-02,XXIV резервный,48. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 222,140,0.1,B
+1914-12-02,XXIV резервный,48. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 223,140,0.1,B
+1914-12-02,XXIV резервный,48. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 224,140,0.1,B
+1915-02-05,XXI,31. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 70,116,0.3,B
+1915-02-05,XXI,31. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 174,116,0.3,B
+1915-02-05,XXI,31. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 60,116,0.3,B
+1915-02-05,XXI,31. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 137,116,0.3,B
+1915-02-05,XXI,31. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 166,116,0.3,B
+1915-02-05,XXI,42. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 97,116,0.3,B
+1915-02-05,XXI,42. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 138,116,0.3,B
+1915-02-05,XXI,42. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 17,116,0.3,B
+1915-02-05,XXI,42. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 131,116,0.3,B
+1915-02-05,XXXVIII резервный,75. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 249,117,0.1,B
+1915-02-05,XXXVIII резервный,75. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 250,117,0.1,B
+1915-02-05,XXXVIII резервный,75. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 251,117,0.1,B
+1915-02-05,XXXVIII резервный,76. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 252,117,0.1,B
+1915-02-05,XXXVIII резервный,76. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 253,117,0.1,B
+1915-02-05,XXXVIII резервный,76. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 254,117,0.1,B
+1915-02-05,XXXIX резервный,77. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 255,117,0.1,B
+1915-02-05,XXXIX резервный,77. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 256,117,0.1,B
+1915-02-05,XXXIX резервный,77. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 257,117,0.1,B
+1915-02-05,XXXIX резервный,78. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 258,117,0.1,B
+1915-02-05,XXXIX резервный,78. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 259,117,0.1,B
+1915-02-05,XXXIX резервный,78. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 260,117,0.1,B
+1915-02-05,XXXX резервный,79. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 261,120,0.1,B
+1915-02-05,XXXX резервный,79. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 262,120,0.1,B
+1915-02-05,XXXX резервный,79. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 263,120,0.1,B
+1915-02-05,XXXX резервный,80. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 264,120,0.1,B
+1915-02-05,XXXX резервный,80. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 265,120,0.1,B
+1915-02-05,XXXX резервный,80. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 266,120,0.1,B
+1915-04-25,Гвардейский,1. Garde-Infanterie-Division,Infanterie-Division,1. Garde-Regiment zu Fuß,140,0.45,B
+1915-04-25,Гвардейский,1. Garde-Infanterie-Division,Infanterie-Division,3. Garde-Regiment zu Fuß,140,0.45,B
+1915-04-25,Гвардейский,1. Garde-Infanterie-Division,Infanterie-Division,2. Garde-Regiment zu Fuß,140,0.45,B
+1915-04-25,Гвардейский,1. Garde-Infanterie-Division,Infanterie-Division,4. Garde-Regiment zu Fuß,140,0.45,B
+1915-04-25,Гвардейский,2. Garde-Infanterie-Division,Infanterie-Division,Garde-Grenadier-Regiment Nr. 1,140,0.45,B
+1915-04-25,Гвардейский,2. Garde-Infanterie-Division,Infanterie-Division,Garde-Grenadier-Regiment Nr. 3,140,0.45,B
+1915-04-25,Гвардейский,2. Garde-Infanterie-Division,Infanterie-Division,Garde-Grenadier-Regiment Nr. 2,140,0.45,B
+1915-04-25,Гвардейский,2. Garde-Infanterie-Division,Infanterie-Division,Garde-Grenadier-Regiment Nr. 4,140,0.45,B
+1915-04-25,XXXXI резервный,81. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 267,140,0.2,B
+1915-04-25,XXXXI резервный,81. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 268,140,0.2,B
+1915-04-25,XXXXI резервный,81. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 269,140,0.2,B
+1915-04-25,XXXXI резервный,82. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 270,140,0.2,B
+1915-04-25,XXXXI резервный,82. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 271,140,0.2,B
+1915-04-25,XXXXI резервный,82. Reserve-Division,Reserve-Division,Reserve-Infanterie-Regiment Nr. 272,140,0.2,B
+1915-04-25,X,19. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 78,139,0.4,B
+1915-04-25,X,19. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 91,139,0.4,B
+1915-04-25,X,19. Infanterie-Division,Infanterie-Division,Füsilier-Regiment Nr. 73,139,0.4,B
+1915-04-25,X,19. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 74,139,0.4,B
+1915-04-25,X,20. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 79,139,0.4,B
+1915-04-25,X,20. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 164,139,0.4,B
+1915-04-25,X,20. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 77,139,0.4,B
+1915-04-25,X,20. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 92,139,0.4,B
+1915-04-25,Сводный Кнейсля,119. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 46,139,0.3,B
+1915-04-25,Сводный Кнейсля,119. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 58,139,0.3,B
+1915-04-25,Сводный Кнейсля,119. Infanterie-Division,Infanterie-Division,Reserve-Infanterie-Regiment Nr. 46,139,0.3,B
+1915-04-25,Сводный Кнейсля,11. Bayerische Infanterie-Division,Infanterie-Division,Kgl. Bayer. Infanterie-Regiment Nr. 3,139,0.3,B
+1915-04-25,Сводный Кнейсля,11. Bayerische Infanterie-Division,Infanterie-Division,Kgl. Bayer. Infanterie-Regiment Nr. 22,139,0.3,B
+1915-04-25,Сводный Кнейсля,11. Bayerische Infanterie-Division,Infanterie-Division,Reserve-Infanterie-Regiment Nr. 13,139,0.3,B
+1915-05-20,Подкрепления 11-й армии,56. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 35,140,0.3,B
+1915-05-20,Подкрепления 11-й армии,56. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 88,140,0.3,B
+1915-05-20,Подкрепления 11-й армии,56. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 118,140,0.3,B
+1915-05-20,Подкрепления 11-й армии,8. Bayerische Reserve-Division,Reserve-Division,Kgl. Bayer. Reserve-Infanterie-Regiment Nr. 18,140,0.3,B
+1915-05-20,Подкрепления 11-й армии,8. Bayerische Reserve-Division,Reserve-Division,Kgl. Bayer. Reserve-Infanterie-Regiment Nr. 19,140,0.3,B
+1915-05-20,Подкрепления 11-й армии,8. Bayerische Reserve-Division,Reserve-Division,Kgl. Bayer. Reserve-Infanterie-Regiment Nr. 22,140,0.3,B
+1915-05-20,Подкрепления 11-й армии,8. Bayerische Reserve-Division,Reserve-Division,Kgl. Bayer. Reserve-Infanterie-Regiment Nr. 23,140,0.3,B
+1916-09-20,Румынская кампания,Alpenkorps,Infanterie-Division,Bayerisches Infanterie-Leib-Regiment,140,0.5,B
+1916-09-20,Румынская кампания,Alpenkorps,Infanterie-Division,Bayerisches Jäger-Regiment Nr. 1,140,0.5,B
+1916-09-20,Румынская кампания,Alpenkorps,Infanterie-Division,Jäger-Regiment Nr. 2,140,0.5,B
+1916-09-20,Румынская кампания,187. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 187,140,0.5,B
+1916-09-20,Румынская кампания,187. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 188,140,0.5,B
+1916-09-20,Румынская кампания,187. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 189,140,0.5,B
+1916-11-05,Румынская кампания,12. Bayerische Infanterie-Division,Infanterie-Division,Kgl. Bayer. Infanterie-Regiment Nr. 26,140,0.3,C
+1916-11-05,Румынская кампания,12. Bayerische Infanterie-Division,Infanterie-Division,Kgl. Bayer. Infanterie-Regiment Nr. 27,140,0.3,C
+1916-11-05,Румынская кампания,12. Bayerische Infanterie-Division,Infanterie-Division,Kgl. Bayer. Infanterie-Regiment Nr. 28,140,0.3,C
+1917-07-10,Ответ на наступление Керенского,5. Infanterie-Division,Infanterie-Division,Leib-Grenadier-Regiment Nr. 8,140,0.45,B
+1917-07-10,Ответ на наступление Керенского,5. Infanterie-Division,Infanterie-Division,Grenadier-Regiment Nr. 12,140,0.45,B
+1917-07-10,Ответ на наступление Керенского,5. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 52,140,0.45,B
+1917-07-10,Ответ на наступление Керенского,6. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 24,140,0.45,B
+1917-07-10,Ответ на наступление Керенского,6. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 64,140,0.45,B
+1917-07-10,Ответ на наступление Керенского,6. Infanterie-Division,Infanterie-Division,Infanterie-Regiment Nr. 396,140,0.45,B

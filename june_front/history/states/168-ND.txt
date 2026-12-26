@@ -1,0 +1,17 @@
+state = {
+    id = 168
+    name = "ND_DISTRICT_168"
+    manpower = 238800
+    state_category = town
+    provinces = { 8977 9032 9066 9094 9118 9162 9196 9228 9229 9247 9324 9367 9463 }
+    history = {
+        owner = SLO
+        add_core_of = SLO
+        victory_points = { 9196 5 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+        }
+    }
+}

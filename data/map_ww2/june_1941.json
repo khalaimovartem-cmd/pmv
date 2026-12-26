@@ -1,0 +1,7 @@
+{
+  "date": "1941-06-22",
+  "test_routes": [
+    ["brest", "baranovichi", "minsk"],
+    ["bialystok", "grodno", "lida", "molodechno", "minsk"]
+  ]
+}

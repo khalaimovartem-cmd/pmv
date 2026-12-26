@@ -1,0 +1,19 @@
+state = {
+    id = 377
+    name = "ND_DISTRICT_377"
+    manpower = 272600
+    state_category = town
+    provinces = { 112 119 136 175 180 181 187 195 212 255 259 278 279 282 285 290 291 293 305 320 327 328 339 390 391 423 }
+    history = {
+        owner = GER
+        add_core_of = GER
+		add_core_of = NOR
+        victory_points = { 290 5 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+            290 = { naval_base = 1 }
+        }
+    }
+}

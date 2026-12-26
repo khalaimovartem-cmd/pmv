@@ -1,0 +1,17 @@
+state = {
+    id = 237
+    name = "ND_DISTRICT_237"
+    manpower = 328800
+    state_category = town
+    provinces = { 572 628 631 636 638 668 675 677 678 724 726 728 736 756 784 794 808 817 876 878 925 930 941 }
+    history = {
+        owner = HOL
+        add_core_of = HOL
+        victory_points = { 726 7 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+        }
+    }
+}

@@ -1,0 +1,20 @@
+state = {
+    id = 230
+    name = "ND_DISTRICT_230"
+    manpower = 314000
+    state_category = town
+    resources = {
+        steel = 20
+    }
+    provinces = { 13 14 97 98 167 }
+    history = {
+        owner = SWE
+        add_core_of = SWE
+        victory_points = { 14 8 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 1
+            industrial_complex = 1
+        }
+    }
+}

@@ -1,0 +1,17 @@
+state = {
+    id = 368
+    name = "ND_DISTRICT_368"
+    manpower = 206000
+    state_category = town
+    provinces = { 12571 12572 12603 12615 12638 12675 12680 12700 12702 12733 12771 12774 12784 12792 12821 12836 12847 12860 12876 12884 12886 12898 12941 12944 12961 }
+    history = {
+        owner = PER
+        add_core_of = PER
+        victory_points = { 12733 3 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+        }
+    }
+}

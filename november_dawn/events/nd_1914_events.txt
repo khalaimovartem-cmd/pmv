@@ -5,6 +5,7 @@ country_event = {
 	id = nd_1914.1
 	title = nd_1914.1.t
 	desc = nd_1914.1.d
+	picture = GFX_nd_report_goeben
 	is_triggered_only = yes
 
 	option = {
@@ -33,7 +34,9 @@ country_event = {
 	id = nd_1914.2
 	title = nd_1914.2.t
 	desc = nd_1914.2.d
+	picture = GFX_nd_report_romania
 	is_triggered_only = yes
+	trigger = { NOT = { has_country_flag = nd_rom_chosen } }
 
 	option = {
 		name = nd_1914.2.a
@@ -42,17 +45,13 @@ country_event = {
 			SOV = { is_faction_leader = yes }
 			country_exists = AUS
 		}
-		ai_chance = { base = 85 }
-		SOV = { add_to_faction = ROOT }
-		if = {
-			limit = { NOT = { has_war_with = AUS } }
-			declare_war_on = { target = AUS type = annex_everything }
-		}
+		ai_chance = { base = 85 modifier = { factor = 0 OR = { has_completed_focus = ND_ROM_honour_1883 } } modifier = { factor = 0.2 OR = { has_completed_focus = ND_ROM_golden_neutrality } } }
+		nd_rom_enter_entente = yes
 	}
 
 	option = {
 		name = nd_1914.2.b
-		ai_chance = { base = 10 }
+		ai_chance = { base = 10 modifier = { factor = 5 OR = { has_completed_focus = ND_ROM_golden_neutrality } } modifier = { factor = 0.1 OR = { has_completed_focus = ND_ROM_treaty_of_bucharest } } }
 		add_stability = 0.05
 	}
 
@@ -63,46 +62,266 @@ country_event = {
 			GER = { is_faction_leader = yes }
 			country_exists = SOV
 		}
-		ai_chance = { base = 5 }
-		GER = { add_to_faction = ROOT }
+		ai_chance = { base = 5 modifier = { factor = 0 OR = { has_completed_focus = ND_ROM_treaty_of_bucharest } } modifier = { factor = 20 OR = { has_completed_focus = ND_ROM_honour_1883 } } }
+		nd_rom_enter_central = yes
+	}
+}
+
+country_event = {
+	id = nd_1914.3
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
 		if = {
-			limit = { NOT = { has_war_with = SOV } }
-			declare_war_on = { target = SOV type = annex_everything }
+			limit = { 5 = { is_owned_by = GER is_controlled_by = GER } }
+			5 = {
+                GER = { nd_template_GER_3 = yes } create_unit = { division = "name = \"1. Landwehr-Division, 1-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+                create_unit = { division = "name = \"1. Landwehr-Division, 2-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+                create_unit = { division = "name = \"1. Landwehr-Division, 3-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+                create_unit = { division = "name = \"1. Landwehr-Division, 4-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			}
+		}
+		else = {
+			capital_scope = {
+                GER = { nd_template_GER_3 = yes } create_unit = { division = "name = \"1. Landwehr-Division, 1-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+                create_unit = { division = "name = \"1. Landwehr-Division, 2-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+                create_unit = { division = "name = \"1. Landwehr-Division, 3-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+                create_unit = { division = "name = \"1. Landwehr-Division, 4-й полк\" division_template = \"Landwehr-Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1" owner = GER count = 1 }
+			}
 		}
 	}
 }
 
 country_event = {
 	id = nd_1914.10
-	hide_window = yes
+	hidden = yes
 	is_triggered_only = yes
 	immediate = { nd_1914_reinforcements_1 = yes }
 }
 
 country_event = {
 	id = nd_1914.11
-	hide_window = yes
+	hidden = yes
 	is_triggered_only = yes
 	immediate = { nd_1914_reinforcements_2 = yes }
 }
 
 country_event = {
 	id = nd_1914.12
-	hide_window = yes
+	hidden = yes
 	is_triggered_only = yes
 	immediate = { nd_1914_reinforcements_3 = yes }
 }
 
 country_event = {
 	id = nd_1914.13
-	hide_window = yes
+	hidden = yes
 	is_triggered_only = yes
 	immediate = { nd_1914_reinforcements_4 = yes }
 }
 
 country_event = {
 	id = nd_1914.14
-	hide_window = yes
+	hidden = yes
 	is_triggered_only = yes
 	immediate = { nd_1914_reinforcements_5 = yes }
+}
+
+country_event = {
+	id = nd_1914.30
+	title = nd_1914.30.t
+	desc = nd_1914.30.d
+	picture = GFX_nd_report_hindenburg
+	is_triggered_only = yes
+	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
+	immediate = { hidden_effect = { nd_1914_ger_arrivals_1 = yes } }
+	option = { name = nd_1914.30.a }
+}
+
+country_event = {
+	id = nd_1914.31
+	title = nd_1914.31.t
+	desc = nd_1914.31.d
+	picture = GFX_nd_report_hindenburg
+	is_triggered_only = yes
+	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
+	immediate = { hidden_effect = { nd_1914_ger_arrivals_2 = yes } }
+	option = { name = nd_1914.30.a }
+}
+
+country_event = {
+	id = nd_1914.32
+	title = nd_1914.32.t
+	desc = nd_1914.32.d
+	picture = GFX_nd_report_warsaw
+	is_triggered_only = yes
+	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
+	immediate = { hidden_effect = { nd_1914_ger_arrivals_3 = yes } }
+	option = { name = nd_1914.30.a }
+}
+
+country_event = {
+	id = nd_1914.33
+	title = nd_1914.33.t
+	desc = nd_1914.33.d
+	picture = GFX_nd_report_warsaw
+	is_triggered_only = yes
+	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
+	immediate = { hidden_effect = { nd_1914_ger_arrivals_4 = yes } }
+	option = { name = nd_1914.30.a }
+}
+
+country_event = {
+	id = nd_1914.34
+	title = nd_1914.34.t
+	desc = nd_1914.34.d
+	picture = GFX_nd_report_warsaw
+	is_triggered_only = yes
+	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
+	immediate = { hidden_effect = { nd_1914_ger_arrivals_5 = yes } }
+	option = { name = nd_1914.30.a }
+}
+
+country_event = {
+	id = nd_1914.35
+	title = nd_1914.35.t
+	desc = nd_1914.35.d
+	picture = GFX_nd_report_gorlice
+	is_triggered_only = yes
+	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
+	immediate = { hidden_effect = { nd_1914_ger_arrivals_6 = yes } }
+	option = { name = nd_1914.30.a }
+}
+
+country_event = {
+	id = nd_1914.36
+	title = nd_1914.36.t
+	desc = nd_1914.36.d
+	picture = GFX_nd_report_gorlice
+	is_triggered_only = yes
+	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
+	immediate = { hidden_effect = { nd_1914_ger_arrivals_7 = yes } }
+	option = { name = nd_1914.30.a }
+}
+
+country_event = {
+	id = nd_1914.37
+	title = nd_1914.37.t
+	desc = nd_1914.37.d
+	picture = GFX_nd_report_gorlice
+	is_triggered_only = yes
+	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
+	immediate = { hidden_effect = { nd_1914_ger_arrivals_8 = yes } }
+	option = { name = nd_1914.30.a }
+}
+
+country_event = {
+	id = nd_1914.38
+	title = nd_1914.38.t
+	desc = nd_1914.38.d
+	picture = GFX_nd_report_bucharest
+	is_triggered_only = yes
+	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
+	immediate = { hidden_effect = { nd_1914_ger_arrivals_9 = yes } }
+	option = { name = nd_1914.30.a }
+}
+
+country_event = {
+	id = nd_1914.39
+	title = nd_1914.39.t
+	desc = nd_1914.39.d
+	picture = GFX_nd_report_gorlice
+	is_triggered_only = yes
+	trigger = { OR = { has_war_with = SOV has_war_with = ROM } }
+	immediate = { hidden_effect = { nd_1914_ger_arrivals_10 = yes } }
+	option = { name = nd_1914.30.a }
+}
+
+country_event = {
+	id = nd_1914.4
+	title = nd_1914.4.t
+	desc = nd_1914.4.d
+	picture = GFX_nd_report_italy
+	is_triggered_only = yes
+	trigger = { NOT = { has_country_flag = nd_ita_chosen } }
+
+	option = {
+		name = nd_1914.4.a
+		trigger = {
+			is_in_faction = no
+			SOV = { is_faction_leader = yes }
+			country_exists = AUS
+		}
+		ai_chance = { base = 85 modifier = { factor = 0 OR = { has_completed_focus = ND_ITA_triple_alliance } } modifier = { factor = 0.2 OR = { has_completed_focus = ND_ITA_parecchio has_completed_focus = ND_ITA_giolitti_cards } } }
+		nd_ita_enter_entente = yes
+	}
+
+	option = {
+		name = nd_1914.4.b
+		ai_chance = { base = 12 modifier = { factor = 5 OR = { has_completed_focus = ND_ITA_parecchio has_completed_focus = ND_ITA_giolitti_cards } } modifier = { factor = 0.1 OR = { has_completed_focus = ND_ITA_treaty_of_london } } }
+		add_stability = 0.05
+	}
+
+	option = {
+		name = nd_1914.4.c
+		trigger = {
+			is_in_faction = no
+			GER = { is_faction_leader = yes }
+			country_exists = SOV
+		}
+		ai_chance = { base = 3 modifier = { factor = 0 OR = { has_completed_focus = ND_ITA_treaty_of_london } } modifier = { factor = 30 OR = { has_completed_focus = ND_ITA_triple_alliance } } }
+		nd_ita_enter_central = yes
+	}
+}
+
+country_event = {
+	id = nd_1914.5
+	title = nd_1914.5.t
+	desc = nd_1914.5.d
+	picture = GFX_nd_report_bulgaria
+	is_triggered_only = yes
+	trigger = { NOT = { has_country_flag = nd_bul_chosen } }
+
+	option = {
+		name = nd_1914.5.a
+		trigger = {
+			is_in_faction = no
+			GER = { is_faction_leader = yes }
+			country_exists = SER
+		}
+		ai_chance = { base = 85 modifier = { factor = 0 OR = { has_completed_focus = ND_BUL_enos_midia } } modifier = { factor = 0.3 OR = { has_completed_focus = ND_BUL_armed_neutrality } } modifier = { factor = 4 OR = { has_completed_focus = ND_BUL_secret_convention } } modifier = { factor = 0.25 SOV = { controls_state = 158 controls_state = 10 } } modifier = { factor = 0.4 SER = { has_completed_focus = ND_SER_cede_macedonia } } }
+		nd_bul_enter_central = yes
+	}
+
+	option = {
+		name = nd_1914.5.b
+		ai_chance = { base = 12 modifier = { factor = 5 OR = { has_completed_focus = ND_BUL_armed_neutrality } } }
+		add_stability = 0.05
+	}
+
+	option = {
+		name = nd_1914.5.c
+		trigger = {
+			is_in_faction = no
+			SOV = { is_faction_leader = yes }
+			country_exists = TUR
+			SOV = { has_war_with = TUR }
+		}
+		ai_chance = { base = 3 modifier = { factor = 0 OR = { has_completed_focus = ND_BUL_secret_convention } } modifier = { factor = 30 OR = { has_completed_focus = ND_BUL_enos_midia } } modifier = { factor = 8 SOV = { controls_state = 158 controls_state = 10 } } }
+		nd_bul_enter_entente = yes
+	}
+}
+
+country_event = {
+	id = nd_1914.6
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { nd_ita_mobilise = yes }
+}
+
+country_event = {
+	id = nd_1914.7
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { nd_bul_mobilise = yes }
 }

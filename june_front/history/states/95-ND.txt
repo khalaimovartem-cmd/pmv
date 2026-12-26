@@ -1,0 +1,19 @@
+state = {
+    id = 95
+    name = "ND_DISTRICT_95"
+    manpower = 445600
+    state_category = city
+    provinces = { 8913 8938 8995 8996 9007 9044 9058 9077 9109 9110 9149 9167 9202 9232 9233 9234 9278 9291 9306 9312 9326 9362 9385 9386 9387 9414 9426 9485 9501 9569 9616 }
+    history = {
+        owner = SOV
+        add_core_of = SOV
+		add_core_of = UKR
+        victory_points = { 9110 10 }
+        buildings = {
+            air_base = 3
+            infrastructure = 3
+            arms_factory = 1
+            industrial_complex = 1
+        }
+    }
+}

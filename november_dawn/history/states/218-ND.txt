@@ -1,0 +1,21 @@
+state = {
+    id = 218
+    name = "ND_DISTRICT_218"
+    manpower = 267400
+    state_category = town
+    resources = {
+        steel = 15
+        coal = 8
+    }
+    provinces = { 14771 14941 15037 15088 15164 15203 15205 15264 15304 15313 15320 15369 15379 15398 15400 15453 15465 15466 15484 15499 15511 15527 15557 15582 }
+    history = {
+        owner = ITA
+        add_core_of = ITA
+        victory_points = { 15304 5 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+        }
+    }
+}

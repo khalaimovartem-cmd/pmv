@@ -1,0 +1,32 @@
+state = {
+    id = 1
+    name = "ND_DISTRICT_1"
+    manpower = 694000
+    state_category = city
+    provinces = { 2957 2992 3056 3129 3136 3149 3200 3208 3209 3224 3264 3290 3291 3292 3312 3313 3343 3353 3354 3383 3384 3385 3413 3427 3449 3463 3481 3482 3503 3504 3505 3519 3555 3556 3567 3627 3628 3629 3646 3676 3691 3703 3712 3713 3749 3774 3810 3811 3824 3836 3837 3866 3897 3898 3930 3972 3999 4008 4029 4082 4083 4126 4176 4190 4279 }
+    history = {
+        owner = BEL
+        add_core_of = BEL
+        victory_points = { 3413 15 }
+        victory_points = { 3290 2 }
+        victory_points = { 3292 2 }
+        victory_points = { 3567 2 }
+        victory_points = { 3505 2 }
+        victory_points = { 3200 1 }
+        victory_points = { 3503 1 }
+        victory_points = { 3056 1 }
+        victory_points = { 3313 1 }
+        buildings = {
+            infrastructure = 3
+            arms_factory = 1
+            industrial_complex = 1
+            3413 = { bunker = 6 }
+            3290 = { bunker = 4 }
+            3292 = { bunker = 4 }
+            3567 = { bunker = 4 }
+            3505 = { bunker = 4 }
+            3200 = { bunker = 3 }
+            3503 = { bunker = 3 }
+        }
+    }
+}

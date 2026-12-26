@@ -1,0 +1,17 @@
+state = {
+    id = 166
+    name = "ND_DISTRICT_166"
+    manpower = 306400
+    state_category = town
+    provinces = { 9473 9545 9558 9596 9612 9649 9673 9700 9710 9711 9733 9748 9758 9785 9801 9829 9843 9844 9853 9857 9858 9864 9880 9929 9938 9939 9986 9987 10000 10013 10014 10030 10044 10053 10060 10140 10141 10152 10255 }
+    history = {
+        owner = HUN
+        add_core_of = HUN
+        victory_points = { 9700 5 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+        }
+    }
+}

@@ -1,0 +1,58 @@
+﻿id,title,x,y,cost,days,prerequisite_and_groups,mutually_exclusive,start_condition,variable_change,historical_ai
+ND_ROM_crown_council,Коронный совет в Синае,5,0,4,28,,,,0,1
+ND_ROM_russian_accord,Соглашение с Петроградом,2,1,5,35,(ND_ROM_crown_council),,Румыния ещё не выбрала сторону,0,1
+ND_ROM_watchful_waiting,Вооружённое ожидание,5,1,5,35,(ND_ROM_crown_council),,,3,1
+ND_ROM_grain_to_berlin,Хлеб и нефть для Берлина,8,1,5,35,(ND_ROM_crown_council),,Румыния ещё не выбрала сторону,0,1
+ND_ROM_latin_sisters,Латинские сёстры,3,2,5,35,(ND_ROM_russian_accord OR ND_ROM_watchful_waiting),,Румыния ещё не выбрала сторону; Европа воюет шестой месяц,0,1
+ND_ROM_czernin_offers,Предложения графа Чернина,7,2,5,35,(ND_ROM_grain_to_berlin OR ND_ROM_watchful_waiting),,Румыния ещё не выбрала сторону; Европа воюет шестой месяц,0,1
+ND_ROM_treaty_of_bucharest,Договор 17 августа,2,3,3,21,(ND_ROM_latin_sisters OR ND_ROM_czernin_offers),ND_ROM_golden_neutrality ND_ROM_honour_1883,"Румыния ещё не выбрала сторону; Россия держит Унгвар, Кашшу или Краков либо Европа воюет двадцать второй месяц",0,1
+ND_ROM_golden_neutrality,Золотой нейтралитет,5,3,4,28,(ND_ROM_latin_sisters OR ND_ROM_czernin_offers),ND_ROM_honour_1883 ND_ROM_treaty_of_bucharest,Румыния ещё не выбрала сторону; Европа воюет двенадцатый месяц,0,0
+ND_ROM_honour_1883,Верность подписи,8,3,4,28,(ND_ROM_latin_sisters OR ND_ROM_czernin_offers),ND_ROM_golden_neutrality ND_ROM_treaty_of_bucharest,Румыния ещё не выбрала сторону; Европа воюет двенадцатый месяц,0,0
+ND_ROM_cross_carpathians,Час Трансильвании,2,4,3,21,(ND_ROM_treaty_of_bucharest),ND_ROM_granary_of_europe ND_ROM_march_on_prut,"Румыния нейтральна, Россия возглавляет Антанту и воюет с Австро-Венгрией",0,0
+ND_ROM_granary_of_europe,Житница Европы,5,4,5,35,(ND_ROM_golden_neutrality),ND_ROM_cross_carpathians ND_ROM_march_on_prut,Румыния ещё не выбрала сторону,0,0
+ND_ROM_march_on_prut,За Прут,8,4,3,21,(ND_ROM_honour_1883),ND_ROM_cross_carpathians ND_ROM_granary_of_europe,"Румыния нейтральна, Германия возглавляет союз и воюет с Россией",0,0
+ND_ROM_bessarabian_front,Бессарабский поход,8,5,4,28,(ND_ROM_march_on_prut),,война: Россия,5,0
+ND_ROM_chisinau_is_ours,Возвращение в Кишинёв,8,6,5,35,(ND_ROM_bessarabian_front),,Кишинёв под контролем,20,0
+ND_ROM_hypothesis_z,Гипотеза Z,1,5,3,21,(ND_ROM_cross_carpathians),ND_ROM_danube_first,война: Австро-Венгрия,3,1
+ND_ROM_danube_first,Сначала Дунай,3,5,3,21,(ND_ROM_cross_carpathians),ND_ROM_hypothesis_z,Румыния воюет с Центральными державами,3,0
+ND_ROM_mountain_passes,Держать перевалы,1,6,3,21,(ND_ROM_hypothesis_z OR ND_ROM_danube_first),,Румыния воюет с Центральными державами; Идёт второй месяц войны,0,1
+ND_ROM_flamanda,Переправа у Флэмынды,3,6,3,21,(ND_ROM_hypothesis_z OR ND_ROM_danube_first),,война: Болгария,0,1
+ND_ROM_burn_the_oil,Сжечь Прахову,1,7,3,21,(ND_ROM_mountain_passes OR ND_ROM_flamanda),,война: Германия; Идёт третий месяц войны,-2,1
+ND_ROM_battle_of_arges,Сражение на Арджеше,3,7,3,21,(ND_ROM_mountain_passes OR ND_ROM_flamanda),,Румыния воюет с Центральными державами; Идёт третий месяц войны,5,1
+ND_ROM_capital_in_jassy,Правительство в Яссах,14,5,3,21,,,Произошло событие «Столица переезжает в Яссы»,8,1
+ND_ROM_gold_to_moscow,Золото в Москву,12,6,3,21,(ND_ROM_capital_in_jassy),,Румыния в союзе с Россией,0,1
+ND_ROM_berthelot,Миссия Бертело,14,6,5,35,(ND_ROM_capital_in_jassy),,,12,1
+ND_ROM_typhus_wards,Тифозные бараки,16,6,4,28,(ND_ROM_capital_in_jassy),,,8,1
+ND_ROM_land_for_soldiers,Земля солдатам,14,7,4,28,(ND_ROM_berthelot OR ND_ROM_typhus_wards),,Идёт седьмой месяц войны,18,1
+ND_ROM_marasti,Мэрэшти,12,8,3,21,(ND_ROM_land_for_soldiers),,Румыния воюет с Центральными державами; Идёт девятый месяц войны,8,1
+ND_ROM_marasesti,Здесь не пройдут,14,8,3,21,(ND_ROM_land_for_soldiers),,Румыния воюет с Центральными державами; Идёт девятый месяц войны,12,1
+ND_ROM_oituz,Ойтузский проход,16,8,3,21,(ND_ROM_land_for_soldiers),,Бакэу под контролем; Румыния воюет с Центральными державами,5,1
+ND_ROM_focsani_armistice,Перемирие в Фокшанах,13,9,3,21,(ND_ROM_marasti OR ND_ROM_marasesti OR ND_ROM_oituz),ND_ROM_triangle_of_death,Произошло событие «Одни против всех»; Румыния воюет с Центральными державами,5,1
+ND_ROM_triangle_of_death,Треугольник смерти,15,9,3,21,(ND_ROM_marasti OR ND_ROM_marasesti OR ND_ROM_oituz),ND_ROM_focsani_armistice,Произошло событие «Одни против всех»; Румыния воюет с Центральными державами,10,0
+ND_ROM_bucharest_peace,Бухарестский мир,13,10,4,28,(ND_ROM_focsani_armistice),,Румыния воюет с Центральными державами,5,1
+ND_ROM_back_to_war,Снова в бой,13,11,3,21,(ND_ROM_bucharest_peace),,"В Австро-Венгрии, Германии или Болгарии рухнул старый порядок",20,1
+ND_ROM_prahova_oil,Нефть Праховы,21,0,5,35,,,,0,1
+ND_ROM_bucharest_arsenal,Бухарестский арсенал,19,1,5,35,(ND_ROM_prahova_oil),,,2,1
+ND_ROM_moldavian_railways,Дороги Молдавии,21,1,5,35,(ND_ROM_prahova_oil),,,0,1
+ND_ROM_constanta_port,Порт Констанца,23,1,5,35,(ND_ROM_prahova_oil),,Констанца под контролем,0,1
+ND_ROM_rifles_abroad,Закупки за границей,18,2,5,35,(ND_ROM_bucharest_arsenal),,,3,1
+ND_ROM_new_regiments,Новые полки,20,2,5,35,(ND_ROM_bucharest_arsenal OR ND_ROM_moldavian_railways),,,5,1
+ND_ROM_turtucaia,Крепость Туртукая,22,2,5,35,(ND_ROM_moldavian_railways OR ND_ROM_constanta_port),,Силистрия под контролем,3,1
+ND_ROM_flying_corps,Авиационный корпус,24,2,5,35,(ND_ROM_constanta_port),,,0,1
+ND_ROM_french_manuals,Опыт чужих окопов,19,3,5,35,(ND_ROM_rifles_abroad OR ND_ROM_new_regiments),,Европа воюет двенадцатый месяц,5,1
+ND_ROM_mountain_batteries,Горные батареи,21,3,5,35,(ND_ROM_new_regiments OR ND_ROM_turtucaia),,,2,1
+ND_ROM_war_orders,Военные заказы,23,3,5,35,(ND_ROM_turtucaia OR ND_ROM_flying_corps),,,0,1
+ND_ROM_bratianu_cabinet,Кабинет Брэтиану,31,0,4,28,,,,0,1
+ND_ROM_new_king,Немец на румынском троне,29,1,4,28,(ND_ROM_bratianu_cabinet),,Произошло событие «Смерть короля Кароля»,3,1
+ND_ROM_national_action,Национальное действие,33,1,4,28,(ND_ROM_bratianu_cabinet),,,3,1
+ND_ROM_memory_of_1907,Память о 1907 годе,28,2,5,35,(ND_ROM_new_king),ND_ROM_landlords_first,,10,0
+ND_ROM_landlords_first,Реформа подождёт,30,2,5,35,(ND_ROM_new_king),ND_ROM_memory_of_1907,,-3,1
+ND_ROM_queen_marie,Королева Мария,32,2,5,35,(ND_ROM_new_king OR ND_ROM_national_action),,,3,1
+ND_ROM_cultural_league,Лига единства,34,2,5,35,(ND_ROM_national_action),,,2,1
+ND_ROM_transylvanian_refugees,Беженцы из-за гор,33,3,5,35,(ND_ROM_queen_marie OR ND_ROM_cultural_league),,,2,1
+ND_ROM_union_cabinet,Кабинет единения,30,5,4,28,(ND_ROM_memory_of_1907 OR ND_ROM_landlords_first),,Румыния воюет; Идёт третий месяц войны,5,1
+ND_ROM_reforms_of_1917,Реформы 1917 года,30,7,5,35,(ND_ROM_union_cabinet),,Румыния воюет; Идёт девятый месяц войны,8,1
+ND_ROM_bessarabia,Сфатул Цэрий,32,9,4,28,(ND_ROM_transylvanian_refugees),,"В России победил Октябрьский переворот, Румыния с ней не воюет",0,1
+ND_ROM_bukovina,Черновицкий конгресс,34,9,4,28,(ND_ROM_transylvanian_refugees),,Черновицы под контролем или Австро-Венгрия распалась,5,1
+ND_ROM_alba_iulia,Алба-Юлия,33,11,4,28,(ND_ROM_transylvanian_refugees),,Коложвар под контролем или Австро-Венгрия распалась,20,1
+ND_ROM_greater_romania,Великая Румыния,33,12,5,35,(ND_ROM_alba_iulia) AND (ND_ROM_bessarabia OR ND_ROM_bukovina),,Бухарест под контролем; Коложвар под контролем,15,1

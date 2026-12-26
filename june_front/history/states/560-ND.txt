@@ -1,0 +1,22 @@
+state = {
+    id = 560
+    name = "ND_DISTRICT_560"
+    manpower = 1163600
+    state_category = metropolis
+    provinces = { 8971 9009 9053 9063 9071 9104 9142 9155 9156 9176 9211 9238 9254 9264 9321 9322 9328 9329 9343 9394 9422 9434 9435 9439 9467 9468 9480 9537 9555 9556 9564 9650 9677 9705 9720 9747 9763 9782 9813 9837 9838 9867 9895 9896 9914 9948 9955 9982 9983 10009 10010 10048 10049 10088 10101 10102 10155 10187 10214 10222 10263 }
+    history = {
+        owner = SOV
+        add_core_of = SOV
+        victory_points = { 9556 30 }
+        victory_points = { 9439 4 }
+        victory_points = { 9720 3 }
+        victory_points = { 10048 1 }
+        victory_points = { 9467 1 }
+        buildings = {
+            air_base = 7
+            infrastructure = 5
+            arms_factory = 3
+            industrial_complex = 3
+        }
+    }
+}

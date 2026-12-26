@@ -1,0 +1,20 @@
+state = {
+    id = 11
+    name = "ND_DISTRICT_11"
+    manpower = 1704800
+    state_category = metropolis
+    provinces = { 9604 9633 9660 9735 9746 9768 9779 9795 9796 9843 9852 9882 9906 9949 9950 10000 10007 10015 10033 10034 10116 10177 10203 }
+    history = {
+        owner = FRA
+        add_core_of = FRA
+        victory_points = { 9746 50 }
+        victory_points = { 9779 1 }
+        buildings = {
+            infrastructure = 5
+            arms_factory = 3
+            industrial_complex = 3
+            9746 = { bunker = 5 }
+            9779 = { bunker = 2 }
+        }
+    }
+}

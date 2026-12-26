@@ -1,0 +1,21 @@
+state = {
+    id = 136
+    name = "ND_DISTRICT_136"
+    manpower = 703200
+    state_category = metropolis
+    resources = {
+        tungsten = 6
+    }
+    provinces = { 7575 7666 7675 7776 7887 8011 8039 }
+    history = {
+        owner = GER
+        add_core_of = GER
+        victory_points = { 7776 20 }
+        buildings = {
+            air_base = 5
+            infrastructure = 4
+            arms_factory = 3
+            industrial_complex = 3
+        }
+    }
+}

@@ -1,0 +1,944 @@
+# Generated from data/nd_1914_advisors.csv
+characters = {
+	ND_adv_goremykin = {
+		name = ND_adv_goremykin
+		portraits = {
+			civilian = { small = GFX_nd_adv_goremykin }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_goremykin_idea
+			allowed = { original_tag = SOV }
+			available = { has_government = neutrality }
+			traits = { nd_adv_goremykin }
+			cost = 75
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_sazonov = {
+		name = ND_adv_sazonov
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_sazonov_idea
+			allowed = { original_tag = SOV }
+			available = { NOT = { has_government = communism } }
+			traits = { nd_adv_sazonov }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_krivoshein = {
+		name = ND_adv_krivoshein
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_krivoshein_idea
+			allowed = { original_tag = SOV }
+			available = { NOT = { has_government = communism } }
+			traits = { nd_adv_krivoshein }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_bark = {
+		name = ND_adv_bark
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_bark_idea
+			allowed = { original_tag = SOV }
+			available = { has_government = neutrality }
+			traits = { nd_adv_bark }
+			cost = 125
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_maklakov = {
+		name = ND_adv_maklakov
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_maklakov_idea
+			allowed = { original_tag = SOV }
+			available = { has_government = neutrality }
+			traits = { nd_adv_maklakov }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_rukhlov = {
+		name = ND_adv_rukhlov
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_rukhlov_idea
+			allowed = { original_tag = SOV }
+			available = { has_government = neutrality }
+			traits = { nd_adv_rukhlov }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_rasputin = {
+		name = ND_adv_rasputin
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_rasputin_idea
+			allowed = { original_tag = SOV }
+			available = { has_government = neutrality NOT = { has_completed_focus = ND_RUS_remove_rasputin } }
+			traits = { nd_adv_rasputin }
+			cost = 50
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_guchkov = {
+		name = ND_adv_guchkov
+		portraits = {
+			civilian = { small = GFX_nd_adv_guchkov }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_guchkov_idea
+			allowed = { original_tag = SOV }
+			available = { OR = { has_government = democratic has_completed_focus = ND_RUS_special_council has_completed_focus = ND_RUS_progressive_bloc } }
+			traits = { nd_adv_guchkov }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_milyukov = {
+		name = ND_adv_milyukov
+		portraits = {
+			civilian = { small = GFX_nd_adv_milyukov }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_milyukov_idea
+			allowed = { original_tag = SOV }
+			available = { OR = { has_government = democratic has_completed_focus = ND_RUS_progressive_bloc } }
+			traits = { nd_adv_milyukov }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_bethmann = {
+		name = ND_adv_bethmann
+		portraits = {
+			civilian = { small = GFX_nd_adv_bethmann }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_bethmann_idea
+			allowed = { original_tag = GER }
+			available = { NOT = { has_government = communism } }
+			traits = { nd_adv_bethmann }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_jagow = {
+		name = ND_adv_jagow
+		portraits = {
+			civilian = { small = GFX_nd_adv_jagow }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_jagow_idea
+			allowed = { original_tag = GER }
+			available = { has_government = neutrality }
+			traits = { nd_adv_jagow }
+			cost = 75
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_delbrueck = {
+		name = ND_adv_delbrueck
+		portraits = {
+			civilian = { small = GFX_nd_adv_delbrueck }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_delbrueck_idea
+			allowed = { original_tag = GER }
+			available = { has_government = neutrality }
+			traits = { nd_adv_delbrueck }
+			cost = 125
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_rathenau = {
+		name = ND_adv_rathenau
+		portraits = {
+			civilian = { small = GFX_nd_adv_rathenau }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_rathenau_idea
+			allowed = { original_tag = GER }
+			available = { NOT = { has_government = communism } }
+			traits = { nd_adv_rathenau }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_helfferich = {
+		name = ND_adv_helfferich
+		portraits = {
+			civilian = { small = GFX_nd_adv_helfferich }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_helfferich_idea
+			allowed = { original_tag = GER }
+			available = { has_government = neutrality }
+			traits = { nd_adv_helfferich }
+			cost = 125
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_krupp = {
+		name = ND_adv_krupp
+		portraits = {
+			civilian = { small = GFX_nd_adv_krupp }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_krupp_idea
+			allowed = { original_tag = GER }
+			available = { NOT = { has_government = communism } }
+			traits = { nd_adv_krupp }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_tirpitz = {
+		name = ND_adv_tirpitz
+		portraits = {
+			civilian = { small = GFX_nd_adv_tirpitz }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_tirpitz_idea
+			allowed = { original_tag = GER }
+			available = { has_government = neutrality }
+			traits = { nd_adv_tirpitz }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_erzberger = {
+		name = ND_adv_erzberger
+		portraits = {
+			civilian = { small = GFX_nd_adv_erzberger }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_erzberger_idea
+			allowed = { original_tag = GER }
+			available = { NOT = { has_government = communism } }
+			traits = { nd_adv_erzberger }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_berchtold = {
+		name = ND_adv_berchtold
+		portraits = {
+			civilian = { small = GFX_nd_adv_berchtold }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_berchtold_idea
+			allowed = { original_tag = AUS }
+			available = { has_government = neutrality }
+			traits = { nd_adv_berchtold }
+			cost = 75
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_tisza = {
+		name = ND_adv_tisza
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_tisza_idea
+			allowed = { original_tag = AUS }
+			available = { has_government = neutrality }
+			traits = { nd_adv_tisza }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_stuergkh = {
+		name = ND_adv_stuergkh
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_stuergkh_idea
+			allowed = { original_tag = AUS }
+			available = { has_government = neutrality }
+			traits = { nd_adv_stuergkh }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_burian = {
+		name = ND_adv_burian
+		portraits = {
+			civilian = { small = GFX_nd_adv_burian }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_burian_idea
+			allowed = { original_tag = AUS }
+			available = { has_government = neutrality }
+			traits = { nd_adv_burian }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_bilinski = {
+		name = ND_adv_bilinski
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_bilinski_idea
+			allowed = { original_tag = AUS }
+			available = { has_government = neutrality }
+			traits = { nd_adv_bilinski }
+			cost = 125
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_skoda = {
+		name = ND_adv_skoda
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_skoda_idea
+			allowed = { original_tag = AUS }
+			traits = { nd_adv_skoda }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_said_halim = {
+		name = ND_adv_said_halim
+		portraits = {
+			civilian = { small = GFX_nd_adv_said_halim }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_said_halim_idea
+			allowed = { original_tag = TUR }
+			available = { has_government = neutrality }
+			traits = { nd_adv_said_halim }
+			cost = 75
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_talaat = {
+		name = ND_adv_talaat
+		portraits = {
+			civilian = { small = GFX_nd_adv_talaat }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_talaat_idea
+			allowed = { original_tag = TUR }
+			available = { has_government = neutrality }
+			traits = { nd_adv_talaat }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_cavid = {
+		name = ND_adv_cavid
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_cavid_idea
+			allowed = { original_tag = TUR }
+			traits = { nd_adv_cavid }
+			cost = 125
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_halil = {
+		name = ND_adv_halil
+		portraits = {
+			civilian = { small = GFX_nd_adv_halil }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_halil_idea
+			allowed = { original_tag = TUR }
+			traits = { nd_adv_halil }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_hayri = {
+		name = ND_adv_hayri
+		portraits = {
+			civilian = { small = GFX_nd_adv_hayri }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_hayri_idea
+			allowed = { original_tag = TUR }
+			available = { has_government = neutrality }
+			traits = { nd_adv_hayri }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_gokalp = {
+		name = ND_adv_gokalp
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_gokalp_idea
+			allowed = { original_tag = TUR }
+			available = { has_government = neutrality }
+			traits = { nd_adv_gokalp }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_pasic = {
+		name = ND_adv_pasic
+		portraits = {
+			civilian = { small = GFX_nd_adv_pasic }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_pasic_idea
+			allowed = { original_tag = SER }
+			traits = { nd_adv_pasic }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_pacu = {
+		name = ND_adv_pacu
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_pacu_idea
+			allowed = { original_tag = SER }
+			traits = { nd_adv_pacu }
+			cost = 125
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_protic = {
+		name = ND_adv_protic
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_protic_idea
+			allowed = { original_tag = SER }
+			traits = { nd_adv_protic }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_ljuba_jovanovic = {
+		name = ND_adv_ljuba_jovanovic
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_ljuba_jovanovic_idea
+			allowed = { original_tag = SER }
+			traits = { nd_adv_ljuba_jovanovic }
+			cost = 75
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_davidovic = {
+		name = ND_adv_davidovic
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_davidovic_idea
+			allowed = { original_tag = SER }
+			traits = { nd_adv_davidovic }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_reiss = {
+		name = ND_adv_reiss
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_reiss_idea
+			allowed = { original_tag = SER }
+			traits = { nd_adv_reiss }
+			cost = 75
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_bratianu = {
+		name = ND_adv_bratianu
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_bratianu_idea
+			allowed = { original_tag = ROM }
+			traits = { nd_adv_bratianu }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_take_ionescu = {
+		name = ND_adv_take_ionescu
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_take_ionescu_idea
+			allowed = { original_tag = ROM }
+			traits = { nd_adv_take_ionescu }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_marghiloman = {
+		name = ND_adv_marghiloman
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_marghiloman_idea
+			allowed = { original_tag = ROM }
+			traits = { nd_adv_marghiloman }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_costinescu = {
+		name = ND_adv_costinescu
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_costinescu_idea
+			allowed = { original_tag = ROM }
+			traits = { nd_adv_costinescu }
+			cost = 125
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_radoslavov = {
+		name = ND_adv_radoslavov
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_radoslavov_idea
+			allowed = { original_tag = BUL }
+			traits = { nd_adv_radoslavov }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_tonchev = {
+		name = ND_adv_tonchev
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_tonchev_idea
+			allowed = { original_tag = BUL }
+			traits = { nd_adv_tonchev }
+			cost = 125
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_malinov = {
+		name = ND_adv_malinov
+		portraits = {
+			civilian = { small = GFX_nd_adv_malinov }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_malinov_idea
+			allowed = { original_tag = BUL }
+			traits = { nd_adv_malinov }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_stamboliyski = {
+		name = ND_adv_stamboliyski
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_stamboliyski_idea
+			allowed = { original_tag = BUL }
+			traits = { nd_adv_stamboliyski }
+			cost = 75
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_salandra = {
+		name = ND_adv_salandra
+		portraits = {
+			civilian = { small = GFX_nd_adv_salandra }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_salandra_idea
+			allowed = { original_tag = ITA }
+			traits = { nd_adv_salandra }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_sonnino = {
+		name = ND_adv_sonnino
+		portraits = {
+			civilian = { small = GFX_nd_adv_sonnino }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_sonnino_idea
+			allowed = { original_tag = ITA }
+			traits = { nd_adv_sonnino }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_giolitti = {
+		name = ND_adv_giolitti
+		portraits = {
+			civilian = { small = GFX_nd_adv_giolitti }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_giolitti_idea
+			allowed = { original_tag = ITA }
+			traits = { nd_adv_giolitti }
+			cost = 125
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_nitti = {
+		name = ND_adv_nitti
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_nitti_idea
+			allowed = { original_tag = ITA }
+			traits = { nd_adv_nitti }
+			cost = 125
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_plamenac = {
+		name = ND_adv_plamenac
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_plamenac_idea
+			allowed = { original_tag = MNT }
+			traits = { nd_adv_plamenac }
+			cost = 75
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_mijuskovic = {
+		name = ND_adv_mijuskovic
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_mijuskovic_idea
+			allowed = { original_tag = MNT }
+			traits = { nd_adv_mijuskovic }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_turhan = {
+		name = ND_adv_turhan
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_turhan_idea
+			allowed = { original_tag = ALB }
+			traits = { nd_adv_turhan }
+			cost = 75
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_bib_doda = {
+		name = ND_adv_bib_doda
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_bib_doda_idea
+			allowed = { original_tag = ALB }
+			traits = { nd_adv_bib_doda }
+			cost = 75
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_hammarskjold = {
+		name = ND_adv_hammarskjold
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_hammarskjold_idea
+			allowed = { original_tag = SWE }
+			traits = { nd_adv_hammarskjold }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_wallenberg = {
+		name = ND_adv_wallenberg
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_wallenberg_idea
+			allowed = { original_tag = SWE }
+			traits = { nd_adv_wallenberg }
+			cost = 125
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_branting = {
+		name = ND_adv_branting
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_branting_idea
+			allowed = { original_tag = SWE }
+			traits = { nd_adv_branting }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_zahle = {
+		name = ND_adv_zahle
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_zahle_idea
+			allowed = { original_tag = DEN }
+			traits = { nd_adv_zahle }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_scavenius = {
+		name = ND_adv_scavenius
+		portraits = {
+			civilian = { small = GFX_nd_adv_placeholder }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_scavenius_idea
+			allowed = { original_tag = DEN }
+			traits = { nd_adv_scavenius }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_knudsen = {
+		name = ND_adv_knudsen
+		portraits = {
+			civilian = { small = GFX_nd_adv_knudsen }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_knudsen_idea
+			allowed = { original_tag = NOR }
+			traits = { nd_adv_knudsen }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_ihlen = {
+		name = ND_adv_ihlen
+		portraits = {
+			civilian = { small = GFX_nd_adv_ihlen }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_ihlen_idea
+			allowed = { original_tag = NOR }
+			traits = { nd_adv_ihlen }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_trotsky = {
+		name = ND_adv_trotsky
+		portraits = {
+			civilian = { small = GFX_nd_adv_trotsky }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_trotsky_idea
+			allowed = { original_tag = SOV }
+			available = { has_country_flag = nd_rus_october_happened }
+			traits = { nd_adv_trotsky }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_sverdlov = {
+		name = ND_adv_sverdlov
+		portraits = {
+			civilian = { small = GFX_nd_adv_sverdlov }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_sverdlov_idea
+			allowed = { original_tag = SOV }
+			available = { has_country_flag = nd_rus_october_happened }
+			traits = { nd_adv_sverdlov }
+			cost = 125
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_stalin = {
+		name = ND_adv_stalin
+		portraits = {
+			civilian = { small = GFX_nd_adv_stalin }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_stalin_idea
+			allowed = { original_tag = SOV }
+			available = { has_country_flag = nd_rus_october_happened }
+			traits = { nd_adv_stalin }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_dzerzhinsky = {
+		name = ND_adv_dzerzhinsky
+		portraits = {
+			civilian = { small = GFX_nd_adv_dzerzhinsky }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_dzerzhinsky_idea
+			allowed = { original_tag = SOV }
+			available = { has_country_flag = nd_rus_october_happened }
+			traits = { nd_adv_dzerzhinsky }
+			cost = 125
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_chicherin = {
+		name = ND_adv_chicherin
+		portraits = {
+			civilian = { small = GFX_nd_adv_chicherin }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_chicherin_idea
+			allowed = { original_tag = SOV }
+			available = { has_country_flag = nd_rus_october_happened }
+			traits = { nd_adv_chicherin }
+			cost = 75
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_lukomsky = {
+		name = ND_adv_lukomsky
+		portraits = {
+			civilian = { small = GFX_nd_adv_lukomsky }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_lukomsky_idea
+			allowed = { original_tag = WRS }
+			traits = { nd_adv_lukomsky }
+			cost = 125
+			ai_will_do = { factor = 1 }
+		}
+	}
+	ND_adv_vynnychenko = {
+		name = ND_adv_vynnychenko
+		portraits = {
+			civilian = { small = GFX_nd_adv_vynnychenko }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = nd_adv_vynnychenko_idea
+			allowed = { original_tag = UKR }
+			traits = { nd_adv_vynnychenko }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+}

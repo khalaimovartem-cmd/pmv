@@ -1,0 +1,48 @@
+# November Dawn. The country is not on the map at the start, see tools/civil_war.py
+capital = 260
+
+set_research_slots = 2
+set_stability = 0.5
+set_war_support = 0.7
+
+set_technology = {
+	nd_rifles_1914 = 1
+	nd_support_1914 = 1
+	nd_field_guns_1914 = 1
+	nd_cavalry_1914 = 1
+	nd_trains_1914 = 1
+	nd_telegraph_1914 = 1
+	nd_machine_guns_1914 = 1
+	nd_engineers_1914 = 1
+}
+
+add_ideas = { extensive_conscription war_economy }
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 9000 producer = WRS }
+add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 120 producer = WRS }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 40 producer = WRS }
+
+recruit_character = ND_white_alekseev
+recruit_character = ND_white_denikin
+recruit_character = ND_white_wrangel
+recruit_character = ND_white_kolchak
+recruit_character = ND_wrangel
+recruit_character = ND_markov
+recruit_character = ND_drozdovsky
+recruit_character = ND_kutepov
+recruit_character = ND_mai_maevsky
+recruit_character = ND_romanovsky
+recruit_character = ND_shkuro
+recruit_character = ND_mamontov
+recruit_character = ND_pokrovsky
+recruit_character = ND_barbovich
+recruit_character = ND_slashchov
+recruit_character = ND_sidorin
+recruit_character = ND_adv_lukomsky
+
+set_popularities = {
+	democratic = 25
+	fascism = 0
+	communism = 0
+	neutrality = 75
+}
+set_politics = { ruling_party = neutrality elections_allowed = no }

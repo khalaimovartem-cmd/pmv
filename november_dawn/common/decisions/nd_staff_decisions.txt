@@ -1,0 +1,10 @@
+nd_staff_category = {
+	nd_staff_open_decision = {
+		icon = generic_political_discourse
+		allowed = { original_tag = SOV }
+		visible = { is_ai = no NOT = { has_country_flag = nd_staff_open } }
+		cost = 0
+		ai_will_do = { base = 0 }
+		complete_effect = { set_country_flag = nd_staff_open }
+	}
+}

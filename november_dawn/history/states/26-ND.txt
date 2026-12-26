@@ -1,0 +1,28 @@
+state = {
+    id = 26
+    name = "ND_DISTRICT_26"
+    manpower = 597800
+    state_category = city
+    provinces = { 317 318 330 331 333 334 347 353 368 369 378 394 395 404 412 418 421 424 426 429 433 451 456 457 462 470 482 511 }
+    history = {
+        owner = SOV
+        add_core_of = SOV
+		add_core_of = EST
+        victory_points = { 334 15 }
+        victory_points = { 368 1 }
+        victory_points = { 347 1 }
+        victory_points = { 395 1 }
+        victory_points = { 394 1 }
+        victory_points = { 456 1 }
+        buildings = {
+            infrastructure = 3
+            arms_factory = 1
+            industrial_complex = 1
+            334 = { naval_base = 2 coastal_bunker = 4 }
+            347 = { bunker = 1 }
+            395 = { bunker = 1 }
+            368 = { coastal_bunker = 3 }
+            394 = { coastal_bunker = 2 }
+        }
+    }
+}

@@ -1,0 +1,17 @@
+state = {
+    id = 162
+    name = "ND_DISTRICT_162"
+    manpower = 272600
+    state_category = town
+    provinces = { 6806 6929 6930 6946 7020 7073 7079 7101 7116 7188 7204 7216 7247 7276 7313 7317 7318 7330 7344 7380 7399 7400 7456 7515 7516 7536 }
+    history = {
+        owner = LUX
+        add_core_of = LUX
+        victory_points = { 7344 5 }
+        buildings = {
+            infrastructure = 2
+            arms_factory = 0
+            industrial_complex = 0
+        }
+    }
+}

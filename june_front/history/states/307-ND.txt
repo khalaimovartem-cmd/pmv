@@ -1,0 +1,19 @@
+state = {
+    id = 307
+    name = "ND_DISTRICT_307"
+    manpower = 316600
+    state_category = town
+    provinces = { 11938 11970 11977 11986 12038 12058 }
+    history = {
+        owner = BUL
+        add_core_of = BUL
+		add_core_of = YUG
+        victory_points = { 11977 8 }
+        buildings = {
+            air_base = 2
+            infrastructure = 2
+            arms_factory = 1
+            industrial_complex = 1
+        }
+    }
+}

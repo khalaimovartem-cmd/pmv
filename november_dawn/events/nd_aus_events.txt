@@ -1,0 +1,132 @@
+add_namespace = nd_aus
+
+country_event = {
+	id = nd_aus.1
+	title = nd_aus.1.t
+	desc = nd_aus.1.d
+	picture = GFX_nd_report_lvov
+	is_triggered_only = yes
+	option = {
+		name = nd_aus.1.a
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = nd_aus_discord_up_4
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 4 }
+			nd_aus_change_crisis = yes
+		}
+	}
+}
+
+country_event = {
+	id = nd_aus.2
+	title = nd_aus.2.t
+	desc = nd_aus.2.d
+	is_triggered_only = yes
+	option = {
+		name = nd_aus.2.a
+		ai_chance = { base = 1 }
+		add_stability = -0.02
+	}
+}
+
+country_event = {
+	id = nd_aus.3
+	title = nd_aus.3.t
+	desc = nd_aus.3.d
+	picture = GFX_nd_report_emperor_karl
+	is_triggered_only = yes
+	option = {
+		name = nd_aus.3.a
+		ai_chance = { base = 1 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = nd_aus.4
+	title = nd_aus.4.t
+	desc = nd_aus.4.d
+	picture = GFX_nd_report_franz_joseph
+	is_triggered_only = yes
+	option = {
+		name = nd_aus.4.a
+		ai_chance = { base = 1 }
+		promote_character = ND_emperor_karl
+		add_stability = -0.05
+		custom_effect_tooltip = nd_aus_discord_up_3
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 3 }
+			nd_aus_change_crisis = yes
+		}
+	}
+}
+
+country_event = {
+	id = nd_aus.5
+	title = nd_aus.5.t
+	desc = nd_aus.5.d
+	picture = GFX_nd_report_emperor_karl
+	is_triggered_only = yes
+	option = {
+		name = nd_aus.5.a
+		ai_chance = { base = 1 }
+		nd_aus_dissolve = yes
+		nd_aus_leave_war = yes
+	}
+}
+
+country_event = {
+	id = nd_aus.30
+	title = nd_aus.30.t
+	desc = nd_aus.30.d
+	picture = GFX_nd_report_emperor_karl
+	is_triggered_only = yes
+	option = {
+		name = nd_aus.30.a
+		ai_chance = { base = 60 }
+		AUS = { nd_aus_leave_war = yes country_event = { id = nd_aus.31 } }
+	}
+	option = {
+		name = nd_aus.30.b
+		ai_chance = { base = 40 }
+		AUS = { country_event = { id = nd_aus.32 } }
+	}
+}
+
+country_event = {
+	id = nd_aus.31
+	title = nd_aus.31.t
+	desc = nd_aus.31.d
+	picture = GFX_nd_report_emperor_karl
+	is_triggered_only = yes
+	option = {
+		name = nd_aus.31.a
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = nd_aus_discord_down_25
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = -25 }
+			nd_aus_change_crisis = yes
+		}
+		add_stability = 0.1
+		if = { limit = { country_exists = GER } GER = { add_opinion_modifier = { target = AUS modifier = nd_aus_opinion_minus_50 } } }
+	}
+}
+
+country_event = {
+	id = nd_aus.32
+	title = nd_aus.32.t
+	desc = nd_aus.32.d
+	picture = GFX_nd_report_emperor_karl
+	is_triggered_only = yes
+	option = {
+		name = nd_aus.32.a
+		ai_chance = { base = 1 }
+		add_political_power = -50
+		custom_effect_tooltip = nd_aus_discord_up_5
+		hidden_effect = {
+			set_temp_variable = { nd_aus_change = 5 }
+			nd_aus_change_crisis = yes
+		}
+		if = { limit = { country_exists = GER } GER = { add_opinion_modifier = { target = AUS modifier = nd_aus_opinion_minus_25 } } }
+	}
+}

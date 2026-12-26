@@ -1,0 +1,17 @@
+bookmarks = {
+    bookmark = {
+        name = NDW_AUGUST
+        desc = NDW_DESCRIPTION
+        date = 1914.8.1.12
+        picture = GFX_select_date_1936
+        default_country = FRA
+        default = yes
+
+        FRA = { history = NDW_FRA ideology = democratic }
+        GER = { history = NDW_GER ideology = neutrality }
+        BEL = { history = NDW_BEL ideology = democratic }
+        ENG = { history = NDW_ENG ideology = democratic }
+        "---" = { history = NDW_OTHER }
+        effect = { randomize_weather = 19140801 }
+    }
+}

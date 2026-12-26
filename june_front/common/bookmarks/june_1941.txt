@@ -1,0 +1,18 @@
+bookmarks = {
+    bookmark = {
+        name = JF_JUNE
+        desc = JF_DESCRIPTION
+        date = 1941.6.22.4
+        picture = GFX_select_date_1939
+        default_country = SOV
+        default = yes
+        SOV = { history = JF_SOV ideology = communism }
+        GER = { history = JF_GER ideology = fascism }
+        FIN = { history = JF_FIN ideology = democratic }
+        ROM = { history = JF_ROM ideology = fascism }
+        HUN = { history = JF_HUN ideology = fascism }
+        ITA = { history = JF_ITA ideology = fascism }
+        "---" = { history = JF_OTHER }
+        effect = { randomize_weather = 19410622 }
+    }
+}

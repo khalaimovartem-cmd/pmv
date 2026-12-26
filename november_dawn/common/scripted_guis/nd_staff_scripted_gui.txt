@@ -1,0 +1,374 @@
+# Written by tools/staff.py.
+scripted_gui = {
+	nd_staff_button_gui = {
+		context_type = player_context
+		parent_window_token = top_bar
+		window_name = "nd_staff_button_window"
+		visible = {
+			original_tag = SOV
+			has_global_flag = nd_scenario_1914
+			NOT = { has_country_flag = nd_rus_october_happened }
+		}
+		effects = {
+			nd_staff_toggle_click = {
+				if = {
+					limit = { has_country_flag = nd_staff_open }
+					clr_country_flag = nd_staff_open
+				}
+				else = { set_country_flag = nd_staff_open }
+			}
+		}
+		ai_enabled = { always = no }
+	}
+	nd_staff_gui = {
+		context_type = player_context
+		window_name = "nd_staff_window"
+		visible = {
+			original_tag = SOV
+			has_global_flag = nd_scenario_1914
+			NOT = { has_country_flag = nd_rus_october_happened }
+			has_country_flag = nd_staff_open
+		}
+		effects = {
+			nd_staff_close_click = { clr_country_flag = nd_staff_open }
+			nd_staff_post_1_click = { set_variable = { nd_staff_chosen = 1 } }
+			nd_staff_post_2_click = { set_variable = { nd_staff_chosen = 2 } }
+			nd_staff_post_3_click = { set_variable = { nd_staff_chosen = 3 } }
+			nd_staff_post_4_click = { set_variable = { nd_staff_chosen = 4 } }
+			nd_staff_post_5_click = { set_variable = { nd_staff_chosen = 5 } }
+			nd_staff_post_6_click = { set_variable = { nd_staff_chosen = 6 } }
+			nd_staff_post_7_click = { set_variable = { nd_staff_chosen = 7 } }
+			nd_staff_hire_1_click = {
+				if = {
+					limit = { check_variable = { nd_staff_chosen = 1 } }
+					add_command_power = -50
+					nd_staff_clear_supreme = yes
+					add_ideas = ND_staff_supreme_nikolai
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 2 } }
+					add_command_power = -40
+					nd_staff_clear_chief = yes
+					add_ideas = ND_staff_chief_yanushkevich
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 3 } }
+					add_command_power = -30
+					nd_staff_clear_quarter = yes
+					add_ideas = ND_staff_quarter_danilov
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 4 } }
+					add_command_power = -30
+					nd_staff_clear_general = yes
+					add_ideas = ND_staff_general_belyaev
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 5 } }
+					add_command_power = -30
+					nd_staff_clear_minister = yes
+					add_ideas = ND_staff_minister_sukhomlinov
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 6 } }
+					add_command_power = -30
+					nd_staff_clear_guns = yes
+					add_ideas = ND_staff_guns_kuzmin
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 7 } }
+					add_command_power = -30
+					nd_staff_clear_roads = yes
+					add_ideas = ND_staff_roads_ronzhin
+				}
+			}
+			nd_staff_hire_2_click = {
+				if = {
+					limit = { check_variable = { nd_staff_chosen = 1 } }
+					add_command_power = -50
+					nd_staff_clear_supreme = yes
+					add_ideas = ND_staff_supreme_emperor
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 2 } }
+					add_command_power = -40
+					nd_staff_clear_chief = yes
+					add_ideas = ND_staff_chief_palitsyn
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 3 } }
+					add_command_power = -30
+					nd_staff_clear_quarter = yes
+					add_ideas = ND_staff_quarter_pustovoitenko
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 4 } }
+					add_command_power = -30
+					nd_staff_clear_general = yes
+					add_ideas = ND_staff_general_averyanov
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 5 } }
+					add_command_power = -30
+					nd_staff_clear_minister = yes
+					add_ideas = ND_staff_minister_polivanov
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 6 } }
+					add_command_power = -30
+					nd_staff_clear_guns = yes
+					add_ideas = ND_staff_guns_sergei
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 7 } }
+					add_command_power = -30
+					nd_staff_clear_roads = yes
+					add_ideas = ND_staff_roads_tikhmenev
+				}
+			}
+			nd_staff_hire_3_click = {
+				if = {
+					limit = { check_variable = { nd_staff_chosen = 1 } }
+					add_command_power = -50
+					nd_staff_clear_supreme = yes
+					add_ideas = ND_staff_supreme_kuropatkin
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 2 } }
+					add_command_power = -40
+					nd_staff_clear_chief = yes
+					add_ideas = ND_staff_chief_klembovsky
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 3 } }
+					add_command_power = -30
+					nd_staff_clear_quarter = yes
+					add_ideas = ND_staff_quarter_lukomsky
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 4 } }
+					add_command_power = -30
+					nd_staff_clear_general = yes
+					add_ideas = ND_staff_general_mikhnevich
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 5 } }
+					add_command_power = -30
+					nd_staff_clear_minister = yes
+					add_ideas = ND_staff_minister_shuvaev
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 6 } }
+					add_command_power = -30
+					nd_staff_clear_guns = yes
+					add_ideas = ND_staff_guns_manikovsky
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 7 } }
+					add_command_power = -30
+					nd_staff_clear_roads = yes
+					add_ideas = ND_staff_roads_kislyakov
+				}
+			}
+			nd_staff_hire_4_click = {
+				if = {
+					limit = { check_variable = { nd_staff_chosen = 1 } }
+					add_command_power = -50
+					nd_staff_clear_supreme = yes
+					add_ideas = ND_staff_supreme_mikhail
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 2 } }
+					add_command_power = -40
+					nd_staff_clear_chief = yes
+					add_ideas = ND_staff_chief_diterikhs
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 3 } }
+					add_command_power = -30
+					nd_staff_clear_quarter = yes
+					add_ideas = ND_staff_quarter_borisov
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 4 } }
+					add_command_power = -30
+					nd_staff_clear_general = yes
+					add_ideas = ND_staff_general_zankevich
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 5 } }
+					add_command_power = -30
+					nd_staff_clear_minister = yes
+					add_ideas = ND_staff_minister_vernander
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 6 } }
+					add_command_power = -30
+					nd_staff_clear_guns = yes
+					add_ideas = ND_staff_guns_barsukov
+				}
+				else_if = {
+					limit = { check_variable = { nd_staff_chosen = 7 } }
+					add_command_power = -30
+					nd_staff_clear_roads = yes
+					add_ideas = ND_staff_roads_dobryshin
+				}
+			}
+		}
+		triggers = {
+			nd_staff_mark_1_visible = { check_variable = { nd_staff_chosen = 1 } }
+			nd_staff_mark_2_visible = { check_variable = { nd_staff_chosen = 2 } }
+			nd_staff_mark_3_visible = { check_variable = { nd_staff_chosen = 3 } }
+			nd_staff_mark_4_visible = { check_variable = { nd_staff_chosen = 4 } }
+			nd_staff_mark_5_visible = { check_variable = { nd_staff_chosen = 5 } }
+			nd_staff_mark_6_visible = { check_variable = { nd_staff_chosen = 6 } }
+			nd_staff_mark_7_visible = { check_variable = { nd_staff_chosen = 7 } }
+			nd_staff_hire_1_visible = {
+				NOT = { OR = {
+					AND = { check_variable = { nd_staff_chosen = 1 } has_idea = ND_staff_supreme_nikolai }
+					AND = { check_variable = { nd_staff_chosen = 2 } has_idea = ND_staff_chief_yanushkevich }
+					AND = { check_variable = { nd_staff_chosen = 3 } has_idea = ND_staff_quarter_danilov }
+					AND = { check_variable = { nd_staff_chosen = 4 } has_idea = ND_staff_general_belyaev }
+					AND = { check_variable = { nd_staff_chosen = 5 } has_idea = ND_staff_minister_sukhomlinov }
+					AND = { check_variable = { nd_staff_chosen = 6 } has_idea = ND_staff_guns_kuzmin }
+					AND = { check_variable = { nd_staff_chosen = 7 } has_idea = ND_staff_roads_ronzhin }
+				} }
+			}
+			nd_staff_serves_1_visible = {
+				OR = {
+					AND = { check_variable = { nd_staff_chosen = 1 } has_idea = ND_staff_supreme_nikolai }
+					AND = { check_variable = { nd_staff_chosen = 2 } has_idea = ND_staff_chief_yanushkevich }
+					AND = { check_variable = { nd_staff_chosen = 3 } has_idea = ND_staff_quarter_danilov }
+					AND = { check_variable = { nd_staff_chosen = 4 } has_idea = ND_staff_general_belyaev }
+					AND = { check_variable = { nd_staff_chosen = 5 } has_idea = ND_staff_minister_sukhomlinov }
+					AND = { check_variable = { nd_staff_chosen = 6 } has_idea = ND_staff_guns_kuzmin }
+					AND = { check_variable = { nd_staff_chosen = 7 } has_idea = ND_staff_roads_ronzhin }
+				}
+			}
+			nd_staff_hire_1_click_enabled = {
+				OR = {
+					AND = { check_variable = { nd_staff_chosen = 1 } command_power > 49 NOT = { has_idea = ND_staff_supreme_nikolai } }
+					AND = { check_variable = { nd_staff_chosen = 2 } command_power > 39 NOT = { has_idea = ND_staff_chief_yanushkevich } }
+					AND = { check_variable = { nd_staff_chosen = 3 } command_power > 29 NOT = { has_idea = ND_staff_quarter_danilov } }
+					AND = { check_variable = { nd_staff_chosen = 4 } command_power > 29 NOT = { has_idea = ND_staff_general_belyaev } }
+					AND = { check_variable = { nd_staff_chosen = 5 } command_power > 29 NOT = { has_idea = ND_staff_minister_sukhomlinov } }
+					AND = { check_variable = { nd_staff_chosen = 6 } command_power > 29 NOT = { has_idea = ND_staff_guns_kuzmin } }
+					AND = { check_variable = { nd_staff_chosen = 7 } command_power > 29 NOT = { has_idea = ND_staff_roads_ronzhin } }
+				}
+			}
+			nd_staff_hire_2_visible = {
+				NOT = { OR = {
+					AND = { check_variable = { nd_staff_chosen = 1 } has_idea = ND_staff_supreme_emperor }
+					AND = { check_variable = { nd_staff_chosen = 2 } has_idea = ND_staff_chief_palitsyn }
+					AND = { check_variable = { nd_staff_chosen = 3 } has_idea = ND_staff_quarter_pustovoitenko }
+					AND = { check_variable = { nd_staff_chosen = 4 } has_idea = ND_staff_general_averyanov }
+					AND = { check_variable = { nd_staff_chosen = 5 } has_idea = ND_staff_minister_polivanov }
+					AND = { check_variable = { nd_staff_chosen = 6 } has_idea = ND_staff_guns_sergei }
+					AND = { check_variable = { nd_staff_chosen = 7 } has_idea = ND_staff_roads_tikhmenev }
+				} }
+			}
+			nd_staff_serves_2_visible = {
+				OR = {
+					AND = { check_variable = { nd_staff_chosen = 1 } has_idea = ND_staff_supreme_emperor }
+					AND = { check_variable = { nd_staff_chosen = 2 } has_idea = ND_staff_chief_palitsyn }
+					AND = { check_variable = { nd_staff_chosen = 3 } has_idea = ND_staff_quarter_pustovoitenko }
+					AND = { check_variable = { nd_staff_chosen = 4 } has_idea = ND_staff_general_averyanov }
+					AND = { check_variable = { nd_staff_chosen = 5 } has_idea = ND_staff_minister_polivanov }
+					AND = { check_variable = { nd_staff_chosen = 6 } has_idea = ND_staff_guns_sergei }
+					AND = { check_variable = { nd_staff_chosen = 7 } has_idea = ND_staff_roads_tikhmenev }
+				}
+			}
+			nd_staff_hire_2_click_enabled = {
+				OR = {
+					AND = { check_variable = { nd_staff_chosen = 1 } command_power > 49 NOT = { has_idea = ND_staff_supreme_emperor } NOT = { has_country_flag = nd_rus_february_happened } }
+					AND = { check_variable = { nd_staff_chosen = 2 } command_power > 39 NOT = { has_idea = ND_staff_chief_palitsyn } }
+					AND = { check_variable = { nd_staff_chosen = 3 } command_power > 29 NOT = { has_idea = ND_staff_quarter_pustovoitenko } }
+					AND = { check_variable = { nd_staff_chosen = 4 } command_power > 29 NOT = { has_idea = ND_staff_general_averyanov } }
+					AND = { check_variable = { nd_staff_chosen = 5 } command_power > 29 NOT = { has_idea = ND_staff_minister_polivanov } }
+					AND = { check_variable = { nd_staff_chosen = 6 } command_power > 29 NOT = { has_idea = ND_staff_guns_sergei } }
+					AND = { check_variable = { nd_staff_chosen = 7 } command_power > 29 NOT = { has_idea = ND_staff_roads_tikhmenev } }
+				}
+			}
+			nd_staff_hire_3_visible = {
+				NOT = { OR = {
+					AND = { check_variable = { nd_staff_chosen = 1 } has_idea = ND_staff_supreme_kuropatkin }
+					AND = { check_variable = { nd_staff_chosen = 2 } has_idea = ND_staff_chief_klembovsky }
+					AND = { check_variable = { nd_staff_chosen = 3 } has_idea = ND_staff_quarter_lukomsky }
+					AND = { check_variable = { nd_staff_chosen = 4 } has_idea = ND_staff_general_mikhnevich }
+					AND = { check_variable = { nd_staff_chosen = 5 } has_idea = ND_staff_minister_shuvaev }
+					AND = { check_variable = { nd_staff_chosen = 6 } has_idea = ND_staff_guns_manikovsky }
+					AND = { check_variable = { nd_staff_chosen = 7 } has_idea = ND_staff_roads_kislyakov }
+				} }
+			}
+			nd_staff_serves_3_visible = {
+				OR = {
+					AND = { check_variable = { nd_staff_chosen = 1 } has_idea = ND_staff_supreme_kuropatkin }
+					AND = { check_variable = { nd_staff_chosen = 2 } has_idea = ND_staff_chief_klembovsky }
+					AND = { check_variable = { nd_staff_chosen = 3 } has_idea = ND_staff_quarter_lukomsky }
+					AND = { check_variable = { nd_staff_chosen = 4 } has_idea = ND_staff_general_mikhnevich }
+					AND = { check_variable = { nd_staff_chosen = 5 } has_idea = ND_staff_minister_shuvaev }
+					AND = { check_variable = { nd_staff_chosen = 6 } has_idea = ND_staff_guns_manikovsky }
+					AND = { check_variable = { nd_staff_chosen = 7 } has_idea = ND_staff_roads_kislyakov }
+				}
+			}
+			nd_staff_hire_3_click_enabled = {
+				OR = {
+					AND = { check_variable = { nd_staff_chosen = 1 } command_power > 49 NOT = { has_idea = ND_staff_supreme_kuropatkin } }
+					AND = { check_variable = { nd_staff_chosen = 2 } command_power > 39 NOT = { has_idea = ND_staff_chief_klembovsky } }
+					AND = { check_variable = { nd_staff_chosen = 3 } command_power > 29 NOT = { has_idea = ND_staff_quarter_lukomsky } }
+					AND = { check_variable = { nd_staff_chosen = 4 } command_power > 29 NOT = { has_idea = ND_staff_general_mikhnevich } }
+					AND = { check_variable = { nd_staff_chosen = 5 } command_power > 29 NOT = { has_idea = ND_staff_minister_shuvaev } }
+					AND = { check_variable = { nd_staff_chosen = 6 } command_power > 29 NOT = { has_idea = ND_staff_guns_manikovsky } }
+					AND = { check_variable = { nd_staff_chosen = 7 } command_power > 29 NOT = { has_idea = ND_staff_roads_kislyakov } }
+				}
+			}
+			nd_staff_hire_4_visible = {
+				NOT = { OR = {
+					AND = { check_variable = { nd_staff_chosen = 1 } has_idea = ND_staff_supreme_mikhail }
+					AND = { check_variable = { nd_staff_chosen = 2 } has_idea = ND_staff_chief_diterikhs }
+					AND = { check_variable = { nd_staff_chosen = 3 } has_idea = ND_staff_quarter_borisov }
+					AND = { check_variable = { nd_staff_chosen = 4 } has_idea = ND_staff_general_zankevich }
+					AND = { check_variable = { nd_staff_chosen = 5 } has_idea = ND_staff_minister_vernander }
+					AND = { check_variable = { nd_staff_chosen = 6 } has_idea = ND_staff_guns_barsukov }
+					AND = { check_variable = { nd_staff_chosen = 7 } has_idea = ND_staff_roads_dobryshin }
+				} }
+			}
+			nd_staff_serves_4_visible = {
+				OR = {
+					AND = { check_variable = { nd_staff_chosen = 1 } has_idea = ND_staff_supreme_mikhail }
+					AND = { check_variable = { nd_staff_chosen = 2 } has_idea = ND_staff_chief_diterikhs }
+					AND = { check_variable = { nd_staff_chosen = 3 } has_idea = ND_staff_quarter_borisov }
+					AND = { check_variable = { nd_staff_chosen = 4 } has_idea = ND_staff_general_zankevich }
+					AND = { check_variable = { nd_staff_chosen = 5 } has_idea = ND_staff_minister_vernander }
+					AND = { check_variable = { nd_staff_chosen = 6 } has_idea = ND_staff_guns_barsukov }
+					AND = { check_variable = { nd_staff_chosen = 7 } has_idea = ND_staff_roads_dobryshin }
+				}
+			}
+			nd_staff_hire_4_click_enabled = {
+				OR = {
+					AND = { check_variable = { nd_staff_chosen = 1 } command_power > 49 NOT = { has_idea = ND_staff_supreme_mikhail } }
+					AND = { check_variable = { nd_staff_chosen = 2 } command_power > 39 NOT = { has_idea = ND_staff_chief_diterikhs } }
+					AND = { check_variable = { nd_staff_chosen = 3 } command_power > 29 NOT = { has_idea = ND_staff_quarter_borisov } }
+					AND = { check_variable = { nd_staff_chosen = 4 } command_power > 29 NOT = { has_idea = ND_staff_general_zankevich } }
+					AND = { check_variable = { nd_staff_chosen = 5 } command_power > 29 NOT = { has_idea = ND_staff_minister_vernander } }
+					AND = { check_variable = { nd_staff_chosen = 6 } command_power > 29 NOT = { has_idea = ND_staff_guns_barsukov } }
+					AND = { check_variable = { nd_staff_chosen = 7 } command_power > 29 NOT = { has_idea = ND_staff_roads_dobryshin } }
+				}
+			}
+		}
+		properties = {
+			nd_staff_post_1_photo = { image = "[get_staff_post_1_photo]" }
+			nd_staff_post_2_photo = { image = "[get_staff_post_2_photo]" }
+			nd_staff_post_3_photo = { image = "[get_staff_post_3_photo]" }
+			nd_staff_post_4_photo = { image = "[get_staff_post_4_photo]" }
+			nd_staff_post_5_photo = { image = "[get_staff_post_5_photo]" }
+			nd_staff_post_6_photo = { image = "[get_staff_post_6_photo]" }
+			nd_staff_post_7_photo = { image = "[get_staff_post_7_photo]" }
+			nd_staff_officer_1_photo = { image = "[get_staff_officer_1_photo]" }
+			nd_staff_officer_2_photo = { image = "[get_staff_officer_2_photo]" }
+			nd_staff_officer_3_photo = { image = "[get_staff_officer_3_photo]" }
+			nd_staff_officer_4_photo = { image = "[get_staff_officer_4_photo]" }
+		}
+		ai_enabled = { always = no }
+	}
+}
