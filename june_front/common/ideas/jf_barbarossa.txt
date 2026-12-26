@@ -1,0 +1,34 @@
+ideas = {
+    country = {
+        jf_ger_first_wave = {
+            picture = generic_air_bonus
+            allowed = { always = no }
+            removal_cost = -1
+            cancel = { NOT = { has_war_with = SOV } }
+            modifier = {
+                air_mission_efficiency = 0.15
+                air_bombing_targetting = 0.10
+            }
+        }
+        jf_sov_airfields_hit = {
+            picture = disorganized_ground_crews_spirit
+            allowed = { always = no }
+            removal_cost = -1
+            cancel = { NOT = { has_war_with = GER } }
+            modifier = {
+                air_mission_efficiency = -0.35
+                air_detection = -0.20
+            }
+        }
+        jf_sov_disrupted_air_control = {
+            picture = SOV_red_airforce
+            allowed = { always = no }
+            removal_cost = -1
+            cancel = { NOT = { has_war_with = GER } }
+            modifier = {
+                air_mission_efficiency = -0.15
+                air_detection = -0.10
+            }
+        }
+    }
+}
