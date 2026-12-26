@@ -1,16 +1,20 @@
 state = {
     id = 151
     name = "ND_DISTRICT_151"
-    manpower = 721400
+    manpower = 726600
     state_category = large_city
     resources = {
         coal = 8
     }
-    provinces = { 8273 8391 8424 8539 8572 8604 8621 8696 8743 8753 8898 8908 8909 9033 }
+    provinces = { 8273 8391 8424 8539 8572 8604 8621 8696 8743 8753 8898 8908 8909 9033 13088 13089 }
     history = {
         owner = GER
         add_core_of = GER
         victory_points = { 8572 20 }
+        victory_points = { 8391 1 }
+        victory_points = { 8604 1 }
+        victory_points = { 13089 1 }
+        victory_points = { 8539 1 }
         buildings = {
             air_base = 5
             infrastructure = 4
