@@ -1,0 +1,52 @@
+# Written by tools/june_italy.py
+add_namespace = jf_italy
+
+news_event = {
+	id = jf_italy.1
+	title = jf_italy.1.t
+	desc = jf_italy.1.d
+	picture = GFX_news_event_italian_tank_desert
+	major = yes
+	is_triggered_only = yes
+	option = { name = jf_italy.1.a }
+}
+
+news_event = {
+	id = jf_italy.2
+	title = jf_italy.2.t
+	desc = jf_italy.2.d
+	picture = GFX_news_event_generic_army
+	major = yes
+	is_triggered_only = yes
+	option = { name = jf_italy.2.a }
+}
+
+news_event = {
+	id = jf_italy.3
+	title = jf_italy.3.t
+	desc = jf_italy.3.d
+	picture = GFX_news_event_ast_troops_landing
+	major = yes
+	is_triggered_only = yes
+	option = { name = jf_italy.3.a }
+}
+
+news_event = {
+	id = jf_italy.4
+	title = jf_italy.4.t
+	desc = jf_italy.4.d
+	picture = GFX_news_event_soldiers_marching
+	major = yes
+	is_triggered_only = yes
+	option = { name = jf_italy.4.a }
+}
+
+news_event = {
+	id = jf_italy.5
+	title = jf_italy.5.t
+	desc = jf_italy.5.d
+	picture = GFX_news_event_generic_sign_treaty1
+	major = yes
+	is_triggered_only = yes
+	option = { name = jf_italy.5.a }
+}
