@@ -1,0 +1,316 @@
+# Written by tools/june_focus.py
+jf_sov_history = {
+	name = jf_sov_history
+	desc = jf_sov_history
+	enable = {
+		original_tag = SOV
+		is_historical_focus_on = yes
+	}
+	ai_national_focuses = {
+		JF_SOV_gko
+		JF_SOV_stavka
+		JF_SOV_all_for_front
+		JF_SOV_sacred_war
+		JF_SOV_fourteen_ages
+		JF_SOV_reserves
+		JF_SOV_tank_hunters
+		JF_SOV_fighters
+		JF_SOV_overtime
+		JF_SOV_ural
+		JF_SOV_war_timetable
+		JF_SOV_commissars
+		JF_SOV_partisans
+		JF_SOV_london
+		JF_SOV_militia
+		JF_SOV_siberians
+		JF_SOV_tank_brigades
+		JF_SOV_katyusha
+		JF_SOV_shturmovik
+		JF_SOV_women
+		JF_SOV_ration_cards
+		JF_SOV_tankograd
+		JF_SOV_evacuees
+		JF_SOV_pechora
+		JF_SOV_order_270
+		JF_SOV_parade
+		JF_SOV_central_staff
+		JF_SOV_moscow_conference
+		JF_SOV_mozhaisk
+		JF_SOV_road_of_life
+		JF_SOV_guards
+		JF_SOV_artillery_offensive
+		JF_SOV_air_armies
+		JF_SOV_defence_fund
+		JF_SOV_conveyor
+		JF_SOV_magnitka
+		JF_SOV_second_baku
+		JF_SOV_order_227
+		JF_SOV_rail_war
+		JF_SOV_arctic
+		JF_SOV_persian
+		JF_SOV_counterblow
+		JF_SOV_tank_corps
+		JF_SOV_order_306
+		JF_SOV_breakthrough_artillery
+		JF_SOV_ppsh
+		JF_SOV_ammunition
+		JF_SOV_volga_aircraft
+		JF_SOV_fuel
+		JF_SOV_single_command
+		JF_SOV_orders
+		JF_SOV_comintern
+		JF_SOV_aluminium
+		JF_SOV_uranus
+		JF_SOV_assault_groups
+		JF_SOV_kuban
+		JF_SOV_front_brigades
+		JF_SOV_t_34_85
+		JF_SOV_science
+		JF_SOV_epaulettes
+		JF_SOV_church
+		JF_SOV_tank_armies
+		JF_SOV_zveroboy
+		JF_SOV_rebuild
+		JF_SOV_liberation
+		JF_SOV_deep_operation
+		JF_SOV_ten_blows
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+jf_ger_history = {
+	name = jf_ger_history
+	desc = jf_ger_history
+	enable = {
+		original_tag = GER
+		is_historical_focus_on = yes
+	}
+	ai_national_focuses = {
+		JF_GER_wolfsschanze
+		JF_GER_directive_21
+		JF_GER_blitz_economy
+		JF_GER_east_ministry
+		JF_GER_allies
+		JF_GER_panzer_groups
+		JF_GER_infantry_march
+		JF_GER_air_fleets
+		JF_GER_armaments_ministry
+		JF_GER_gauge
+		JF_GER_synthetic_fuel
+		JF_GER_exploitation
+		JF_GER_arms_for_oil
+		JF_GER_allied_corps
+		JF_GER_cauldrons
+		JF_GER_field_repair
+		JF_GER_pak
+		JF_GER_winter_clothing
+		JF_GER_stukas
+		JF_GER_air_bridge
+		JF_GER_central_planning
+		JF_GER_forced_labour
+		JF_GER_ukraine
+		JF_GER_ploesti
+		JF_GER_petsamo
+		JF_GER_rear_security
+		JF_GER_newsreel
+		JF_GER_eastern_battalions
+		JF_GER_panzer_armies
+		JF_GER_assault_guns
+		JF_GER_mountain_jaeger
+		JF_GER_fw_190
+		JF_GER_nibelungenwerk
+		JF_GER_silesia
+		JF_GER_br_52
+		JF_GER_hydrogenation
+		JF_GER_halt_order
+		JF_GER_panther
+		JF_GER_grenadiers
+		JF_GER_siege_guns
+		JF_GER_reich_defence
+		JF_GER_committees
+		JF_GER_simplify
+		JF_GER_save_fuel
+		JF_GER_total_war
+		JF_GER_blau
+		JF_GER_panther_wotan
+		JF_GER_jets
+		JF_GER_underground
+		JF_GER_tank_programme
+		JF_GER_wonder_weapons
+		JF_GER_volkssturm
+		JF_GER_fortresses
+		JF_GER_citadel
+		JF_GER_mobile_defence
+		JF_GER_panzerfaust
+		JF_GER_peak
+		JF_GER_home_soil
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+jf_fin_history = {
+	name = jf_fin_history
+	desc = jf_fin_history
+	enable = {
+		original_tag = FIN
+		is_historical_focus_on = yes
+	}
+	ai_national_focuses = {
+		JF_FIN_continuation
+		JF_FIN_karelian_army
+		JF_FIN_war_economy
+		JF_FIN_scabbard
+		JF_FIN_lotta
+		JF_FIN_patrols
+		JF_FIN_motti
+		JF_FIN_trophies
+		JF_FIN_mortars
+		JF_FIN_grain
+		JF_FIN_east_karelia
+		JF_FIN_separate_war
+		JF_FIN_jaegers
+		JF_FIN_vkt
+		JF_FIN_lagus
+		JF_FIN_suomi_gun
+		JF_FIN_nickel
+		JF_FIN_power
+		JF_FIN_karelia_rule
+		JF_FIN_salpa
+		JF_FIN_squadron_24
+		JF_FIN_state_aircraft
+		JF_FIN_seek_peace
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+jf_rom_history = {
+	name = jf_rom_history
+	desc = jf_rom_history
+	enable = {
+		original_tag = ROM
+		is_historical_focus_on = yes
+	}
+	ai_national_focuses = {
+		JF_ROM_prut
+		JF_ROM_two_armies
+		JF_ROM_axis_oil
+		JF_ROM_bessarabia
+		JF_ROM_conducator
+		JF_ROM_mountain_corps
+		JF_ROM_cavalry
+		JF_ROM_resita_gun
+		JF_ROM_ploesti_flak
+		JF_ROM_prahova
+		JF_ROM_brasov
+		JF_ROM_to_the_volga
+		JF_ROM_vienna
+		JF_ROM_odessa_lessons
+		JF_ROM_first_armoured
+		JF_ROM_iar_80
+		JF_ROM_oil_price
+		JF_ROM_malaxa
+		JF_ROM_transnistria
+		JF_ROM_king
+		JF_ROM_focsani
+		JF_ROM_maresal
+		JF_ROM_harvest
+		JF_ROM_august_23
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+jf_hun_history = {
+	name = jf_hun_history
+	desc = jf_hun_history
+	enable = {
+		original_tag = HUN
+		is_historical_focus_on = yes
+	}
+	ai_national_focuses = {
+		JF_HUN_kassa
+		JF_HUN_rapid_corps
+		JF_HUN_gyor
+		JF_HUN_regent
+		JF_HUN_bardossy
+		JF_HUN_second_army
+		JF_HUN_border_guards
+		JF_HUN_pumas
+		JF_HUN_csepel
+		JF_HUN_bauxite
+		JF_HUN_zala
+		JF_HUN_kallay
+		JF_HUN_turan
+		JF_HUN_arpad
+		JF_HUN_szent_laszlo
+		JF_HUN_diosgyor
+		JF_HUN_danube_aircraft
+		JF_HUN_horthy_armistice
+		JF_HUN_zrinyi
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+jf_ita_history = {
+	name = jf_ita_history
+	desc = jf_ita_history
+	enable = {
+		original_tag = ITA
+		is_historical_focus_on = yes
+	}
+	ai_national_focuses = {
+		JF_ITA_csir
+		JF_ITA_truckless
+		JF_ITA_autarky
+		JF_ITA_crusade
+		JF_ITA_rome_berlin
+		JF_ITA_alpini
+		JF_ITA_savoia
+		JF_ITA_mas
+		JF_ITA_milan
+		JF_ITA_lorries
+		JF_ITA_terni
+		JF_ITA_armir
+		JF_ITA_semovente
+		JF_ITA_bersaglieri
+		JF_ITA_folgore
+		JF_ITA_breda
+		JF_ITA_war_production
+		JF_ITA_regime_crisis
+		JF_ITA_grand_council
+	}
+	weight = {
+		factor = 1.0
+	}
+}
+jf_slo_history = {
+	name = jf_slo_history
+	desc = jf_slo_history
+	enable = {
+		original_tag = SLO
+		is_historical_focus_on = yes
+	}
+	ai_national_focuses = {
+		JF_SLO_protection
+		JF_SLO_rapid_group
+		JF_SLO_dubnica
+		JF_SLO_party_state
+		JF_SLO_guard
+		JF_SLO_rapid_division
+		JF_SLO_security_division
+		JF_SLO_timber
+		JF_SLO_podbrezova
+		JF_SLO_transit
+		JF_SLO_uprising
+		JF_SLO_carpathians
+		JF_SLO_squadron_13
+		JF_SLO_apollo
+	}
+	weight = {
+		factor = 1.0
+	}
+}

@@ -1,0 +1,2424 @@
+# Written by tools/june_focus.py
+focus_tree = {
+	id = jf_sov_focus_tree
+	# The trees of the base game ask for 10 to 50
+	country = {
+		factor = 0
+		modifier = {
+			add = 1000
+			original_tag = SOV
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = { x = 50 y = 1500 }
+	initial_show_position = { x = 18 y = 0 }
+
+	focus = {
+		id = JF_SOV_gko
+		icon = GFX_goal_generic_soviet_construction
+		x = 5
+		y = 0
+		cost = 2
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_political_power = 100
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_state } } }
+					add_dynamic_modifier = { modifier = jf_sov_state }
+				}
+			}
+			custom_effect_tooltip = jf_sov_state_tt
+			add_to_variable = {
+				jf_sov_state_political_power_factor = 0.1
+				tooltip = political_power_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_sacred_war
+		icon = GFX_goal_generic_propaganda
+		x = 3
+		y = 1
+		cost = 2
+		prerequisite = { focus = JF_SOV_gko }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_state } } }
+					add_dynamic_modifier = { modifier = jf_sov_state }
+				}
+			}
+			custom_effect_tooltip = jf_sov_state_tt
+			add_to_variable = {
+				jf_sov_state_war_support_factor = 0.05
+				tooltip = war_support_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_fourteen_ages
+		icon = GFX_focus_generic_manpower
+		x = 7
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_SOV_gko }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_manpower = 100000
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_conscription_factor = 0.1
+				tooltip = conscription_factor_tt
+			}
+			add_to_variable = {
+				jf_sov_army_mobilization_speed = 0.15
+				tooltip = mobilization_speed_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_commissars
+		icon = GFX_focus_generic_communist
+		x = 2
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_SOV_sacred_war }
+		mutually_exclusive = { focus = JF_SOV_trust_commanders }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_stability = 0.03
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_army_org_factor = 0.05
+				tooltip = army_org_factor_tt
+			}
+			add_to_variable = {
+				jf_sov_army_command_power_gain_mult = -0.1
+				tooltip = command_power_gain_mult_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_trust_commanders
+		icon = GFX_focus_generic_military_academy
+		x = 4
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_SOV_sacred_war }
+		mutually_exclusive = { focus = JF_SOV_commissars }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			add_stability = -0.04
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_command_power_gain_mult = 0.1
+				tooltip = command_power_gain_mult_tt
+			}
+			add_to_variable = {
+				jf_sov_army_max_planning_factor = 0.05
+				tooltip = max_planning_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_partisans
+		icon = GFX_focus_generic_forest_brothers
+		x = 7
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_SOV_fourteen_ages }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_state } } }
+					add_dynamic_modifier = { modifier = jf_sov_state }
+				}
+			}
+			custom_effect_tooltip = jf_sov_state_tt
+			add_to_variable = {
+				jf_sov_state_resistance_target_on_our_occupied_states = 0.1
+				tooltip = resistance_target_on_our_occupied_states_tt
+			}
+			add_to_variable = {
+				jf_sov_state_resistance_growth_on_our_occupied_states = 0.15
+				tooltip = resistance_growth_on_our_occupied_states_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_london
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 10
+		y = 2
+		cost = 2
+		prerequisite = { focus = JF_SOV_gko }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_political_power = 50
+			if = {
+				limit = { country_exists = ENG }
+				ENG = { add_opinion_modifier = { target = SOV modifier = jf_focus_good } }
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment_1
+				amount = 200
+				producer = SOV
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_order_270
+		icon = GFX_focus_generic_court
+		x = 2
+		y = 3
+		cost = 2
+		prerequisite = { focus = JF_SOV_commissars focus = JF_SOV_trust_commanders }
+		available = {
+			OR = {
+				NOT = { controls_state = 59 }
+				NOT = { controls_state = 20 }
+				NOT = { controls_state = 91 }
+				NOT = { controls_state = 12 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_stability = -0.03
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_army_core_defence_factor = 0.05
+				tooltip = army_core_defence_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_parade
+		icon = GFX_focus_SOV_the_defense_of_moscow
+		x = 4
+		y = 3
+		cost = 3
+		prerequisite = { focus = JF_SOV_sacred_war }
+		available = {
+			has_war_with = GER
+			controls_state = 241
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			add_timed_idea = {
+				idea = JF_SOV_parade_spirit
+				days = 60
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_central_staff
+		icon = GFX_focus_generic_commission
+		x = 7
+		y = 3
+		cost = 3
+		prerequisite = { focus = JF_SOV_partisans }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_state } } }
+					add_dynamic_modifier = { modifier = jf_sov_state }
+				}
+			}
+			custom_effect_tooltip = jf_sov_state_tt
+			add_to_variable = {
+				jf_sov_state_resistance_target_on_our_occupied_states = 0.05
+				tooltip = resistance_target_on_our_occupied_states_tt
+			}
+			add_to_variable = {
+				jf_sov_state_resistance_damage_to_garrison_on_our_occupied_states = 0.2
+				tooltip = resistance_damage_to_garrison_on_our_occupied_states_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_moscow_conference
+		icon = GFX_focus_generic_conference
+		x = 10
+		y = 3
+		cost = 3
+		prerequisite = { focus = JF_SOV_london }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = motorized_equipment_1
+				amount = 500
+				producer = SOV
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment_1
+				amount = 300
+				producer = SOV
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_economy } } }
+					add_dynamic_modifier = { modifier = jf_sov_economy }
+				}
+			}
+			custom_effect_tooltip = jf_sov_economy_tt
+			add_to_variable = {
+				jf_sov_economy_production_lack_of_resource_penalty_factor = -0.05
+				tooltip = production_lack_of_resource_penalty_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_order_227
+		icon = GFX_focus_generic_total_war
+		x = 2
+		y = 4
+		cost = 2
+		prerequisite = { focus = JF_SOV_order_270 }
+		available = {
+			OR = {
+				NOT = { controls_state = 534 }
+				NOT = { controls_state = 542 }
+				NOT = { controls_state = 109 }
+				NOT = { controls_state = 245 }
+				NOT = { controls_state = 525 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_stability = -0.03
+			add_war_support = 0.05
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_army_core_defence_factor = 0.05
+				tooltip = army_core_defence_factor_tt
+			}
+			add_to_variable = {
+				jf_sov_army_dig_in_speed_factor = 0.1
+				tooltip = dig_in_speed_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_rail_war
+		icon = GFX_focus_generic_sabotage
+		x = 7
+		y = 4
+		cost = 3
+		prerequisite = { focus = JF_SOV_central_staff }
+		available = {
+			has_war_with = GER
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_timed_idea = {
+				idea = JF_SOV_rail_war_spirit
+				days = 90
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_arctic
+		icon = GFX_focus_generic_north_atlantic_fleet
+		x = 9
+		y = 4
+		cost = 3
+		prerequisite = { focus = JF_SOV_moscow_conference }
+		available = {
+			OR = {
+				controls_state = 415
+				controls_state = 401
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = motorized_equipment_1
+				amount = 500
+				producer = SOV
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment_1
+				amount = 300
+				producer = SOV
+			}
+			add_fuel = 30000
+		}
+	}
+
+	focus = {
+		id = JF_SOV_persian
+		icon = GFX_focus_generic_truck
+		x = 11
+		y = 4
+		cost = 3
+		prerequisite = { focus = JF_SOV_moscow_conference }
+		available = {
+			controls_state = 586
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = motorized_equipment_1
+				amount = 1000
+				producer = SOV
+			}
+			add_equipment_to_stockpile = {
+				type = train_equipment_1
+				amount = 20
+				producer = SOV
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_single_command
+		icon = GFX_focus_generic_advanced_military_studies
+		x = 2
+		y = 5
+		cost = 3
+		prerequisite = { focus = JF_SOV_commissars focus = JF_SOV_trust_commanders }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_command_power = 30
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_command_power_gain_mult = 0.15
+				tooltip = command_power_gain_mult_tt
+			}
+			add_to_variable = {
+				jf_sov_army_max_planning_factor = 0.05
+				tooltip = max_planning_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_orders
+		icon = GFX_focus_generic_soldier_salute
+		x = 5
+		y = 5
+		cost = 3
+		prerequisite = { focus = JF_SOV_parade focus = JF_SOV_order_227 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			army_experience = 25
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_experience_gain_army_factor = 0.1
+				tooltip = experience_gain_army_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_comintern
+		icon = GFX_focus_generic_soviet_politics
+		x = 7
+		y = 5
+		cost = 3
+		prerequisite = { focus = JF_SOV_rail_war }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_political_power = 100
+			if = {
+				limit = { country_exists = ENG }
+				ENG = { add_opinion_modifier = { target = SOV modifier = jf_focus_good } }
+			}
+			if = {
+				limit = { country_exists = TUR }
+				TUR = { add_opinion_modifier = { target = SOV modifier = jf_focus_good } }
+			}
+			if = {
+				limit = { country_exists = SWE }
+				SWE = { add_opinion_modifier = { target = SOV modifier = jf_focus_good } }
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_state } } }
+					add_dynamic_modifier = { modifier = jf_sov_state }
+				}
+			}
+			custom_effect_tooltip = jf_sov_state_tt
+			add_to_variable = {
+				jf_sov_state_stability_factor = 0.03
+				tooltip = stability_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_aluminium
+		icon = GFX_focus_generic_aluminum
+		x = 10
+		y = 5
+		cost = 3
+		prerequisite = { focus = JF_SOV_arctic focus = JF_SOV_persian }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_economy } } }
+					add_dynamic_modifier = { modifier = jf_sov_economy }
+				}
+			}
+			custom_effect_tooltip = jf_sov_economy_tt
+			add_to_variable = {
+				jf_sov_economy_production_lack_of_resource_penalty_factor = -0.1
+				tooltip = production_lack_of_resource_penalty_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+			add_tech_bonus = {
+				name = JF_SOV_aluminium
+				bonus = 0.5
+				uses = 1
+				category = air_equipment
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_epaulettes
+		icon = GFX_focus_generic_military_mission
+		x = 3
+		y = 6
+		cost = 3
+		prerequisite = { focus = JF_SOV_single_command }
+		prerequisite = { focus = JF_SOV_orders }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_army_org_factor = 0.05
+				tooltip = army_org_factor_tt
+			}
+			add_to_variable = {
+				jf_sov_army_army_morale_factor = 0.05
+				tooltip = army_morale_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_church
+		icon = GFX_focus_SOV_patriarch_of_all_russia
+		x = 7
+		y = 6
+		cost = 3
+		prerequisite = { focus = JF_SOV_comintern }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_stability = 0.05
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_state } } }
+					add_dynamic_modifier = { modifier = jf_sov_state }
+				}
+			}
+			custom_effect_tooltip = jf_sov_state_tt
+			add_to_variable = {
+				jf_sov_state_war_support_factor = 0.03
+				tooltip = war_support_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_liberation
+		icon = GFX_focus_SOV_the_glory_of_the_red_army_communism
+		x = 5
+		y = 7
+		cost = 4
+		prerequisite = { focus = JF_SOV_epaulettes }
+		prerequisite = { focus = JF_SOV_church }
+		available = {
+			controls_state = 20
+			controls_state = 91
+			controls_state = 59
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_army_non_core_attack_factor = 0.1
+				tooltip = army_non_core_attack_factor_tt
+			}
+			add_to_variable = {
+				jf_sov_army_army_speed_factor = 0.05
+				tooltip = army_speed_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_stavka
+		icon = GFX_focus_generic_commission_uap
+		x = 21
+		y = 0
+		cost = 2
+		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_command_power = 30
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_max_planning_factor = 0.05
+				tooltip = max_planning_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_reserves
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 17
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_SOV_stavka }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_manpower = 100000
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_training_time_factor = -0.1
+				tooltip = training_time_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_tank_hunters
+		icon = GFX_focus_generic_anti_tank_guns
+		x = 21
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_SOV_stavka }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = anti_tank_equipment_1
+				amount = 300
+				producer = SOV
+			}
+			add_tech_bonus = {
+				name = JF_SOV_tank_hunters
+				bonus = 0.5
+				uses = 1
+				category = cat_anti_tank
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_army_infantry_defence_factor = 0.03
+				tooltip = army_infantry_defence_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_fighters
+		icon = GFX_goal_generic_air_fighter
+		x = 27
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_SOV_stavka }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			air_experience = 25
+			add_tech_bonus = {
+				name = JF_SOV_fighters
+				bonus = 0.5
+				uses = 1
+				category = light_fighter
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_air } } }
+					add_dynamic_modifier = { modifier = jf_sov_air }
+				}
+			}
+			custom_effect_tooltip = jf_sov_air_tt
+			add_to_variable = {
+				jf_sov_air_air_accidents_factor = -0.1
+				tooltip = air_accidents_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_militia
+		icon = GFX_focus_generic_workers
+		x = 15
+		y = 2
+		cost = 2
+		prerequisite = { focus = JF_SOV_reserves }
+		available = {
+			OR = {
+				controls_state = 241
+				controls_state = 18
+			}
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_manpower = 60000
+			add_war_support = 0.03
+			if = {
+				limit = { has_template = "Strelkovyi Polk" }
+				if = {
+					limit = { controls_state = 241 }
+					241 = {
+						create_unit = {
+							division = "name = \"Полк народного ополчения\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.8 start_manpower_factor = 0.9"
+							owner = SOV
+							count = 6
+						}
+					}
+				}
+				else = {
+					capital_scope = {
+						create_unit = {
+							division = "name = \"Полк народного ополчения\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.8 start_manpower_factor = 0.9"
+							owner = SOV
+							count = 6
+						}
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_siberians
+		icon = GFX_focus_generic_winter_warfare
+		x = 18
+		y = 2
+		cost = 5
+		prerequisite = { focus = JF_SOV_reserves }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = { has_template = "Strelkovyi Polk" }
+				if = {
+					limit = { controls_state = 596 }
+					596 = {
+						create_unit = {
+							division = "name = \"Сибирский стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.35 start_equipment_factor = 0.8 start_manpower_factor = 0.9"
+							owner = SOV
+							count = 12
+						}
+					}
+				}
+				else = {
+					capital_scope = {
+						create_unit = {
+							division = "name = \"Сибирский стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.35 start_equipment_factor = 0.8 start_manpower_factor = 0.9"
+							owner = SOV
+							count = 12
+						}
+					}
+				}
+			}
+			if = {
+				limit = { has_template = "Tankovyi Polk" }
+				if = {
+					limit = { controls_state = 596 }
+					596 = {
+						create_unit = {
+							division = "name = \"Танковый полк с Дальнего Востока\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.35 start_equipment_factor = 0.8 start_manpower_factor = 0.9"
+							owner = SOV
+							count = 2
+						}
+					}
+				}
+				else = {
+					capital_scope = {
+						create_unit = {
+							division = "name = \"Танковый полк с Дальнего Востока\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.35 start_equipment_factor = 0.8 start_manpower_factor = 0.9"
+							owner = SOV
+							count = 2
+						}
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_tank_brigades
+		icon = GFX_focus_generic_army_tanks2
+		x = 22
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_SOV_tank_hunters }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_army_armor_defence_factor = 0.05
+				tooltip = army_armor_defence_factor_tt
+			}
+			add_to_variable = {
+				jf_sov_army_army_fuel_consumption_factor = -0.05
+				tooltip = army_fuel_consumption_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+			add_tech_bonus = {
+				name = JF_SOV_tank_brigades
+				bonus = 0.5
+				uses = 1
+				category = armor
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_katyusha
+		icon = GFX_goal_generic_army_artillery2
+		x = 25
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_SOV_tank_hunters }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = rocket_artillery_equipment_1
+				amount = 200
+				producer = SOV
+			}
+			add_tech_bonus = {
+				name = JF_SOV_katyusha
+				bonus = 1.0
+				uses = 1
+				category = rocketry
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_shturmovik
+		icon = GFX_goal_generic_CAS
+		x = 28
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_SOV_fighters }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_SOV_shturmovik
+				bonus = 0.5
+				uses = 1
+				category = cas_bomber
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_air } } }
+					add_dynamic_modifier = { modifier = jf_sov_air }
+				}
+			}
+			custom_effect_tooltip = jf_sov_air_tt
+			add_to_variable = {
+				jf_sov_air_air_cas_efficiency = 0.1
+				tooltip = air_cas_efficiency_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_mozhaisk
+		icon = GFX_goal_generic_defence
+		x = 14
+		y = 3
+		cost = 3
+		prerequisite = { focus = JF_SOV_militia }
+		available = {
+			controls_state = 241
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = { controls_state = 256 }
+				256 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 456 }
+				456 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 460 }
+				460 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 19 }
+				19 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_road_of_life
+		icon = GFX_focus_SOV_the_road_of_life
+		x = 16
+		y = 3
+		cost = 3
+		prerequisite = { focus = JF_SOV_militia }
+		available = {
+			has_war_with = GER
+			controls_state = 18
+			controls_state = 432
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 18
+					owns_state = 18
+				}
+				18 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			add_timed_idea = {
+				idea = JF_SOV_road_of_life_spirit
+				days = 120
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_guards
+		icon = GFX_focus_generic_happy_cheer
+		x = 19
+		y = 3
+		cost = 3
+		prerequisite = { focus = JF_SOV_siberians }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			army_experience = 20
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_army_morale_factor = 0.05
+				tooltip = army_morale_factor_tt
+			}
+			add_to_variable = {
+				jf_sov_army_army_infantry_attack_factor = 0.03
+				tooltip = army_infantry_attack_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_artillery_offensive
+		icon = GFX_goal_generic_army_artillery
+		x = 25
+		y = 3
+		cost = 3
+		prerequisite = { focus = JF_SOV_katyusha }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_SOV_artillery_offensive
+				bonus = 0.5
+				uses = 1
+				category = artillery
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_army_artillery_attack_factor = 0.05
+				tooltip = army_artillery_attack_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_air_armies
+		icon = GFX_focus_generic_air_bases
+		x = 28
+		y = 3
+		cost = 3
+		prerequisite = { focus = JF_SOV_shturmovik }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_air } } }
+					add_dynamic_modifier = { modifier = jf_sov_air }
+				}
+			}
+			custom_effect_tooltip = jf_sov_air_tt
+			add_to_variable = {
+				jf_sov_air_air_mission_efficiency = 0.1
+				tooltip = air_mission_efficiency_tt
+			}
+			add_to_variable = {
+				jf_sov_air_air_superiority_efficiency = 0.05
+				tooltip = air_superiority_efficiency_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_counterblow
+		icon = GFX_goal_generic_major_war
+		x = 17
+		y = 4
+		cost = 4
+		prerequisite = { focus = JF_SOV_mozhaisk focus = JF_SOV_road_of_life }
+		prerequisite = { focus = JF_SOV_guards }
+		available = {
+			has_war_with = GER
+			controls_state = 241
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			add_timed_idea = {
+				idea = JF_SOV_counterblow_spirit
+				days = 75
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_tank_corps
+		icon = GFX_goal_generic_army_tanks
+		x = 21
+		y = 4
+		cost = 4
+		prerequisite = { focus = JF_SOV_tank_brigades }
+		prerequisite = { focus = JF_SOV_guards }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = JF_SOV_tank_corps
+				cost_reduction = 0.25
+				uses = 1
+				category = land_doctrine
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_army_armor_attack_factor = 0.05
+				tooltip = army_armor_attack_factor_tt
+			}
+			add_to_variable = {
+				jf_sov_army_army_armor_speed_factor = 0.05
+				tooltip = army_armor_speed_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_order_306
+		icon = GFX_focus_generic_army_attack
+		x = 24
+		y = 4
+		cost = 3
+		prerequisite = { focus = JF_SOV_artillery_offensive }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_army_infantry_attack_factor = 0.05
+				tooltip = army_infantry_attack_factor_tt
+			}
+			add_to_variable = {
+				jf_sov_army_land_reinforce_rate = 0.02
+				tooltip = land_reinforce_rate_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_breakthrough_artillery
+		icon = GFX_focus_generic_battleship_guns
+		x = 26
+		y = 4
+		cost = 3
+		prerequisite = { focus = JF_SOV_artillery_offensive }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 500
+				producer = SOV
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_army_artillery_attack_factor = 0.07
+				tooltip = army_artillery_attack_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_uranus
+		icon = GFX_goal_generic_occupy_start_war
+		x = 19
+		y = 5
+		cost = 4
+		prerequisite = { focus = JF_SOV_tank_corps }
+		available = {
+			has_war_with = GER
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = JF_SOV_uranus
+				cost_reduction = 0.25
+				uses = 1
+				category = land_doctrine
+			}
+			add_timed_idea = {
+				idea = JF_SOV_uranus_spirit
+				days = 90
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_assault_groups
+		icon = GFX_focus_generic_urban_training
+		x = 24
+		y = 5
+		cost = 3
+		prerequisite = { focus = JF_SOV_order_306 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 5000
+				producer = SOV
+			}
+			add_tech_bonus = {
+				name = JF_SOV_assault_groups
+				bonus = 0.5
+				uses = 1
+				category = engineers_tech
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_army_infantry_attack_factor = 0.05
+				tooltip = army_infantry_attack_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_kuban
+		icon = GFX_focus_generic_air_defense
+		x = 28
+		y = 5
+		cost = 4
+		prerequisite = { focus = JF_SOV_air_armies }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			air_experience = 25
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_air } } }
+					add_dynamic_modifier = { modifier = jf_sov_air }
+				}
+			}
+			custom_effect_tooltip = jf_sov_air_tt
+			add_to_variable = {
+				jf_sov_air_air_attack_factor = 0.05
+				tooltip = air_attack_factor_tt
+			}
+			add_to_variable = {
+				jf_sov_air_air_agility_factor = 0.05
+				tooltip = air_agility_factor_tt
+			}
+			add_to_variable = {
+				jf_sov_air_air_superiority_efficiency = 0.1
+				tooltip = air_superiority_efficiency_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_tank_armies
+		icon = GFX_focus_generic_tank_assault
+		x = 21
+		y = 6
+		cost = 4
+		prerequisite = { focus = JF_SOV_tank_corps }
+		prerequisite = { focus = JF_SOV_uranus }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_army_armor_attack_factor = 0.1
+				tooltip = army_armor_attack_factor_tt
+			}
+			add_to_variable = {
+				jf_sov_army_army_armor_defence_factor = 0.05
+				tooltip = army_armor_defence_factor_tt
+			}
+			add_to_variable = {
+				jf_sov_army_supply_consumption_factor = -0.05
+				tooltip = supply_consumption_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_zveroboy
+		icon = GFX_focus_generic_self_propelled_gun
+		x = 24
+		y = 6
+		cost = 3
+		prerequisite = { focus = JF_SOV_assault_groups }
+		prerequisite = { focus = JF_SOV_breakthrough_artillery }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_SOV_zveroboy
+				bonus = 0.5
+				uses = 1
+				category = cat_heavy_armor
+				category = cat_anti_tank
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_army_armor_attack_factor = 0.03
+				tooltip = army_armor_attack_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_deep_operation
+		icon = GFX_goal_generic_army_doctrines
+		x = 22
+		y = 7
+		cost = 5
+		prerequisite = { focus = JF_SOV_tank_armies }
+		prerequisite = { focus = JF_SOV_zveroboy }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = JF_SOV_deep_operation
+				cost_reduction = 0.25
+				uses = 1
+				category = land_doctrine
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_breakthrough_factor = 0.05
+				tooltip = breakthrough_factor_tt
+			}
+			add_to_variable = {
+				jf_sov_army_max_planning_factor = 0.1
+				tooltip = max_planning_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_ten_blows
+		icon = GFX_focus_generic_combined_arms
+		x = 22
+		y = 8
+		cost = 5
+		prerequisite = { focus = JF_SOV_deep_operation }
+		prerequisite = { focus = JF_SOV_kuban }
+		available = {
+			has_war_with = GER
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_timed_idea = {
+				idea = JF_SOV_ten_blows_spirit
+				days = 180
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_all_for_front
+		icon = GFX_focus_generic_stalinist_industry
+		x = 38
+		y = 0
+		cost = 2
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					NOT = { has_idea = war_economy }
+					NOT = { has_idea = tot_economic_mobilisation }
+				}
+				add_ideas = war_economy
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_economy } } }
+					add_dynamic_modifier = { modifier = jf_sov_economy }
+				}
+			}
+			custom_effect_tooltip = jf_sov_economy_tt
+			add_to_variable = {
+				jf_sov_economy_conversion_cost_civ_to_mil_factor = -0.15
+				tooltip = conversion_cost_civ_to_mil_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_overtime
+		icon = GFX_focus_generic_worker_expansion
+		x = 34
+		y = 1
+		cost = 2
+		prerequisite = { focus = JF_SOV_all_for_front }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_stability = -0.03
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_economy } } }
+					add_dynamic_modifier = { modifier = jf_sov_economy }
+				}
+			}
+			custom_effect_tooltip = jf_sov_economy_tt
+			add_to_variable = {
+				jf_sov_economy_industrial_capacity_factory = 0.05
+				tooltip = industrial_capacity_factory_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_ural
+		icon = GFX_focus_generic_industry_3
+		x = 38
+		y = 1
+		cost = 4
+		prerequisite = { focus = JF_SOV_all_for_front }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 621
+					owns_state = 621
+				}
+				621 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 617
+					owns_state = 617
+				}
+				617 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 615
+					owns_state = 615
+				}
+				615 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_war_timetable
+		icon = GFX_focus_generic_railroad
+		x = 42
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_SOV_all_for_front }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = train_equipment_1
+				amount = 30
+				producer = SOV
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_supply_consumption_factor = -0.05
+				tooltip = supply_consumption_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_women
+		icon = GFX_focus_generic_women_in_military
+		x = 32
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_SOV_overtime }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_conscription_factor = 0.05
+				tooltip = conscription_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_economy } } }
+					add_dynamic_modifier = { modifier = jf_sov_economy }
+				}
+			}
+			custom_effect_tooltip = jf_sov_economy_tt
+			add_to_variable = {
+				jf_sov_economy_production_factory_efficiency_gain_factor = 0.1
+				tooltip = production_factory_efficiency_gain_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_ration_cards
+		icon = GFX_focus_generic_price_controls
+		x = 35
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_SOV_overtime }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_economy } } }
+					add_dynamic_modifier = { modifier = jf_sov_economy }
+				}
+			}
+			custom_effect_tooltip = jf_sov_economy_tt
+			add_to_variable = {
+				jf_sov_economy_consumer_goods_factor = -0.03
+				tooltip = consumer_goods_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_tankograd
+		icon = GFX_focus_generic_tank_production
+		x = 38
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_SOV_ural }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 628
+					owns_state = 628
+				}
+				628 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = {
+						type = arms_factory
+						level = 3
+						instant_build = yes
+					}
+				}
+			}
+			add_tech_bonus = {
+				name = JF_SOV_tankograd
+				bonus = 0.5
+				uses = 1
+				category = cat_heavy_armor
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_evacuees
+		icon = GFX_focus_generic_low_cost_housing
+		x = 41
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_SOV_ural focus = JF_SOV_war_timetable }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_political_power = 60
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_economy } } }
+					add_dynamic_modifier = { modifier = jf_sov_economy }
+				}
+			}
+			custom_effect_tooltip = jf_sov_economy_tt
+			add_to_variable = {
+				jf_sov_economy_production_speed_buildings_factor = 0.1
+				tooltip = production_speed_buildings_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_pechora
+		icon = GFX_focus_generic_coal_mining
+		x = 44
+		y = 2
+		cost = 5
+		prerequisite = { focus = JF_SOV_war_timetable }
+		available = {
+			controls_state = 418
+			controls_state = 425
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			build_railway = {
+				level = 1
+				build_only_on_allied = yes
+				fallback = yes
+				start_state = 418
+				target_state = 425
+			}
+			if = {
+				limit = {
+					controls_state = 422
+					owns_state = 422
+				}
+				422 = {
+					add_resource = {
+						type = coal
+						amount = 12
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 422
+					owns_state = 422
+				}
+				422 = {
+					add_resource = {
+						type = oil
+						amount = 3
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_defence_fund
+		icon = GFX_focus_generic_monetary_union
+		x = 33
+		y = 3
+		cost = 2
+		prerequisite = { focus = JF_SOV_women }
+		prerequisite = { focus = JF_SOV_ration_cards }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_political_power = 75
+			add_war_support = 0.03
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_economy } } }
+					add_dynamic_modifier = { modifier = jf_sov_economy }
+				}
+			}
+			custom_effect_tooltip = jf_sov_economy_tt
+			add_to_variable = {
+				jf_sov_economy_consumer_goods_factor = -0.02
+				tooltip = consumer_goods_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_conveyor
+		icon = GFX_focus_generic_tank_assembly
+		x = 37
+		y = 3
+		cost = 4
+		prerequisite = { focus = JF_SOV_tankograd }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_SOV_conveyor
+				bonus = 0.5
+				uses = 1
+				category = cat_medium_armor
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_economy } } }
+					add_dynamic_modifier = { modifier = jf_sov_economy }
+				}
+			}
+			custom_effect_tooltip = jf_sov_economy_tt
+			add_to_variable = {
+				jf_sov_economy_production_factory_max_efficiency_factor = 0.05
+				tooltip = production_factory_max_efficiency_factor_tt
+			}
+			add_to_variable = {
+				jf_sov_economy_production_factory_efficiency_gain_factor = 0.1
+				tooltip = production_factory_efficiency_gain_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_magnitka
+		icon = GFX_focus_generic_steel_mill
+		x = 40
+		y = 3
+		cost = 4
+		prerequisite = { focus = JF_SOV_evacuees }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 631
+					owns_state = 631
+				}
+				631 = {
+					add_resource = {
+						type = steel
+						amount = 24
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 629
+					owns_state = 629
+				}
+				629 = {
+					add_resource = {
+						type = steel
+						amount = 8
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_second_baku
+		icon = GFX_goal_generic_oil_refinery
+		x = 43
+		y = 3
+		cost = 4
+		prerequisite = { focus = JF_SOV_evacuees focus = JF_SOV_pechora }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 634
+					owns_state = 634
+				}
+				634 = {
+					add_resource = {
+						type = oil
+						amount = 16
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 632
+					owns_state = 632
+				}
+				632 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = synthetic_refinery
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_ppsh
+		icon = GFX_goal_generic_small_arms
+		x = 35
+		y = 4
+		cost = 3
+		prerequisite = { focus = JF_SOV_defence_fund focus = JF_SOV_conveyor }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 10000
+				producer = SOV
+			}
+			add_tech_bonus = {
+				name = JF_SOV_ppsh
+				bonus = 0.5
+				uses = 1
+				category = infantry_weapons
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_ammunition
+		icon = GFX_focus_generic_military_industry
+		x = 38
+		y = 4
+		cost = 3
+		prerequisite = { focus = JF_SOV_conveyor }
+		prerequisite = { focus = JF_SOV_magnitka }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 300
+				producer = SOV
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_economy } } }
+					add_dynamic_modifier = { modifier = jf_sov_economy }
+				}
+			}
+			custom_effect_tooltip = jf_sov_economy_tt
+			add_to_variable = {
+				jf_sov_economy_industrial_capacity_factory = 0.05
+				tooltip = industrial_capacity_factory_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_volga_aircraft
+		icon = GFX_focus_generic_aircraft_production
+		x = 41
+		y = 4
+		cost = 4
+		prerequisite = { focus = JF_SOV_magnitka }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 607
+					owns_state = 607
+				}
+				607 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 602
+					owns_state = 602
+				}
+				602 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			add_tech_bonus = {
+				name = JF_SOV_volga_aircraft
+				bonus = 0.5
+				uses = 1
+				category = air_equipment
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_fuel
+		icon = GFX_focus_generic_stockpile_fuel
+		x = 44
+		y = 4
+		cost = 3
+		prerequisite = { focus = JF_SOV_second_baku }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 565
+					owns_state = 565
+				}
+				565 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = fuel_silo
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 596
+					owns_state = 596
+				}
+				596 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = fuel_silo
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			add_fuel = 40000
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_economy } } }
+					add_dynamic_modifier = { modifier = jf_sov_economy }
+				}
+			}
+			custom_effect_tooltip = jf_sov_economy_tt
+			add_to_variable = {
+				jf_sov_economy_fuel_gain_factor = 0.1
+				tooltip = fuel_gain_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_front_brigades
+		icon = GFX_focus_generic_mass_production
+		x = 36
+		y = 5
+		cost = 3
+		prerequisite = { focus = JF_SOV_ppsh }
+		prerequisite = { focus = JF_SOV_ammunition }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_economy } } }
+					add_dynamic_modifier = { modifier = jf_sov_economy }
+				}
+			}
+			custom_effect_tooltip = jf_sov_economy_tt
+			add_to_variable = {
+				jf_sov_economy_production_factory_max_efficiency_factor = 0.05
+				tooltip = production_factory_max_efficiency_factor_tt
+			}
+			add_to_variable = {
+				jf_sov_economy_industrial_capacity_factory = 0.03
+				tooltip = industrial_capacity_factory_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_t_34_85
+		icon = GFX_focus_generic_heavy_tank
+		x = 39
+		y = 5
+		cost = 4
+		prerequisite = { focus = JF_SOV_ammunition }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_SOV_t_34_85
+				bonus = 1.0
+				uses = 1
+				category = cat_medium_armor
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
+			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_army_armor_attack_factor = 0.05
+				tooltip = army_armor_attack_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_science
+		icon = GFX_focus_generic_socialist_science
+		x = 42
+		y = 5
+		cost = 3
+		prerequisite = { focus = JF_SOV_volga_aircraft focus = JF_SOV_fuel }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_economy } } }
+					add_dynamic_modifier = { modifier = jf_sov_economy }
+				}
+			}
+			custom_effect_tooltip = jf_sov_economy_tt
+			add_to_variable = {
+				jf_sov_economy_research_speed_factor = 0.05
+				tooltip = research_speed_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+			add_tech_bonus = {
+				name = JF_SOV_science
+				bonus = 0.5
+				uses = 1
+				category = electronics
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_rebuild
+		icon = GFX_focus_generic_phoenix
+		x = 37
+		y = 6
+		cost = 5
+		prerequisite = { focus = JF_SOV_front_brigades }
+		available = {
+			controls_state = 245
+			controls_state = 260
+			controls_state = 560
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 245
+					owns_state = 245
+				}
+				245 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 260
+					owns_state = 260
+				}
+				260 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 560
+					owns_state = 560
+				}
+				560 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 245
+					owns_state = 245
+				}
+				245 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_economy } } }
+					add_dynamic_modifier = { modifier = jf_sov_economy }
+				}
+			}
+			custom_effect_tooltip = jf_sov_economy_tt
+			add_to_variable = {
+				jf_sov_economy_industry_repair_factor = 0.15
+				tooltip = industry_repair_factor_tt
+			}
+			add_to_variable = {
+				jf_sov_economy_production_speed_buildings_factor = 0.05
+				tooltip = production_speed_buildings_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+}

@@ -1,0 +1,53 @@
+# Written by tools/june_focus.py
+add_namespace = jf_focus
+
+# A country of the Axis asks the Soviet Union for peace. FROM is that country.
+country_event = {
+	id = jf_focus.1
+	title = jf_focus.1.t
+	desc = jf_focus.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	trigger = { has_war_with = FROM }
+
+	option = {
+		name = jf_focus.1.a
+		ai_chance = { base = 80 }
+		FROM = {
+			if = {
+				limit = {
+					is_in_faction = yes
+					is_faction_leader = no
+				}
+				leave_faction = yes
+			}
+			white_peace = { tag = SOV }
+			country_event = { id = jf_focus.2 }
+		}
+	}
+	option = {
+		name = jf_focus.1.b
+		ai_chance = { base = 20 }
+		FROM = { country_event = { id = jf_focus.3 } }
+	}
+}
+
+country_event = {
+	id = jf_focus.2
+	title = jf_focus.2.t
+	desc = jf_focus.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = { name = jf_focus.2.a }
+}
+
+country_event = {
+	id = jf_focus.3
+	title = jf_focus.3.t
+	desc = jf_focus.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = { name = jf_focus.3.a }
+}

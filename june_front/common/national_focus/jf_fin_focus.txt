@@ -1,0 +1,891 @@
+# Written by tools/june_focus.py
+focus_tree = {
+	id = jf_fin_focus_tree
+	# The trees of the base game ask for 10 to 50
+	country = {
+		factor = 0
+		modifier = {
+			add = 1000
+			original_tag = FIN
+		}
+	}
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = { x = 50 y = 1500 }
+	initial_show_position = { x = 8 y = 0 }
+
+	focus = {
+		id = JF_FIN_continuation
+		icon = GFX_focus_FIN_antagonize_the_soviets
+		x = 5
+		y = 0
+		cost = 2
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_fin_state } } }
+					add_dynamic_modifier = { modifier = jf_fin_state }
+				}
+			}
+			custom_effect_tooltip = jf_fin_state_tt
+			add_to_variable = {
+				jf_fin_state_war_support_factor = 0.05
+				tooltip = war_support_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_FIN_scabbard
+		icon = GFX_focus_generic_soldier_salute
+		x = 3
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_FIN_continuation }
+		available = {
+			has_war_with = SOV
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_command_power = 20
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_fin_army } } }
+					add_dynamic_modifier = { modifier = jf_fin_army }
+				}
+			}
+			custom_effect_tooltip = jf_fin_army_tt
+			add_to_variable = {
+				jf_fin_army_army_morale_factor = 0.05
+				tooltip = army_morale_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_FIN_lotta
+		icon = GFX_focus_generic_women_in_military
+		x = 7
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_FIN_continuation }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_manpower = 15000
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_fin_army } } }
+					add_dynamic_modifier = { modifier = jf_fin_army }
+				}
+			}
+			custom_effect_tooltip = jf_fin_army_tt
+			add_to_variable = {
+				jf_fin_army_conscription_factor = 0.1
+				tooltip = conscription_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_FIN_old_border
+		icon = GFX_goal_generic_neutrality_focus
+		x = 2
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_FIN_scabbard }
+		mutually_exclusive = { focus = JF_FIN_east_karelia }
+		available = {
+			controls_state = 24
+			controls_state = 411
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			add_stability = 0.1
+			if = {
+				limit = { country_exists = ENG }
+				ENG = { add_opinion_modifier = { target = FIN modifier = jf_focus_good } }
+			}
+			if = {
+				limit = { country_exists = SWE }
+				SWE = { add_opinion_modifier = { target = FIN modifier = jf_focus_good } }
+			}
+			if = {
+				limit = { country_exists = GER }
+				GER = { add_opinion_modifier = { target = FIN modifier = jf_focus_bad } }
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_fin_army } } }
+					add_dynamic_modifier = { modifier = jf_fin_army }
+				}
+			}
+			custom_effect_tooltip = jf_fin_army_tt
+			add_to_variable = {
+				jf_fin_army_army_core_defence_factor = 0.1
+				tooltip = army_core_defence_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_FIN_east_karelia
+		icon = GFX_focus_FIN_greater_finland
+		x = 4
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_FIN_scabbard }
+		mutually_exclusive = { focus = JF_FIN_old_border }
+		available = {
+			has_war_with = SOV
+			OR = {
+				controls_state = 24
+				controls_state = 411
+			}
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_stability = -0.03
+			if = {
+				limit = { country_exists = GER }
+				GER = { add_opinion_modifier = { target = FIN modifier = jf_focus_good } }
+			}
+			add_timed_idea = {
+				idea = JF_FIN_east_karelia_spirit
+				days = 90
+			}
+		}
+	}
+
+	focus = {
+		id = JF_FIN_separate_war
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 7
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_FIN_lotta }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_political_power = 50
+			if = {
+				limit = { country_exists = ENG }
+				ENG = { add_opinion_modifier = { target = FIN modifier = jf_focus_good } }
+			}
+			if = {
+				limit = { country_exists = SWE }
+				SWE = { add_opinion_modifier = { target = FIN modifier = jf_focus_good } }
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_fin_state } } }
+					add_dynamic_modifier = { modifier = jf_fin_state }
+				}
+			}
+			custom_effect_tooltip = jf_fin_state_tt
+			add_to_variable = {
+				jf_fin_state_political_power_factor = 0.05
+				tooltip = political_power_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_FIN_karelia_rule
+		icon = GFX_focus_generic_improve_the_administration
+		x = 4
+		y = 3
+		cost = 4
+		prerequisite = { focus = JF_FIN_east_karelia }
+		available = {
+			controls_state = 407
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_fin_state } } }
+					add_dynamic_modifier = { modifier = jf_fin_state }
+				}
+			}
+			custom_effect_tooltip = jf_fin_state_tt
+			add_to_variable = {
+				jf_fin_state_compliance_growth = 0.05
+				tooltip = compliance_growth_tt
+			}
+			add_to_variable = {
+				jf_fin_state_resistance_target = 0.05
+				tooltip = resistance_target_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_FIN_seek_peace
+		icon = GFX_focus_generic_whispers
+		x = 2
+		y = 4
+		cost = 5
+		prerequisite = { focus = JF_FIN_scabbard }
+		prerequisite = { focus = JF_FIN_separate_war }
+		mutually_exclusive = { focus = JF_FIN_ryti }
+		available = {
+			has_war_with = SOV
+			NOT = { has_global_flag = jf_aa_truce_done }
+			OR = {
+				surrender_progress > 0.2
+				SOV = { controls_state = 388 }
+				SOV = { controls_state = 387 }
+				SOV = { controls_state = 22 }
+				SOV = { controls_state = 118 }
+				SOV = { controls_state = 10 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 20
+		}
+		completion_reward = {
+			custom_effect_tooltip = jf_focus_ask_peace_tt
+			hidden_effect = {
+				SOV = { country_event = { id = jf_focus.1 days = 1 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_FIN_ryti
+		icon = GFX_focus_ROM_a_game_of_politics
+		x = 4
+		y = 4
+		cost = 3
+		prerequisite = { focus = JF_FIN_scabbard }
+		prerequisite = { focus = JF_FIN_separate_war }
+		mutually_exclusive = { focus = JF_FIN_seek_peace }
+		available = {
+			country_exists = GER
+			is_in_faction_with = GER
+			OR = {
+				surrender_progress > 0.2
+				SOV = { controls_state = 24 }
+				SOV = { controls_state = 407 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = anti_tank_equipment_1
+				amount = 200
+				producer = FIN
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 2000
+				producer = FIN
+			}
+			if = {
+				limit = { country_exists = GER }
+				GER = { add_opinion_modifier = { target = FIN modifier = jf_focus_good } }
+			}
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = JF_FIN_karelian_army
+		icon = GFX_goal_generic_position_armies
+		x = 12
+		y = 0
+		cost = 2
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			army_experience = 15
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_fin_army } } }
+					add_dynamic_modifier = { modifier = jf_fin_army }
+				}
+			}
+			custom_effect_tooltip = jf_fin_army_tt
+			add_to_variable = {
+				jf_fin_army_max_planning_factor = 0.05
+				tooltip = max_planning_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_FIN_patrols
+		icon = GFX_focus_FIN_sissi
+		x = 10
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_FIN_karelian_army }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_FIN_patrols
+				bonus = 0.5
+				uses = 1
+				category = recon_tech
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_fin_army } } }
+					add_dynamic_modifier = { modifier = jf_fin_army }
+				}
+			}
+			custom_effect_tooltip = jf_fin_army_tt
+			add_to_variable = {
+				jf_fin_army_recon_factor = 0.1
+				tooltip = recon_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_FIN_motti
+		icon = GFX_focus_FIN_motti_tactics
+		x = 12
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_FIN_karelian_army }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_fin_army } } }
+					add_dynamic_modifier = { modifier = jf_fin_army }
+				}
+			}
+			custom_effect_tooltip = jf_fin_army_tt
+			add_to_variable = {
+				jf_fin_army_army_infantry_attack_factor = 0.05
+				tooltip = army_infantry_attack_factor_tt
+			}
+			add_to_variable = {
+				jf_fin_army_winter_attrition_factor = -0.15
+				tooltip = winter_attrition_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_FIN_trophies
+		icon = GFX_focus_FIN_salvaged_and_retooled
+		x = 14
+		y = 1
+		cost = 3
+		prerequisite = { focus = JF_FIN_karelian_army }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 150
+				producer = FIN
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_fin_army } } }
+					add_dynamic_modifier = { modifier = jf_fin_army }
+				}
+			}
+			custom_effect_tooltip = jf_fin_army_tt
+			add_to_variable = {
+				jf_fin_army_equipment_capture_factor = 0.1
+				tooltip = equipment_capture_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_FIN_jaegers
+		icon = GFX_focus_FIN_jaeger_movement
+		x = 10
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_FIN_patrols }
+		prerequisite = { focus = JF_FIN_motti }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = JF_FIN_jaegers
+				cost_reduction = 0.25
+				uses = 1
+				category = land_doctrine
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_fin_army } } }
+					add_dynamic_modifier = { modifier = jf_fin_army }
+				}
+			}
+			custom_effect_tooltip = jf_fin_army_tt
+			add_to_variable = {
+				jf_fin_army_army_speed_factor = 0.05
+				tooltip = army_speed_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_FIN_vkt
+		icon = GFX_focus_generic_fortify_finland
+		x = 12
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_FIN_motti }
+		available = {
+			controls_state = 24
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = { controls_state = 24 }
+				24 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 411 }
+				411 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JF_FIN_lagus
+		icon = GFX_focus_generic_army_tanks2
+		x = 14
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_FIN_trophies }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_FIN_lagus
+				bonus = 0.5
+				uses = 1
+				category = armor
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_fin_army } } }
+					add_dynamic_modifier = { modifier = jf_fin_army }
+				}
+			}
+			custom_effect_tooltip = jf_fin_army_tt
+			add_to_variable = {
+				jf_fin_army_army_armor_attack_factor = 0.05
+				tooltip = army_armor_attack_factor_tt
+			}
+			add_to_variable = {
+				jf_fin_army_army_armor_defence_factor = 0.05
+				tooltip = army_armor_defence_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_FIN_salpa
+		icon = GFX_focus_FIN_northern_defense_front
+		x = 12
+		y = 3
+		cost = 4
+		prerequisite = { focus = JF_FIN_vkt focus = JF_FIN_jaegers }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = { controls_state = 388 }
+				388 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 389 }
+				389 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			if = {
+				limit = { controls_state = 390 }
+				390 = {
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_fin_army } } }
+					add_dynamic_modifier = { modifier = jf_fin_army }
+				}
+			}
+			custom_effect_tooltip = jf_fin_army_tt
+			add_to_variable = {
+				jf_fin_army_max_dig_in_factor = 0.1
+				tooltip = max_dig_in_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_FIN_squadron_24
+		icon = GFX_focus_FIN_suomen_ilmavoimat
+		x = 14
+		y = 3
+		cost = 3
+		prerequisite = { focus = JF_FIN_lagus }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			air_experience = 25
+			add_tech_bonus = {
+				name = JF_FIN_squadron_24
+				bonus = 0.5
+				uses = 1
+				category = light_fighter
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_fin_air } } }
+					add_dynamic_modifier = { modifier = jf_fin_air }
+				}
+			}
+			custom_effect_tooltip = jf_fin_air_tt
+			add_to_variable = {
+				jf_fin_air_air_ace_generation_chance_factor = 0.1
+				tooltip = air_ace_generation_chance_factor_tt
+			}
+			add_to_variable = {
+				jf_fin_air_air_attack_factor = 0.05
+				tooltip = air_attack_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_FIN_war_economy
+		icon = GFX_focus_generic_reduce_unneccessary_expenditure
+		x = 19
+		y = 0
+		cost = 3
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					NOT = { has_idea = war_economy }
+					NOT = { has_idea = tot_economic_mobilisation }
+				}
+				add_ideas = war_economy
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_fin_economy } } }
+					add_dynamic_modifier = { modifier = jf_fin_economy }
+				}
+			}
+			custom_effect_tooltip = jf_fin_economy_tt
+			add_to_variable = {
+				jf_fin_economy_consumer_goods_factor = -0.02
+				tooltip = consumer_goods_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_FIN_mortars
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 17
+		y = 1
+		cost = 4
+		prerequisite = { focus = JF_FIN_war_economy }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 385
+					owns_state = 385
+				}
+				385 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			add_tech_bonus = {
+				name = JF_FIN_mortars
+				bonus = 0.5
+				uses = 1
+				category = artillery
+			}
+		}
+	}
+
+	focus = {
+		id = JF_FIN_grain
+		icon = GFX_focus_generic_german_trade
+		x = 21
+		y = 1
+		cost = 2
+		prerequisite = { focus = JF_FIN_war_economy }
+		available = {
+			country_exists = GER
+			is_in_faction_with = GER
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_stability = 0.05
+			if = {
+				limit = { country_exists = GER }
+				GER = { add_opinion_modifier = { target = FIN modifier = jf_focus_good } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_FIN_suomi_gun
+		icon = GFX_goal_generic_small_arms
+		x = 17
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_FIN_mortars }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 2500
+				producer = FIN
+			}
+			add_tech_bonus = {
+				name = JF_FIN_suomi_gun
+				bonus = 0.5
+				uses = 1
+				category = infantry_weapons
+			}
+		}
+	}
+
+	focus = {
+		id = JF_FIN_nickel
+		icon = GFX_focus_generic_mineral_prospecting
+		x = 19
+		y = 2
+		cost = 3
+		prerequisite = { focus = JF_FIN_mortars focus = JF_FIN_grain }
+		available = {
+			controls_state = 400
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 400
+					owns_state = 400
+				}
+				400 = {
+					add_resource = {
+						type = steel
+						amount = 6
+					}
+				}
+			}
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = JF_FIN_power
+		icon = GFX_focus_generic_hydroelectric_energy
+		x = 21
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_FIN_grain }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					controls_state = 394
+					owns_state = 394
+				}
+				394 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_fin_economy } } }
+					add_dynamic_modifier = { modifier = jf_fin_economy }
+				}
+			}
+			custom_effect_tooltip = jf_fin_economy_tt
+			add_to_variable = {
+				jf_fin_economy_production_speed_buildings_factor = 0.05
+				tooltip = production_speed_buildings_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_FIN_state_aircraft
+		icon = GFX_focus_generic_aircraft_production
+		x = 18
+		y = 3
+		cost = 4
+		prerequisite = { focus = JF_FIN_suomi_gun }
+		prerequisite = { focus = JF_FIN_nickel }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = JF_FIN_state_aircraft
+				bonus = 0.5
+				uses = 1
+				category = air_equipment
+			}
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_fin_economy } } }
+					add_dynamic_modifier = { modifier = jf_fin_economy }
+				}
+			}
+			custom_effect_tooltip = jf_fin_economy_tt
+			add_to_variable = {
+				jf_fin_economy_production_factory_efficiency_gain_factor = 0.1
+				tooltip = production_factory_efficiency_gain_factor_tt
+			}
+			add_to_variable = {
+				jf_fin_economy_industry_repair_factor = 0.1
+				tooltip = industry_repair_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+}

@@ -1,0 +1,123 @@
+# Written by tools/june_focus.py
+ideas = {
+	country = {
+		JF_SOV_parade_spirit = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = GER } }
+			modifier = {
+				army_morale_factor = 0.1
+				army_core_defence_factor = 0.05
+			}
+		}
+		JF_SOV_rail_war_spirit = {
+			picture = generic_guerilla_warfare
+			allowed = { always = no }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = GER } }
+			modifier = {
+				resistance_damage_to_garrison_on_our_occupied_states = 0.3
+				resistance_growth_on_our_occupied_states = 0.3
+				army_attack_factor = 0.05
+			}
+		}
+		JF_SOV_road_of_life_spirit = {
+			picture = SOV_the_road_of_life
+			allowed = { always = no }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = GER } }
+			modifier = {
+				army_core_defence_factor = 0.05
+				out_of_supply_factor = -0.15
+			}
+		}
+		JF_SOV_counterblow_spirit = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = GER } }
+			modifier = {
+				army_attack_factor = 0.1
+				winter_attrition_factor = -0.25
+				army_morale_factor = 0.1
+			}
+		}
+		JF_SOV_uranus_spirit = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = GER } }
+			modifier = {
+				army_attack_factor = 0.1
+				breakthrough_factor = 0.1
+				army_speed_factor = 0.1
+			}
+		}
+		JF_SOV_ten_blows_spirit = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = GER } }
+			modifier = {
+				army_attack_factor = 0.1
+				army_speed_factor = 0.05
+				planning_speed = 0.25
+				supply_consumption_factor = -0.05
+			}
+		}
+		JF_GER_cauldrons_spirit = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = SOV } }
+			modifier = {
+				army_armor_attack_factor = 0.1
+				army_speed_factor = 0.05
+				breakthrough_factor = 0.05
+			}
+		}
+		JF_GER_blau_spirit = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = SOV } }
+			modifier = {
+				army_attack_factor = 0.1
+				army_speed_factor = 0.05
+				supply_consumption_factor = -0.05
+			}
+		}
+		JF_GER_citadel_spirit = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = SOV } }
+			modifier = {
+				army_armor_attack_factor = 0.15
+				breakthrough_factor = 0.1
+				air_mission_efficiency = 0.1
+			}
+		}
+		JF_FIN_east_karelia_spirit = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = SOV } }
+			modifier = {
+				army_attack_factor = 0.07
+				army_speed_factor = 0.05
+			}
+		}
+		JF_ROM_prut_spirit = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			cancel = { NOT = { has_war_with = SOV } }
+			modifier = {
+				army_attack_factor = 0.05
+				army_morale_factor = 0.05
+			}
+		}
+	}
+}
