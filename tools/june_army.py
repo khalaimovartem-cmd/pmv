@@ -51,6 +51,14 @@ STOCK = {
 }
 STOCK_TYPES = 'train_equipment_1 motorized_equipment_1 infantry_equipment_1 artillery_equipment_1 support_equipment_1'.split()
 
+# Conscription law and the share of the population it calls up. The game mans the units from this
+# reserve: under the default law it ran dry and German regiments started at less than half strength.
+LAW = {
+    'GER': ('service_by_requirement', .1), 'SOV': ('extensive_conscription', .05), 'FIN': ('service_by_requirement', .1),
+    'ROM': ('service_by_requirement', .1), 'HUN': ('extensive_conscription', .05), 'SLO': ('extensive_conscription', .05),
+    'ITA': ('extensive_conscription', .05),
+}
+
 BASE = 'infantry_weapons infantry_weapons1 tech_support tech_engineers tech_recon gw_artillery interwar_artillery interwar_antitank tech_trucks motorised_infantry basic_train'
 MOUNTAIN = ' tech_special_forces tech_mountaineers'
 TECH = {
@@ -85,7 +93,7 @@ DESIGNS = {
 def templates(tag):
     kinds = dict(ww2_oob.TEMPLATES[tag])
     if tag == 'SOV':
-        kinds[MIXED] = ({'light_armor': 1, 'medium_armor': 1}, kinds['Tankovyi Polk'][1])
+        kinds[MIXED] = ({'light_armor': 1, 'medium_armor': 2}, kinds['Tankovyi Polk'][1])
     return kinds
 
 
@@ -297,7 +305,7 @@ def on_actions():
 
 def country(tag):
     learn = lambda names: 'set_technology = {\n' + ''.join(f'{name} = 1\n' for name in names.split()) + 'popup = no\n}\n'
-    text = learn(TECH[tag]) + ''.join(f'give_military_access = {guest}\n' for guest in ACCESS.get(tag, []))
+    text = f'add_ideas = {LAW[tag][0]}\n' + learn(TECH[tag]) + ''.join(f'give_military_access = {guest}\n' for guest in ACCESS.get(tag, []))
     text += ''.join(f'add_equipment_to_stockpile = {{ type = {kind} amount = {amount} producer = {tag} }}\n' for kind, amount in zip(STOCK_TYPES, STOCK[tag]))
     if tag not in TANK_TECH:
         return BEGIN + indent(text + f'set_oob = "JF_{tag}_1941"\n') + END
@@ -347,11 +355,12 @@ def check(mod=MOD):
     known = set((geo.ROOT / 'data/game/technology_ids.txt').read_text(encoding='utf-8').split())
     for names in (*TECH.values(), *(' '.join(pair) for pair in TANK_TECH.values())):
         assert not set(names.split()) - known, set(names.split()) - known
-    owner, state = {}, {}
+    owner, state, people = {}, {}, Counter()
     for path in (mod / 'history/states').glob('*.txt'):
         body = path.read_text(encoding='utf-8')
         sid = int(re.search(r'\bid\s*=\s*(\d+)', body)[1])
         owner[sid] = re.search(r'owner\s*=\s*(\w+)', body)[1]
+        people[owner[sid]] += int(re.search(r'manpower\s*=\s*(\d+)', body)[1])
         state |= {int(p): sid for p in re.search(r'provinces\s*=\s*\{([^}]+)', body)[1].split()}
     placed = Counter()
     for tag in TAGS:
@@ -372,6 +381,14 @@ def check(mod=MOD):
     points = {p: spot for group in districts().values() for p, spot in group}
     for unit in units():
         far[unit['place']] = max(far[unit['place']], km(places()[unit['place']][0], points[unit['province']]))
+    for tag in TAGS:
+        sizes = {name: ww2_oob.men(*spec) for name, spec in templates(tag).items()}
+        start, total = (sum(sizes[u['template']] * float(u['strength']) for u in group)
+                        for group in (at_start(tag), [u for u in units() if u['tag'] == tag]))
+        reserve = people[tag] * LAW[tag][1]
+        # The rest is left to the air force, the fleet and replacements.
+        assert reserve > total * 1.3, (tag, reserve, total)
+        print(f'{tag}: {start/1000:.0f} thousand men on the first day, {total/1000:.0f} with reinforcements, {reserve/1000:.0f} called up')
     print('units:', {tag: len(at_start(tag)) for tag in TAGS}, 'later:', {f'{t} {w}': len(g) for (t, w), g in waves().items()})
     print('most units in a province:', max(placed.values()), 'on', len(placed), 'provinces')
     print('far from the town, km:', {name: round(d) for name, d in sorted(far.items(), key=lambda i: -i[1]) if d > 40})

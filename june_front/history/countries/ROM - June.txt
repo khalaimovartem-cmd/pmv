@@ -212,6 +212,7 @@ if = {
 }
 # END June Front air
 # army: begin, written by tools/june_army.py
+add_ideas = service_by_requirement
 set_technology = {
 	infantry_weapons = 1
 	infantry_weapons1 = 1

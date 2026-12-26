@@ -18,39 +18,53 @@ ALLIES = {'GER', 'FIN', 'ROM', 'HUN', 'SLO', 'ITA'}
 
 # name -> ({battalion type: number}, support companies)
 TEMPLATES = {
-    'GER': {'Infanterie-Regiment': ({'infantry': 3}, ['artillery', 'engineer', 'anti_tank']),
-            'Infanterie-Regiment (mot)': ({'motorized': 3}, ['artillery', 'engineer', 'anti_tank']),
-            'SS-Infanterie-Regiment (mot)': ({'motorized': 3}, ['artillery', 'engineer', 'anti_tank']),
-            'Panzer-Regiment': ({'light_armor': 1, 'medium_armor': 1}, ['engineer', 'recon']),
-            'Schützen-Regiment': ({'motorized': 2}, ['artillery', 'engineer']),
-            'Jäger-Regiment': ({'infantry': 3}, ['artillery', 'engineer', 'recon']),
-            'Gebirgsjäger-Regiment': ({'mountaineers': 3}, ['artillery', 'engineer']),
-            'Reiter-Brigade': ({'cavalry': 4}, ['artillery', 'recon']),
-            'Sicherungs-Regiment': ({'infantry': 3}, [])},
-    'SOV': {'Strelkovyi Polk': ({'infantry': 3}, ['artillery', 'anti_tank']),
+    # German regiments carry their share of the divisional artillery, reconnaissance and replacement battalion.
+    'GER': {'Infanterie-Regiment': ({'infantry': 4, 'artillery_brigade': 1}, ['artillery', 'engineer', 'anti_tank', 'recon']),
+            'Infanterie-Regiment (mot)': ({'motorized': 4}, ['artillery', 'engineer', 'anti_tank', 'recon']),
+            'SS-Infanterie-Regiment (mot)': ({'motorized': 4}, ['artillery', 'engineer', 'anti_tank', 'recon']),
+            'Panzer-Regiment': ({'light_armor': 2, 'medium_armor': 2}, ['artillery', 'engineer', 'anti_tank', 'recon']),
+            'Schützen-Regiment': ({'motorized': 3}, ['artillery', 'engineer', 'anti_tank', 'recon']),
+            'Jäger-Regiment': ({'infantry': 4, 'artillery_brigade': 1}, ['artillery', 'engineer', 'anti_tank', 'recon']),
+            'Gebirgsjäger-Regiment': ({'mountaineers': 4, 'artillery_brigade': 1}, ['artillery', 'engineer', 'anti_tank', 'recon']),
+            'Reiter-Brigade': ({'cavalry': 5}, ['artillery', 'engineer', 'recon']),
+            'Sicherungs-Regiment': ({'infantry': 6}, ['artillery']),
+            'Heerestruppen': ({'infantry': 2, 'artillery_brigade': 4}, ['engineer', 'anti_tank'])},
+    'SOV': {'Strelkovyi Polk': ({'infantry': 3, 'artillery_brigade': 1}, ['artillery', 'engineer', 'anti_tank', 'recon']),
             'Gornostrelkovyi Polk': ({'mountaineers': 2}, ['artillery']),
-            'Motostrelkovyi Polk': ({'motorized': 3}, ['artillery']),
-            'Tankovyi Polk': ({'light_armor': 2}, ['engineer']),
+            'Motostrelkovyi Polk': ({'motorized': 3}, ['artillery', 'engineer', 'anti_tank', 'recon']),
+            'Tankovyi Polk': ({'light_armor': 3}, ['engineer', 'recon']),
             'Kavaleriyskaya Brigada': ({'cavalry': 4}, ['artillery']),
-            'Vozdushno-desantnaya Brigada': ({'paratrooper': 4}, [])},
-    'FIN': {'Jalkaväkirykmentti': ({'infantry': 3}, ['artillery']),
-            'Jääkäriprikaati': ({'infantry': 3}, ['engineer', 'recon']),
+            'Vozdushno-desantnaya Brigada': ({'paratrooper': 3}, []),
+            'Korpusnye Chasti': ({'infantry': 1, 'artillery_brigade': 4}, ['engineer', 'recon']),
+            'Protivotankovaya Brigada': ({'infantry': 1, 'anti_tank_brigade': 3, 'artillery_brigade': 2}, ['engineer']),
+            'Garnizon Ukrepraiona': ({'infantry': 2, 'artillery_brigade': 1}, []),
+            'Pogranichnyi Otryad': ({'infantry': 2}, [])},
+    'FIN': {'Jalkaväkirykmentti': ({'infantry': 3, 'artillery_brigade': 1}, ['artillery', 'engineer']),
+            'Jääkäriprikaati': ({'infantry': 4}, ['engineer', 'recon']),
             'Ratsuväkiprikaati': ({'cavalry': 3}, ['artillery'])},
-    'ROM': {'Regiment de Infanterie': ({'infantry': 3}, ['artillery']),
-            'Brigada Munte': ({'mountaineers': 4}, ['artillery']),
-            'Brigada de Cavalerie': ({'cavalry': 3}, ['artillery']),
+    'ROM': {'Regiment de Infanterie': ({'infantry': 3, 'artillery_brigade': 1}, ['artillery', 'engineer']),
+            'Brigada Munte': ({'mountaineers': 5, 'artillery_brigade': 1}, ['artillery', 'engineer']),
+            'Brigada de Cavalerie': ({'cavalry': 4}, ['artillery', 'recon']),
             'Brigada de Fortificatii': ({'infantry': 4}, []),
             'Regiment Care de Lupta': ({'light_armor': 2}, []),
             'Vanatori Moto': ({'motorized': 2}, ['artillery'])},
-    'HUN': {'Gépkocsizó Dandár': ({'motorized': 3}, ['artillery']),
-            'Lovasdandár': ({'cavalry': 4}, ['artillery']),
-            'Hegyi Dandár': ({'mountaineers': 4}, ['artillery'])},
+    'HUN': {'Gépkocsizó Dandár': ({'motorized': 4}, ['artillery', 'engineer', 'recon']),
+            'Lovasdandár': ({'cavalry': 4}, ['artillery', 'recon']),
+            'Hegyi Dandár': ({'mountaineers': 4}, ['artillery', 'engineer'])},
     'SLO': {'Rychla Brigada': ({'motorized': 2}, ['artillery']),
-            'Pesi Pluk': ({'infantry': 3}, ['artillery'])},
-    'ITA': {'Reggimento Fanteria': ({'infantry': 3}, ['artillery']),
-            'Reggimento Bersaglieri': ({'motorized': 3}, ['artillery']),
+            'Pesi Pluk': ({'infantry': 4, 'artillery_brigade': 1}, ['artillery', 'engineer'])},
+    'ITA': {'Reggimento Fanteria': ({'infantry': 4, 'artillery_brigade': 1}, ['artillery', 'engineer', 'anti_tank', 'recon']),
+            'Reggimento Bersaglieri': ({'motorized': 4}, ['artillery', 'engineer']),
             'Reggimento Cavalleria': ({'cavalry': 2}, [])},
 }
+# Men in a battalion and in a support company of the game
+MEN = {kind: 1000 for kind in ('infantry', 'motorized', 'mountaineers', 'cavalry', 'paratrooper')}
+MEN |= {kind: 500 for kind in ('light_armor', 'medium_armor', 'artillery_brigade', 'anti_tank_brigade')}
+COMPANY = {'artillery': 500, 'recon': 500, 'engineer': 300, 'anti_tank': 300}
+
+
+def men(battalions, support):
+    return sum(MEN[kind] * count for kind, count in battalions.items()) + sum(COMPANY[kind] for kind in support)
 
 
 def table(name):

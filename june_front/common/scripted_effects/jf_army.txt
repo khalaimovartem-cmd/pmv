@@ -10,10 +10,13 @@ jf_army_wave_1 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
-				anti_tank = { x = 0 y = 1 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -78,10 +81,13 @@ jf_army_wave_3 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
-				anti_tank = { x = 0 y = 1 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -105,9 +111,11 @@ jf_army_wave_3 = {
 			regiments = {
 				light_armor = { x = 0 y = 0 }
 				light_armor = { x = 0 y = 1 }
+				light_armor = { x = 0 y = 2 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
 			}
 		}
 	}
@@ -122,6 +130,9 @@ jf_army_wave_3 = {
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -418,9 +429,12 @@ jf_army_wave_4 = {
 				motorized = { x = 0 y = 0 }
 				motorized = { x = 0 y = 1 }
 				motorized = { x = 0 y = 2 }
+				motorized = { x = 1 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				recon = { x = 0 y = 2 }
 			}
 		}
 	}
@@ -436,6 +450,7 @@ jf_army_wave_4 = {
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
 			}
 		}
 	}
@@ -451,6 +466,7 @@ jf_army_wave_4 = {
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
 			}
 		}
 	}
@@ -485,9 +501,12 @@ jf_army_wave_5 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				artillery_brigade = { x = 2 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
 			}
 		}
 	}
@@ -520,10 +539,13 @@ jf_army_wave_6 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
-				anti_tank = { x = 0 y = 1 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -534,9 +556,11 @@ jf_army_wave_6 = {
 			regiments = {
 				light_armor = { x = 0 y = 0 }
 				light_armor = { x = 0 y = 1 }
+				light_armor = { x = 0 y = 2 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
 			}
 		}
 	}
@@ -551,6 +575,9 @@ jf_army_wave_6 = {
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -878,10 +905,13 @@ jf_army_wave_7 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
-				anti_tank = { x = 0 y = 1 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -972,11 +1002,14 @@ jf_army_wave_8 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				artillery_brigade = { x = 2 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
 				engineer = { x = 0 y = 1 }
 				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -988,11 +1021,13 @@ jf_army_wave_8 = {
 				motorized = { x = 0 y = 0 }
 				motorized = { x = 0 y = 1 }
 				motorized = { x = 0 y = 2 }
+				motorized = { x = 1 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
 				engineer = { x = 0 y = 1 }
 				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -1092,9 +1127,11 @@ jf_army_wave_9 = {
 			regiments = {
 				light_armor = { x = 0 y = 0 }
 				light_armor = { x = 0 y = 1 }
+				light_armor = { x = 0 y = 2 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
 			}
 		}
 	}
@@ -1109,6 +1146,9 @@ jf_army_wave_9 = {
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -1229,11 +1269,14 @@ jf_army_wave_10 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				artillery_brigade = { x = 2 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
 				engineer = { x = 0 y = 1 }
 				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -1276,10 +1319,13 @@ jf_army_wave_11 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
-				anti_tank = { x = 0 y = 1 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -1370,10 +1416,13 @@ jf_army_wave_12 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
-				anti_tank = { x = 0 y = 1 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -1434,11 +1483,32 @@ jf_army_wave_13 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				artillery_brigade = { x = 2 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
 				engineer = { x = 0 y = 1 }
 				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "SS-Infanterie-Regiment (mot)" } }
+		division_template = {
+			name = "SS-Infanterie-Regiment (mot)"
+			regiments = {
+				motorized = { x = 0 y = 0 }
+				motorized = { x = 0 y = 1 }
+				motorized = { x = 0 y = 2 }
+				motorized = { x = 1 y = 0 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -1505,6 +1575,7 @@ jf_army_wave_13 = {
 			create_unit = { division = "name = \"Infanterie-Regiment 267\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13089 count = 1 }
 			create_unit = { division = "name = \"Infanterie-Regiment 274\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13089 count = 1 }
 			create_unit = { division = "name = \"Infanterie-Regiment 276\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13089 count = 1 }
+			create_unit = { division = "name = \"1. SS-Infanterie-Brigade (mot)\" division_template = \"SS-Infanterie-Regiment (mot)\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13089 count = 1 }
 		}
 	}
 	else = {
@@ -1518,6 +1589,7 @@ jf_army_wave_13 = {
 			create_unit = { division = "name = \"Infanterie-Regiment 267\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
 			create_unit = { division = "name = \"Infanterie-Regiment 274\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
 			create_unit = { division = "name = \"Infanterie-Regiment 276\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"1. SS-Infanterie-Brigade (mot)\" division_template = \"SS-Infanterie-Regiment (mot)\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
 		}
 	}
 	if = {
@@ -1541,6 +1613,17 @@ jf_army_wave_13 = {
 			create_unit = { division = "name = \"Infanterie-Regiment 213\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
 		}
 	}
+	if = {
+		limit = { 118 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		118 = {
+			create_unit = { division = "name = \"2. SS-Infanterie-Brigade (mot)\" division_template = \"SS-Infanterie-Regiment (mot)\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5479 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"2. SS-Infanterie-Brigade (mot)\" division_template = \"SS-Infanterie-Regiment (mot)\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
 }
 
 # SOV, 1941-07-10
@@ -1553,10 +1636,13 @@ jf_army_wave_14 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
-				anti_tank = { x = 0 y = 1 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -1704,9 +1790,14 @@ jf_army_wave_15 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				artillery_brigade = { x = 2 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -1728,9 +1819,11 @@ jf_army_wave_15 = {
 				motorized = { x = 0 y = 0 }
 				motorized = { x = 0 y = 1 }
 				motorized = { x = 0 y = 2 }
+				motorized = { x = 1 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
 			}
 		}
 	}

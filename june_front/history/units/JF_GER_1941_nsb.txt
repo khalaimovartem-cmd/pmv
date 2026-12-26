@@ -5,11 +5,14 @@ division_template = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
 		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		artillery_brigade = { x = 2 y = 0 }
 	}
 	support = {
 		artillery = { x = 0 y = 0 }
 		engineer = { x = 0 y = 1 }
 		anti_tank = { x = 0 y = 2 }
+		recon = { x = 0 y = 3 }
 	}
 }
 
@@ -19,11 +22,13 @@ division_template = {
 		motorized = { x = 0 y = 0 }
 		motorized = { x = 0 y = 1 }
 		motorized = { x = 0 y = 2 }
+		motorized = { x = 1 y = 0 }
 	}
 	support = {
 		artillery = { x = 0 y = 0 }
 		engineer = { x = 0 y = 1 }
 		anti_tank = { x = 0 y = 2 }
+		recon = { x = 0 y = 3 }
 	}
 }
 
@@ -33,11 +38,13 @@ division_template = {
 		motorized = { x = 0 y = 0 }
 		motorized = { x = 0 y = 1 }
 		motorized = { x = 0 y = 2 }
+		motorized = { x = 1 y = 0 }
 	}
 	support = {
 		artillery = { x = 0 y = 0 }
 		engineer = { x = 0 y = 1 }
 		anti_tank = { x = 0 y = 2 }
+		recon = { x = 0 y = 3 }
 	}
 }
 
@@ -45,11 +52,15 @@ division_template = {
 	name = "Panzer-Regiment"
 	regiments = {
 		light_armor = { x = 0 y = 0 }
+		light_armor = { x = 0 y = 1 }
 		medium_armor = { x = 1 y = 0 }
+		medium_armor = { x = 1 y = 1 }
 	}
 	support = {
-		engineer = { x = 0 y = 0 }
-		recon = { x = 0 y = 1 }
+		artillery = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+		anti_tank = { x = 0 y = 2 }
+		recon = { x = 0 y = 3 }
 	}
 }
 
@@ -58,10 +69,13 @@ division_template = {
 	regiments = {
 		motorized = { x = 0 y = 0 }
 		motorized = { x = 0 y = 1 }
+		motorized = { x = 0 y = 2 }
 	}
 	support = {
 		artillery = { x = 0 y = 0 }
 		engineer = { x = 0 y = 1 }
+		anti_tank = { x = 0 y = 2 }
+		recon = { x = 0 y = 3 }
 	}
 }
 
@@ -71,11 +85,14 @@ division_template = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
 		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		artillery_brigade = { x = 2 y = 0 }
 	}
 	support = {
 		artillery = { x = 0 y = 0 }
 		engineer = { x = 0 y = 1 }
-		recon = { x = 0 y = 2 }
+		anti_tank = { x = 0 y = 2 }
+		recon = { x = 0 y = 3 }
 	}
 }
 
@@ -85,10 +102,14 @@ division_template = {
 		mountaineers = { x = 0 y = 0 }
 		mountaineers = { x = 0 y = 1 }
 		mountaineers = { x = 0 y = 2 }
+		mountaineers = { x = 1 y = 0 }
+		artillery_brigade = { x = 2 y = 0 }
 	}
 	support = {
 		artillery = { x = 0 y = 0 }
 		engineer = { x = 0 y = 1 }
+		anti_tank = { x = 0 y = 2 }
+		recon = { x = 0 y = 3 }
 	}
 }
 
@@ -99,10 +120,12 @@ division_template = {
 		cavalry = { x = 0 y = 1 }
 		cavalry = { x = 0 y = 2 }
 		cavalry = { x = 1 y = 0 }
+		cavalry = { x = 1 y = 1 }
 	}
 	support = {
 		artillery = { x = 0 y = 0 }
-		recon = { x = 0 y = 1 }
+		engineer = { x = 0 y = 1 }
+		recon = { x = 0 y = 2 }
 	}
 }
 
@@ -112,6 +135,28 @@ division_template = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
 		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+	support = {
+		artillery = { x = 0 y = 0 }
+	}
+}
+
+division_template = {
+	name = "Heerestruppen"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		artillery_brigade = { x = 1 y = 0 }
+		artillery_brigade = { x = 1 y = 1 }
+		artillery_brigade = { x = 1 y = 2 }
+		artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		anti_tank = { x = 0 y = 1 }
 	}
 }
 
@@ -478,4 +523,54 @@ units = {
 	division = { name = "Infanterie-Regiment 392" location = 1024 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "SS-Infanterie-Regiment 6" location = 996 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "SS-Infanterie-Regiment 7" location = 996 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	# 18-я армия
+	division = { name = "Heerestruppen 18. Armee Nr. 1" location = 5510 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 18. Armee Nr. 2" location = 5277 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 18. Armee Nr. 3" location = 5277 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	# 16-я армия
+	division = { name = "Heerestruppen 16. Armee Nr. 1" location = 5556 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 16. Armee Nr. 2" location = 5649 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 16. Armee Nr. 3" location = 5672 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	# 4-я танковая группа
+	division = { name = "Heerestruppen Panzergruppe 4 Nr. 1" location = 5510 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen Panzergruppe 4 Nr. 2" location = 5277 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen Panzergruppe 4 Nr. 3" location = 5348 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	# 9-я армия
+	division = { name = "Heerestruppen 9. Armee Nr. 1" location = 6040 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 9. Armee Nr. 2" location = 5939 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 9. Armee Nr. 3" location = 5940 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	# 3-я танковая группа
+	division = { name = "Heerestruppen Panzergruppe 3 Nr. 1" location = 5847 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen Panzergruppe 3 Nr. 2" location = 5939 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen Panzergruppe 3 Nr. 3" location = 5940 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	# 4-я армия
+	division = { name = "Heerestruppen 4. Armee Nr. 1" location = 7146 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 4. Armee Nr. 2" location = 6520 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 4. Armee Nr. 3" location = 6962 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	# 2-я танковая группа
+	division = { name = "Heerestruppen Panzergruppe 2 Nr. 1" location = 7200 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen Panzergruppe 2 Nr. 2" location = 7272 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen Panzergruppe 2 Nr. 3" location = 7190 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	# 6-я армия
+	division = { name = "Heerestruppen 6. Armee Nr. 1" location = 7803 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 6. Armee Nr. 2" location = 7741 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 6. Armee Nr. 3" location = 8095 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	# 1-я танковая группа
+	division = { name = "Heerestruppen Panzergruppe 1 Nr. 1" location = 8095 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen Panzergruppe 1 Nr. 2" location = 7910 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen Panzergruppe 1 Nr. 3" location = 8229 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	# 17-я армия
+	division = { name = "Heerestruppen 17. Armee Nr. 1" location = 8371 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 17. Armee Nr. 2" location = 8184 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 17. Armee Nr. 3" location = 8540 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	# 11-я армия
+	division = { name = "Heerestruppen 11. Armee Nr. 1" location = 10420 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 11. Armee Nr. 2" location = 10095 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 11. Armee Nr. 3" location = 10623 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	# Группа армий «Север»
+	division = { name = "Polizei-Regiment Nord" location = 5277 division_template = "Sicherungs-Regiment" start_experience_factor = 0.1 start_equipment_factor = 0.5 start_manpower_factor = 0.5 }
+	# Группа армий «Центр»
+	division = { name = "Polizei-Regiment Mitte" location = 7027 division_template = "Sicherungs-Regiment" start_experience_factor = 0.1 start_equipment_factor = 0.5 start_manpower_factor = 0.5 }
+	# Группа армий «Юг»
+	division = { name = "Polizei-Regiment Süd" location = 8596 division_template = "Sicherungs-Regiment" start_experience_factor = 0.1 start_equipment_factor = 0.5 start_manpower_factor = 0.5 }
 }
