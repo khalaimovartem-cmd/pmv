@@ -24,6 +24,19 @@ ENTRY = {
     'FIN': date(1941, 6, 25),
     'HUN': date(1941, 6, 27),
 }
+# Timed ideas of the first campaign: country, first day, day after the last, modifiers
+MOMENTUM = {
+    'jf_sov_surprise': ('SOV', START, date(1941, 7, 10), {
+        'army_org_factor': -.25, 'army_morale_factor': -.25, 'army_attack_factor': -.25, 'army_defence_factor': -.1,
+        'army_speed_factor': -.1, 'planning_speed': -.5, 'land_reinforce_rate': -.01, 'mobilization_speed': -.5}),
+    'jf_sov_disorder': ('SOV', date(1941, 7, 10), date(1941, 12, 5), {
+        'army_org_factor': -.1, 'army_morale_factor': -.1, 'army_attack_factor': -.15, 'planning_speed': -.25, 'mobilization_speed': -.25}),
+    'jf_ger_blitzkrieg': ('GER', START, date(1941, 9, 30), {
+        'army_attack_factor': .15, 'army_speed_factor': .1, 'army_morale_factor': .1, 'planning_speed': .5, 'max_planning': .1}),
+    'jf_ger_blitzkrieg_waning': ('GER', date(1941, 9, 30), date(1941, 12, 5), {
+        'army_attack_factor': .05, 'army_speed_factor': .05, 'planning_speed': .25}),
+}
+FIRST_IDEA_EVENT = 10
 HEAD = '# Written by tools/june_war.py\n'
 LOGO = 'gfx/interface/faction_logos/jf_axis.dds'
 TEXT = {
@@ -31,11 +44,27 @@ TEXT = {
         'JF_FACTION_AXIS': 'Ось',
         'JF_MANIFEST_AXIS': 'Война на востоке',
         'JF_MANIFEST_AXIS_DESC': 'Разбить Красную армию до наступления зимы.',
+        'jf_sov_surprise': 'Внезапное нападение',
+        'jf_sov_surprise_desc': 'Связь со штабами прервана, склады горят, части поднимают по тревоге под бомбами. Полки вступают в бой без общего плана.',
+        'jf_sov_disorder': 'Армия под ударом',
+        'jf_sov_disorder_desc': 'Пополнения приходят необученными, штабы меняют командиров, резервы бросают в бой по частям. К зиме армия научится воевать заново.',
+        'jf_ger_blitzkrieg': 'Блицкриг',
+        'jf_ger_blitzkrieg_desc': 'Танковые клинья рвут фронт, авиация расчищает дорогу, пехота замыкает кольцо. Темп важнее открытых флангов.',
+        'jf_ger_blitzkrieg_waning': 'Блицкриг на исходе',
+        'jf_ger_blitzkrieg_waning_desc': 'Моторы изношены, дороги размыло дождями, обозы отстали на сотни километров. Наступление ещё идёт, но уже без прежнего размаха.',
     },
     'english': {
         'JF_FACTION_AXIS': 'Axis',
         'JF_MANIFEST_AXIS': 'War in the East',
         'JF_MANIFEST_AXIS_DESC': 'Defeat the Red Army before winter comes.',
+        'jf_sov_surprise': 'Surprise Attack',
+        'jf_sov_surprise_desc': 'Headquarters are cut off, depots burn, and units are roused under bombs. Regiments go into battle without a common plan.',
+        'jf_sov_disorder': 'Army Under the Blow',
+        'jf_sov_disorder_desc': 'Replacements arrive untrained, staffs change commanders, and reserves are committed piecemeal. By winter the army will have learned to fight anew.',
+        'jf_ger_blitzkrieg': 'Blitzkrieg',
+        'jf_ger_blitzkrieg_desc': 'Panzer wedges tear the front, aircraft clear the road, and infantry closes the ring. Tempo matters more than open flanks.',
+        'jf_ger_blitzkrieg_waning': 'Blitzkrieg Runs Down',
+        'jf_ger_blitzkrieg_waning_desc': 'Engines are worn, rain has washed out the roads, and supply columns trail hundreds of kilometres behind. The offensive goes on without its former sweep.',
     },
 }
 
@@ -94,6 +123,26 @@ jf_war_{tag} = {{
     return text
 
 
+def ideas():
+    text = HEAD + 'ideas = {\n\tcountry = {\n'
+    for name, (tag, start, end, modifiers) in MOMENTUM.items():
+        enemy = 'GER' if tag == 'SOV' else 'SOV'
+        body = ''.join(f'\t\t\t\t{key} = {value}\n' for key, value in modifiers.items())
+        text += (f'\t\t# {tag}, {start} - {end}\n\t\t{name} = {{\n\t\t\tpicture = generic_morale_bonus\n\t\t\tallowed = {{ always = no }}\n'
+                 f'\t\t\tremoval_cost = -1\n\t\t\tcancel = {{ NOT = {{ has_war_with = {enemy} }} }}\n\t\t\tmodifier = {{\n{body}\t\t\t}}\n\t\t}}\n')
+    return text + '\t}\n}\n'
+
+
+def give(name):
+    tag, start, end, _ = MOMENTUM[name]
+    return f'{tag} = {{ add_timed_idea = {{ idea = {name} days = {(end - start).days} }} }}'
+
+
+def delayed():
+    """Ideas that begin after the first day, with the numbers of their events."""
+    return list(enumerate((name for name, row in MOMENTUM.items() if row[1] > START), FIRST_IDEA_EVENT))
+
+
 def later():
     """Countries that enter the war after the first day, with the numbers of their events."""
     return list(enumerate((tag for tag, day in ENTRY.items() if day > START), 1))
@@ -113,14 +162,31 @@ country_event = {{
 	}}
 }}
 '''
+    for number, name in delayed():
+        text += f'''
+# {name}, {MOMENTUM[name][1]}
+country_event = {{
+	id = jf_war.{number}
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {{
+		if = {{
+			limit = {{ GER = {{ has_war_with = SOV }} }}
+			{give(name)}
+		}}
+	}}
+}}
+'''
     return text
 
 
 def on_actions():
     orders = ['GER = { jf_war_germany = yes }']
     orders += [f'GER = {{ jf_war_{tag} = yes }}' for tag, day in ENTRY.items() if day == START]
+    orders += [give(name) for name, row in MOMENTUM.items() if row[1] == START]
     # Germany keeps the calendar: it exists for as long as the entry of its allies makes sense.
     orders += [f'GER = {{ country_event = {{ id = jf_war.{number} days = {(ENTRY[tag] - START).days} }} }}' for number, tag in later()]
+    orders += [f'GER = {{ country_event = {{ id = jf_war.{number} days = {(MOMENTUM[name][1] - START).days} }} }}' for number, name in delayed()]
     body = ''.join(f'\t\t\t\t{order}\n' for order in orders)
     return HEAD + f'''on_actions = {{
 	on_startup = {{
@@ -139,6 +205,7 @@ def outputs():
     files = {
         'common/scripted_effects/jf_war.txt': effects(),
         'events/jf_war.txt': events(),
+        'common/ideas/jf_momentum.txt': ideas(),
         'common/on_actions/jf_war.txt': on_actions(),
         'common/factions/templates/jf_faction_templates.txt': HEAD + '''faction_template_jf_axis = {
 	name = JF_FACTION_AXIS
@@ -228,6 +295,10 @@ def check(mod=MOD):
     made = re.findall(r'^(jf_war_\w+) = \{', effects(), re.M)
     assert called == set(made) and len(made) == len(set(made)) == len(ENTRY) + 1
     assert re.findall(r'id = (jf_war\.\d+) days', order) == re.findall(r'^\tid = (jf_war\.\d+)', defined, re.M)
+    for tag in ('SOV', 'GER'):  # the ideas of a country follow one another without a gap
+        spans = [row[1:3] for row in MOMENTUM.values() if row[0] == tag]
+        assert spans[0][0] == START and all(a[1] == b[0] for a, b in zip(spans, spans[1:])), tag
+    assert all(name in TEXT['russian'] and name + '_desc' in TEXT['russian'] for name in MOMENTUM)
     # Troops that arrive by date must find their country at war.
     army = (mod / 'common/on_actions/jf_army.txt').read_text(encoding='utf-8')
     for tag, days in re.findall(r'(\w+) = \{ country_event = \{ id = jf_army\.\d+ days = (\d+)', army):

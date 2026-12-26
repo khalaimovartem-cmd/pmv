@@ -8,9 +8,13 @@ on_actions = {
 				GER = { jf_war_germany = yes }
 				GER = { jf_war_ROM = yes }
 				GER = { jf_war_ITA = yes }
+				SOV = { add_timed_idea = { idea = jf_sov_surprise days = 18 } }
+				GER = { add_timed_idea = { idea = jf_ger_blitzkrieg days = 100 } }
 				GER = { country_event = { id = jf_war.1 days = 1 } }
 				GER = { country_event = { id = jf_war.2 days = 3 } }
 				GER = { country_event = { id = jf_war.3 days = 5 } }
+				GER = { country_event = { id = jf_war.10 days = 18 } }
+				GER = { country_event = { id = jf_war.11 days = 100 } }
 			}
 		}
 	}

@@ -30,3 +30,29 @@ country_event = {
 		jf_war_HUN = yes
 	}
 }
+
+# jf_sov_disorder, 1941-07-10
+country_event = {
+	id = jf_war.10
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { GER = { has_war_with = SOV } }
+			SOV = { add_timed_idea = { idea = jf_sov_disorder days = 148 } }
+		}
+	}
+}
+
+# jf_ger_blitzkrieg_waning, 1941-09-30
+country_event = {
+	id = jf_war.11
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { GER = { has_war_with = SOV } }
+			GER = { add_timed_idea = { idea = jf_ger_blitzkrieg_waning days = 66 } }
+		}
+	}
+}

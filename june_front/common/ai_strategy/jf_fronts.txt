@@ -425,8 +425,150 @@ jf_GER_campaign_6 = {
 	}
 }
 
+# Strategic defence, 1941-06-22 - 1941-12-04
+jf_SOV_campaign_7 = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_war_with = GER
+		date < 1941.12.5
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = GER
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = ROM
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = FIN
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = HUN
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Counteroffensive at Moscow, 1941-12-05 - 1942-04-20
+jf_SOV_campaign_8 = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_war_with = GER
+		date > 1941.12.4
+		date < 1942.4.21
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = GER
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = ROM
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = FIN
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = HUN
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 39
+		state = 38
+		state = 244
+		state = 19
+		state = 21
+		state = 243
+		state = 242
+		state = 256
+		state = 456
+		state = 457
+		state = 241
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 39
+		state = 38
+		state = 244
+		state = 19
+		state = 21
+		state = 243
+		state = 242
+		state = 256
+		state = 456
+		state = 457
+		state = 241
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = GER
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
 # Operation Munich, 1941-06-22 - 1941-07-25
-jf_ROM_campaign_7 = {
+jf_ROM_campaign_9 = {
 	allowed = { original_tag = ROM }
 	enable = {
 		has_war_with = SOV
@@ -472,7 +614,7 @@ jf_ROM_campaign_7 = {
 }
 
 # Odessa, 1941-07-26 - 1941-12-05
-jf_ROM_campaign_8 = {
+jf_ROM_campaign_10 = {
 	allowed = { original_tag = ROM }
 	enable = {
 		has_war_with = SOV
@@ -529,7 +671,7 @@ jf_ROM_campaign_8 = {
 }
 
 # Mobilisation, 1941-06-25 - 1941-07-09
-jf_FIN_campaign_9 = {
+jf_FIN_campaign_11 = {
 	allowed = { original_tag = FIN }
 	enable = {
 		has_war_with = SOV
@@ -551,7 +693,7 @@ jf_FIN_campaign_9 = {
 }
 
 # Karelia, 1941-07-10 - 1941-12-06
-jf_FIN_campaign_10 = {
+jf_FIN_campaign_12 = {
 	allowed = { original_tag = FIN }
 	enable = {
 		has_war_with = SOV
@@ -606,7 +748,7 @@ jf_FIN_campaign_10 = {
 }
 
 # War of position, 1941-12-07 - 1944-06-08
-jf_FIN_campaign_11 = {
+jf_FIN_campaign_13 = {
 	allowed = { original_tag = FIN }
 	enable = {
 		has_war_with = SOV
@@ -628,7 +770,7 @@ jf_FIN_campaign_11 = {
 }
 
 # Rapid Corps, 1941-06-27 - 1941-12-05
-jf_HUN_campaign_12 = {
+jf_HUN_campaign_14 = {
 	allowed = { original_tag = HUN }
 	enable = {
 		has_war_with = SOV
@@ -697,7 +839,7 @@ jf_HUN_campaign_12 = {
 }
 
 # Rapid Group, 1941-06-23 - 1941-12-05
-jf_SLO_campaign_13 = {
+jf_SLO_campaign_15 = {
 	allowed = { original_tag = SLO }
 	enable = {
 		has_war_with = SOV
@@ -766,7 +908,7 @@ jf_SLO_campaign_13 = {
 }
 
 # Expeditionary Corps, 1941-07-20 - 1941-12-05
-jf_ITA_campaign_14 = {
+jf_ITA_campaign_16 = {
 	allowed = { original_tag = ITA }
 	enable = {
 		has_war_with = SOV

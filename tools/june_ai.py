@@ -51,6 +51,8 @@ CAMPAIGNS = [Campaign(*row) for row in (
     ('GER', '1941-09-30', '1941-12-05', 'rush', 'yes', 'moscow donbass crimea', 'Typhoon'),
     ('GER', '1941-12-06', '1942-05-07', 'careful', 'no', '', 'Winter on the defensive'),
     ('GER', '1942-05-08', '1942-11-18', 'rush', 'yes', 'crimea don caucasus', 'Case Blue'),
+    ('SOV', '1941-06-22', '1941-12-04', 'careful', 'no', '', 'Strategic defence'),
+    ('SOV', '1941-12-05', '1942-04-20', 'balanced', 'yes', 'moscow', 'Counteroffensive at Moscow'),
     ('ROM', '1941-06-22', '1941-07-25', 'balanced', 'yes', 'moldavia', 'Operation Munich'),
     ('ROM', '1941-07-26', '1941-12-05', 'balanced', 'yes', 'black_sea crimea', 'Odessa'),
     ('FIN', '1941-06-25', '1941-07-09', 'careful', 'no', '', 'Mobilisation'),
@@ -60,6 +62,7 @@ CAMPAIGNS = [Campaign(*row) for row in (
     ('SLO', '1941-06-23', '1941-12-05', 'balanced', 'yes', 'volhynia kiev', 'Rapid Group'),
     ('ITA', '1941-07-20', '1941-12-05', 'balanced', 'yes', 'kiev donbass', 'Expeditionary Corps'),
 )]
+ENEMIES = {'SOV': ('GER', 'ROM', 'FIN', 'HUN')}  # everybody else fights the Soviet Union
 HELPERS = ('ROM', 'HUN', 'SLO', 'ITA')  # their troops go to the German front
 
 # Role -> template of tools/ww2_oob.py that the AI should form
@@ -114,16 +117,17 @@ def day(text, shift):
 def fronts():
     towns, text = cities(), HEAD + '# Offensives by date. Outside these dates the AI decides by itself.\n\n'
     for number, c in enumerate(CAMPAIGNS, 1):
-        enable = ['has_war_with = SOV', f'date < {day(c.end, 1)}']
+        enemies = ENEMIES.get(c.tag, ('SOV',))
+        enable = [f'has_war_with = {enemies[0]}', f'date < {day(c.end, 1)}']
         if c.start != ww2_oob.START.isoformat():  # the first day begins at 04:00
             enable.insert(1, f'date > {day(c.start, -1)}')
-        body = strategy(type='front_control', tag='SOV', ratio=0.25, priority=100, ordertype='front',
-                        execution_type=c.execution, execute_order=c.attack, manual_attack='yes')
+        body = ''.join(strategy(type='front_control', tag=enemy, ratio=0.25, priority=100, ordertype='front',
+                                execution_type=c.execution, execute_order=c.attack, manual_attack='yes') for enemy in enemies)
         if c.sectors:
             area = list(dict.fromkeys(towns[name] for sector in c.sectors.split() for name in names(SECTORS[sector])))
             body += strategy(type='front_unit_request', state=area, value=60)
             body += strategy(type='force_concentration_target_weight', state=area, value=100)
-            body += strategy(type='force_concentration_front_factor', tag='SOV', value=50)
+            body += strategy(type='force_concentration_front_factor', tag=enemies[0], value=50)
             body += strategy(type='force_concentration_factor', value=20 if c.execution == 'rush' else 10)
         text += block(f'jf_{c.tag}_campaign_{number}', enable, body, c.tag, f'{c.note}, {c.start} - {c.end}')
     for tag in HELPERS:
@@ -217,7 +221,7 @@ def check(mod=MOD):
     last = {}
     for c in CAMPAIGNS:
         assert c.start <= c.end and c.start > last.get(c.tag, ''), c  # orders of a country never overlap
-        assert c.tag == 'GER' or c.start >= june_war.ENTRY[c.tag].isoformat(), c
+        assert c.tag in ('GER', 'SOV') or c.start >= june_war.ENTRY[c.tag].isoformat(), c
         last[c.tag] = c.end
     assert min(c.start for c in CAMPAIGNS if c.tag == 'GER' and c.attack == 'yes') == ww2_oob.START.isoformat()
     print('OK: AI,', len(CAMPAIGNS), 'campaigns,', sum(map(len, ROLES.values())), 'kinds of units')

@@ -372,6 +372,27 @@ add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 6000 produc
 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 30000 producer = GER }
 add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 1500 producer = GER }
 add_equipment_to_stockpile = { type = support_equipment_1 amount = 2000 producer = GER }
+set_grand_doctrine = new_mobile_warfare
+set_sub_doctrine = mobile_infantry
+add_mastery = {
+	amount = 300
+	sub_doctrine = mobile_infantry
+}
+set_sub_doctrine = armored_spearhead
+add_mastery = {
+	amount = 300
+	sub_doctrine = armored_spearhead
+}
+set_sub_doctrine = fire_concentration
+add_mastery = {
+	amount = 200
+	sub_doctrine = fire_concentration
+}
+set_sub_doctrine = mission_type_tactics
+add_mastery = {
+	amount = 300
+	sub_doctrine = mission_type_tactics
+}
 if = {
 	limit = { has_dlc = "No Step Back" }
 	set_technology = {

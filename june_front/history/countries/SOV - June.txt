@@ -466,6 +466,17 @@ add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 3000 produc
 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 40000 producer = SOV }
 add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 2000 producer = SOV }
 add_equipment_to_stockpile = { type = support_equipment_1 amount = 1500 producer = SOV }
+set_grand_doctrine = mass_assault
+set_sub_doctrine = large_unit_tactics
+add_mastery = {
+	amount = 100
+	sub_doctrine = large_unit_tactics
+}
+set_sub_doctrine = fire_concentration
+add_mastery = {
+	amount = 100
+	sub_doctrine = fire_concentration
+}
 if = {
 	limit = { has_dlc = "No Step Back" }
 	set_technology = {

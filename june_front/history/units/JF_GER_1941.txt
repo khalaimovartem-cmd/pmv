@@ -171,15 +171,15 @@ units = {
 	division = { name = "Infanterie-Regiment 311" location = 5165 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 346" location = 5165 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 389" location = 5165 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 2" location = 5213 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 23" location = 5213 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 44" location = 5213 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 2" location = 5165 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 23" location = 5165 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 44" location = 5165 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 1" location = 5266 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 22" location = 5266 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 43" location = 5266 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 3" location = 5165 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 24" location = 5165 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 45" location = 5165 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 3" location = 5213 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 24" location = 5213 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 45" location = 5213 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 154" location = 5266 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 209" location = 5266 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 220" location = 5266 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
@@ -203,9 +203,9 @@ units = {
 	division = { name = "Infanterie-Regiment 503" location = 5287 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment (mot) 8" location = 5401 division_template = "Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment (mot) 29" location = 5401 division_template = "Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "SS-Totenkopf-Infanterie-Regiment 1" location = 5510 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "SS-Totenkopf-Infanterie-Regiment 2" location = 5510 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "SS-Totenkopf-Infanterie-Regiment 3" location = 5510 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "SS-Totenkopf-Infanterie-Regiment 1" location = 5649 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "SS-Totenkopf-Infanterie-Regiment 2" location = 5649 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "SS-Totenkopf-Infanterie-Regiment 3" location = 5649 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	# 16-я армия
 	division = { name = "Infanterie-Regiment 6" location = 5491 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 26" location = 5491 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
@@ -213,9 +213,9 @@ units = {
 	division = { name = "Infanterie-Regiment 422" location = 5401 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 424" location = 5401 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 426" location = 5401 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 409" location = 5649 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 411" location = 5649 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 414" location = 5649 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 409" location = 5542 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 411" location = 5542 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 414" location = 5542 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 415" location = 5542 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 416" location = 5542 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 418" location = 5542 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
@@ -225,19 +225,19 @@ units = {
 	division = { name = "Infanterie-Regiment 4" location = 5491 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 94" location = 5491 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 96" location = 5491 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 405" location = 5542 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 407" location = 5542 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 408" location = 5542 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 453" location = 5556 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 464" location = 5556 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 473" location = 5556 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 405" location = 5649 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 407" location = 5649 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 408" location = 5649 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 453" location = 5542 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 464" location = 5542 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 473" location = 5542 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	# Группа армий «Север»
-	division = { name = "Infanterie-Regiment 301" location = 5627 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 312" location = 5627 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 413" location = 5627 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 451" location = 5893 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 459" location = 5893 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 471" location = 5893 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 301" location = 5721 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 312" location = 5721 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 413" location = 5721 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 451" location = 6176 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 459" location = 6176 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 471" location = 6176 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 454" location = 4991 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 474" location = 4991 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 484" location = 4991 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
@@ -300,7 +300,7 @@ units = {
 	division = { name = "Infanterie-Regiment 232" location = 6415 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 233" location = 6415 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 235" location = 6415 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Lehr-Brigade (mot) 900" location = 5939 division_template = "Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Lehr-Brigade (mot) 900" location = 6041 division_template = "Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "403. Sicherungs-Division" location = 5983 division_template = "Sicherungs-Regiment" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	# 4-я армия
 	division = { name = "Infanterie-Regiment 19" location = 6828 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
@@ -315,16 +315,16 @@ units = {
 	division = { name = "Infanterie-Regiment 458" location = 6520 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 478" location = 6520 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 479" location = 6520 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "221. Sicherungs-Division" location = 6737 division_template = "Sicherungs-Regiment" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "221. Sicherungs-Division" location = 6888 division_template = "Sicherungs-Regiment" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 21" location = 6889 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 55" location = 6889 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 95" location = 6889 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 195" location = 6934 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 215" location = 6934 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 238" location = 6934 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 447" location = 6889 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 448" location = 6889 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 449" location = 6889 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 195" location = 6889 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 215" location = 6889 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 238" location = 6889 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 447" location = 6934 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 448" location = 6934 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 449" location = 6934 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 507" location = 6828 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 508" location = 6828 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 509" location = 6828 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
@@ -342,9 +342,9 @@ units = {
 	division = { name = "Infanterie-Regiment 434" location = 7036 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "286. Sicherungs-Division" location = 7146 division_template = "Sicherungs-Regiment" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	# 2-я танковая группа
-	division = { name = "Infanterie-Regiment 12" location = 7071 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 17" location = 7071 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 82" location = 7071 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 12" location = 7135 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 17" location = 7135 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 82" location = 7135 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 130" location = 7135 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 133" location = 7135 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 135" location = 7135 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
@@ -370,21 +370,21 @@ units = {
 	division = { name = "Panzer-Regiment 39" location = 7071 division_template = "Panzer-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Schützen-Regiment 40" location = 7071 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Schützen-Regiment 63" location = 7071 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Panzer-Regiment 18" location = 7135 division_template = "Panzer-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Schützen-Regiment 52" location = 7135 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Schützen-Regiment 101" location = 7135 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment (mot) 15" location = 7037 division_template = "Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment (mot) 71" location = 7037 division_template = "Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 315" location = 7071 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 331" location = 7071 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 339" location = 7071 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Panzer-Regiment 18" location = 7071 division_template = "Panzer-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Schützen-Regiment 52" location = 7071 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Schützen-Regiment 101" location = 7071 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment (mot) 15" location = 7071 division_template = "Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment (mot) 71" location = 7071 division_template = "Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 315" location = 7037 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 331" location = 7037 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 339" location = 7037 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Panzer-Regiment 7" location = 7036 division_template = "Panzer-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Schützen-Regiment 69" location = 7036 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Schützen-Regiment 86" location = 7036 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "SS-Regiment Deutschland" location = 7493 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "SS-Regiment Der Führer" location = 7493 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "SS-Infanterie-Regiment 11" location = 7493 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment (mot) Großdeutschland" location = 7561 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "SS-Regiment Deutschland" location = 6934 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "SS-Regiment Der Führer" location = 6934 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "SS-Infanterie-Regiment 11" location = 6934 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment (mot) Großdeutschland" location = 6737 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	# Группа армий «Центр»
 	division = { name = "Infanterie-Regiment 163" location = 7517 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 181" location = 7517 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
@@ -399,7 +399,7 @@ units = {
 	division = { name = "Infanterie-Regiment 164" location = 7723 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 183" location = 7723 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 190" location = 7723 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "213. Sicherungs-Division" location = 7723 division_template = "Sicherungs-Regiment" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "213. Sicherungs-Division" location = 7741 division_template = "Sicherungs-Regiment" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 36" location = 8335 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 57" location = 8335 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 116" location = 8335 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
@@ -419,12 +419,12 @@ units = {
 	division = { name = "Panzer-Regiment 36" location = 7911 division_template = "Panzer-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Schützen-Regiment 103" location = 7911 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Schützen-Regiment 108" location = 7911 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 131" location = 7825 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 132" location = 7825 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 134" location = 7825 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 525" location = 8119 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 526" location = 8119 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 527" location = 8119 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 131" location = 8119 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 132" location = 8119 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 134" location = 8119 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 525" location = 7825 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 526" location = 7825 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 527" location = 7825 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 179" location = 8086 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 199" location = 8086 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 217" location = 8086 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
@@ -434,23 +434,23 @@ units = {
 	division = { name = "Panzer-Regiment 15" location = 8334 division_template = "Panzer-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Schützen-Regiment 110" location = 8334 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Schützen-Regiment 111" location = 8334 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Panzer-Regiment 33" location = 8716 division_template = "Panzer-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Schützen-Regiment 10" location = 8716 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Schützen-Regiment 11" location = 8716 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Panzer-Regiment 33" location = 8811 division_template = "Panzer-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Schützen-Regiment 10" location = 8811 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Schützen-Regiment 11" location = 8811 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "SS-Regiment Germania" location = 8086 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "SS-Regiment Nordland" location = 8086 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "SS-Regiment Westland" location = 8086 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Panzer-Regiment 4" location = 8095 division_template = "Panzer-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Schützen-Regiment 66" location = 8095 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Schützen-Regiment 93" location = 8095 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Panzer-Regiment 2" location = 7987 division_template = "Panzer-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Schützen-Regiment 64" location = 7987 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Schützen-Regiment 79" location = 7987 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment (mot) 60" location = 8106 division_template = "Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment (mot) 156" location = 8106 division_template = "Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment (mot) 35" location = 7910 division_template = "Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment (mot) 119" location = 7910 division_template = "Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Leibstandarte SS Adolf Hitler" location = 7964 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Panzer-Regiment 4" location = 8371 division_template = "Panzer-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Schützen-Regiment 66" location = 8371 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Schützen-Regiment 93" location = 8371 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Panzer-Regiment 2" location = 7723 division_template = "Panzer-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Schützen-Regiment 64" location = 7723 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Schützen-Regiment 79" location = 7723 division_template = "Schützen-Regiment" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment (mot) 60" location = 8348 division_template = "Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment (mot) 156" location = 8348 division_template = "Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment (mot) 35" location = 7825 division_template = "Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment (mot) 119" location = 7825 division_template = "Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Leibstandarte SS Adolf Hitler" location = 8686 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	# 17-я армия
 	division = { name = "Infanterie-Regiment 462" location = 8371 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 482" location = 8371 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
@@ -464,40 +464,40 @@ units = {
 	division = { name = "Infanterie-Regiment 519" location = 8458 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 520" location = 8458 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 521" location = 8458 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 191" location = 8348 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 194" location = 8348 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 211" location = 8348 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 191" location = 8458 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 194" location = 8458 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 211" location = 8458 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Gebirgsjäger-Regiment 98" location = 8555 division_template = "Gebirgsjäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Gebirgsjäger-Regiment 99" location = 8555 division_template = "Gebirgsjäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 169" location = 8686 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 188" location = 8686 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 196" location = 8686 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 457" location = 8555 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 466" location = 8555 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 477" location = 8555 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Jäger-Regiment 228" location = 8800 division_template = "Jäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Jäger-Regiment 229" location = 8800 division_template = "Jäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Jäger-Regiment 204" location = 8184 division_template = "Jäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Jäger-Regiment 207" location = 8184 division_template = "Jäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Jäger-Regiment 54" location = 8361 division_template = "Jäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Jäger-Regiment 227" location = 8361 division_template = "Jäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 169" location = 8555 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 188" location = 8555 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 196" location = 8555 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 457" location = 8686 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 466" location = 8686 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 477" location = 8686 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Jäger-Regiment 228" location = 9073 division_template = "Jäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Jäger-Regiment 229" location = 9073 division_template = "Jäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Jäger-Regiment 204" location = 8348 division_template = "Jäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Jäger-Regiment 207" location = 8348 division_template = "Jäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Jäger-Regiment 54" location = 8716 division_template = "Jäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Jäger-Regiment 227" location = 8716 division_template = "Jäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "444. Sicherungs-Division" location = 8596 division_template = "Sicherungs-Regiment" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "454. Sicherungs-Division" location = 8978 division_template = "Sicherungs-Regiment" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	# Группа армий «Юг»
-	division = { name = "Jäger-Regiment 206" location = 8105 division_template = "Jäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Jäger-Regiment 218" location = 8105 division_template = "Jäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 419" location = 8824 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 420" location = 8824 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 421" location = 8824 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Gebirgsjäger-Regiment 13" location = 8573 division_template = "Gebirgsjäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Gebirgsjäger-Regiment 91" location = 8573 division_template = "Gebirgsjäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Jäger-Regiment 206" location = 8800 division_template = "Jäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Jäger-Regiment 218" location = 8800 division_template = "Jäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 419" location = 8845 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 420" location = 8845 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 421" location = 8845 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Gebirgsjäger-Regiment 13" location = 8978 division_template = "Gebirgsjäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Gebirgsjäger-Regiment 91" location = 8978 division_template = "Gebirgsjäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	# 11-я армия
-	division = { name = "Infanterie-Regiment 178" location = 10209 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 203" location = 10209 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 230" location = 10209 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 327" location = 10209 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 372" location = 10209 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 444" location = 10209 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 178" location = 10066 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 203" location = 10066 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 230" location = 10066 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 327" location = 10095 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 372" location = 10095 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 444" location = 10095 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 16" location = 10198 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 47" location = 10198 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 65" location = 10198 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
@@ -510,63 +510,63 @@ units = {
 	division = { name = "Infanterie-Regiment 391" location = 10515 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 399" location = 10515 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 401" location = 10515 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 105" location = 11319 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 124" location = 11319 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Infanterie-Regiment 266" location = 11319 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 105" location = 11229 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 124" location = 11229 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Infanterie-Regiment 266" location = 11229 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	# Армия «Норвегия»
-	division = { name = "Gebirgsjäger-Regiment 136" location = 299 division_template = "Gebirgsjäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Gebirgsjäger-Regiment 137" location = 299 division_template = "Gebirgsjäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Gebirgsjäger-Regiment 138" location = 299 division_template = "Gebirgsjäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Gebirgsjäger-Regiment 139" location = 299 division_template = "Gebirgsjäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Gebirgsjäger-Regiment 136" location = 367 division_template = "Gebirgsjäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Gebirgsjäger-Regiment 137" location = 367 division_template = "Gebirgsjäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Gebirgsjäger-Regiment 138" location = 322 division_template = "Gebirgsjäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Gebirgsjäger-Regiment 139" location = 322 division_template = "Gebirgsjäger-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 378" location = 1024 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 379" location = 1024 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Infanterie-Regiment 392" location = 1024 division_template = "Infanterie-Regiment" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "SS-Infanterie-Regiment 6" location = 996 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "SS-Infanterie-Regiment 7" location = 996 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "SS-Infanterie-Regiment 6" location = 943 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "SS-Infanterie-Regiment 7" location = 943 division_template = "SS-Infanterie-Regiment (mot)" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	# 18-я армия
-	division = { name = "Heerestruppen 18. Armee Nr. 1" location = 5510 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Heerestruppen 18. Armee Nr. 2" location = 5277 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Heerestruppen 18. Armee Nr. 3" location = 5277 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 18. Armee Nr. 1" location = 5649 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 18. Armee Nr. 2" location = 4937 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 18. Armee Nr. 3" location = 5213 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	# 16-я армия
-	division = { name = "Heerestruppen 16. Armee Nr. 1" location = 5556 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 16. Armee Nr. 1" location = 5649 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Heerestruppen 16. Armee Nr. 2" location = 5649 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Heerestruppen 16. Armee Nr. 3" location = 5672 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 16. Armee Nr. 3" location = 5649 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	# 4-я танковая группа
-	division = { name = "Heerestruppen Panzergruppe 4 Nr. 1" location = 5510 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Heerestruppen Panzergruppe 4 Nr. 2" location = 5277 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Heerestruppen Panzergruppe 4 Nr. 3" location = 5348 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen Panzergruppe 4 Nr. 1" location = 5491 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen Panzergruppe 4 Nr. 2" location = 5070 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen Panzergruppe 4 Nr. 3" location = 5266 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	# 9-я армия
-	division = { name = "Heerestruppen 9. Armee Nr. 1" location = 6040 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Heerestruppen 9. Armee Nr. 2" location = 5939 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Heerestruppen 9. Armee Nr. 3" location = 5940 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 9. Armee Nr. 1" location = 6121 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 9. Armee Nr. 2" location = 6041 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 9. Armee Nr. 3" location = 6014 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	# 3-я танковая группа
-	division = { name = "Heerestruppen Panzergruppe 3 Nr. 1" location = 5847 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Heerestruppen Panzergruppe 3 Nr. 2" location = 5939 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Heerestruppen Panzergruppe 3 Nr. 3" location = 5940 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen Panzergruppe 3 Nr. 1" location = 5984 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen Panzergruppe 3 Nr. 2" location = 6014 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen Panzergruppe 3 Nr. 3" location = 6014 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	# 4-я армия
-	division = { name = "Heerestruppen 4. Armee Nr. 1" location = 7146 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 4. Armee Nr. 1" location = 6934 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	division = { name = "Heerestruppen 4. Armee Nr. 2" location = 6520 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Heerestruppen 4. Armee Nr. 3" location = 6962 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 4. Armee Nr. 3" location = 6889 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	# 2-я танковая группа
-	division = { name = "Heerestruppen Panzergruppe 2 Nr. 1" location = 7200 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Heerestruppen Panzergruppe 2 Nr. 2" location = 7272 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Heerestruppen Panzergruppe 2 Nr. 3" location = 7190 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen Panzergruppe 2 Nr. 1" location = 7135 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen Panzergruppe 2 Nr. 2" location = 7036 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen Panzergruppe 2 Nr. 3" location = 6934 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	# 6-я армия
-	division = { name = "Heerestruppen 6. Armee Nr. 1" location = 7803 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Heerestruppen 6. Armee Nr. 2" location = 7741 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Heerestruppen 6. Armee Nr. 3" location = 8095 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 6. Armee Nr. 1" location = 7723 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 6. Armee Nr. 2" location = 7723 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 6. Armee Nr. 3" location = 8086 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	# 1-я танковая группа
-	division = { name = "Heerestruppen Panzergruppe 1 Nr. 1" location = 8095 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Heerestruppen Panzergruppe 1 Nr. 2" location = 7910 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Heerestruppen Panzergruppe 1 Nr. 3" location = 8229 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen Panzergruppe 1 Nr. 1" location = 8348 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen Panzergruppe 1 Nr. 2" location = 7723 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen Panzergruppe 1 Nr. 3" location = 8086 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	# 17-я армия
-	division = { name = "Heerestruppen 17. Armee Nr. 1" location = 8371 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Heerestruppen 17. Armee Nr. 2" location = 8184 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Heerestruppen 17. Armee Nr. 3" location = 8540 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 17. Armee Nr. 1" location = 8348 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 17. Armee Nr. 2" location = 8555 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 17. Armee Nr. 3" location = 9182 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	# 11-я армия
 	division = { name = "Heerestruppen 11. Armee Nr. 1" location = 10420 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Heerestruppen 11. Armee Nr. 2" location = 10095 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
-	division = { name = "Heerestruppen 11. Armee Nr. 3" location = 10623 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 11. Armee Nr. 2" location = 10143 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Heerestruppen 11. Armee Nr. 3" location = 10420 division_template = "Heerestruppen" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 }
 	# Группа армий «Север»
 	division = { name = "Polizei-Regiment Nord" location = 5277 division_template = "Sicherungs-Regiment" start_experience_factor = 0.1 start_equipment_factor = 0.5 start_manpower_factor = 0.5 }
 	# Группа армий «Центр»
