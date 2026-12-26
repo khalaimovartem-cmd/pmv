@@ -162,6 +162,14 @@ recruit_character = ND41_biryuzov
 recruit_character = ND41_russiyanov
 recruit_character = ND41_krylov
 # generals: end
+# vanilla characters: begin
+recruit_character = SOV_iosif_stalin
+recruit_character = SOV_lev_trotsky
+recruit_character = SOV_supreme_soviet
+recruit_character = SOV_konstantin_rodzayevsky
+recruit_character = SOV_metropolitan_meletius
+set_global_flag = trotsky_dead
+# vanilla characters: end
 set_politics = { ruling_party = communism elections_allowed = no }
 set_popularities = { communism = 100 }
 add_ideas = { partial_economic_mobilisation limited_exports }

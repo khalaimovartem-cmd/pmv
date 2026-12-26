@@ -1,4 +1,8 @@
 capital = 335
+# vanilla characters: begin
+recruit_character = FRA_leon_blum
+recruit_character = FRA_rene_nicod
+# vanilla characters: end
 set_politics = { ruling_party = neutrality elections_allowed = no }
 set_popularities = { neutrality = 100 }
 add_ideas = { low_economic_mobilisation export_focus }

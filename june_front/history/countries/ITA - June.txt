@@ -9,6 +9,19 @@ recruit_character = ND41_marazzani
 recruit_character = ND41_manzi
 recruit_character = ND41_giovanelli
 # generals: end
+# vanilla characters: begin
+recruit_character = ITA_benito_mussolini
+recruit_character = ITA_grand_council
+recruit_character = ITA_vittorio_emanuele_iii
+recruit_character = ITA_alcide_de_gasperi
+recruit_character = ITA_dino_grandi
+recruit_character = ITA_italo_balbo
+recruit_character = ITA_prince_umberto
+recruit_character = ITA_antonio_gramsci
+recruit_character = ITA_comitato_di_liberazione_nazionale
+ITA_benito_mussolini = { remove_unit_leader_role = yes }
+ITA_italo_balbo = { remove_unit_leader_role = yes }
+# vanilla characters: end
 set_politics = { ruling_party = fascism elections_allowed = no }
 set_popularities = { fascism = 100 }
 add_ideas = { war_economy limited_exports }

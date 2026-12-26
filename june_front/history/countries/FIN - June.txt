@@ -20,6 +20,13 @@ recruit_character = ND41_heiskanen
 recruit_character = ND41_vihma
 recruit_character = ND41_viikla
 # generals: end
+# vanilla characters: begin
+recruit_character = FIN_kyosti_kallio
+recruit_character = FIN_carl_mannerheim
+recruit_character = FIN_vilho_annala
+recruit_character = FIN_prince_wolfgang_von_hesse
+FIN_carl_mannerheim = { remove_unit_leader_role = yes }
+# vanilla characters: end
 set_politics = { ruling_party = democratic elections_allowed = no }
 set_popularities = { democratic = 100 }
 add_ideas = { partial_economic_mobilisation limited_exports }
