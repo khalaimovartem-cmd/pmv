@@ -1,4 +1,11 @@
 capital = 341
+# vanilla characters: begin
+recruit_character = TUR_ismet_inonu
+recruit_character = TUR_fevzi_cakmak
+recruit_character = TUR_sevket_sureyya_aydemir
+recruit_character = TUR_abdulmejid_ii
+recruit_character = TUR_hazi_aslanov
+# vanilla characters: end
 set_politics = { ruling_party = neutrality elections_allowed = no }
 set_popularities = { neutrality = 100 }
 add_ideas = { partial_economic_mobilisation export_focus }

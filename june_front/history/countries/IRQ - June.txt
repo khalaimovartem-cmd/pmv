@@ -1,4 +1,10 @@
 capital = 361
+# vanilla characters: begin
+recruit_character = IRQ_faisal_ii
+recruit_character = IRQ_ghazi_i
+recruit_character = IRQ_ahmed_barzani
+recruit_character = IRQ_mustafa_barzani
+# vanilla characters: end
 set_politics = { ruling_party = neutrality elections_allowed = no }
 set_popularities = { neutrality = 100 }
 add_ideas = { civilian_economy export_focus }

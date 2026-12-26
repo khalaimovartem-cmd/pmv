@@ -1,4 +1,9 @@
 capital = 7
+# vanilla characters: begin
+recruit_character = BUL_boris_iii
+recruit_character = BUL_georgi_ivanov_kyoseivanov
+recruit_character = BUL_ferdinand_i
+# vanilla characters: end
 set_politics = { ruling_party = neutrality elections_allowed = no }
 set_popularities = { neutrality = 100 }
 add_ideas = { partial_economic_mobilisation limited_exports }

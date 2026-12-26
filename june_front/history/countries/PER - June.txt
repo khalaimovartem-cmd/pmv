@@ -1,4 +1,7 @@
 capital = 363
+# vanilla characters: begin
+recruit_character = PER_davud_monshizadeh
+# vanilla characters: end
 set_politics = { ruling_party = neutrality elections_allowed = no }
 set_popularities = { neutrality = 100 }
 add_ideas = { civilian_economy export_focus }

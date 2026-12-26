@@ -11,6 +11,14 @@ recruit_character = ND41_bisza
 recruit_character = ND41_vattay
 recruit_character = ND41_veress
 # generals: end
+# vanilla characters: begin
+recruit_character = HUN_miklos_horthy
+recruit_character = HUN_otto_von_habsburg
+recruit_character = HUN_franz_friedrich
+recruit_character = HUN_joseph_august_von_habsburg
+recruit_character = HUN_mihaly_karolyi
+HUN_miklos_horthy = { remove_unit_leader_role = yes }
+# vanilla characters: end
 set_politics = { ruling_party = fascism elections_allowed = no }
 set_popularities = { fascism = 100 }
 add_ideas = { partial_economic_mobilisation limited_exports }
