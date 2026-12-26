@@ -259,5 +259,10 @@ set_technology = {
 	support_weapons = 1
 	popup = no
 }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 100 producer = ITA }
+add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 800 producer = ITA }
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 5000 producer = ITA }
+add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 300 producer = ITA }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 300 producer = ITA }
 set_oob = "JF_ITA_1941"
 # army: end

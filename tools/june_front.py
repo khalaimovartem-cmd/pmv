@@ -231,6 +231,8 @@ def build():
     june_army.write(MOD)
     import june_war
     june_war.write(MOD)
+    import june_ai
+    june_ai.write(MOD)
     check(MOD)
 
 

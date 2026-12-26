@@ -366,6 +366,11 @@ set_technology = {
 	paratroopers = 1
 	popup = no
 }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 400 producer = GER }
+add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 6000 producer = GER }
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 30000 producer = GER }
+add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 1500 producer = GER }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 2000 producer = GER }
 if = {
 	limit = { has_dlc = "No Step Back" }
 	set_technology = {
