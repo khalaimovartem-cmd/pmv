@@ -1,7 +1,7 @@
-"""The look of June Front: a monochrome photograph, like the portraits of its commanders.
+"""The look of June Front: a tinted photograph around the portraits of its commanders.
 
-Three parts. The colour tables of the camera (gfx/world) turn the whole map into a toned print and
-keep a little of the country colours. The windows of the game are toned the same way, and portrait
+Three parts. The colour tables of the camera (gfx/world) lighten the whole map and tone its
+colours a little, like a hand-tinted print. The windows of the game are almost monochrome, and portrait
 frames become white paper borders. The minimap shows this theatre instead of the world.
 
 `python tools/june_style.py "A:\\SteamLibrary\\steamapps\\common\\Hearts of Iron IV"` reads the
@@ -25,8 +25,11 @@ SHADOW, LIGHT = np.float32([.985, .995, 1.01]), np.float32([1.03, 1.0, .935])
 PAPER = np.float32([226, 221, 208])
 
 # How much colour is left on the map, by hue: red, yellow, green, cyan, blue, magenta.
-# Pure bright colours keep .35 more: see tone().
-MAP_KEEP = [.40, .30, .30, .22, .26, .34]
+# Pure bright colours keep .20 more: see tone().
+MAP_KEEP = [.85, .80, .80, .75, .75, .80]
+# Lower is lighter: 1 leaves the brightness of the game. The fill of countries with colour is in
+# common/defines/jf_graphics.lua.
+MAP_GAMMA = .88
 UI_KEEP = [.50, 0, 0, 0, 0, .10]
 STATE_KEEP = [.75, .60, .60, .50, .55, .60]
 # Colour tells the player something here: priorities, alerts, states of a line, front groups.
@@ -111,7 +114,7 @@ def tone(rgb, keep, contrast=0., signal=0.):
 
 def grade(rgb):
     """What a colour on the screen looks like in this mod."""
-    return tone(rgb, MAP_KEEP, .35, .35)
+    return tone(255 * (rgb/255)**MAP_GAMMA, MAP_KEEP, .10, .20)
 
 
 def table(source):
