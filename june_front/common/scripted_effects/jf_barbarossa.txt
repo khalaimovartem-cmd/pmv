@@ -1,0 +1,28 @@
+# Called once by jf_war_germany in German scope.
+jf_opening_raids = {
+    if = {
+        limit = {
+            date > 1941.6.21
+            date < 1941.6.23
+            has_war_with = SOV
+            NOT = { has_global_flag = jf_opening_raids_started }
+        }
+        set_global_flag = jf_opening_raids_started
+        add_timed_idea = { idea = jf_ger_first_wave days = 7 }
+        SOV = {
+            # The two penalties overlap for the first three days.
+            add_timed_idea = { idea = jf_sov_airfields_hit days = 3 }
+            add_timed_idea = { idea = jf_sov_disrupted_air_control days = 14 }
+        }
+        if = {
+            limit = {
+                has_idea = jf_ger_first_wave
+                SOV = {
+                    has_idea = jf_sov_airfields_hit
+                    has_idea = jf_sov_disrupted_air_control
+                }
+            }
+            log = "June Front: GER-SOV war and three opening air spirits active"
+        }
+    }
+}

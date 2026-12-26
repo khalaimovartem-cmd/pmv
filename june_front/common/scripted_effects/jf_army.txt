@@ -1,0 +1,1760 @@
+# Written by tools/june_army.py. Reinforcements by date
+
+# SOV, 1941-06-24
+jf_army_wave_1 = {
+	if = {
+		limit = { NOT = { has_template = "Strelkovyi Polk" } }
+		division_template = {
+			name = "Strelkovyi Polk"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				anti_tank = { x = 0 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { 59 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		59 = {
+			create_unit = { division = "name = \"30-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = SOV prioritize_location = 5980 count = 1 }
+			create_unit = { division = "name = \"159-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = SOV prioritize_location = 5980 count = 1 }
+			create_unit = { division = "name = \"288-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = SOV prioritize_location = 5980 count = 1 }
+			create_unit = { division = "name = \"407-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = SOV prioritize_location = 5980 count = 1 }
+			create_unit = { division = "name = \"444-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = SOV prioritize_location = 5980 count = 1 }
+			create_unit = { division = "name = \"539-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = SOV prioritize_location = 5980 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"30-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = SOV count = 1 }
+			create_unit = { division = "name = \"159-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = SOV count = 1 }
+			create_unit = { division = "name = \"288-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = SOV count = 1 }
+			create_unit = { division = "name = \"407-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = SOV count = 1 }
+			create_unit = { division = "name = \"444-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = SOV count = 1 }
+			create_unit = { division = "name = \"539-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7" owner = SOV count = 1 }
+		}
+	}
+}
+
+# SLO, 1941-06-24
+jf_army_wave_2 = {
+	if = {
+		limit = { NOT = { has_template = "Rychla Brigada" } }
+		division_template = {
+			name = "Rychla Brigada"
+			regiments = {
+				motorized = { x = 0 y = 0 }
+				motorized = { x = 0 y = 1 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+			}
+		}
+	}
+	if = {
+		limit = { 297 = { CONTROLLER = { OR = { tag = SLO is_in_faction_with = SLO } } } }
+		297 = {
+			create_unit = { division = "name = \"Rýchla brigáda\" division_template = \"Rychla Brigada\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SLO prioritize_location = 9231 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Rýchla brigáda\" division_template = \"Rychla Brigada\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SLO count = 1 }
+		}
+	}
+}
+
+# SOV, 1941-06-26
+jf_army_wave_3 = {
+	if = {
+		limit = { NOT = { has_template = "Strelkovyi Polk" } }
+		division_template = {
+			name = "Strelkovyi Polk"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				anti_tank = { x = 0 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Gornostrelkovyi Polk" } }
+		division_template = {
+			name = "Gornostrelkovyi Polk"
+			regiments = {
+				mountaineers = { x = 0 y = 0 }
+				mountaineers = { x = 0 y = 1 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Tankovyi Polk" } }
+		division_template = {
+			name = "Tankovyi Polk"
+			regiments = {
+				light_armor = { x = 0 y = 0 }
+				light_armor = { x = 0 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Motostrelkovyi Polk" } }
+		division_template = {
+			name = "Motostrelkovyi Polk"
+			regiments = {
+				motorized = { x = 0 y = 0 }
+				motorized = { x = 0 y = 1 }
+				motorized = { x = 0 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+			}
+		}
+	}
+	if = {
+		limit = { 502 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		502 = {
+			create_unit = { division = "name = \"395-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8590 count = 1 }
+			create_unit = { division = "name = \"535-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8590 count = 1 }
+			create_unit = { division = "name = \"547-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8590 count = 1 }
+			create_unit = { division = "name = \"875-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8590 count = 1 }
+			create_unit = { division = "name = \"879-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8590 count = 1 }
+			create_unit = { division = "name = \"881-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8590 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"395-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"535-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"547-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"875-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"879-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"881-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 511 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		511 = {
+			create_unit = { division = "name = \"515-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 9037 count = 1 }
+			create_unit = { division = "name = \"629-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 9037 count = 1 }
+			create_unit = { division = "name = \"738-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 9037 count = 1 }
+			create_unit = { division = "name = \"501-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 9037 count = 1 }
+			create_unit = { division = "name = \"627-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 9037 count = 1 }
+			create_unit = { division = "name = \"720-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 9037 count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"99-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.29 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 8826 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"99-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.29 start_manpower_factor = 0.67" owner = SOV prioritize_location = 8826 count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"100-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.29 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 8826 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"100-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.29 start_manpower_factor = 0.67" owner = SOV prioritize_location = 8826 count = 1 }
+			}
+			create_unit = { division = "name = \"Мотострелковый полк 50-й танковой дивизии\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV prioritize_location = 8826 count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"109-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.29 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 8826 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"109-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.29 start_manpower_factor = 0.67" owner = SOV prioritize_location = 8826 count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"110-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.29 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 8826 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"110-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.29 start_manpower_factor = 0.67" owner = SOV prioritize_location = 8826 count = 1 }
+			}
+			create_unit = { division = "name = \"Мотострелковый полк 55-й танковой дивизии\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV prioritize_location = 8826 count = 1 }
+			create_unit = { division = "name = \"710-й мотострелковый полк\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV prioritize_location = 8848 count = 1 }
+			create_unit = { division = "name = \"727-й мотострелковый полк\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV prioritize_location = 8848 count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"136-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.29 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 8848 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"136-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.29 start_manpower_factor = 0.67" owner = SOV prioritize_location = 8848 count = 1 }
+			}
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"515-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"629-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"738-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"501-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"627-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"720-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"99-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.29 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"99-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.29 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"100-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.29 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"100-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.29 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+			create_unit = { division = "name = \"Мотострелковый полк 50-й танковой дивизии\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"109-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.29 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"109-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.29 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"110-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.29 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"110-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.29 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+			create_unit = { division = "name = \"Мотострелковый полк 55-й танковой дивизии\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			create_unit = { division = "name = \"710-й мотострелковый полк\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			create_unit = { division = "name = \"727-й мотострелковый полк\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"136-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.29 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"136-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.29 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { 510 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		510 = {
+			create_unit = { division = "name = \"438-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8619 count = 1 }
+			create_unit = { division = "name = \"457-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8619 count = 1 }
+			create_unit = { division = "name = \"518-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8619 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"438-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"457-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"518-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 509 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		509 = {
+			create_unit = { division = "name = \"88-й горнострелковый полк\" division_template = \"Gornostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8757 count = 1 }
+			create_unit = { division = "name = \"137-й горнострелковый полк\" division_template = \"Gornostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8757 count = 1 }
+			create_unit = { division = "name = \"144-й горнострелковый полк\" division_template = \"Gornostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8757 count = 1 }
+			create_unit = { division = "name = \"235-й горнострелковый полк\" division_template = \"Gornostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8757 count = 1 }
+			create_unit = { division = "name = \"410-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8870 count = 1 }
+			create_unit = { division = "name = \"467-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8870 count = 1 }
+			create_unit = { division = "name = \"519-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8870 count = 1 }
+			create_unit = { division = "name = \"581-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8870 count = 1 }
+			create_unit = { division = "name = \"626-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8870 count = 1 }
+			create_unit = { division = "name = \"683-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8870 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"88-й горнострелковый полк\" division_template = \"Gornostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"137-й горнострелковый полк\" division_template = \"Gornostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"144-й горнострелковый полк\" division_template = \"Gornostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"235-й горнострелковый полк\" division_template = \"Gornostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"410-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"467-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"519-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"581-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"626-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"683-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 101 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		101 = {
+			create_unit = { division = "name = \"498-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8929 count = 1 }
+			create_unit = { division = "name = \"605-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8929 count = 1 }
+			create_unit = { division = "name = \"712-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8929 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"498-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"605-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"712-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 97 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		97 = {
+			create_unit = { division = "name = \"29-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 9038 count = 1 }
+			create_unit = { division = "name = \"48-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 9038 count = 1 }
+			create_unit = { division = "name = \"343-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 9038 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"29-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"48-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"343-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 442 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		442 = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"83-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.17 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 4540 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"83-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.17 start_manpower_factor = 0.67" owner = SOV prioritize_location = 4540 count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"84-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.17 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 4540 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"84-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.17 start_manpower_factor = 0.67" owner = SOV prioritize_location = 4540 count = 1 }
+			}
+			create_unit = { division = "name = \"Мотострелковый полк 42-й танковой дивизии\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV prioritize_location = 4540 count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"91-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.17 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 4291 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"91-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.17 start_manpower_factor = 0.67" owner = SOV prioritize_location = 4291 count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"92-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.17 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 4291 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"92-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.17 start_manpower_factor = 0.67" owner = SOV prioritize_location = 4291 count = 1 }
+			}
+			create_unit = { division = "name = \"Мотострелковый полк 46-й танковой дивизии\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV prioritize_location = 4291 count = 1 }
+			create_unit = { division = "name = \"257-й мотострелковый полк\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV prioritize_location = 4540 count = 1 }
+			create_unit = { division = "name = \"280-й мотострелковый полк\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV prioritize_location = 4540 count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"124-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.17 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 4540 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"124-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.17 start_manpower_factor = 0.67" owner = SOV prioritize_location = 4540 count = 1 }
+			}
+		}
+	}
+	else = {
+		capital_scope = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"83-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.17 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"83-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.17 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"84-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.17 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"84-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.17 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+			create_unit = { division = "name = \"Мотострелковый полк 42-й танковой дивизии\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"91-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.17 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"91-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.17 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"92-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.17 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"92-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.17 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+			create_unit = { division = "name = \"Мотострелковый полк 46-й танковой дивизии\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			create_unit = { division = "name = \"257-й мотострелковый полк\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			create_unit = { division = "name = \"280-й мотострелковый полк\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"124-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.17 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"124-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.17 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+		}
+	}
+}
+
+# HUN, 1941-06-27
+jf_army_wave_4 = {
+	if = {
+		limit = { NOT = { has_template = "Gépkocsizó Dandár" } }
+		division_template = {
+			name = "Gépkocsizó Dandár"
+			regiments = {
+				motorized = { x = 0 y = 0 }
+				motorized = { x = 0 y = 1 }
+				motorized = { x = 0 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Lovasdandár" } }
+		division_template = {
+			name = "Lovasdandár"
+			regiments = {
+				cavalry = { x = 0 y = 0 }
+				cavalry = { x = 0 y = 1 }
+				cavalry = { x = 0 y = 2 }
+				cavalry = { x = 1 y = 0 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Hegyi Dandár" } }
+		division_template = {
+			name = "Hegyi Dandár"
+			regiments = {
+				mountaineers = { x = 0 y = 0 }
+				mountaineers = { x = 0 y = 1 }
+				mountaineers = { x = 0 y = 2 }
+				mountaineers = { x = 1 y = 0 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+			}
+		}
+	}
+	if = {
+		limit = { 166 = { CONTROLLER = { OR = { tag = HUN is_in_faction_with = HUN } } } }
+		166 = {
+			create_unit = { division = "name = \"1. gépkocsizó dandár\" division_template = \"Gépkocsizó Dandár\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = HUN prioritize_location = 9700 count = 1 }
+			create_unit = { division = "name = \"2. gépkocsizó dandár\" division_template = \"Gépkocsizó Dandár\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = HUN prioritize_location = 9880 count = 1 }
+			create_unit = { division = "name = \"1. lovasdandár\" division_template = \"Lovasdandár\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = HUN prioritize_location = 10140 count = 1 }
+			create_unit = { division = "name = \"1. hegyi dandár\" division_template = \"Hegyi Dandár\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = HUN prioritize_location = 10140 count = 1 }
+			create_unit = { division = "name = \"8. határvadász dandár\" division_template = \"Hegyi Dandár\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = HUN prioritize_location = 9700 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"1. gépkocsizó dandár\" division_template = \"Gépkocsizó Dandár\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = HUN count = 1 }
+			create_unit = { division = "name = \"2. gépkocsizó dandár\" division_template = \"Gépkocsizó Dandár\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = HUN count = 1 }
+			create_unit = { division = "name = \"1. lovasdandár\" division_template = \"Lovasdandár\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = HUN count = 1 }
+			create_unit = { division = "name = \"1. hegyi dandár\" division_template = \"Hegyi Dandár\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = HUN count = 1 }
+			create_unit = { division = "name = \"8. határvadász dandár\" division_template = \"Hegyi Dandár\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = HUN count = 1 }
+		}
+	}
+}
+
+# SLO, 1941-06-27
+jf_army_wave_5 = {
+	if = {
+		limit = { NOT = { has_template = "Pesi Pluk" } }
+		division_template = {
+			name = "Pesi Pluk"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+			}
+		}
+	}
+	if = {
+		limit = { 297 = { CONTROLLER = { OR = { tag = SLO is_in_faction_with = SLO } } } }
+		297 = {
+			create_unit = { division = "name = \"1. pešia divízia, pluk 1\" division_template = \"Pesi Pluk\" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SLO prioritize_location = 9302 count = 1 }
+			create_unit = { division = "name = \"1. pešia divízia, pluk 2\" division_template = \"Pesi Pluk\" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SLO prioritize_location = 9302 count = 1 }
+			create_unit = { division = "name = \"2. pešia divízia, pluk 1\" division_template = \"Pesi Pluk\" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SLO prioritize_location = 9495 count = 1 }
+			create_unit = { division = "name = \"2. pešia divízia, pluk 2\" division_template = \"Pesi Pluk\" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SLO prioritize_location = 9495 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"1. pešia divízia, pluk 1\" division_template = \"Pesi Pluk\" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SLO count = 1 }
+			create_unit = { division = "name = \"1. pešia divízia, pluk 2\" division_template = \"Pesi Pluk\" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SLO count = 1 }
+			create_unit = { division = "name = \"2. pešia divízia, pluk 1\" division_template = \"Pesi Pluk\" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SLO count = 1 }
+			create_unit = { division = "name = \"2. pešia divízia, pluk 2\" division_template = \"Pesi Pluk\" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = SLO count = 1 }
+		}
+	}
+}
+
+# SOV, 1941-06-28
+jf_army_wave_6 = {
+	if = {
+		limit = { NOT = { has_template = "Strelkovyi Polk" } }
+		division_template = {
+			name = "Strelkovyi Polk"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				anti_tank = { x = 0 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Tankovyi Polk" } }
+		division_template = {
+			name = "Tankovyi Polk"
+			regiments = {
+				light_armor = { x = 0 y = 0 }
+				light_armor = { x = 0 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Motostrelkovyi Polk" } }
+		division_template = {
+			name = "Motostrelkovyi Polk"
+			regiments = {
+				motorized = { x = 0 y = 0 }
+				motorized = { x = 0 y = 1 }
+				motorized = { x = 0 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+			}
+		}
+	}
+	if = {
+		limit = { 509 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		509 = {
+			create_unit = { division = "name = \"176-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8757 count = 1 }
+			create_unit = { division = "name = \"314-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8757 count = 1 }
+			create_unit = { division = "name = \"340-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8757 count = 1 }
+			create_unit = { division = "name = \"480-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8757 count = 1 }
+			create_unit = { division = "name = \"544-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8757 count = 1 }
+			create_unit = { division = "name = \"646-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8757 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"176-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"314-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"340-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"480-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"544-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"646-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 507 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		507 = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"25-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 1 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 8497 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"25-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 1 start_manpower_factor = 0.67" owner = SOV prioritize_location = 8497 count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"26-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 1 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 8497 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"26-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 1 start_manpower_factor = 0.67" owner = SOV prioritize_location = 8497 count = 1 }
+			}
+			create_unit = { division = "name = \"Мотострелковый полк 13-й танковой дивизии\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV prioritize_location = 8497 count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"33-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 1 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 8497 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"33-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 1 start_manpower_factor = 0.67" owner = SOV prioritize_location = 8497 count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"34-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 1 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 8497 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"34-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 1 start_manpower_factor = 0.67" owner = SOV prioritize_location = 8497 count = 1 }
+			}
+			create_unit = { division = "name = \"Мотострелковый полк 17-й танковой дивизии\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV prioritize_location = 8497 count = 1 }
+			create_unit = { division = "name = \"381-й мотострелковый полк\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV prioritize_location = 8410 count = 1 }
+			create_unit = { division = "name = \"602-й мотострелковый полк\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV prioritize_location = 8410 count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"Танковый полк 109-й моторизованной дивизии\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 1 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 8410 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"Танковый полк 109-й моторизованной дивизии\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 1 start_manpower_factor = 0.67" owner = SOV prioritize_location = 8410 count = 1 }
+			}
+		}
+	}
+	else = {
+		capital_scope = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"25-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 1 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"25-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 1 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"26-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 1 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"26-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 1 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+			create_unit = { division = "name = \"Мотострелковый полк 13-й танковой дивизии\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"33-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 1 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"33-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 1 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"34-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 1 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"34-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 1 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+			create_unit = { division = "name = \"Мотострелковый полк 17-й танковой дивизии\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			create_unit = { division = "name = \"381-й мотострелковый полк\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			create_unit = { division = "name = \"602-й мотострелковый полк\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"Танковый полк 109-й моторизованной дивизии\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 1 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"Танковый полк 109-й моторизованной дивизии\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 1 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { 40 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		40 = {
+			create_unit = { division = "name = \"4-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5206 count = 1 }
+			create_unit = { division = "name = \"166-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5206 count = 1 }
+			create_unit = { division = "name = \"308-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5206 count = 1 }
+			create_unit = { division = "name = \"391-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5206 count = 1 }
+			create_unit = { division = "name = \"422-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5206 count = 1 }
+			create_unit = { division = "name = \"717-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5206 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"4-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"166-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"308-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"391-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"422-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"717-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 41 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		41 = {
+			create_unit = { division = "name = \"385-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5027 count = 1 }
+			create_unit = { division = "name = \"416-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5027 count = 1 }
+			create_unit = { division = "name = \"524-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5027 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"385-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"416-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"524-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 442 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		442 = {
+			create_unit = { division = "name = \"435-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 4540 count = 1 }
+			create_unit = { division = "name = \"505-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 4540 count = 1 }
+			create_unit = { division = "name = \"666-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 4540 count = 1 }
+			create_unit = { division = "name = \"494-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 4556 count = 1 }
+			create_unit = { division = "name = \"508-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 4556 count = 1 }
+			create_unit = { division = "name = \"628-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 4556 count = 1 }
+			create_unit = { division = "name = \"238-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 4556 count = 1 }
+			create_unit = { division = "name = \"290-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 4556 count = 1 }
+			create_unit = { division = "name = \"298-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 4556 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"435-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"505-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"666-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"494-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"508-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"628-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"238-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"290-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"298-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 20 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		20 = {
+			create_unit = { division = "name = \"392-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5441 count = 1 }
+			create_unit = { division = "name = \"413-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5441 count = 1 }
+			create_unit = { division = "name = \"471-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5441 count = 1 }
+			create_unit = { division = "name = \"783-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5441 count = 1 }
+			create_unit = { division = "name = \"804-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5441 count = 1 }
+			create_unit = { division = "name = \"811-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5441 count = 1 }
+			create_unit = { division = "name = \"703-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5503 count = 1 }
+			create_unit = { division = "name = \"724-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5503 count = 1 }
+			create_unit = { division = "name = \"734-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5503 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"392-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"413-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"471-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"783-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"804-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"811-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"703-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"724-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"734-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 62 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		62 = {
+			create_unit = { division = "name = \"394-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5974 count = 1 }
+			create_unit = { division = "name = \"411-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5974 count = 1 }
+			create_unit = { division = "name = \"425-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5974 count = 1 }
+			create_unit = { division = "name = \"388-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5974 count = 1 }
+			create_unit = { division = "name = \"514-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5974 count = 1 }
+			create_unit = { division = "name = \"747-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5974 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"394-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"411-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"425-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"388-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"514-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"747-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 61 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		61 = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"27-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.93 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 5608 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"27-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.93 start_manpower_factor = 0.67" owner = SOV prioritize_location = 5608 count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"28-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.93 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 5608 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"28-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.93 start_manpower_factor = 0.67" owner = SOV prioritize_location = 5608 count = 1 }
+			}
+			create_unit = { division = "name = \"Мотострелковый полк 14-й танковой дивизии\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV prioritize_location = 5608 count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"35-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.93 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 5608 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"35-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.93 start_manpower_factor = 0.67" owner = SOV prioritize_location = 5608 count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"36-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.93 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 5608 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"36-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.93 start_manpower_factor = 0.67" owner = SOV prioritize_location = 5608 count = 1 }
+			}
+			create_unit = { division = "name = \"Мотострелковый полк 18-й танковой дивизии\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV prioritize_location = 5608 count = 1 }
+			create_unit = { division = "name = \"6-й мотострелковый полк\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV prioritize_location = 5484 count = 1 }
+			create_unit = { division = "name = \"175-й мотострелковый полк\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV prioritize_location = 5484 count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"12-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.93 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 5484 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"12-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.93 start_manpower_factor = 0.67" owner = SOV prioritize_location = 5484 count = 1 }
+			}
+			create_unit = { division = "name = \"97-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5484 count = 1 }
+			create_unit = { division = "name = \"208-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5484 count = 1 }
+			create_unit = { division = "name = \"316-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5484 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"27-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.93 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"27-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.93 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"28-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.93 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"28-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.93 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+			create_unit = { division = "name = \"Мотострелковый полк 14-й танковой дивизии\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"35-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.93 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"35-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.93 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"36-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.93 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"36-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.93 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+			create_unit = { division = "name = \"Мотострелковый полк 18-й танковой дивизии\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			create_unit = { division = "name = \"6-й мотострелковый полк\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			create_unit = { division = "name = \"175-й мотострелковый полк\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"12-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.93 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"12-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.93 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+			create_unit = { division = "name = \"97-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"208-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"316-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+}
+
+# SOV, 1941-06-30
+jf_army_wave_7 = {
+	if = {
+		limit = { NOT = { has_template = "Strelkovyi Polk" } }
+		division_template = {
+			name = "Strelkovyi Polk"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				anti_tank = { x = 0 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { 64 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		64 = {
+			create_unit = { division = "name = \"12-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6809 count = 1 }
+			create_unit = { division = "name = \"223-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6809 count = 1 }
+			create_unit = { division = "name = \"475-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6809 count = 1 }
+			create_unit = { division = "name = \"496-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6918 count = 1 }
+			create_unit = { division = "name = \"507-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6918 count = 1 }
+			create_unit = { division = "name = \"654-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6918 count = 1 }
+			create_unit = { division = "name = \"465-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6809 count = 1 }
+			create_unit = { division = "name = \"520-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6809 count = 1 }
+			create_unit = { division = "name = \"615-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6809 count = 1 }
+			create_unit = { division = "name = \"66-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6918 count = 1 }
+			create_unit = { division = "name = \"221-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6918 count = 1 }
+			create_unit = { division = "name = \"307-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6918 count = 1 }
+			create_unit = { division = "name = \"437-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6913 count = 1 }
+			create_unit = { division = "name = \"473-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6913 count = 1 }
+			create_unit = { division = "name = \"510-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6913 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"12-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"223-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"475-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"496-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"507-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"654-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"465-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"520-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"615-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"66-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"221-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"307-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"437-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"473-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"510-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 98 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		98 = {
+			create_unit = { division = "name = \"240-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 7545 count = 1 }
+			create_unit = { division = "name = \"275-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 7545 count = 1 }
+			create_unit = { division = "name = \"820-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 7545 count = 1 }
+			create_unit = { division = "name = \"764-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 7545 count = 1 }
+			create_unit = { division = "name = \"793-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 7545 count = 1 }
+			create_unit = { division = "name = \"797-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 7545 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"240-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"275-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"820-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"764-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"793-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"797-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 91 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		91 = {
+			create_unit = { division = "name = \"236-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 7914 count = 1 }
+			create_unit = { division = "name = \"292-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 7914 count = 1 }
+			create_unit = { division = "name = \"338-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 7914 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"236-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"292-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"338-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+}
+
+# GER, 1941-07-01
+jf_army_wave_8 = {
+	if = {
+		limit = { NOT = { has_template = "Infanterie-Regiment" } }
+		division_template = {
+			name = "Infanterie-Regiment"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Infanterie-Regiment (mot)" } }
+		division_template = {
+			name = "Infanterie-Regiment (mot)"
+			regiments = {
+				motorized = { x = 0 y = 0 }
+				motorized = { x = 0 y = 1 }
+				motorized = { x = 0 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+			}
+		}
+	}
+	if = {
+		limit = { 392 = { CONTROLLER = { OR = { tag = GER tag = FIN is_in_faction_with = GER } } } }
+		392 = {
+			create_unit = { division = "name = \"Infanterie-Regiment 307\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 2039 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 310\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 2039 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 324\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 2039 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment 307\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 310\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 324\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+	if = {
+		limit = { 116 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		116 = {
+			create_unit = { division = "name = \"Infanterie-Regiment 167\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5277 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 184\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5277 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 216\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5277 count = 1 }
+			create_unit = { division = "name = \"Polizei-Schützen-Regiment 1\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5277 count = 1 }
+			create_unit = { division = "name = \"Polizei-Schützen-Regiment 2\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5277 count = 1 }
+			create_unit = { division = "name = \"Polizei-Schützen-Regiment 3\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5277 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment 167\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 184\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 216\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Polizei-Schützen-Regiment 1\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Polizei-Schützen-Regiment 2\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Polizei-Schützen-Regiment 3\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+	if = {
+		limit = { 151 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		151 = {
+			create_unit = { division = "name = \"Infanterie-Regiment 260\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 261\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 268\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 278\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 279\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 280\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment 260\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 261\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 268\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 278\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 279\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 280\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+	if = {
+		limit = { 82 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		82 = {
+			create_unit = { division = "name = \"Infanterie-Regiment 436\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7741 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 437\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7741 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 438\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7741 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment 436\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 437\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 438\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+	if = {
+		limit = { 84 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		84 = {
+			create_unit = { division = "name = \"Infanterie-Regiment (mot) 92\" division_template = \"Infanterie-Regiment (mot)\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8095 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment (mot) 120\" division_template = \"Infanterie-Regiment (mot)\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8095 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment (mot) 92\" division_template = \"Infanterie-Regiment (mot)\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment (mot) 120\" division_template = \"Infanterie-Regiment (mot)\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+}
+
+# SOV, 1941-07-02
+jf_army_wave_9 = {
+	if = {
+		limit = { NOT = { has_template = "Tankovyi Polk" } }
+		division_template = {
+			name = "Tankovyi Polk"
+			regiments = {
+				light_armor = { x = 0 y = 0 }
+				light_armor = { x = 0 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Motostrelkovyi Polk" } }
+		division_template = {
+			name = "Motostrelkovyi Polk"
+			regiments = {
+				motorized = { x = 0 y = 0 }
+				motorized = { x = 0 y = 1 }
+				motorized = { x = 0 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+			}
+		}
+	}
+	if = {
+		limit = { 243 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		243 = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"95-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.4 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 6554 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"95-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.4 start_manpower_factor = 0.67" owner = SOV prioritize_location = 6554 count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"96-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.4 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 6554 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"96-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.4 start_manpower_factor = 0.67" owner = SOV prioritize_location = 6554 count = 1 }
+			}
+			create_unit = { division = "name = \"Мотострелковый полк 48-й танковой дивизии\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV prioritize_location = 6554 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"95-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.4 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"95-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.4 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"96-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.4 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"96-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.4 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+			create_unit = { division = "name = \"Мотострелковый полк 48-й танковой дивизии\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 21 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		21 = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"101-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.4 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 6421 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"101-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.4 start_manpower_factor = 0.67" owner = SOV prioritize_location = 6421 count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"102-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.4 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 6421 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"102-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.4 start_manpower_factor = 0.67" owner = SOV prioritize_location = 6421 count = 1 }
+			}
+			create_unit = { division = "name = \"Мотострелковый полк 51-й танковой дивизии\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV prioritize_location = 6421 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"101-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.4 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"101-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.4 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"102-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.4 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"102-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.4 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+			create_unit = { division = "name = \"Мотострелковый полк 51-й танковой дивизии\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 247 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		247 = {
+			create_unit = { division = "name = \"653-й мотострелковый полк\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV prioritize_location = 6780 count = 1 }
+			create_unit = { division = "name = \"673-й мотострелковый полк\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV prioritize_location = 6780 count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"137-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.4 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV prioritize_location = 6780 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"137-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.4 start_manpower_factor = 0.67" owner = SOV prioritize_location = 6780 count = 1 }
+			}
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"653-й мотострелковый полк\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			create_unit = { division = "name = \"673-й мотострелковый полк\" division_template = \"Motostrelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.67 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"137-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.4 start_manpower_factor = 0.67 force_equipment_variants = { light_tank_chassis_2 = { owner = \"SOV\" version_name = \"Т-26\" } }" owner = SOV count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"137-й танковый полк\" division_template = \"Tankovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.4 start_manpower_factor = 0.67" owner = SOV count = 1 }
+			}
+		}
+	}
+}
+
+# GER, 1941-07-03
+jf_army_wave_10 = {
+	if = {
+		limit = { NOT = { has_template = "Infanterie-Regiment" } }
+		division_template = {
+			name = "Infanterie-Regiment"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+			}
+		}
+	}
+	if = {
+		limit = { 10 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		10 = {
+			create_unit = { division = "name = \"Infanterie-Regiment 81\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 88\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 106\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 110\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 256\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 258\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 321\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7055 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 332\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7055 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 347\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7055 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment 81\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 88\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 106\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 110\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 256\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 258\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 321\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 332\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 347\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+}
+
+# SOV, 1941-07-05
+jf_army_wave_11 = {
+	if = {
+		limit = { NOT = { has_template = "Strelkovyi Polk" } }
+		division_template = {
+			name = "Strelkovyi Polk"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				anti_tank = { x = 0 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { 415 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		415 = {
+			create_unit = { division = "name = \"426-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 1461 count = 1 }
+			create_unit = { division = "name = \"611-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 1461 count = 1 }
+			create_unit = { division = "name = \"758-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 1461 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"426-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"611-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"758-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 535 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		535 = {
+			create_unit = { division = "name = \"384-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 10507 count = 1 }
+			create_unit = { division = "name = \"633-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 10507 count = 1 }
+			create_unit = { division = "name = \"716-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 10507 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"384-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"633-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"716-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 539 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		539 = {
+			create_unit = { division = "name = \"380-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 9794 count = 1 }
+			create_unit = { division = "name = \"525-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 9794 count = 1 }
+			create_unit = { division = "name = \"713-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 9794 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"380-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"525-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"713-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 525 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		525 = {
+			create_unit = { division = "name = \"776-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 9717 count = 1 }
+			create_unit = { division = "name = \"780-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 9717 count = 1 }
+			create_unit = { division = "name = \"788-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 9717 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"776-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"780-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"788-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 245 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		245 = {
+			create_unit = { division = "name = \"777-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8733 count = 1 }
+			create_unit = { division = "name = \"789-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8733 count = 1 }
+			create_unit = { division = "name = \"794-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 8733 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"777-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"789-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"794-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+}
+
+# SOV, 1941-07-08
+jf_army_wave_12 = {
+	if = {
+		limit = { NOT = { has_template = "Strelkovyi Polk" } }
+		division_template = {
+			name = "Strelkovyi Polk"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				anti_tank = { x = 0 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { 39 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		39 = {
+			create_unit = { division = "name = \"503-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5169 count = 1 }
+			create_unit = { division = "name = \"561-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5169 count = 1 }
+			create_unit = { division = "name = \"613-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5169 count = 1 }
+			create_unit = { division = "name = \"586-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5169 count = 1 }
+			create_unit = { division = "name = \"630-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5169 count = 1 }
+			create_unit = { division = "name = \"765-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5169 count = 1 }
+			create_unit = { division = "name = \"365-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5139 count = 1 }
+			create_unit = { division = "name = \"421-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5139 count = 1 }
+			create_unit = { division = "name = \"634-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5139 count = 1 }
+			create_unit = { division = "name = \"418-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5139 count = 1 }
+			create_unit = { division = "name = \"521-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5139 count = 1 }
+			create_unit = { division = "name = \"681-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5139 count = 1 }
+			create_unit = { division = "name = \"423-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5248 count = 1 }
+			create_unit = { division = "name = \"517-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5248 count = 1 }
+			create_unit = { division = "name = \"735-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5248 count = 1 }
+			create_unit = { division = "name = \"386-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5248 count = 1 }
+			create_unit = { division = "name = \"693-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5248 count = 1 }
+			create_unit = { division = "name = \"709-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5248 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"503-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"561-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"613-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"586-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"630-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"765-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"365-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"421-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"634-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"418-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"521-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"681-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"423-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"517-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"735-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"386-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"693-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"709-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+}
+
+# GER, 1941-07-10
+jf_army_wave_13 = {
+	if = {
+		limit = { NOT = { has_template = "Infanterie-Regiment" } }
+		division_template = {
+			name = "Infanterie-Regiment"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+			}
+		}
+	}
+	if = {
+		limit = { 125 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		125 = {
+			create_unit = { division = "name = \"Infanterie-Regiment 270\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5704 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 271\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5704 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 272\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5704 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment 270\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 271\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 272\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+	if = {
+		limit = { 10 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		10 = {
+			create_unit = { division = "name = \"Infanterie-Regiment 239\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 240\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 241\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 460\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 470\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 480\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment 239\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 240\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 241\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 460\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 470\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 480\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+	if = {
+		limit = { 54 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		54 = {
+			create_unit = { division = "name = \"Infanterie-Regiment 252\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5847 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 254\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5847 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 255\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5847 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment 252\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 254\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 255\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+	if = {
+		limit = { 151 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		151 = {
+			create_unit = { division = "name = \"Infanterie-Regiment 208\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 212\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 226\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 282\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 289\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 290\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 267\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8604 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 274\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8604 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 276\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8604 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment 208\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 212\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 226\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 282\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 289\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 290\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 267\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 274\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 276\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+	if = {
+		limit = { 213 = { CONTROLLER = { OR = { tag = GER tag = ROM is_in_faction_with = GER } } } }
+		213 = {
+			create_unit = { division = "name = \"Infanterie-Regiment 42\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 11319 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 72\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 11319 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 97\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 11319 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 170\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 11319 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 186\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 11319 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 213\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 11319 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment 42\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 72\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 97\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 170\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 186\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 213\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+}
+
+# SOV, 1941-07-10
+jf_army_wave_14 = {
+	if = {
+		limit = { NOT = { has_template = "Strelkovyi Polk" } }
+		division_template = {
+			name = "Strelkovyi Polk"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				anti_tank = { x = 0 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { 451 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		451 = {
+			create_unit = { division = "name = \"32-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5378 count = 1 }
+			create_unit = { division = "name = \"282-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5378 count = 1 }
+			create_unit = { division = "name = \"315-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5378 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"32-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"282-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"315-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 450 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		450 = {
+			create_unit = { division = "name = \"479-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5935 count = 1 }
+			create_unit = { division = "name = \"568-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5935 count = 1 }
+			create_unit = { division = "name = \"744-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5935 count = 1 }
+			create_unit = { division = "name = \"403-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5935 count = 1 }
+			create_unit = { division = "name = \"599-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5935 count = 1 }
+			create_unit = { division = "name = \"729-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5935 count = 1 }
+			create_unit = { division = "name = \"757-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5993 count = 1 }
+			create_unit = { division = "name = \"774-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5993 count = 1 }
+			create_unit = { division = "name = \"787-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5993 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"479-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"568-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"744-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"403-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"599-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"729-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"757-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"774-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"787-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 21 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		21 = {
+			create_unit = { division = "name = \"740-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6421 count = 1 }
+			create_unit = { division = "name = \"755-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6421 count = 1 }
+			create_unit = { division = "name = \"766-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6421 count = 1 }
+			create_unit = { division = "name = \"390-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6421 count = 1 }
+			create_unit = { division = "name = \"400-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6421 count = 1 }
+			create_unit = { division = "name = \"526-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6421 count = 1 }
+			create_unit = { division = "name = \"401-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6465 count = 1 }
+			create_unit = { division = "name = \"474-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6465 count = 1 }
+			create_unit = { division = "name = \"540-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6465 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"740-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"755-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"766-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"390-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"400-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"526-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"401-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"474-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"540-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 490 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		490 = {
+			create_unit = { division = "name = \"409-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6073 count = 1 }
+			create_unit = { division = "name = \"624-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6073 count = 1 }
+			create_unit = { division = "name = \"771-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6073 count = 1 }
+			create_unit = { division = "name = \"443-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6073 count = 1 }
+			create_unit = { division = "name = \"537-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6073 count = 1 }
+			create_unit = { division = "name = \"636-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 6073 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"409-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"624-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"771-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"443-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"537-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"636-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 31 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		31 = {
+			create_unit = { division = "name = \"398-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 3867 count = 1 }
+			create_unit = { division = "name = \"463-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 3867 count = 1 }
+			create_unit = { division = "name = \"527-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 3867 count = 1 }
+			create_unit = { division = "name = \"732-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 3867 count = 1 }
+			create_unit = { division = "name = \"801-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 3867 count = 1 }
+			create_unit = { division = "name = \"806-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 3867 count = 1 }
+			create_unit = { division = "name = \"339-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 3805 count = 1 }
+			create_unit = { division = "name = \"468-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 3805 count = 1 }
+			create_unit = { division = "name = \"532-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 3805 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"398-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"463-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"527-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"732-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"801-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"806-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"339-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"468-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"532-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+	if = {
+		limit = { 20 = { CONTROLLER = { OR = { tag = SOV is_in_faction_with = SOV } } } }
+		20 = {
+			create_unit = { division = "name = \"449-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5441 count = 1 }
+			create_unit = { division = "name = \"612-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5441 count = 1 }
+			create_unit = { division = "name = \"785-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV prioritize_location = 5441 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"449-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"612-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+			create_unit = { division = "name = \"785-й стрелковый полк\" division_template = \"Strelkovyi Polk\" start_experience_factor = 0.05 start_equipment_factor = 0.6 start_manpower_factor = 0.6" owner = SOV count = 1 }
+		}
+	}
+}
+
+# ITA, 1941-07-20
+jf_army_wave_15 = {
+	if = {
+		limit = { NOT = { has_template = "Reggimento Fanteria" } }
+		division_template = {
+			name = "Reggimento Fanteria"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Reggimento Cavalleria" } }
+		division_template = {
+			name = "Reggimento Cavalleria"
+			regiments = {
+				cavalry = { x = 0 y = 0 }
+				cavalry = { x = 0 y = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Reggimento Bersaglieri" } }
+		division_template = {
+			name = "Reggimento Bersaglieri"
+			regiments = {
+				motorized = { x = 0 y = 0 }
+				motorized = { x = 0 y = 1 }
+				motorized = { x = 0 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+			}
+		}
+	}
+	if = {
+		limit = { 210 = { CONTROLLER = { OR = { tag = ITA tag = ROM is_in_faction_with = ITA } } } }
+		210 = {
+			create_unit = { division = "name = \"79º Reggimento Roma\" division_template = \"Reggimento Fanteria\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = ITA prioritize_location = 10209 count = 1 }
+			create_unit = { division = "name = \"80º Reggimento Roma\" division_template = \"Reggimento Fanteria\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = ITA prioritize_location = 10209 count = 1 }
+			create_unit = { division = "name = \"81º Reggimento Torino\" division_template = \"Reggimento Fanteria\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = ITA prioritize_location = 10209 count = 1 }
+			create_unit = { division = "name = \"82º Reggimento Torino\" division_template = \"Reggimento Fanteria\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = ITA prioritize_location = 10209 count = 1 }
+			create_unit = { division = "name = \"Savoia Cavalleria\" division_template = \"Reggimento Cavalleria\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = ITA prioritize_location = 10095 count = 1 }
+			create_unit = { division = "name = \"Lancieri di Novara\" division_template = \"Reggimento Cavalleria\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = ITA prioritize_location = 10095 count = 1 }
+			create_unit = { division = "name = \"3º Reggimento Bersaglieri\" division_template = \"Reggimento Bersaglieri\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = ITA prioritize_location = 10095 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"79º Reggimento Roma\" division_template = \"Reggimento Fanteria\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = ITA count = 1 }
+			create_unit = { division = "name = \"80º Reggimento Roma\" division_template = \"Reggimento Fanteria\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = ITA count = 1 }
+			create_unit = { division = "name = \"81º Reggimento Torino\" division_template = \"Reggimento Fanteria\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = ITA count = 1 }
+			create_unit = { division = "name = \"82º Reggimento Torino\" division_template = \"Reggimento Fanteria\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = ITA count = 1 }
+			create_unit = { division = "name = \"Savoia Cavalleria\" division_template = \"Reggimento Cavalleria\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = ITA count = 1 }
+			create_unit = { division = "name = \"Lancieri di Novara\" division_template = \"Reggimento Cavalleria\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = ITA count = 1 }
+			create_unit = { division = "name = \"3º Reggimento Bersaglieri\" division_template = \"Reggimento Bersaglieri\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = ITA count = 1 }
+		}
+	}
+}

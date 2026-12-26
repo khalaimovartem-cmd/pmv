@@ -1,0 +1,4827 @@
+# Written by tools/ww2_generals.py from data/ww2/nd_1941_generals.csv
+characters = {
+	ND41_stalin = {
+		name = ND41_stalin
+		portraits = {
+			civilian = { large = GFX_nd41_portrait_stalin }
+		}
+		country_leader = {
+			ideology = stalinism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND41_timoshenko = {
+		name = ND41_timoshenko
+		portraits = {
+			army = { large = GFX_nd41_portrait_timoshenko small = GFX_nd41_portrait_timoshenko_small }
+		}
+		field_marshal = {
+			traits = { cavalry_officer politically_connected }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_zhukov = {
+		name = ND41_zhukov
+		portraits = {
+			army = { large = GFX_nd41_portrait_zhukov small = GFX_nd41_portrait_zhukov_small }
+		}
+		field_marshal = {
+			traits = { brilliant_strategist cavalry_officer harsh_leader }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_shaposhnikov = {
+		name = ND41_shaposhnikov
+		portraits = {
+			army = { large = GFX_nd41_portrait_shaposhnikov small = GFX_nd41_portrait_shaposhnikov_small }
+		}
+		field_marshal = {
+			traits = { old_guard brilliant_strategist sick }
+			skill = 5
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 5
+			logistics_skill = 4
+			legacy_id = -1
+		}
+	}
+	ND41_voroshilov = {
+		name = ND41_voroshilov
+		portraits = {
+			army = { large = GFX_nd41_portrait_voroshilov small = GFX_nd41_portrait_voroshilov_small }
+		}
+		field_marshal = {
+			traits = { politically_connected inflexible_strategist old_guard }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND41_budyonny = {
+		name = ND41_budyonny
+		portraits = {
+			army = { large = GFX_nd41_portrait_budyonny small = GFX_nd41_portrait_budyonny_small }
+		}
+		field_marshal = {
+			traits = { cavalry_officer politically_connected old_guard }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_kulik = {
+		name = ND41_kulik
+		portraits = {
+			army = { large = GFX_nd41_portrait_kulik small = GFX_nd41_portrait_kulik_small }
+		}
+		field_marshal = {
+			traits = { politically_connected inflexible_strategist }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND41_meretskov = {
+		name = ND41_meretskov
+		portraits = {
+			army = { large = GFX_nd41_portrait_meretskov small = GFX_nd41_portrait_meretskov_small }
+		}
+		field_marshal = {
+			traits = { trait_cautious }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_vasilevsky = {
+		name = ND41_vasilevsky
+		portraits = {
+			army = { large = GFX_nd41_portrait_vasilevsky small = GFX_nd41_portrait_vasilevsky_small }
+		}
+		field_marshal = {
+			traits = { brilliant_strategist organizer }
+			skill = 5
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 5
+			logistics_skill = 4
+			legacy_id = -1
+		}
+	}
+	ND41_vatutin = {
+		name = ND41_vatutin
+		portraits = {
+			army = { large = GFX_nd41_portrait_vatutin small = GFX_nd41_portrait_vatutin_small }
+		}
+		field_marshal = {
+			traits = { career_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_kirponos = {
+		name = ND41_kirponos
+		portraits = {
+			army = { large = GFX_nd41_portrait_kirponos small = GFX_nd41_portrait_kirponos_small }
+		}
+		field_marshal = {
+			traits = { war_hero }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_pavlov = {
+		name = ND41_pavlov
+		portraits = {
+			army = { large = GFX_nd41_portrait_pavlov small = GFX_nd41_portrait_pavlov_small }
+		}
+		field_marshal = {
+			traits = { armor_officer war_hero }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_kuznetsov_fi = {
+		name = ND41_kuznetsov_fi
+		portraits = {
+			army = { large = GFX_nd41_portrait_kuznetsov_fi small = GFX_nd41_portrait_kuznetsov_fi_small }
+		}
+		field_marshal = {
+			traits = { trait_cautious }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_popov_mm = {
+		name = ND41_popov_mm
+		portraits = {
+			army = { large = GFX_nd41_portrait_popov_mm small = GFX_nd41_portrait_popov_mm_small }
+		}
+		field_marshal = {
+			traits = { infantry_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_tyulenev = {
+		name = ND41_tyulenev
+		portraits = {
+			army = { large = GFX_nd41_portrait_tyulenev small = GFX_nd41_portrait_tyulenev_small }
+		}
+		field_marshal = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_konev = {
+		name = ND41_konev
+		portraits = {
+			army = { large = GFX_nd41_portrait_konev small = GFX_nd41_portrait_konev_small }
+		}
+		field_marshal = {
+			traits = { harsh_leader infantry_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_apanasenko = {
+		name = ND41_apanasenko
+		portraits = {
+			army = { large = GFX_nd41_portrait_apanasenko small = GFX_nd41_portrait_apanasenko_small }
+		}
+		field_marshal = {
+			traits = { harsh_leader }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_kozlov_dt = {
+		name = ND41_kozlov_dt
+		portraits = {
+			army = { large = GFX_nd41_portrait_kozlov_dt small = GFX_nd41_portrait_kozlov_dt_small }
+		}
+		field_marshal = {
+			traits = { trait_cautious }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_purkaev = {
+		name = ND41_purkaev
+		portraits = {
+			army = { large = GFX_nd41_portrait_purkaev small = GFX_nd41_portrait_purkaev_small }
+		}
+		field_marshal = {
+			traits = { career_officer }
+			skill = 4
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_sokolovsky = {
+		name = ND41_sokolovsky
+		portraits = {
+			army = { large = GFX_nd41_portrait_sokolovsky small = GFX_nd41_portrait_sokolovsky_small }
+		}
+		field_marshal = {
+			traits = { career_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 5
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_boldin = {
+		name = ND41_boldin
+		portraits = {
+			army = { large = GFX_nd41_portrait_boldin small = GFX_nd41_portrait_boldin_small }
+		}
+		corps_commander = {
+			traits = { brave }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_klimovskikh = {
+		name = ND41_klimovskikh
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_sobennikov = {
+		name = ND41_sobennikov
+		portraits = {
+			army = { large = GFX_nd41_portrait_sobennikov small = GFX_nd41_portrait_sobennikov_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_morozov_vi = {
+		name = ND41_morozov_vi
+		portraits = {
+			army = { large = GFX_nd41_portrait_morozov_vi small = GFX_nd41_portrait_morozov_vi_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_berzarin = {
+		name = ND41_berzarin
+		portraits = {
+			army = { large = GFX_nd41_portrait_berzarin small = GFX_nd41_portrait_berzarin_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_kuznetsov_vi = {
+		name = ND41_kuznetsov_vi
+		portraits = {
+			army = { large = GFX_nd41_portrait_kuznetsov_vi small = GFX_nd41_portrait_kuznetsov_vi_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_korobkov = {
+		name = ND41_korobkov
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND41_golubev = {
+		name = ND41_golubev
+		portraits = {
+			army = { large = GFX_nd41_portrait_golubev small = GFX_nd41_portrait_golubev_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_filatov = {
+		name = ND41_filatov
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_potapov = {
+		name = ND41_potapov
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_muzychenko = {
+		name = ND41_muzychenko
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { brave }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_ponedelin = {
+		name = ND41_ponedelin
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_kostenko = {
+		name = ND41_kostenko
+		portraits = {
+			army = { large = GFX_nd41_portrait_kostenko small = GFX_nd41_portrait_kostenko_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_cherevichenko = {
+		name = ND41_cherevichenko
+		portraits = {
+			army = { large = GFX_nd41_portrait_cherevichenko small = GFX_nd41_portrait_cherevichenko_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_smirnov_ak = {
+		name = ND41_smirnov_ak
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { brave }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_frolov = {
+		name = ND41_frolov
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { winter_specialist }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_gorelenko = {
+		name = ND41_gorelenko
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer winter_specialist }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_pshennikov = {
+		name = ND41_pshennikov
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_lukin = {
+		name = ND41_lukin
+		portraits = {
+			army = { large = GFX_nd41_portrait_lukin small = GFX_nd41_portrait_lukin_small }
+		}
+		corps_commander = {
+			traits = { brave }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_remezov = {
+		name = ND41_remezov
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_gerasimenko = {
+		name = ND41_gerasimenko
+		portraits = {
+			army = { large = GFX_nd41_portrait_gerasimenko small = GFX_nd41_portrait_gerasimenko_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_yershakov = {
+		name = ND41_yershakov
+		portraits = {
+			army = { large = GFX_nd41_portrait_yershakov small = GFX_nd41_portrait_yershakov_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_kalinin_sa = {
+		name = ND41_kalinin_sa
+		portraits = {
+			army = { large = GFX_nd41_portrait_kalinin_sa small = GFX_nd41_portrait_kalinin_sa_small }
+		}
+		corps_commander = {
+			traits = { old_guard }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_kachalov = {
+		name = ND41_kachalov
+		portraits = {
+			army = { large = GFX_nd41_portrait_kachalov small = GFX_nd41_portrait_kachalov_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_yeremenko = {
+		name = ND41_yeremenko
+		portraits = {
+			army = { large = GFX_nd41_portrait_yeremenko small = GFX_nd41_portrait_yeremenko_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer brave }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_kurochkin = {
+		name = ND41_kurochkin
+		portraits = {
+			army = { large = GFX_nd41_portrait_kurochkin small = GFX_nd41_portrait_kurochkin_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_trofimenko = {
+		name = ND41_trofimenko
+		portraits = {
+			army = { large = GFX_nd41_portrait_trofimenko small = GFX_nd41_portrait_trofimenko_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_khozin = {
+		name = ND41_khozin
+		portraits = {
+			army = { large = GFX_nd41_portrait_khozin small = GFX_nd41_portrait_khozin_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_yefremov_mg = {
+		name = ND41_yefremov_mg
+		portraits = {
+			army = { large = GFX_nd41_portrait_yefremov_mg small = GFX_nd41_portrait_yefremov_mg_small }
+		}
+		corps_commander = {
+			traits = { brave }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_chibisov = {
+		name = ND41_chibisov
+		portraits = {
+			army = { large = GFX_nd41_portrait_chibisov small = GFX_nd41_portrait_chibisov_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_zakharov_mv = {
+		name = ND41_zakharov_mv
+		portraits = {
+			army = { large = GFX_nd41_portrait_zakharov_mv small = GFX_nd41_portrait_zakharov_mv_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 4
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 5
+			logistics_skill = 4
+			legacy_id = -1
+		}
+	}
+	ND41_bagramyan = {
+		name = ND41_bagramyan
+		portraits = {
+			army = { large = GFX_nd41_portrait_bagramyan small = GFX_nd41_portrait_bagramyan_small }
+		}
+		corps_commander = {
+			traits = { brilliant_strategist }
+			skill = 5
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 5
+			logistics_skill = 4
+			legacy_id = -1
+		}
+	}
+	ND41_malandin = {
+		name = ND41_malandin
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_antonov_ai = {
+		name = ND41_antonov_ai
+		portraits = {
+			army = { large = GFX_nd41_portrait_antonov_ai small = GFX_nd41_portrait_antonov_ai_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 4
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 5
+			logistics_skill = 4
+			legacy_id = -1
+		}
+	}
+	ND41_tolbukhin = {
+		name = ND41_tolbukhin
+		portraits = {
+			army = { large = GFX_nd41_portrait_tolbukhin small = GFX_nd41_portrait_tolbukhin_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 5
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 4
+			legacy_id = -1
+		}
+	}
+	ND41_govorov = {
+		name = ND41_govorov
+		portraits = {
+			army = { large = GFX_nd41_portrait_govorov small = GFX_nd41_portrait_govorov_small }
+		}
+		corps_commander = {
+			traits = { bearer_of_artillery }
+			skill = 5
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_chuikov = {
+		name = ND41_chuikov
+		portraits = {
+			army = { large = GFX_nd41_portrait_chuikov small = GFX_nd41_portrait_chuikov_small }
+		}
+		corps_commander = {
+			traits = { brave harsh_leader }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 5
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_karbyshev = {
+		name = ND41_karbyshev
+		portraits = {
+			army = { large = GFX_nd41_portrait_karbyshev small = GFX_nd41_portrait_karbyshev_small }
+		}
+		corps_commander = {
+			traits = { trait_engineer old_guard }
+			skill = 3
+			attack_skill = 1
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_golikov = {
+		name = ND41_golikov
+		portraits = {
+			army = { large = GFX_nd41_portrait_golikov small = GFX_nd41_portrait_golikov_small }
+		}
+		corps_commander = {
+			traits = { politically_connected }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_maslennikov = {
+		name = ND41_maslennikov
+		portraits = {
+			army = { large = GFX_nd41_portrait_maslennikov small = GFX_nd41_portrait_maslennikov_small }
+		}
+		corps_commander = {
+			traits = { politically_connected }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_rakutin = {
+		name = ND41_rakutin
+		portraits = {
+			army = { large = GFX_nd41_portrait_rakutin small = GFX_nd41_portrait_rakutin_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_gordov = {
+		name = ND41_gordov
+		portraits = {
+			army = { large = GFX_nd41_portrait_gordov small = GFX_nd41_portrait_gordov_small }
+		}
+		corps_commander = {
+			traits = { harsh_leader }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_nikolaev_if = {
+		name = ND41_nikolaev_if
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_shumilov = {
+		name = ND41_shumilov
+		portraits = {
+			army = { large = GFX_nd41_portrait_shumilov small = GFX_nd41_portrait_shumilov_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_ivanov_mm = {
+		name = ND41_ivanov_mm
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_samokhin = {
+		name = ND41_samokhin
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_dukhanov = {
+		name = ND41_dukhanov
+		portraits = {
+			army = { large = GFX_nd41_portrait_dukhanov small = GFX_nd41_portrait_dukhanov_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_kachanov = {
+		name = ND41_kachanov
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_yegorov_ea = {
+		name = ND41_yegorov_ea
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_rubtsov = {
+		name = ND41_rubtsov
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_garnov = {
+		name = ND41_garnov
+		portraits = {
+			army = { large = GFX_nd41_portrait_garnov small = GFX_nd41_portrait_garnov_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_popov_vs = {
+		name = ND41_popov_vs
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_borisov_vb = {
+		name = ND41_borisov_vb
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_povetkin = {
+		name = ND41_povetkin
+		portraits = {
+			army = { large = GFX_nd41_portrait_povetkin small = GFX_nd41_portrait_povetkin_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_yushkevich = {
+		name = ND41_yushkevich
+		portraits = {
+			army = { large = GFX_nd41_portrait_yushkevich small = GFX_nd41_portrait_yushkevich_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_yermakov_an = {
+		name = ND41_yermakov_an
+		portraits = {
+			army = { large = GFX_nd41_portrait_yermakov_an small = GFX_nd41_portrait_yermakov_an_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_snegov = {
+		name = ND41_snegov
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_alekseev_ii = {
+		name = ND41_alekseev_ii
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_zybin = {
+		name = ND41_zybin
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_kirillov_nk = {
+		name = ND41_kirillov_nk
+		portraits = {
+			army = { large = GFX_nd41_portrait_kirillov_nk small = GFX_nd41_portrait_kirillov_nk_small }
+		}
+		corps_commander = {
+			traits = { trait_mountaineer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_galanin = {
+		name = ND41_galanin
+		portraits = {
+			army = { large = GFX_nd41_portrait_galanin small = GFX_nd41_portrait_galanin_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_fedyuninsky = {
+		name = ND41_fedyuninsky
+		portraits = {
+			army = { large = GFX_nd41_portrait_fedyuninsky small = GFX_nd41_portrait_fedyuninsky_small }
+		}
+		corps_commander = {
+			traits = { brave }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_artemenko = {
+		name = ND41_artemenko
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_lopatin = {
+		name = ND41_lopatin
+		portraits = {
+			army = { large = GFX_nd41_portrait_lopatin small = GFX_nd41_portrait_lopatin_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_sysoev = {
+		name = ND41_sysoev
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_kornilov_ia = {
+		name = ND41_kornilov_ia
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_koroteev = {
+		name = ND41_koroteev
+		portraits = {
+			army = { large = GFX_nd41_portrait_koroteev small = GFX_nd41_portrait_koroteev_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_yegorov_dg = {
+		name = ND41_yegorov_dg
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_dashichev = {
+		name = ND41_dashichev
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_malinovsky = {
+		name = ND41_malinovsky
+		portraits = {
+			army = { large = GFX_nd41_portrait_malinovsky small = GFX_nd41_portrait_malinovsky_small }
+		}
+		corps_commander = {
+			traits = { career_officer infantry_officer }
+			skill = 5
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_dobroserdov = {
+		name = ND41_dobroserdov
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_batov = {
+		name = ND41_batov
+		portraits = {
+			army = { large = GFX_nd41_portrait_batov small = GFX_nd41_portrait_batov_small }
+		}
+		corps_commander = {
+			traits = { brave }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_gerasimov_mn = {
+		name = ND41_gerasimov_mn
+		portraits = {
+			army = { large = GFX_nd41_portrait_gerasimov_mn small = GFX_nd41_portrait_gerasimov_mn_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_shcherbakov_vi = {
+		name = ND41_shcherbakov_vi
+		portraits = {
+			army = { large = GFX_nd41_portrait_shcherbakov_vi small = GFX_nd41_portrait_shcherbakov_vi_small }
+		}
+		corps_commander = {
+			traits = { winter_specialist }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_panin = {
+		name = ND41_panin
+		portraits = {
+			army = { large = GFX_nd41_portrait_panin small = GFX_nd41_portrait_panin_small }
+		}
+		corps_commander = {
+			traits = { winter_specialist }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_khmelnitsky = {
+		name = ND41_khmelnitsky
+		portraits = {
+			army = { large = GFX_nd41_portrait_khmelnitsky small = GFX_nd41_portrait_khmelnitsky_small }
+		}
+		corps_commander = {
+			traits = { politically_connected }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND41_chestokhvalov = {
+		name = ND41_chestokhvalov
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND41_bakunin = {
+		name = ND41_bakunin
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_magon = {
+		name = ND41_magon
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_petrovsky = {
+		name = ND41_petrovsky
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { brave }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_kolomiets = {
+		name = ND41_kolomiets
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_markov_am = {
+		name = ND41_markov_am
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_karmanov = {
+		name = ND41_karmanov
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_mogilevchik = {
+		name = ND41_mogilevchik
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_yeremin = {
+		name = ND41_yeremin
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_kosobutsky = {
+		name = ND41_kosobutsky
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_zhmachenko = {
+		name = ND41_zhmachenko
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_gorbatov = {
+		name = ND41_gorbatov
+		portraits = {
+			army = { large = GFX_nd41_portrait_gorbatov small = GFX_nd41_portrait_gorbatov_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_kharitonov = {
+		name = ND41_kharitonov
+		portraits = {
+			army = { large = GFX_nd41_portrait_kharitonov small = GFX_nd41_portrait_kharitonov_small }
+		}
+		corps_commander = {
+			traits = { paratrooper }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_usenko = {
+		name = ND41_usenko
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { paratrooper cavalry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_glazunov = {
+		name = ND41_glazunov
+		portraits = {
+			army = { large = GFX_nd41_portrait_glazunov small = GFX_nd41_portrait_glazunov_small }
+		}
+		corps_commander = {
+			traits = { paratrooper }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_zhadov = {
+		name = ND41_zhadov
+		portraits = {
+			army = { large = GFX_nd41_portrait_zhadov small = GFX_nd41_portrait_zhadov_small }
+		}
+		corps_commander = {
+			traits = { paratrooper cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_bezugly = {
+		name = ND41_bezugly
+		portraits = {
+			army = { large = GFX_nd41_portrait_bezugly small = GFX_nd41_portrait_bezugly_small }
+		}
+		corps_commander = {
+			traits = { paratrooper }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_chernyavsky = {
+		name = ND41_chernyavsky
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND41_novoselsky = {
+		name = ND41_novoselsky
+		portraits = {
+			army = { large = GFX_nd41_portrait_novoselsky small = GFX_nd41_portrait_novoselsky_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_kurkin = {
+		name = ND41_kurkin
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_vlasov = {
+		name = ND41_vlasov
+		portraits = {
+			army = { large = GFX_nd41_portrait_vlasov small = GFX_nd41_portrait_vlasov_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer career_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_alekseenko = {
+		name = ND41_alekseenko
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_khatskilevich = {
+		name = ND41_khatskilevich
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_vinogradov_vi = {
+		name = ND41_vinogradov_vi
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_ryabyshev = {
+		name = ND41_ryabyshev
+		portraits = {
+			army = { large = GFX_nd41_portrait_ryabyshev small = GFX_nd41_portrait_ryabyshev_small }
+		}
+		corps_commander = {
+			traits = { armor_officer cavalry_officer }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_rokossovsky = {
+		name = ND41_rokossovsky
+		portraits = {
+			army = { large = GFX_nd41_portrait_rokossovsky small = GFX_nd41_portrait_rokossovsky_small }
+		}
+		corps_commander = {
+			traits = { brilliant_strategist cavalry_officer }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_lazarev_ig = {
+		name = ND41_lazarev_ig
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_mostovenko = {
+		name = ND41_mostovenko
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_shestopalov = {
+		name = ND41_shestopalov
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND41_akhlyustin = {
+		name = ND41_akhlyustin
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_oborin = {
+		name = ND41_oborin
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { bearer_of_artillery }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND41_karpezo = {
+		name = ND41_karpezo
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND41_sokolov_ad = {
+		name = ND41_sokolov_ad
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_petrov_mp = {
+		name = ND41_petrov_mp
+		portraits = {
+			army = { large = GFX_nd41_portrait_petrov_mp small = GFX_nd41_portrait_petrov_mp_small }
+		}
+		corps_commander = {
+			traits = { armor_officer war_hero }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_volokh = {
+		name = ND41_volokh
+		portraits = {
+			army = { large = GFX_nd41_portrait_volokh small = GFX_nd41_portrait_volokh_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND41_feklenko = {
+		name = ND41_feklenko
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_nikitin_ag = {
+		name = ND41_nikitin_ag
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_lelyushenko = {
+		name = ND41_lelyushenko
+		portraits = {
+			army = { large = GFX_nd41_portrait_lelyushenko small = GFX_nd41_portrait_lelyushenko_small }
+		}
+		corps_commander = {
+			traits = { armor_officer brave }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_kondrusev = {
+		name = ND41_kondrusev
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND41_myasnikov = {
+		name = ND41_myasnikov
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_chistyakov_vi = {
+		name = ND41_chistyakov_vi
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND41_krivoshein = {
+		name = ND41_krivoshein
+		portraits = {
+			army = { large = GFX_nd41_portrait_krivoshein small = GFX_nd41_portrait_krivoshein_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_kirichenko_ny = {
+		name = ND41_kirichenko_ny
+		portraits = {
+			army = { large = GFX_nd41_portrait_kirichenko_ny small = GFX_nd41_portrait_kirichenko_ny_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_petrov_ie = {
+		name = ND41_petrov_ie
+		portraits = {
+			army = { large = GFX_nd41_portrait_petrov_ie small = GFX_nd41_portrait_petrov_ie_small }
+		}
+		corps_commander = {
+			traits = { unyielding_defender brave }
+			skill = 5
+			attack_skill = 3
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_novikov_vv = {
+		name = ND41_novikov_vv
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_belov_pa = {
+		name = ND41_belov_pa
+		portraits = {
+			army = { large = GFX_nd41_portrait_belov_pa small = GFX_nd41_portrait_belov_pa_small }
+		}
+		corps_commander = {
+			traits = { cavalry_leader cavalry_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_kamkov = {
+		name = ND41_kamkov
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_nikitin_is = {
+		name = ND41_nikitin_is
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_kryuchenkin = {
+		name = ND41_kryuchenkin
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_dovator = {
+		name = ND41_dovator
+		portraits = {
+			army = { large = GFX_nd41_portrait_dovator small = GFX_nd41_portrait_dovator_small }
+		}
+		corps_commander = {
+			traits = { cavalry_leader brave }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_pliev = {
+		name = ND41_pliev
+		portraits = {
+			army = { large = GFX_nd41_portrait_pliev small = GFX_nd41_portrait_pliev_small }
+		}
+		corps_commander = {
+			traits = { cavalry_leader }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_katukov = {
+		name = ND41_katukov
+		portraits = {
+			army = { large = GFX_nd41_portrait_katukov small = GFX_nd41_portrait_katukov_small }
+		}
+		corps_commander = {
+			traits = { panzer_leader armor_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_chernyakhovsky = {
+		name = ND41_chernyakhovsky
+		portraits = {
+			army = { large = GFX_nd41_portrait_chernyakhovsky small = GFX_nd41_portrait_chernyakhovsky_small }
+		}
+		corps_commander = {
+			traits = { armor_officer brilliant_strategist }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_rotmistrov = {
+		name = ND41_rotmistrov
+		portraits = {
+			army = { large = GFX_nd41_portrait_rotmistrov small = GFX_nd41_portrait_rotmistrov_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_rybalko = {
+		name = ND41_rybalko
+		portraits = {
+			army = { large = GFX_nd41_portrait_rybalko small = GFX_nd41_portrait_rybalko_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_bogdanov_si = {
+		name = ND41_bogdanov_si
+		portraits = {
+			army = { large = GFX_nd41_portrait_bogdanov_si small = GFX_nd41_portrait_bogdanov_si_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_kreizer = {
+		name = ND41_kreizer
+		portraits = {
+			army = { large = GFX_nd41_portrait_kreizer small = GFX_nd41_portrait_kreizer_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer brave }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_lizyukov = {
+		name = ND41_lizyukov
+		portraits = {
+			army = { large = GFX_nd41_portrait_lizyukov small = GFX_nd41_portrait_lizyukov_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_moskalenko = {
+		name = ND41_moskalenko
+		portraits = {
+			army = { large = GFX_nd41_portrait_moskalenko small = GFX_nd41_portrait_moskalenko_small }
+		}
+		corps_commander = {
+			traits = { bearer_of_artillery }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_grechko = {
+		name = ND41_grechko
+		portraits = {
+			army = { large = GFX_nd41_portrait_grechko small = GFX_nd41_portrait_grechko_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_rodimtsev = {
+		name = ND41_rodimtsev
+		portraits = {
+			army = { large = GFX_nd41_portrait_rodimtsev small = GFX_nd41_portrait_rodimtsev_small }
+		}
+		corps_commander = {
+			traits = { paratrooper war_hero }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 5
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_panfilov = {
+		name = ND41_panfilov
+		portraits = {
+			army = { large = GFX_nd41_portrait_panfilov small = GFX_nd41_portrait_panfilov_small }
+		}
+		corps_commander = {
+			traits = { unyielding_defender }
+			skill = 4
+			attack_skill = 2
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_biryuzov = {
+		name = ND41_biryuzov
+		portraits = {
+			army = { large = GFX_nd41_portrait_biryuzov small = GFX_nd41_portrait_biryuzov_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_russiyanov = {
+		name = ND41_russiyanov
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_krylov = {
+		name = ND41_krylov
+		portraits = {
+			army = { large = GFX_nd41_portrait_krylov small = GFX_nd41_portrait_krylov_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 5
+			attack_skill = 3
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_hitler = {
+		name = ND41_hitler
+		portraits = {
+			civilian = { large = GFX_nd41_portrait_hitler }
+		}
+		country_leader = {
+			ideology = nazism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND41_brauchitsch = {
+		name = ND41_brauchitsch
+		portraits = {
+			army = { large = GFX_nd41_portrait_brauchitsch small = GFX_nd41_portrait_brauchitsch_small }
+		}
+		field_marshal = {
+			traits = { career_officer trait_cautious }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_keitel = {
+		name = ND41_keitel
+		portraits = {
+			army = { large = GFX_nd41_portrait_keitel small = GFX_nd41_portrait_keitel_small }
+		}
+		field_marshal = {
+			traits = { politically_connected inflexible_strategist }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_halder = {
+		name = ND41_halder
+		portraits = {
+			army = { large = GFX_nd41_portrait_halder small = GFX_nd41_portrait_halder_small }
+		}
+		field_marshal = {
+			traits = { career_officer brilliant_strategist }
+			skill = 5
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 5
+			logistics_skill = 4
+			legacy_id = -1
+		}
+	}
+	ND41_leeb = {
+		name = ND41_leeb
+		portraits = {
+			army = { large = GFX_nd41_portrait_leeb small = GFX_nd41_portrait_leeb_small }
+		}
+		field_marshal = {
+			traits = { old_guard trait_cautious }
+			skill = 4
+			attack_skill = 2
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_bock = {
+		name = ND41_bock
+		portraits = {
+			army = { large = GFX_nd41_portrait_bock small = GFX_nd41_portrait_bock_small }
+		}
+		field_marshal = {
+			traits = { old_guard infantry_officer }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_rundstedt = {
+		name = ND41_rundstedt
+		portraits = {
+			army = { large = GFX_nd41_portrait_rundstedt small = GFX_nd41_portrait_rundstedt_small }
+		}
+		field_marshal = {
+			traits = { old_guard career_officer }
+			skill = 5
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_kluge = {
+		name = ND41_kluge
+		portraits = {
+			army = { large = GFX_nd41_portrait_kluge small = GFX_nd41_portrait_kluge_small }
+		}
+		field_marshal = {
+			traits = { trait_cautious }
+			skill = 5
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_reichenau = {
+		name = ND41_reichenau
+		portraits = {
+			army = { large = GFX_nd41_portrait_reichenau small = GFX_nd41_portrait_reichenau_small }
+		}
+		field_marshal = {
+			traits = { politically_connected harsh_leader }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_kleist = {
+		name = ND41_kleist
+		portraits = {
+			army = { large = GFX_nd41_portrait_kleist small = GFX_nd41_portrait_kleist_small }
+		}
+		field_marshal = {
+			traits = { cavalry_officer panzer_leader }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_weichs = {
+		name = ND41_weichs
+		portraits = {
+			army = { large = GFX_nd41_portrait_weichs small = GFX_nd41_portrait_weichs_small }
+		}
+		field_marshal = {
+			traits = { cavalry_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_kuechler = {
+		name = ND41_kuechler
+		portraits = {
+			army = { large = GFX_nd41_portrait_kuechler small = GFX_nd41_portrait_kuechler_small }
+		}
+		field_marshal = {
+			traits = { bearer_of_artillery }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_busch = {
+		name = ND41_busch
+		portraits = {
+			army = { large = GFX_nd41_portrait_busch small = GFX_nd41_portrait_busch_small }
+		}
+		field_marshal = {
+			traits = { politically_connected }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_falkenhorst = {
+		name = ND41_falkenhorst
+		portraits = {
+			army = { large = GFX_nd41_portrait_falkenhorst small = GFX_nd41_portrait_falkenhorst_small }
+		}
+		field_marshal = {
+			traits = { winter_specialist }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_strauss = {
+		name = ND41_strauss
+		portraits = {
+			army = { large = GFX_nd41_portrait_strauss small = GFX_nd41_portrait_strauss_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_stuelpnagel = {
+		name = ND41_stuelpnagel
+		portraits = {
+			army = { large = GFX_nd41_portrait_stuelpnagel small = GFX_nd41_portrait_stuelpnagel_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_schobert = {
+		name = ND41_schobert
+		portraits = {
+			army = { large = GFX_nd41_portrait_schobert small = GFX_nd41_portrait_schobert_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_guderian = {
+		name = ND41_guderian
+		portraits = {
+			army = { large = GFX_nd41_portrait_guderian small = GFX_nd41_portrait_guderian_small }
+		}
+		corps_commander = {
+			traits = { panzer_leader armor_officer }
+			skill = 5
+			attack_skill = 6
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_hoth = {
+		name = ND41_hoth
+		portraits = {
+			army = { large = GFX_nd41_portrait_hoth small = GFX_nd41_portrait_hoth_small }
+		}
+		corps_commander = {
+			traits = { panzer_leader armor_officer }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 4
+			legacy_id = -1
+		}
+	}
+	ND41_hoepner = {
+		name = ND41_hoepner
+		portraits = {
+			army = { large = GFX_nd41_portrait_hoepner small = GFX_nd41_portrait_hoepner_small }
+		}
+		corps_commander = {
+			traits = { panzer_leader cavalry_officer }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_manstein = {
+		name = ND41_manstein
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { brilliant_strategist }
+			skill = 6
+			attack_skill = 5
+			defense_skill = 4
+			planning_skill = 5
+			logistics_skill = 4
+			legacy_id = -1
+		}
+	}
+	ND41_reinhardt = {
+		name = ND41_reinhardt
+		portraits = {
+			army = { large = GFX_nd41_portrait_reinhardt small = GFX_nd41_portrait_reinhardt_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_geyr = {
+		name = ND41_geyr
+		portraits = {
+			army = { large = GFX_nd41_portrait_geyr small = GFX_nd41_portrait_geyr_small }
+		}
+		corps_commander = {
+			traits = { armor_officer cavalry_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_vietinghoff = {
+		name = ND41_vietinghoff
+		portraits = {
+			army = { large = GFX_nd41_portrait_vietinghoff small = GFX_nd41_portrait_vietinghoff_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_lemelsen = {
+		name = ND41_lemelsen
+		portraits = {
+			army = { large = GFX_nd41_portrait_lemelsen small = GFX_nd41_portrait_lemelsen_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_schmidt_r = {
+		name = ND41_schmidt_r
+		portraits = {
+			army = { large = GFX_nd41_portrait_schmidt_r small = GFX_nd41_portrait_schmidt_r_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_kuntzen = {
+		name = ND41_kuntzen
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_mackensen_e = {
+		name = ND41_mackensen_e
+		portraits = {
+			army = { large = GFX_nd41_portrait_mackensen_e small = GFX_nd41_portrait_mackensen_e_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_wietersheim = {
+		name = ND41_wietersheim
+		portraits = {
+			army = { large = GFX_nd41_portrait_wietersheim small = GFX_nd41_portrait_wietersheim_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_kempf = {
+		name = ND41_kempf
+		portraits = {
+			army = { large = GFX_nd41_portrait_kempf small = GFX_nd41_portrait_kempf_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_stumme = {
+		name = ND41_stumme
+		portraits = {
+			army = { large = GFX_nd41_portrait_stumme small = GFX_nd41_portrait_stumme_small }
+		}
+		corps_commander = {
+			traits = { armor_officer cavalry_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_both = {
+		name = ND41_both
+		portraits = {
+			army = { large = GFX_nd41_portrait_both small = GFX_nd41_portrait_both_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_brockdorff = {
+		name = ND41_brockdorff
+		portraits = {
+			army = { large = GFX_nd41_portrait_brockdorff small = GFX_nd41_portrait_brockdorff_small }
+		}
+		corps_commander = {
+			traits = { unyielding_defender }
+			skill = 4
+			attack_skill = 2
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_hansen_c = {
+		name = ND41_hansen_c
+		portraits = {
+			army = { large = GFX_nd41_portrait_hansen_c small = GFX_nd41_portrait_hansen_c_small }
+		}
+		corps_commander = {
+			traits = { bearer_of_artillery }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_wodrig = {
+		name = ND41_wodrig
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_wiktorin = {
+		name = ND41_wiktorin
+		portraits = {
+			army = { large = GFX_nd41_portrait_wiktorin small = GFX_nd41_portrait_wiktorin_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_chappuis = {
+		name = ND41_chappuis
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_lindemann = {
+		name = ND41_lindemann
+		portraits = {
+			army = { large = GFX_nd41_portrait_lindemann small = GFX_nd41_portrait_lindemann_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_schubert = {
+		name = ND41_schubert
+		portraits = {
+			army = { large = GFX_nd41_portrait_schubert small = GFX_nd41_portrait_schubert_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_heitz = {
+		name = ND41_heitz
+		portraits = {
+			army = { large = GFX_nd41_portrait_heitz small = GFX_nd41_portrait_heitz_small }
+		}
+		corps_commander = {
+			traits = { harsh_leader }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_materna = {
+		name = ND41_materna
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_kuntze = {
+		name = ND41_kuntze
+		portraits = {
+			army = { large = GFX_nd41_portrait_kuntze small = GFX_nd41_portrait_kuntze_small }
+		}
+		corps_commander = {
+			traits = { trait_engineer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_ruoff = {
+		name = ND41_ruoff
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_foerster = {
+		name = ND41_foerster
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { trait_engineer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_fahrmbacher = {
+		name = ND41_fahrmbacher
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { bearer_of_artillery }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_geyer = {
+		name = ND41_geyer
+		portraits = {
+			army = { large = GFX_nd41_portrait_geyer small = GFX_nd41_portrait_geyer_small }
+		}
+		corps_commander = {
+			traits = { old_guard }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_schroth = {
+		name = ND41_schroth
+		portraits = {
+			army = { large = GFX_nd41_portrait_schroth small = GFX_nd41_portrait_schroth_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_felber = {
+		name = ND41_felber
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_heinrici = {
+		name = ND41_heinrici
+		portraits = {
+			army = { large = GFX_nd41_portrait_heinrici small = GFX_nd41_portrait_heinrici_small }
+		}
+		corps_commander = {
+			traits = { unyielding_defender infantry_officer }
+			skill = 5
+			attack_skill = 3
+			defense_skill = 6
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_weisenberger = {
+		name = ND41_weisenberger
+		portraits = {
+			army = { large = GFX_nd41_portrait_weisenberger small = GFX_nd41_portrait_weisenberger_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_kienitz = {
+		name = ND41_kienitz
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_obstfelder = {
+		name = ND41_obstfelder
+		portraits = {
+			army = { large = GFX_nd41_portrait_obstfelder small = GFX_nd41_portrait_obstfelder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_koch_f = {
+		name = ND41_koch_f
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_vierow = {
+		name = ND41_vierow
+		portraits = {
+			army = { large = GFX_nd41_portrait_vierow small = GFX_nd41_portrait_vierow_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_reinhard_hw = {
+		name = ND41_reinhard_hw
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_schwedler = {
+		name = ND41_schwedler
+		portraits = {
+			army = { large = GFX_nd41_portrait_schwedler small = GFX_nd41_portrait_schwedler_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_kuebler = {
+		name = ND41_kuebler
+		portraits = {
+			army = { large = GFX_nd41_portrait_kuebler small = GFX_nd41_portrait_kuebler_small }
+		}
+		corps_commander = {
+			traits = { trait_mountaineer harsh_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_briesen = {
+		name = ND41_briesen
+		portraits = {
+			army = { large = GFX_nd41_portrait_briesen small = GFX_nd41_portrait_briesen_small }
+		}
+		corps_commander = {
+			traits = { brave }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_kortzfleisch = {
+		name = ND41_kortzfleisch
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_salmuth = {
+		name = ND41_salmuth
+		portraits = {
+			army = { large = GFX_nd41_portrait_salmuth small = GFX_nd41_portrait_salmuth_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_hansen_e = {
+		name = ND41_hansen_e
+		portraits = {
+			army = { large = GFX_nd41_portrait_hansen_e small = GFX_nd41_portrait_hansen_e_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_feige = {
+		name = ND41_feige
+		portraits = {
+			army = { large = GFX_nd41_portrait_feige small = GFX_nd41_portrait_feige_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_dietl = {
+		name = ND41_dietl
+		portraits = {
+			army = { large = GFX_nd41_portrait_dietl small = GFX_nd41_portrait_dietl_small }
+		}
+		corps_commander = {
+			traits = { trait_mountaineer winter_specialist }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_paulus = {
+		name = ND41_paulus
+		portraits = {
+			army = { large = GFX_nd41_portrait_paulus small = GFX_nd41_portrait_paulus_small }
+		}
+		corps_commander = {
+			traits = { career_officer trait_cautious }
+			skill = 5
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 5
+			logistics_skill = 4
+			legacy_id = -1
+		}
+	}
+	ND41_model = {
+		name = ND41_model
+		portraits = {
+			army = { large = GFX_nd41_portrait_model small = GFX_nd41_portrait_model_small }
+		}
+		corps_commander = {
+			traits = { unyielding_defender armor_officer }
+			skill = 5
+			attack_skill = 4
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_hube = {
+		name = ND41_hube
+		portraits = {
+			army = { large = GFX_nd41_portrait_hube small = GFX_nd41_portrait_hube_small }
+		}
+		corps_commander = {
+			traits = { armor_officer brave }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_nehring = {
+		name = ND41_nehring
+		portraits = {
+			army = { large = GFX_nd41_portrait_nehring small = GFX_nd41_portrait_nehring_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_cruewell = {
+		name = ND41_cruewell
+		portraits = {
+			army = { large = GFX_nd41_portrait_cruewell small = GFX_nd41_portrait_cruewell_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_arnim = {
+		name = ND41_arnim
+		portraits = {
+			army = { large = GFX_nd41_portrait_arnim small = GFX_nd41_portrait_arnim_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_schaal = {
+		name = ND41_schaal
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_langermann = {
+		name = ND41_langermann
+		portraits = {
+			army = { large = GFX_nd41_portrait_langermann small = GFX_nd41_portrait_langermann_small }
+		}
+		corps_commander = {
+			traits = { armor_officer cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_harpe = {
+		name = ND41_harpe
+		portraits = {
+			army = { large = GFX_nd41_portrait_harpe small = GFX_nd41_portrait_harpe_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_knobelsdorff = {
+		name = ND41_knobelsdorff
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_funck = {
+		name = ND41_funck
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_brandenberger = {
+		name = ND41_brandenberger
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_landgraf = {
+		name = ND41_landgraf
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_kirchner = {
+		name = ND41_kirchner
+		portraits = {
+			army = { large = GFX_nd41_portrait_kirchner small = GFX_nd41_portrait_kirchner_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_raus = {
+		name = ND41_raus
+		portraits = {
+			army = { large = GFX_nd41_portrait_raus small = GFX_nd41_portrait_raus_small }
+		}
+		corps_commander = {
+			traits = { armor_officer unyielding_defender }
+			skill = 5
+			attack_skill = 3
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_schoerner = {
+		name = ND41_schoerner
+		portraits = {
+			army = { large = GFX_nd41_portrait_schoerner small = GFX_nd41_portrait_schoerner_small }
+		}
+		corps_commander = {
+			traits = { trait_mountaineer harsh_leader }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_seydlitz = {
+		name = ND41_seydlitz
+		portraits = {
+			army = { large = GFX_nd41_portrait_seydlitz small = GFX_nd41_portrait_seydlitz_small }
+		}
+		corps_commander = {
+			traits = { bearer_of_artillery }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_rendulic = {
+		name = ND41_rendulic
+		portraits = {
+			army = { large = GFX_nd41_portrait_rendulic small = GFX_nd41_portrait_rendulic_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_tippelskirch = {
+		name = ND41_tippelskirch
+		portraits = {
+			army = { large = GFX_nd41_portrait_tippelskirch small = GFX_nd41_portrait_tippelskirch_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 4
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_hollidt = {
+		name = ND41_hollidt
+		portraits = {
+			army = { large = GFX_nd41_portrait_hollidt small = GFX_nd41_portrait_hollidt_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_sponeck = {
+		name = ND41_sponeck
+		portraits = {
+			army = { large = GFX_nd41_portrait_sponeck small = GFX_nd41_portrait_sponeck_small }
+		}
+		corps_commander = {
+			traits = { paratrooper }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_lanz = {
+		name = ND41_lanz
+		portraits = {
+			army = { large = GFX_nd41_portrait_lanz small = GFX_nd41_portrait_lanz_small }
+		}
+		corps_commander = {
+			traits = { trait_mountaineer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_fretter_pico = {
+		name = ND41_fretter_pico
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { bearer_of_artillery }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_stemmermann = {
+		name = ND41_stemmermann
+		portraits = {
+			army = { large = GFX_nd41_portrait_stemmermann small = GFX_nd41_portrait_stemmermann_small }
+		}
+		corps_commander = {
+			traits = { bearer_of_artillery }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_zeitzler = {
+		name = ND41_zeitzler
+		portraits = {
+			army = { large = GFX_nd41_portrait_zeitzler small = GFX_nd41_portrait_zeitzler_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 4
+			legacy_id = -1
+		}
+	}
+	ND41_hausser = {
+		name = ND41_hausser
+		portraits = {
+			army = { large = GFX_nd41_portrait_hausser small = GFX_nd41_portrait_hausser_small }
+		}
+		corps_commander = {
+			traits = { old_guard }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_dietrich = {
+		name = ND41_dietrich
+		portraits = {
+			army = { large = GFX_nd41_portrait_dietrich small = GFX_nd41_portrait_dietrich_small }
+		}
+		corps_commander = {
+			traits = { politically_connected brave }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_steiner = {
+		name = ND41_steiner
+		portraits = {
+			army = { large = GFX_nd41_portrait_steiner small = GFX_nd41_portrait_steiner_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_eicke = {
+		name = ND41_eicke
+		portraits = {
+			army = { large = GFX_nd41_portrait_eicke small = GFX_nd41_portrait_eicke_small }
+		}
+		corps_commander = {
+			traits = { politically_connected harsh_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND41_antonescu = {
+		name = ND41_antonescu
+		portraits = {
+			civilian = { large = GFX_nd41_portrait_antonescu }
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND41_dumitrescu = {
+		name = ND41_dumitrescu
+		portraits = {
+			army = { large = GFX_nd41_portrait_dumitrescu small = GFX_nd41_portrait_dumitrescu_small }
+		}
+		field_marshal = {
+			traits = { infantry_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_ciuperca = {
+		name = ND41_ciuperca
+		portraits = {
+			army = { large = GFX_nd41_portrait_ciuperca small = GFX_nd41_portrait_ciuperca_small }
+		}
+		field_marshal = {
+			traits = { old_guard trait_cautious }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_iacobici = {
+		name = ND41_iacobici
+		portraits = {
+			army = { large = GFX_nd41_portrait_iacobici small = GFX_nd41_portrait_iacobici_small }
+		}
+		field_marshal = {
+			traits = { old_guard }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_ioanitiu = {
+		name = ND41_ioanitiu
+		portraits = {
+			army = { large = GFX_nd41_portrait_ioanitiu small = GFX_nd41_portrait_ioanitiu_small }
+		}
+		field_marshal = {
+			traits = { career_officer }
+			skill = 4
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_steflea = {
+		name = ND41_steflea
+		portraits = {
+			army = { large = GFX_nd41_portrait_steflea small = GFX_nd41_portrait_steflea_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 4
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_avramescu = {
+		name = ND41_avramescu
+		portraits = {
+			army = { large = GFX_nd41_portrait_avramescu small = GFX_nd41_portrait_avramescu_small }
+		}
+		corps_commander = {
+			traits = { trait_mountaineer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_racovita = {
+		name = ND41_racovita
+		portraits = {
+			army = { large = GFX_nd41_portrait_racovita small = GFX_nd41_portrait_racovita_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_sanatescu = {
+		name = ND41_sanatescu
+		portraits = {
+			army = { large = GFX_nd41_portrait_sanatescu small = GFX_nd41_portrait_sanatescu_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_atanasiu = {
+		name = ND41_atanasiu
+		portraits = {
+			army = { large = GFX_nd41_portrait_atanasiu small = GFX_nd41_portrait_atanasiu_small }
+		}
+		corps_commander = {
+			traits = { bearer_of_artillery }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_son = {
+		name = ND41_son
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_leventi = {
+		name = ND41_leventi
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND41_constantinescu_claps = {
+		name = ND41_constantinescu_claps
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { bearer_of_artillery }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_macici = {
+		name = ND41_macici
+		portraits = {
+			army = { large = GFX_nd41_portrait_macici small = GFX_nd41_portrait_macici_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_lascar = {
+		name = ND41_lascar
+		portraits = {
+			army = { large = GFX_nd41_portrait_lascar small = GFX_nd41_portrait_lascar_small }
+		}
+		corps_commander = {
+			traits = { trait_mountaineer brave }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_dumitrache = {
+		name = ND41_dumitrache
+		portraits = {
+			army = { large = GFX_nd41_portrait_dumitrache small = GFX_nd41_portrait_dumitrache_small }
+		}
+		corps_commander = {
+			traits = { trait_mountaineer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_manoliu = {
+		name = ND41_manoliu
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { trait_mountaineer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_stavrat = {
+		name = ND41_stavrat
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_korne = {
+		name = ND41_korne
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { cavalry_leader cavalry_officer }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_sion = {
+		name = ND41_sion
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_dascalescu = {
+		name = ND41_dascalescu
+		portraits = {
+			army = { large = GFX_nd41_portrait_dascalescu small = GFX_nd41_portrait_dascalescu_small }
+		}
+		corps_commander = {
+			traits = { bearer_of_artillery }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_sova = {
+		name = ND41_sova
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_stavrescu = {
+		name = ND41_stavrescu
+		portraits = {
+			army = { large = GFX_nd41_portrait_stavrescu small = GFX_nd41_portrait_stavrescu_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND41_rozin = {
+		name = ND41_rozin
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND41_cialik = {
+		name = ND41_cialik
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND41_schwab = {
+		name = ND41_schwab
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_glogojanu = {
+		name = ND41_glogojanu
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+	}
+	ND41_ryti = {
+		name = ND41_ryti
+		portraits = {
+			civilian = { large = GFX_nd41_portrait_ryti }
+		}
+		country_leader = {
+			ideology = conservatism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND41_mannerheim = {
+		name = ND41_mannerheim
+		portraits = {
+			army = { large = GFX_nd41_portrait_mannerheim small = GFX_nd41_portrait_mannerheim_small }
+		}
+		field_marshal = {
+			traits = { old_guard war_hero cavalry_officer }
+			skill = 5
+			attack_skill = 3
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_heinrichs = {
+		name = ND41_heinrichs
+		portraits = {
+			army = { large = GFX_nd41_portrait_heinrichs small = GFX_nd41_portrait_heinrichs_small }
+		}
+		field_marshal = {
+			traits = { career_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_hanell = {
+		name = ND41_hanell
+		portraits = {
+			army = { large = GFX_nd41_portrait_hanell small = GFX_nd41_portrait_hanell_small }
+		}
+		field_marshal = {
+			traits = { trait_engineer }
+			skill = 4
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_oesch = {
+		name = ND41_oesch
+		portraits = {
+			army = { large = GFX_nd41_portrait_oesch small = GFX_nd41_portrait_oesch_small }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 5
+			attack_skill = 3
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_laatikainen = {
+		name = ND41_laatikainen
+		portraits = {
+			army = { large = GFX_nd41_portrait_laatikainen small = GFX_nd41_portrait_laatikainen_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_siilasvuo = {
+		name = ND41_siilasvuo
+		portraits = {
+			army = { large = GFX_nd41_portrait_siilasvuo small = GFX_nd41_portrait_siilasvuo_small }
+		}
+		corps_commander = {
+			traits = { winter_specialist trickster }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_hagglund = {
+		name = ND41_hagglund
+		portraits = {
+			army = { large = GFX_nd41_portrait_hagglund small = GFX_nd41_portrait_hagglund_small }
+		}
+		corps_commander = {
+			traits = { winter_specialist }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_talvela = {
+		name = ND41_talvela
+		portraits = {
+			army = { large = GFX_nd41_portrait_talvela small = GFX_nd41_portrait_talvela_small }
+		}
+		corps_commander = {
+			traits = { winter_specialist infantry_leader }
+			skill = 4
+			attack_skill = 5
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_oinonen = {
+		name = ND41_oinonen
+		portraits = {
+			army = { large = GFX_nd41_portrait_oinonen small = GFX_nd41_portrait_oinonen_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_lagus = {
+		name = ND41_lagus
+		portraits = {
+			army = { large = GFX_nd41_portrait_lagus small = GFX_nd41_portrait_lagus_small }
+		}
+		corps_commander = {
+			traits = { armor_officer brave }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_raappana = {
+		name = ND41_raappana
+		portraits = {
+			army = { large = GFX_nd41_portrait_raappana small = GFX_nd41_portrait_raappana_small }
+		}
+		corps_commander = {
+			traits = { winter_specialist ranger }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_pajari = {
+		name = ND41_pajari
+		portraits = {
+			army = { large = GFX_nd41_portrait_pajari small = GFX_nd41_portrait_pajari_small }
+		}
+		corps_commander = {
+			traits = { brave winter_specialist }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_blick = {
+		name = ND41_blick
+		portraits = {
+			army = { large = GFX_nd41_portrait_blick small = GFX_nd41_portrait_blick_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_svensson = {
+		name = ND41_svensson
+		portraits = {
+			army = { large = GFX_nd41_portrait_svensson small = GFX_nd41_portrait_svensson_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_winell = {
+		name = ND41_winell
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_heiskanen = {
+		name = ND41_heiskanen
+		portraits = {
+			army = { large = GFX_nd41_portrait_heiskanen small = GFX_nd41_portrait_heiskanen_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_vihma = {
+		name = ND41_vihma
+		portraits = {
+			army = { large = GFX_nd41_portrait_vihma small = GFX_nd41_portrait_vihma_small }
+		}
+		corps_commander = {
+			traits = { brave }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_viikla = {
+		name = ND41_viikla
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { winter_specialist }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_horthy = {
+		name = ND41_horthy
+		portraits = {
+			civilian = { large = GFX_nd41_portrait_horthy }
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND41_werth = {
+		name = ND41_werth
+		portraits = {
+			army = { large = GFX_nd41_portrait_werth small = GFX_nd41_portrait_werth_small }
+		}
+		field_marshal = {
+			traits = { old_guard }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_szombathelyi = {
+		name = ND41_szombathelyi
+		portraits = {
+			army = { large = GFX_nd41_portrait_szombathelyi small = GFX_nd41_portrait_szombathelyi_small }
+		}
+		field_marshal = {
+			traits = { trait_cautious career_officer }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_jany = {
+		name = ND41_jany
+		portraits = {
+			army = { large = GFX_nd41_portrait_jany small = GFX_nd41_portrait_jany_small }
+		}
+		field_marshal = {
+			traits = { harsh_leader }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_miklos = {
+		name = ND41_miklos
+		portraits = {
+			army = { large = GFX_nd41_portrait_miklos small = GFX_nd41_portrait_miklos_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_major = {
+		name = ND41_major
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_voros = {
+		name = ND41_voros
+		portraits = {
+			army = { large = GFX_nd41_portrait_voros small = GFX_nd41_portrait_voros_small }
+		}
+		corps_commander = {
+			traits = { bearer_of_artillery }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_bisza = {
+		name = ND41_bisza
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_vattay = {
+		name = ND41_vattay
+		portraits = {
+			army = { large = GFX_nd41_portrait_vattay small = GFX_nd41_portrait_vattay_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_veress = {
+		name = ND41_veress
+		portraits = {
+			army = { large = GFX_nd41_portrait_veress small = GFX_nd41_portrait_veress_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_mussolini = {
+		name = ND41_mussolini
+		portraits = {
+			civilian = { large = GFX_nd41_portrait_mussolini }
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND41_cavallero = {
+		name = ND41_cavallero
+		portraits = {
+			army = { large = GFX_nd41_portrait_cavallero small = GFX_nd41_portrait_cavallero_small }
+		}
+		field_marshal = {
+			traits = { politically_connected organizer }
+			skill = 4
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 4
+			legacy_id = -1
+		}
+	}
+	ND41_gariboldi = {
+		name = ND41_gariboldi
+		portraits = {
+			army = { large = GFX_nd41_portrait_gariboldi small = GFX_nd41_portrait_gariboldi_small }
+		}
+		field_marshal = {
+			traits = { old_guard }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_messe = {
+		name = ND41_messe
+		portraits = {
+			army = { large = GFX_nd41_portrait_messe small = GFX_nd41_portrait_messe_small }
+		}
+		corps_commander = {
+			traits = { brave infantry_leader }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+	ND41_zingales = {
+		name = ND41_zingales
+		portraits = {
+			army = { large = GFX_nd41_portrait_zingales small = GFX_nd41_portrait_zingales_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_marazzani = {
+		name = ND41_marazzani
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { cavalry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_manzi = {
+		name = ND41_manzi
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_giovanelli = {
+		name = ND41_giovanelli
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_tiso = {
+		name = ND41_tiso
+		portraits = {
+			civilian = { large = GFX_nd41_portrait_tiso }
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	ND41_catlos = {
+		name = ND41_catlos
+		portraits = {
+			army = { large = GFX_nd41_portrait_catlos small = GFX_nd41_portrait_catlos_small }
+		}
+		field_marshal = {
+			traits = { politically_connected }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_cunderlik = {
+		name = ND41_cunderlik
+		portraits = {
+			army = { large = GFX_nd41_portrait_placeholder small = GFX_nd41_portrait_placeholder_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_pilfousek = {
+		name = ND41_pilfousek
+		portraits = {
+			army = { large = GFX_nd41_portrait_pilfousek small = GFX_nd41_portrait_pilfousek_small }
+		}
+		corps_commander = {
+			traits = { armor_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_malar = {
+		name = ND41_malar
+		portraits = {
+			army = { large = GFX_nd41_portrait_malar small = GFX_nd41_portrait_malar_small }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ND41_turanec = {
+		name = ND41_turanec
+		portraits = {
+			army = { large = GFX_nd41_portrait_turanec small = GFX_nd41_portrait_turanec_small }
+		}
+		corps_commander = {
+			traits = { bearer_of_artillery }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+}

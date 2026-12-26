@@ -1,0 +1,26 @@
+# Written by tools/june_army.py
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = jf_army_scheduled } }
+				set_global_flag = jf_army_scheduled
+				SOV = { country_event = { id = jf_army.1 days = 2 } }
+				SLO = { country_event = { id = jf_army.2 days = 2 } }
+				SOV = { country_event = { id = jf_army.3 days = 4 } }
+				HUN = { country_event = { id = jf_army.4 days = 5 } }
+				SLO = { country_event = { id = jf_army.5 days = 5 } }
+				SOV = { country_event = { id = jf_army.6 days = 6 } }
+				SOV = { country_event = { id = jf_army.7 days = 8 } }
+				GER = { country_event = { id = jf_army.8 days = 9 } }
+				SOV = { country_event = { id = jf_army.9 days = 10 } }
+				GER = { country_event = { id = jf_army.10 days = 11 } }
+				SOV = { country_event = { id = jf_army.11 days = 13 } }
+				SOV = { country_event = { id = jf_army.12 days = 16 } }
+				GER = { country_event = { id = jf_army.13 days = 18 } }
+				SOV = { country_event = { id = jf_army.14 days = 18 } }
+				ITA = { country_event = { id = jf_army.15 days = 28 } }
+			}
+		}
+	}
+}

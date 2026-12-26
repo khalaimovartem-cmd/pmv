@@ -1,0 +1,17 @@
+# Written by tools/june_war.py
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = jf_war_started } }
+				set_global_flag = jf_war_started
+				GER = { jf_war_germany = yes }
+				GER = { jf_war_ROM = yes }
+				GER = { jf_war_ITA = yes }
+				GER = { country_event = { id = jf_war.1 days = 1 } }
+				GER = { country_event = { id = jf_war.2 days = 3 } }
+				GER = { country_event = { id = jf_war.3 days = 5 } }
+			}
+		}
+	}
+}

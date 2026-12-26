@@ -28,6 +28,7 @@ import check_map
 import june_economy
 import june_navy
 import june_air
+import ww2_generals
 
 # A step at mid-latitude is about 1.46 km. Keep the Balkans coarse even
 # where the lower Danube meets the southern edge of the main theatre.
@@ -113,6 +114,7 @@ def build():
         export.write(MOD / f'history/countries/{tag} - June.txt',
                      f'capital = {sid}\nset_politics = {{ ruling_party = {policy} elections_allowed = no }}\n'
                      f'set_popularities = {{ {policy} = 100 }}\n' + june_economy.country_history(tag))
+    ww2_generals.install(MOD)
     centres = ['state_id;province_id;name;tag']
     for sid, city in towns.items():
         centres.append(f'{sid};{world.hubs[sid]};{city.name};{city.tag}')
@@ -126,6 +128,10 @@ def build():
         index.write_text('\n'.join(centres)+'\n', encoding='utf-8')
     june_navy.run(MOD, DATA, write=True)
     june_air.run(MOD, DATA, write=True)
+    import june_army
+    june_army.write(MOD)
+    import june_war
+    june_war.write(MOD)
     check(MOD)
 
 

@@ -1,0 +1,32 @@
+# Written by tools/june_war.py
+add_namespace = jf_war
+
+# SLO, 1941-06-23
+country_event = {
+	id = jf_war.1
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		jf_war_SLO = yes
+	}
+}
+
+# FIN, 1941-06-25
+country_event = {
+	id = jf_war.2
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		jf_war_FIN = yes
+	}
+}
+
+# HUN, 1941-06-27
+country_event = {
+	id = jf_war.3
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		jf_war_HUN = yes
+	}
+}

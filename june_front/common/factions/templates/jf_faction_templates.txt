@@ -1,0 +1,15 @@
+# Written by tools/june_war.py
+faction_template_jf_axis = {
+	name = JF_FACTION_AXIS
+	icon = GFX_faction_logo_jf_axis
+	color = { 110 110 110 }
+	manifest = jf_manifest_axis
+	goals = {
+	}
+	default_rules = {
+		call_to_war_rule_independent_only
+		joining_rule_non_communist
+		faction_peace_rule_conquest_focus
+		change_leader_rule_manpower
+	}
+}

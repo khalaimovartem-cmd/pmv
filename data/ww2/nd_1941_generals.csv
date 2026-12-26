@@ -1,0 +1,324 @@
+﻿tag,key,name,role,skill,attack,defense,planning,logistics,traits,post,confidence
+SOV,ND41_stalin,Иосиф Сталин,lead,,,,,,,секретарь ЦК и председатель Совнаркома,A
+SOV,ND41_timoshenko,Семён Тимошенко,fm,4,3,3,4,3,cavalry_officer politically_connected,нарком обороны,A
+SOV,ND41_zhukov,Георгий Жуков,fm,5,5,4,4,3,brilliant_strategist cavalry_officer harsh_leader,начальник Генерального штаба,B
+SOV,ND41_shaposhnikov,Борис Шапошников,fm,5,2,4,5,4,old_guard brilliant_strategist sick,заместитель наркома обороны,B
+SOV,ND41_voroshilov,Климент Ворошилов,fm,2,2,2,2,1,politically_connected inflexible_strategist old_guard,председатель Комитета обороны при Совнаркоме,B
+SOV,ND41_budyonny,Семён Будённый,fm,3,3,2,2,2,cavalry_officer politically_connected old_guard,первый заместитель наркома обороны,B
+SOV,ND41_kulik,Григорий Кулик,fm,1,1,1,1,1,politically_connected inflexible_strategist,начальник Главного артиллерийского управления,B
+SOV,ND41_meretskov,Кирилл Мерецков,fm,4,3,4,3,3,trait_cautious,"заместитель наркома обороны, арестован 23 июня, освобождён в сентябре 1941 года",A
+SOV,ND41_vasilevsky,Александр Василевский,fm,5,4,3,5,4,brilliant_strategist organizer,заместитель начальника Оперативного управления Генштаба,B
+SOV,ND41_vatutin,Николай Ватутин,fm,4,4,3,4,3,career_officer,первый заместитель начальника Генштаба,B
+SOV,ND41_kirponos,Михаил Кирпонос,fm,3,2,3,2,2,war_hero,Юго-Западный фронт,A
+SOV,ND41_pavlov,Дмитрий Павлов,fm,2,2,2,1,2,armor_officer war_hero,Западный фронт,A
+SOV,ND41_kuznetsov_fi,Фёдор Кузнецов,fm,2,2,2,2,2,trait_cautious,Северо-Западный фронт,A
+SOV,ND41_popov_mm,Маркиан Попов,fm,4,3,3,3,3,infantry_officer,"Ленинградский военный округ, с 24 июня Северный фронт",A
+SOV,ND41_tyulenev,Иван Тюленев,fm,3,2,3,3,2,cavalry_officer,"Московский военный округ, с 25 июня Южный фронт",A
+SOV,ND41_konev,Иван Конев,fm,4,4,3,4,3,harsh_leader infantry_officer,19-я армия,A
+SOV,ND41_apanasenko,Иосиф Апанасенко,fm,3,2,3,2,3,harsh_leader,Дальневосточный фронт,B
+SOV,ND41_kozlov_dt,Дмитрий Козлов,fm,2,1,2,2,2,trait_cautious,Закавказский военный округ,B
+SOV,ND41_purkaev,Максим Пуркаев,fm,4,2,3,4,3,career_officer,начальник штаба Юго-Западного фронта,B
+SOV,ND41_sokolovsky,Василий Соколовский,fm,4,3,3,5,3,career_officer,заместитель начальника Генштаба,B
+SOV,ND41_boldin,Иван Болдин,gen,3,3,3,2,2,brave,заместитель командующего Западным фронтом,B
+SOV,ND41_klimovskikh,Владимир Климовских,gen,2,1,2,3,2,career_officer,начальник штаба Западного фронта,B
+SOV,ND41_sobennikov,Пётр Собенников,gen,3,2,3,2,2,cavalry_officer,8-я армия,A
+SOV,ND41_morozov_vi,Василий Морозов,gen,3,2,3,3,2,infantry_officer,11-я армия,A
+SOV,ND41_berzarin,Николай Берзарин,gen,4,3,3,3,3,infantry_officer,27-я армия,A
+SOV,ND41_kuznetsov_vi,Василий Кузнецов,gen,4,4,3,3,2,infantry_officer,3-я армия,A
+SOV,ND41_korobkov,Александр Коробков,gen,2,1,2,2,1,infantry_officer,4-я армия,A
+SOV,ND41_golubev,Константин Голубев,gen,2,2,2,2,2,infantry_officer,10-я армия,A
+SOV,ND41_filatov,Пётр Филатов,gen,2,2,2,2,2,infantry_officer,13-я армия,B
+SOV,ND41_potapov,Михаил Потапов,gen,4,3,4,4,2,armor_officer,5-я армия,A
+SOV,ND41_muzychenko,Иван Музыченко,gen,3,3,3,2,2,brave,6-я армия,A
+SOV,ND41_ponedelin,Павел Понеделин,gen,3,2,2,3,2,career_officer,12-я армия,A
+SOV,ND41_kostenko,Фёдор Костенко,gen,3,3,3,3,2,cavalry_officer,26-я армия,A
+SOV,ND41_cherevichenko,Яков Черевиченко,gen,3,3,3,2,2,cavalry_officer,"Одесский военный округ, с 25 июня 9-я армия",A
+SOV,ND41_smirnov_ak,Андрей Смирнов,gen,3,3,3,2,2,brave,"Харьковский военный округ, с 25 июня 18-я армия",A
+SOV,ND41_frolov,Валериан Фролов,gen,3,2,4,3,2,winter_specialist,14-я армия,A
+SOV,ND41_gorelenko,Филипп Гореленко,gen,3,2,4,2,2,infantry_officer winter_specialist,7-я армия,A
+SOV,ND41_pshennikov,Пётр Пшенников,gen,2,2,2,2,2,infantry_officer,23-я армия,A
+SOV,ND41_lukin,Михаил Лукин,gen,4,3,4,3,3,brave,16-я армия,A
+SOV,ND41_remezov,Фёдор Ремезов,gen,3,2,3,2,3,infantry_officer,20-я армия,A
+SOV,ND41_gerasimenko,Василий Герасименко,gen,3,2,3,2,2,infantry_officer,21-я армия,A
+SOV,ND41_yershakov,Филипп Ершаков,gen,3,2,3,3,2,infantry_officer,22-я армия,A
+SOV,ND41_kalinin_sa,Степан Калинин,gen,2,1,2,2,2,old_guard,"Сибирский военный округ, 24-я армия",B
+SOV,ND41_kachalov,Владимир Качалов,gen,3,3,2,2,2,cavalry_officer,"Архангельский военный округ, затем 28-я армия",B
+SOV,ND41_yeremenko,Андрей Ерёменко,gen,4,4,4,3,2,cavalry_officer brave,"1-я Краснознамённая армия на Дальнем Востоке, с конца июня Западный фронт",A
+SOV,ND41_kurochkin,Павел Курочкин,gen,4,3,3,3,3,career_officer,"Орловский военный округ, с июля 20-я армия",A
+SOV,ND41_trofimenko,Сергей Трофименко,gen,3,3,3,3,2,career_officer,Среднеазиатский военный округ,B
+SOV,ND41_khozin,Михаил Хозин,gen,3,2,3,3,2,career_officer,"заместитель генерал-инспектора пехоты, с сентября 54-я армия",B
+SOV,ND41_yefremov_mg,Михаил Ефремов,gen,4,3,4,3,2,brave,"первый заместитель генерал-инспектора пехоты, с августа 21-я армия",B
+SOV,ND41_chibisov,Никандр Чибисов,gen,3,2,3,3,2,career_officer,заместитель командующего Одесским военным округом,B
+SOV,ND41_zakharov_mv,Матвей Захаров,gen,4,2,3,5,4,career_officer,начальник штаба Одесского военного округа,B
+SOV,ND41_bagramyan,Иван Баграмян,gen,5,4,3,5,4,brilliant_strategist,начальник оперативного отдела штаба Юго-Западного фронта,A
+SOV,ND41_malandin,Герман Маландин,gen,3,2,2,4,3,career_officer,начальник Оперативного управления Генштаба,B
+SOV,ND41_antonov_ai,Алексей Антонов,gen,4,2,3,5,4,career_officer,заместитель начальника штаба Юго-Западного фронта,B
+SOV,ND41_tolbukhin,Фёдор Толбухин,gen,5,3,4,4,4,career_officer,начальник штаба Закавказского военного округа,A
+SOV,ND41_govorov,Леонид Говоров,gen,5,4,4,4,3,bearer_of_artillery,начальник Артиллерийской академии,B
+SOV,ND41_chuikov,Василий Чуйков,gen,4,4,5,3,2,brave harsh_leader,военный атташе в Китае,B
+SOV,ND41_karbyshev,Дмитрий Карбышев,gen,3,1,4,3,2,trait_engineer old_guard,"преподаватель Академии Генштаба, инспектирует укрепления под Гродно",B
+SOV,ND41_golikov,Филипп Голиков,gen,3,2,2,3,2,politically_connected,начальник Разведывательного управления,B
+SOV,ND41_maslennikov,Иван Масленников,gen,3,2,3,2,2,politically_connected,"заместитель наркома внутренних дел, с июля 29-я армия",B
+SOV,ND41_rakutin,Константин Ракутин,gen,3,3,3,2,2,infantry_officer,"пограничные войска Прибалтики, с июля 24-я армия",B
+SOV,ND41_gordov,Василий Гордов,gen,2,2,2,2,2,harsh_leader,начальник штаба 21-й армии,B
+SOV,ND41_nikolaev_if,Иван Николаев,gen,3,2,3,3,2,infantry_officer,10-й стрелковый корпус,A
+SOV,ND41_shumilov,Михаил Шумилов,gen,4,3,4,3,3,infantry_officer,11-й стрелковый корпус,A
+SOV,ND41_ivanov_mm,Михаил Иванов,gen,2,2,2,2,2,infantry_officer,16-й стрелковый корпус,A
+SOV,ND41_samokhin,Александр Самохин,gen,2,2,2,2,2,infantry_officer,29-й стрелковый корпус,B
+SOV,ND41_dukhanov,Михаил Духанов,gen,3,2,3,2,2,infantry_officer,22-й стрелковый корпус,B
+SOV,ND41_kachanov,Кузьма Качанов,gen,2,2,2,2,2,infantry_officer,24-й стрелковый корпус,B
+SOV,ND41_yegorov_ea,Евгений Егоров,gen,2,2,2,2,2,infantry_officer,4-й стрелковый корпус,A
+SOV,ND41_rubtsov,Фёдор Рубцов,gen,2,2,2,2,2,infantry_officer,1-й стрелковый корпус,B
+SOV,ND41_garnov,Александр Гарнов,gen,2,2,2,2,2,infantry_officer,5-й стрелковый корпус,A
+SOV,ND41_popov_vs,Василий Попов,gen,3,3,3,3,2,cavalry_officer,28-й стрелковый корпус,B
+SOV,ND41_borisov_vb,Владимир Борисов,gen,2,2,2,2,2,infantry_officer,21-й стрелковый корпус,B
+SOV,ND41_povetkin,Степан Поветкин,gen,2,2,2,2,2,infantry_officer,47-й стрелковый корпус,B
+SOV,ND41_yushkevich,Василий Юшкевич,gen,3,3,3,3,2,infantry_officer,44-й стрелковый корпус,A
+SOV,ND41_yermakov_an,Аркадий Ермаков,gen,3,2,3,2,2,infantry_officer,2-й стрелковый корпус,B
+SOV,ND41_snegov,Михаил Снегов,gen,3,2,4,2,2,infantry_officer,8-й стрелковый корпус,B
+SOV,ND41_alekseev_ii,Илья Алексеев,gen,3,2,3,2,2,infantry_officer,6-й стрелковый корпус,B
+SOV,ND41_zybin,Семён Зыбин,gen,2,2,2,2,2,cavalry_officer,37-й стрелковый корпус,B
+SOV,ND41_kirillov_nk,Николай Кириллов,gen,2,2,2,2,2,trait_mountaineer,13-й стрелковый корпус,B
+SOV,ND41_galanin,Иван Галанин,gen,3,3,3,3,2,infantry_officer,17-й стрелковый корпус,A
+SOV,ND41_fedyuninsky,Иван Федюнинский,gen,4,3,4,3,2,brave,15-й стрелковый корпус,A
+SOV,ND41_artemenko,Павел Артёменко,gen,2,2,2,2,2,infantry_officer,27-й стрелковый корпус,B
+SOV,ND41_lopatin,Антон Лопатин,gen,3,3,3,2,2,cavalry_officer,31-й стрелковый корпус,B
+SOV,ND41_sysoev,Павел Сысоев,gen,2,2,2,2,2,infantry_officer,36-й стрелковый корпус,B
+SOV,ND41_kornilov_ia,Иван Корнилов,gen,2,2,2,2,2,infantry_officer,49-й стрелковый корпус,B
+SOV,ND41_koroteev,Константин Коротеев,gen,3,3,3,3,2,infantry_officer,55-й стрелковый корпус,A
+SOV,ND41_yegorov_dg,Даниил Егоров,gen,3,2,3,2,2,infantry_officer,14-й стрелковый корпус,A
+SOV,ND41_dashichev,Иван Дашичев,gen,2,2,2,2,2,infantry_officer,35-й стрелковый корпус,A
+SOV,ND41_malinovsky,Родион Малиновский,gen,5,4,4,4,3,career_officer infantry_officer,48-й стрелковый корпус,A
+SOV,ND41_dobroserdov,Константин Добросердов,gen,2,2,2,2,2,infantry_officer,7-й стрелковый корпус,B
+SOV,ND41_batov,Павел Батов,gen,4,4,4,3,3,brave,9-й отдельный стрелковый корпус в Крыму,B
+SOV,ND41_gerasimov_mn,Михаил Герасимов,gen,3,2,3,2,2,infantry_officer,19-й стрелковый корпус,B
+SOV,ND41_shcherbakov_vi,Владимир Щербаков,gen,3,2,3,2,2,winter_specialist,50-й стрелковый корпус,A
+SOV,ND41_panin,Роман Панин,gen,2,2,2,2,2,winter_specialist,42-й стрелковый корпус,B
+SOV,ND41_khmelnitsky,Рафаил Хмельницкий,gen,1,1,1,2,1,politically_connected,34-й стрелковый корпус,B
+SOV,ND41_chestokhvalov,Сергей Честохвалов,gen,1,1,1,2,1,infantry_officer,25-й стрелковый корпус,B
+SOV,ND41_bakunin,Фёдор Бакунин,gen,3,2,4,2,2,infantry_officer,61-й стрелковый корпус,A
+SOV,ND41_magon,Эрман Магон,gen,2,2,2,2,2,infantry_officer,45-й стрелковый корпус,B
+SOV,ND41_petrovsky,Леонид Петровский,gen,4,5,3,3,2,brave,63-й стрелковый корпус,B
+SOV,ND41_kolomiets,Трофим Коломиец,gen,2,2,2,2,2,infantry_officer,32-й стрелковый корпус,B
+SOV,ND41_markov_am,Алексей Марков,gen,2,2,2,2,2,infantry_officer,51-й стрелковый корпус,B
+SOV,ND41_karmanov,Иван Карманов,gen,3,2,3,2,2,infantry_officer,62-й стрелковый корпус,B
+SOV,ND41_mogilevchik,Евдоким Могилёвчик,gen,2,2,2,2,2,infantry_officer,69-й стрелковый корпус,B
+SOV,ND41_yeremin,Степан Ерёмин,gen,2,2,2,2,2,infantry_officer,20-й стрелковый корпус,B
+SOV,ND41_kosobutsky,Иван Кособуцкий,gen,2,1,2,2,2,infantry_officer,41-й стрелковый корпус,B
+SOV,ND41_zhmachenko,Филипп Жмаченко,gen,3,3,3,3,2,infantry_officer,67-й стрелковый корпус,B
+SOV,ND41_gorbatov,Александр Горбатов,gen,4,4,3,3,3,cavalry_officer,заместитель командира 25-го стрелкового корпуса,B
+SOV,ND41_kharitonov,Фёдор Харитонов,gen,3,3,3,3,2,paratrooper,2-й воздушно-десантный корпус,A
+SOV,ND41_usenko,Матвей Усенко,gen,2,2,2,2,2,paratrooper cavalry_officer,1-й воздушно-десантный корпус,A
+SOV,ND41_glazunov,Василий Глазунов,gen,3,3,3,2,2,paratrooper,3-й воздушно-десантный корпус,B
+SOV,ND41_zhadov,Алексей Жадов,gen,3,3,3,3,2,paratrooper cavalry_officer,4-й воздушно-десантный корпус,B
+SOV,ND41_bezugly,Иван Безуглый,gen,2,2,2,2,2,paratrooper,5-й воздушно-десантный корпус,A
+SOV,ND41_chernyavsky,Михаил Чернявский,gen,2,2,2,2,1,armor_officer,1-й механизированный корпус,B
+SOV,ND41_novoselsky,Юрий Новосельский,gen,3,3,2,2,2,armor_officer,2-й механизированный корпус,A
+SOV,ND41_kurkin,Алексей Куркин,gen,3,3,2,2,2,armor_officer,3-й механизированный корпус,B
+SOV,ND41_vlasov,Андрей Власов,gen,3,3,3,3,2,infantry_officer career_officer,4-й механизированный корпус,A
+SOV,ND41_alekseenko,Илья Алексеенко,gen,3,3,2,2,2,armor_officer,5-й механизированный корпус,B
+SOV,ND41_khatskilevich,Михаил Хацкилевич,gen,3,3,2,2,2,armor_officer cavalry_officer,6-й механизированный корпус,B
+SOV,ND41_vinogradov_vi,Василий Виноградов,gen,2,2,2,2,2,armor_officer,7-й механизированный корпус,A
+SOV,ND41_ryabyshev,Дмитрий Рябышев,gen,3,4,3,2,2,armor_officer cavalry_officer,8-й механизированный корпус,B
+SOV,ND41_rokossovsky,Константин Рокоссовский,gen,5,5,4,4,3,brilliant_strategist cavalry_officer,9-й механизированный корпус,B
+SOV,ND41_lazarev_ig,Иван Лазарев,gen,2,2,2,2,2,armor_officer,10-й механизированный корпус,B
+SOV,ND41_mostovenko,Дмитрий Мостовенко,gen,3,3,2,2,2,armor_officer,11-й механизированный корпус,B
+SOV,ND41_shestopalov,Николай Шестопалов,gen,2,2,2,2,1,armor_officer,12-й механизированный корпус,B
+SOV,ND41_akhlyustin,Пётр Ахлюстин,gen,2,2,2,2,2,armor_officer,13-й механизированный корпус,B
+SOV,ND41_oborin,Степан Оборин,gen,2,2,1,2,1,bearer_of_artillery,14-й механизированный корпус,B
+SOV,ND41_karpezo,Игнатий Карпезо,gen,2,2,2,2,1,armor_officer,15-й механизированный корпус,B
+SOV,ND41_sokolov_ad,Александр Соколов,gen,2,2,2,2,2,armor_officer,16-й механизированный корпус,A
+SOV,ND41_petrov_mp,Михаил Петров,gen,3,3,2,2,2,armor_officer war_hero,17-й механизированный корпус,B
+SOV,ND41_volokh,Пётр Волох,gen,2,2,2,2,1,armor_officer,18-й механизированный корпус,A
+SOV,ND41_feklenko,Николай Фекленко,gen,2,2,2,2,2,armor_officer,19-й механизированный корпус,B
+SOV,ND41_nikitin_ag,Андрей Никитин,gen,2,2,2,2,2,armor_officer,20-й механизированный корпус,B
+SOV,ND41_lelyushenko,Дмитрий Лелюшенко,gen,4,4,3,3,3,armor_officer brave,21-й механизированный корпус,A
+SOV,ND41_kondrusev,Семён Кондрусев,gen,2,2,2,2,1,armor_officer,22-й механизированный корпус,B
+SOV,ND41_myasnikov,Михаил Мясников,gen,2,2,2,2,2,armor_officer,23-й механизированный корпус,B
+SOV,ND41_chistyakov_vi,Владимир Чистяков,gen,2,2,2,2,1,armor_officer,24-й механизированный корпус,B
+SOV,ND41_krivoshein,Семён Кривошеин,gen,4,4,3,3,2,armor_officer,25-й механизированный корпус,B
+SOV,ND41_kirichenko_ny,Николай Кириченко,gen,3,3,2,2,2,cavalry_officer,26-й механизированный корпус,A
+SOV,ND41_petrov_ie,Иван Петров,gen,5,3,5,4,3,unyielding_defender brave,"27-й механизированный корпус, с июля 25-я стрелковая дивизия в Одессе",A
+SOV,ND41_novikov_vv,Василий Новиков,gen,2,2,2,2,2,armor_officer,28-й механизированный корпус,A
+SOV,ND41_belov_pa,Павел Белов,gen,4,4,3,3,2,cavalry_leader cavalry_officer,2-й кавалерийский корпус,A
+SOV,ND41_kamkov,Фёдор Камков,gen,3,3,2,2,2,cavalry_officer,5-й кавалерийский корпус,B
+SOV,ND41_nikitin_is,Иван Никитин,gen,2,2,2,2,2,cavalry_officer,6-й кавалерийский корпус,B
+SOV,ND41_kryuchenkin,Василий Крючёнкин,gen,3,3,2,2,2,cavalry_officer,14-я кавалерийская дивизия,B
+SOV,ND41_dovator,Лев Доватор,gen,4,5,3,2,2,cavalry_leader brave,"в резерве, с августа кавалерийская группа",B
+SOV,ND41_pliev,Исса Плиев,gen,4,4,3,2,3,cavalry_leader,"слушатель Академии Генштаба, с июля 50-я кавалерийская дивизия",B
+SOV,ND41_katukov,Михаил Катуков,gen,4,4,4,3,2,panzer_leader armor_officer,20-я танковая дивизия,B
+SOV,ND41_chernyakhovsky,Иван Черняховский,gen,4,4,3,4,3,armor_officer brilliant_strategist,28-я танковая дивизия,B
+SOV,ND41_rotmistrov,Павел Ротмистров,gen,4,4,3,3,2,armor_officer,начальник штаба 3-го механизированного корпуса,B
+SOV,ND41_rybalko,Павел Рыбалко,gen,4,4,3,3,3,armor_officer,преподаватель Казанского танкового училища,B
+SOV,ND41_bogdanov_si,Семён Богданов,gen,4,4,3,2,3,armor_officer,30-я танковая дивизия,B
+SOV,ND41_kreizer,Яков Крейзер,gen,4,3,4,3,2,infantry_officer brave,1-я Московская мотострелковая дивизия,B
+SOV,ND41_lizyukov,Александр Лизюков,gen,3,4,3,2,2,armor_officer,заместитель командира 36-й танковой дивизии,B
+SOV,ND41_moskalenko,Кирилл Москаленко,gen,4,4,3,3,3,bearer_of_artillery,1-я артиллерийская противотанковая бригада,B
+SOV,ND41_grechko,Андрей Гречко,gen,4,3,3,3,3,cavalry_officer,"офицер Генштаба, с июля 34-я кавалерийская дивизия",B
+SOV,ND41_rodimtsev,Александр Родимцев,gen,4,3,5,3,2,paratrooper war_hero,5-я воздушно-десантная бригада,B
+SOV,ND41_panfilov,Иван Панфилов,gen,4,2,5,4,2,unyielding_defender,"военком Киргизии, с июля 316-я стрелковая дивизия",B
+SOV,ND41_biryuzov,Сергей Бирюзов,gen,4,3,3,3,3,infantry_officer,132-я стрелковая дивизия,B
+SOV,ND41_russiyanov,Иван Руссиянов,gen,4,3,4,3,2,infantry_officer,100-я стрелковая дивизия,B
+SOV,ND41_krylov,Николай Крылов,gen,5,3,5,4,3,career_officer,"штаб Дунайского укрепрайона, с августа штаб Приморской армии",B
+GER,ND41_hitler,Адольф Гитлер,lead,,,,,,,фюрер и рейхсканцлер,A
+GER,ND41_brauchitsch,Вальтер фон Браухич,fm,4,3,3,3,3,career_officer trait_cautious,главнокомандующий сухопутными войсками,B
+GER,ND41_keitel,Вильгельм Кейтель,fm,2,1,2,2,3,politically_connected inflexible_strategist,начальник Верховного командования вермахта,B
+GER,ND41_halder,Франц Гальдер,fm,5,3,3,5,4,career_officer brilliant_strategist,начальник Генштаба сухопутных войск,B
+GER,ND41_leeb,Вильгельм фон Лееб,fm,4,2,5,4,3,old_guard trait_cautious,группа армий «Север»,A
+GER,ND41_bock,Федор фон Бок,fm,5,5,3,4,3,old_guard infantry_officer,группа армий «Центр»,A
+GER,ND41_rundstedt,Герд фон Рундштедт,fm,5,4,4,4,3,old_guard career_officer,группа армий «Юг»,A
+GER,ND41_kluge,Гюнтер фон Клюге,fm,5,4,4,4,3,trait_cautious,4-я армия,B
+GER,ND41_reichenau,Вальтер фон Рейхенау,fm,4,4,3,3,2,politically_connected harsh_leader,6-я армия,B
+GER,ND41_kleist,Эвальд фон Клейст,fm,4,4,3,4,3,cavalry_officer panzer_leader,1-я танковая группа,B
+GER,ND41_weichs,Максимилиан фон Вейхс,fm,4,3,4,4,3,cavalry_officer,2-я армия,B
+GER,ND41_kuechler,Георг фон Кюхлер,fm,4,3,4,3,3,bearer_of_artillery,18-я армия,B
+GER,ND41_busch,Эрнст Буш,fm,3,2,3,3,2,politically_connected,16-я армия,B
+GER,ND41_falkenhorst,Николаус фон Фалькенхорст,fm,3,2,3,3,3,winter_specialist,армия «Норвегия»,B
+GER,ND41_strauss,Адольф Штраус,gen,4,3,4,3,2,infantry_officer,9-я армия,B
+GER,ND41_stuelpnagel,Карл-Генрих фон Штюльпнагель,gen,4,3,3,4,3,career_officer,17-я армия,B
+GER,ND41_schobert,Ойген фон Шоберт,gen,3,3,3,3,2,infantry_officer,11-я армия,A
+GER,ND41_guderian,Гейнц Гудериан,gen,5,6,3,4,3,panzer_leader armor_officer,2-я танковая группа,B
+GER,ND41_hoth,Герман Гот,gen,5,5,3,4,4,panzer_leader armor_officer,3-я танковая группа,B
+GER,ND41_hoepner,Эрих Гёпнер,gen,5,5,3,4,3,panzer_leader cavalry_officer,4-я танковая группа,B
+GER,ND41_manstein,Эрих фон Манштейн,gen,6,5,4,5,4,brilliant_strategist,56-й моторизованный корпус,A
+GER,ND41_reinhardt,Георг-Ганс Рейнгардт,gen,4,4,3,3,3,armor_officer,41-й моторизованный корпус,A
+GER,ND41_geyr,Лео Гейр фон Швеппенбург,gen,4,4,3,3,3,armor_officer cavalry_officer,24-й моторизованный корпус,B
+GER,ND41_vietinghoff,Генрих фон Фитингоф,gen,4,3,4,3,3,armor_officer,46-й моторизованный корпус,B
+GER,ND41_lemelsen,Иоахим Лемельзен,gen,4,3,3,3,3,armor_officer,47-й моторизованный корпус,B
+GER,ND41_schmidt_r,Рудольф Шмидт,gen,4,4,4,3,3,armor_officer,39-й моторизованный корпус,B
+GER,ND41_kuntzen,Адольф-Фридрих Кунцен,gen,4,3,3,3,3,armor_officer,57-й моторизованный корпус,B
+GER,ND41_mackensen_e,Эберхард фон Макензен,gen,4,4,4,3,3,cavalry_officer,3-й моторизованный корпус,B
+GER,ND41_wietersheim,Густав фон Витерсгейм,gen,4,3,3,4,3,career_officer,14-й моторизованный корпус,B
+GER,ND41_kempf,Вернер Кемпф,gen,4,4,3,3,3,armor_officer,48-й моторизованный корпус,A
+GER,ND41_stumme,Георг Штумме,gen,4,4,3,3,3,armor_officer cavalry_officer,40-й моторизованный корпус,B
+GER,ND41_both,Куно-Ганс фон Бот,gen,3,3,3,3,2,infantry_officer,1-й армейский корпус,A
+GER,ND41_brockdorff,Вальтер фон Брокдорф-Алефельдт,gen,4,2,5,4,3,unyielding_defender,2-й армейский корпус,A
+GER,ND41_hansen_c,Христиан Хансен,gen,4,3,4,3,2,bearer_of_artillery,10-й армейский корпус,A
+GER,ND41_wodrig,Альберт Водриг,gen,3,3,3,3,2,infantry_officer,26-й армейский корпус,B
+GER,ND41_wiktorin,Мауриц фон Викторин,gen,3,2,3,3,2,infantry_officer,28-й армейский корпус,A
+GER,ND41_chappuis,Фридрих-Вильгельм фон Шаппюи,gen,2,2,2,2,2,infantry_officer,38-й армейский корпус,A
+GER,ND41_lindemann,Георг Линдеман,gen,4,3,4,3,2,cavalry_officer,50-й армейский корпус,B
+GER,ND41_schubert,Альбрехт Шуберт,gen,3,2,3,2,2,infantry_officer,23-й армейский корпус,B
+GER,ND41_heitz,Вальтер Гейтц,gen,4,3,4,3,2,harsh_leader,8-й армейский корпус,B
+GER,ND41_materna,Фридрих Матерна,gen,3,2,3,2,2,infantry_officer,20-й армейский корпус,A
+GER,ND41_kuntze,Вальтер Кунтце,gen,3,2,3,3,2,trait_engineer,42-й армейский корпус,A
+GER,ND41_ruoff,Рихард Руоф,gen,4,3,3,3,3,infantry_officer,5-й армейский корпус,B
+GER,ND41_foerster,Отто-Вильгельм Фёрстер,gen,3,2,3,3,2,trait_engineer,6-й армейский корпус,B
+GER,ND41_fahrmbacher,Вильгельм Фармбахер,gen,3,3,3,3,2,bearer_of_artillery,7-й армейский корпус,B
+GER,ND41_geyer,Герман Гейер,gen,4,3,3,4,3,old_guard,9-й армейский корпус,B
+GER,ND41_schroth,Вальтер Шрот,gen,3,3,3,3,2,infantry_officer,12-й армейский корпус,A
+GER,ND41_felber,Ханс Фельбер,gen,3,2,3,3,2,infantry_officer,13-й армейский корпус,B
+GER,ND41_heinrici,Готхард Хейнрици,gen,5,3,6,4,3,unyielding_defender infantry_officer,43-й армейский корпус,B
+GER,ND41_weisenberger,Карл Вейзенбергер,gen,3,2,3,3,2,infantry_officer,53-й армейский корпус,A
+GER,ND41_kienitz,Вернер Киниц,gen,3,3,3,3,2,infantry_officer,17-й армейский корпус,B
+GER,ND41_obstfelder,Ганс фон Обстфельдер,gen,3,3,3,3,2,infantry_officer,29-й армейский корпус,B
+GER,ND41_koch_f,Фридрих Кох,gen,3,2,3,3,2,infantry_officer,44-й армейский корпус,B
+GER,ND41_vierow,Эрвин Фиров,gen,3,2,3,2,2,infantry_officer,55-й армейский корпус,B
+GER,ND41_reinhard_hw,Ганс-Вольфганг Рейнхард,gen,3,2,3,3,2,infantry_officer,51-й армейский корпус,B
+GER,ND41_schwedler,Виктор фон Шведлер,gen,3,3,3,3,2,infantry_officer,4-й армейский корпус,B
+GER,ND41_kuebler,Людвиг Кюблер,gen,3,3,3,3,2,trait_mountaineer harsh_leader,49-й горный корпус,B
+GER,ND41_briesen,Курт фон Бризен,gen,4,4,3,3,2,brave,52-й армейский корпус,B
+GER,ND41_kortzfleisch,Иоахим фон Корцфлейш,gen,3,2,3,3,2,infantry_officer,11-й армейский корпус,A
+GER,ND41_salmuth,Ганс фон Зальмут,gen,4,3,3,4,3,career_officer,30-й армейский корпус,A
+GER,ND41_hansen_e,Эрик Хансен,gen,4,3,4,3,2,cavalry_officer,54-й армейский корпус,A
+GER,ND41_feige,Ганс Фейге,gen,2,2,2,2,2,infantry_officer,36-й корпус в Лапландии,B
+GER,ND41_dietl,Эдуард Дитль,gen,4,4,4,3,2,trait_mountaineer winter_specialist,горный корпус «Норвегия»,B
+GER,ND41_paulus,Фридрих Паулюс,gen,5,3,3,5,4,career_officer trait_cautious,первый обер-квартирмейстер Генштаба,B
+GER,ND41_model,Вальтер Модель,gen,5,4,5,4,3,unyielding_defender armor_officer,3-я танковая дивизия,B
+GER,ND41_hube,Ханс-Валентин Хубе,gen,4,4,4,3,3,armor_officer brave,16-я танковая дивизия,B
+GER,ND41_nehring,Вальтер Неринг,gen,4,4,3,3,3,armor_officer,18-я танковая дивизия,B
+GER,ND41_cruewell,Людвиг Крювель,gen,4,4,3,3,3,armor_officer,11-я танковая дивизия,B
+GER,ND41_arnim,Ганс-Юрген фон Арним,gen,4,3,4,3,3,armor_officer,17-я танковая дивизия,B
+GER,ND41_schaal,Фердинанд Шааль,gen,4,3,3,3,3,armor_officer,10-я танковая дивизия,B
+GER,ND41_langermann,Вилибальд фон Лангерман,gen,3,3,3,2,2,armor_officer cavalry_officer,4-я танковая дивизия,B
+GER,ND41_harpe,Йозеф Харпе,gen,4,3,4,3,3,armor_officer,12-я танковая дивизия,B
+GER,ND41_knobelsdorff,Отто фон Кнобельсдорф,gen,4,3,4,3,2,armor_officer,19-я танковая дивизия,B
+GER,ND41_funck,Ганс фон Функ,gen,3,3,3,2,2,armor_officer,7-я танковая дивизия,B
+GER,ND41_brandenberger,Эрих Бранденбергер,gen,4,3,4,3,3,armor_officer,8-я танковая дивизия,B
+GER,ND41_landgraf,Франц Ландграф,gen,3,3,3,2,2,armor_officer,6-я танковая дивизия,B
+GER,ND41_kirchner,Фридрих Кирхнер,gen,4,3,3,3,3,armor_officer,1-я танковая дивизия,B
+GER,ND41_raus,Эрхард Раус,gen,5,3,5,4,3,armor_officer unyielding_defender,6-я стрелковая бригада 6-й танковой дивизии,B
+GER,ND41_schoerner,Фердинанд Шёрнер,gen,4,3,5,4,2,trait_mountaineer harsh_leader,6-я горная дивизия,A
+GER,ND41_seydlitz,Вальтер фон Зейдлиц-Курцбах,gen,4,4,4,3,2,bearer_of_artillery,12-я пехотная дивизия,B
+GER,ND41_rendulic,Лотар Рендулич,gen,4,3,4,4,3,infantry_officer,52-я пехотная дивизия,B
+GER,ND41_tippelskirch,Курт фон Типпельскирх,gen,4,2,4,4,3,career_officer,30-я пехотная дивизия,B
+GER,ND41_hollidt,Карл-Адольф Холлидт,gen,4,3,4,3,2,infantry_officer,50-я пехотная дивизия,A
+GER,ND41_sponeck,Ганс фон Шпонек,gen,3,3,3,2,2,paratrooper,22-я пехотная дивизия,A
+GER,ND41_lanz,Губерт Ланц,gen,4,4,3,3,2,trait_mountaineer,1-я горная дивизия,B
+GER,ND41_fretter_pico,Максимилиан Фреттер-Пико,gen,4,3,4,3,2,bearer_of_artillery,97-я лёгкая пехотная дивизия,B
+GER,ND41_stemmermann,Вильгельм Штеммерман,gen,3,2,4,3,2,bearer_of_artillery,296-я пехотная дивизия,B
+GER,ND41_zeitzler,Курт Цейтцлер,gen,4,3,2,4,4,career_officer,начальник штаба 1-й танковой группы,B
+GER,ND41_hausser,Пауль Хауссер,gen,4,4,4,3,2,old_guard,дивизия СС «Рейх»,B
+GER,ND41_dietrich,Йозеф Дитрих,gen,3,3,3,2,2,politically_connected brave,бригада СС «Лейбштандарт»,B
+GER,ND41_steiner,Феликс Штейнер,gen,4,4,4,3,2,infantry_officer,дивизия СС «Викинг»,B
+GER,ND41_eicke,Теодор Эйке,gen,3,3,4,1,1,politically_connected harsh_leader,дивизия СС «Мёртвая голова»,B
+ROM,ND41_antonescu,Ион Антонеску,lead,,,,,,,кондукэтор и премьер-министр,A
+ROM,ND41_dumitrescu,Петре Думитреску,fm,4,3,4,4,3,infantry_officer,3-я армия,A
+ROM,ND41_ciuperca,Николае Чуперкэ,fm,3,2,4,3,2,old_guard trait_cautious,4-я армия,A
+ROM,ND41_iacobici,Иосиф Якобич,fm,3,2,3,3,3,old_guard,"военный министр, с сентября 4-я армия",A
+ROM,ND41_ioanitiu,Александру Иоаницу,fm,4,2,3,4,3,career_officer,начальник Генерального штаба,A
+ROM,ND41_steflea,Илие Штефля,gen,4,2,3,4,3,career_officer,3-я пехотная дивизия,B
+ROM,ND41_avramescu,Георге Аврамеску,gen,4,4,3,3,2,trait_mountaineer,горный корпус,A
+ROM,ND41_racovita,Михаил Раковицэ,gen,3,3,3,3,2,cavalry_officer,кавалерийский корпус,A
+ROM,ND41_sanatescu,Константин Сэнэтеску,gen,4,3,3,3,3,cavalry_officer,4-й армейский корпус,A
+ROM,ND41_atanasiu,Василе Атанасиу,gen,3,3,3,3,2,bearer_of_artillery,3-й армейский корпус,A
+ROM,ND41_son,Аурелиан Сон,gen,2,2,2,2,2,infantry_officer,"11-й армейский корпус, с 7 июля 5-й корпус",A
+ROM,ND41_leventi,Георге Левенти,gen,2,2,2,2,1,infantry_officer,"5-й армейский корпус, до 7 июля",A
+ROM,ND41_constantinescu_claps,Константин Константинеску-Клапс,gen,3,2,3,3,2,bearer_of_artillery,с июля 11-й армейский корпус,A
+ROM,ND41_macici,Николае Мачич,gen,3,2,3,2,2,infantry_officer,2-й армейский корпус,A
+ROM,ND41_lascar,Михаил Ласкэр,gen,4,4,4,3,2,trait_mountaineer brave,1-я горная бригада,A
+ROM,ND41_dumitrache,Иоан Думитраке,gen,4,4,4,3,2,trait_mountaineer,2-я горная бригада,A
+ROM,ND41_manoliu,Георге Манолиу,gen,3,3,3,3,2,trait_mountaineer,4-я горная бригада,A
+ROM,ND41_stavrat,Олимпиу Ставрат,gen,2,2,2,2,2,infantry_officer,7-я пехотная дивизия,A
+ROM,ND41_korne,Раду Корне,gen,3,4,3,2,2,cavalry_leader cavalry_officer,6-й моторизованный полк рошиоров,A
+ROM,ND41_sion,Иоан Сион,gen,3,3,2,2,2,armor_officer,1-я танковая дивизия,A
+ROM,ND41_dascalescu,Николае Дэскэлеску,gen,4,3,4,3,2,bearer_of_artillery,21-я пехотная дивизия,A
+ROM,ND41_sova,Николае Шова,gen,2,2,2,2,2,infantry_officer,гвардейская дивизия,A
+ROM,ND41_stavrescu,Георге Ставреску,gen,2,2,2,2,1,infantry_officer,14-я пехотная дивизия,A
+ROM,ND41_rozin,Георге Розин,gen,2,2,2,2,1,infantry_officer,13-я пехотная дивизия,A
+ROM,ND41_cialik,Георге Чалык,gen,2,2,2,2,1,infantry_officer,4-я пехотная дивизия,A
+ROM,ND41_schwab,Хуго Шваб,gen,3,2,3,2,2,infantry_officer,9-я пехотная дивизия,A
+ROM,ND41_glogojanu,Ион Глогожану,gen,2,2,2,2,1,infantry_officer,10-я пехотная дивизия,A
+FIN,ND41_ryti,Ристо Рюти,lead,,,,,,,президент Финляндии,A
+FIN,ND41_mannerheim,Карл Густав Маннергейм,fm,5,3,5,4,3,old_guard war_hero cavalry_officer,главнокомандующий,A
+FIN,ND41_heinrichs,Эрик Хейнрикс,fm,4,3,4,4,3,career_officer,"начальник Генерального штаба, с 29 июня Карельская армия",A
+FIN,ND41_hanell,Эдвард Ханелль,fm,4,2,4,4,3,trait_engineer,"начальник укрепительных работ, с 16 июля исполняет должность начальника Генштаба",A
+FIN,ND41_oesch,Карл Леннарт Эш,gen,5,3,5,4,3,career_officer,4-й армейский корпус,A
+FIN,ND41_laatikainen,Тааветти Лаатикайнен,gen,4,3,4,3,2,infantry_officer,2-й армейский корпус,A
+FIN,ND41_siilasvuo,Ялмар Сииласвуо,gen,4,4,4,3,3,winter_specialist trickster,3-й армейский корпус,B
+FIN,ND41_hagglund,Вольдемар Хегглунд,gen,3,2,4,3,2,winter_specialist,7-й армейский корпус,A
+FIN,ND41_talvela,Пааво Талвела,gen,4,5,3,3,3,winter_specialist infantry_leader,6-й армейский корпус,A
+FIN,ND41_oinonen,Вольдемар Ойнонен,gen,3,3,3,2,2,cavalry_officer,"группа О, кавалерийская и две егерские бригады",A
+FIN,ND41_lagus,Рубен Лагус,gen,4,4,3,3,2,armor_officer brave,1-я егерская бригада,A
+FIN,ND41_raappana,Эркки Рааппана,gen,4,4,4,3,3,winter_specialist ranger,14-я дивизия,B
+FIN,ND41_pajari,Ааро Паяри,gen,4,4,4,3,2,brave winter_specialist,18-я дивизия,A
+FIN,ND41_blick,Аарне Бликк,gen,3,3,3,3,2,infantry_officer,2-я дивизия,A
+FIN,ND41_svensson,Антеро Свенссон,gen,4,3,4,3,2,infantry_officer,7-я дивизия,A
+FIN,ND41_winell,Клаэс Винелль,gen,3,3,3,3,2,infantry_officer,8-я дивизия,B
+FIN,ND41_heiskanen,Каарло Хейсканен,gen,3,3,3,3,2,infantry_officer,11-я дивизия,A
+FIN,ND41_vihma,Эйнар Вихма,gen,4,3,4,4,2,brave,12-я дивизия,A
+FIN,ND41_viikla,Вернер Вийкла,gen,3,3,3,2,2,winter_specialist,6-я дивизия,B
+HUN,ND41_horthy,Миклош Хорти,lead,,,,,,,регент Венгрии,A
+HUN,ND41_werth,Хенрик Верт,fm,3,2,3,3,3,old_guard,начальник Генерального штаба,A
+HUN,ND41_szombathelyi,Ференц Сомбатхейи,fm,4,3,3,4,3,trait_cautious career_officer,"8-й корпус, Карпатская группа",A
+HUN,ND41_jany,Густав Яни,fm,3,2,3,2,2,harsh_leader,2-я армия,B
+HUN,ND41_miklos,Бела Миклош,gen,4,4,3,3,3,cavalry_officer,Подвижный корпус,A
+HUN,ND41_major,Енё Майор,gen,3,3,3,2,2,armor_officer,1-я моторизованная бригада,A
+HUN,ND41_voros,Янош Вёрёш,gen,3,2,3,3,2,bearer_of_artillery,"тыловая должность, с 1944 года начальник Генерального штаба",B
+HUN,ND41_bisza,Ференц Биса,gen,3,2,3,2,2,armor_officer,2-я моторизованная бригада,A
+HUN,ND41_vattay,Антал Ваттаи,gen,3,3,3,2,2,cavalry_officer,2-я кавалерийская бригада,A
+HUN,ND41_veress,Лайош Вереш,gen,3,3,3,3,2,cavalry_officer,"1-я кавалерийская бригада, с октября 1942 года Подвижный корпус",A
+ITA,ND41_mussolini,Бенито Муссолини,lead,,,,,,,дуче и глава правительства,A
+ITA,ND41_cavallero,Уго Кавальеро,fm,4,2,3,3,4,politically_connected organizer,начальник Верховного командования,B
+ITA,ND41_gariboldi,Итало Гарибольди,fm,3,2,3,3,2,old_guard,"войска в Ливии, с 1942 года 8-я армия на Дону",B
+ITA,ND41_messe,Джованни Мессе,gen,5,5,4,4,3,brave infantry_leader,"экспедиционный корпус в России, с 14 июля",B
+ITA,ND41_zingales,Франческо Дзингалес,gen,3,2,3,3,2,infantry_officer,"моторизованный корпус, назначен командующим в Россию, но заболел в пути",A
+ITA,ND41_marazzani,Марио Мараццани,gen,3,3,3,2,2,cavalry_officer,3-я подвижная дивизия «Челере»,B
+ITA,ND41_manzi,Луиджи Мандзи,gen,2,2,2,2,2,infantry_officer,52-я пехотная дивизия «Торино»,B
+ITA,ND41_giovanelli,Витторио Джованелли,gen,3,2,3,2,2,infantry_officer,9-я пехотная дивизия «Пасубио»,B
+SLO,ND41_tiso,Йозеф Тисо,lead,,,,,,,президент Словакии,A
+SLO,ND41_catlos,Фердинанд Чатлош,fm,2,2,2,2,2,politically_connected,"министр обороны, Словацкая экспедиционная армейская группа",A
+SLO,ND41_cunderlik,Антон Чундерлик,gen,2,2,2,2,2,infantry_officer,1-я пехотная дивизия,B
+SLO,ND41_pilfousek,Рудольф Пильфоусек,gen,3,3,2,2,2,armor_officer,Подвижная группа,A
+SLO,ND41_malar,Августин Малар,gen,3,3,3,2,2,infantry_officer,с осени Подвижная дивизия,B
+SLO,ND41_turanec,Йозеф Туранец,gen,3,3,3,2,2,bearer_of_artillery,"экспедиционные войска, с 1942 года Подвижная дивизия",B

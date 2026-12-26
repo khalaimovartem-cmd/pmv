@@ -1,0 +1,159 @@
+# Written by tools/june_war.py
+
+# 22 June 1941, 04:00
+jf_war_germany = {
+	GER = {
+		if = {
+			limit = { is_in_faction = no }
+			create_faction_from_template = faction_template_jf_axis
+		}
+		if = {
+			limit = {
+				country_exists = SOV
+				NOT = { has_war_with = SOV }
+			}
+			declare_war_on = { target = SOV type = annex_everything }
+		}
+		jf_opening_raids = yes
+	}
+}
+
+# 1941-06-22
+jf_war_ROM = {
+	if = {
+		limit = {
+			country_exists = ROM
+			country_exists = SOV
+			GER = { has_war_with = SOV }
+			ROM = { has_capitulated = no }
+		}
+		if = {
+			limit = {
+				GER = { is_faction_leader = yes }
+				ROM = { is_in_faction = no }
+			}
+			GER = { add_to_faction = ROM }
+		}
+		ROM = {
+			if = {
+				limit = {
+					NOT = { has_war_with = SOV }
+					NOT = { is_in_faction_with = SOV }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+
+# 1941-06-22
+jf_war_ITA = {
+	if = {
+		limit = {
+			country_exists = ITA
+			country_exists = SOV
+			GER = { has_war_with = SOV }
+			ITA = { has_capitulated = no }
+		}
+		if = {
+			limit = {
+				GER = { is_faction_leader = yes }
+				ITA = { is_in_faction = no }
+			}
+			GER = { add_to_faction = ITA }
+		}
+		ITA = {
+			if = {
+				limit = {
+					NOT = { has_war_with = SOV }
+					NOT = { is_in_faction_with = SOV }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+
+# 1941-06-23
+jf_war_SLO = {
+	if = {
+		limit = {
+			country_exists = SLO
+			country_exists = SOV
+			GER = { has_war_with = SOV }
+			SLO = { has_capitulated = no }
+		}
+		if = {
+			limit = {
+				GER = { is_faction_leader = yes }
+				SLO = { is_in_faction = no }
+			}
+			GER = { add_to_faction = SLO }
+		}
+		SLO = {
+			if = {
+				limit = {
+					NOT = { has_war_with = SOV }
+					NOT = { is_in_faction_with = SOV }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+
+# 1941-06-25
+jf_war_FIN = {
+	if = {
+		limit = {
+			country_exists = FIN
+			country_exists = SOV
+			GER = { has_war_with = SOV }
+			FIN = { has_capitulated = no }
+		}
+		if = {
+			limit = {
+				GER = { is_faction_leader = yes }
+				FIN = { is_in_faction = no }
+			}
+			GER = { add_to_faction = FIN }
+		}
+		FIN = {
+			if = {
+				limit = {
+					NOT = { has_war_with = SOV }
+					NOT = { is_in_faction_with = SOV }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+
+# 1941-06-27
+jf_war_HUN = {
+	if = {
+		limit = {
+			country_exists = HUN
+			country_exists = SOV
+			GER = { has_war_with = SOV }
+			HUN = { has_capitulated = no }
+		}
+		if = {
+			limit = {
+				GER = { is_faction_leader = yes }
+				HUN = { is_in_faction = no }
+			}
+			GER = { add_to_faction = HUN }
+		}
+		HUN = {
+			if = {
+				limit = {
+					NOT = { has_war_with = SOV }
+					NOT = { is_in_faction_with = SOV }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}

@@ -1,0 +1,137 @@
+# Written by tools/june_army.py
+add_namespace = jf_army
+
+country_event = {
+	id = jf_army.1
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		jf_army_wave_1 = yes
+	}
+}
+
+country_event = {
+	id = jf_army.2
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		jf_army_wave_2 = yes
+	}
+}
+
+country_event = {
+	id = jf_army.3
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		jf_army_wave_3 = yes
+	}
+}
+
+country_event = {
+	id = jf_army.4
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		jf_army_wave_4 = yes
+	}
+}
+
+country_event = {
+	id = jf_army.5
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		jf_army_wave_5 = yes
+	}
+}
+
+country_event = {
+	id = jf_army.6
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		jf_army_wave_6 = yes
+	}
+}
+
+country_event = {
+	id = jf_army.7
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		jf_army_wave_7 = yes
+	}
+}
+
+country_event = {
+	id = jf_army.8
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		jf_army_wave_8 = yes
+	}
+}
+
+country_event = {
+	id = jf_army.9
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		jf_army_wave_9 = yes
+	}
+}
+
+country_event = {
+	id = jf_army.10
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		jf_army_wave_10 = yes
+	}
+}
+
+country_event = {
+	id = jf_army.11
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		jf_army_wave_11 = yes
+	}
+}
+
+country_event = {
+	id = jf_army.12
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		jf_army_wave_12 = yes
+	}
+}
+
+country_event = {
+	id = jf_army.13
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		jf_army_wave_13 = yes
+	}
+}
+
+country_event = {
+	id = jf_army.14
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		jf_army_wave_14 = yes
+	}
+}
+
+country_event = {
+	id = jf_army.15
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		jf_army_wave_15 = yes
+	}
+}
