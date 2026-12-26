@@ -10,9 +10,8 @@ state = {
 		add_core_of = YUG
         victory_points = { 10797 5 }
         buildings = {
-            infrastructure = 2
-            arms_factory = 0
-            industrial_complex = 0
+            infrastructure = 3
+            arms_factory = 1
         }
     }
 }

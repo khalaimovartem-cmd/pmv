@@ -1,6 +1,20 @@
 capital = 22
 set_politics = { ruling_party = democratic elections_allowed = no }
 set_popularities = { democratic = 100 }
+add_ideas = { partial_economic_mobilisation limited_exports }
+set_technology = {
+    basic_machine_tools = 1
+    dispersed_industry = 1
+    construction1 = 1
+    excavation1 = 1
+    fuel_silos = 1
+    fuel_refining = 1
+    improved_machine_tools = 1
+    dispersed_industry2 = 1
+    construction2 = 1
+    excavation2 = 1
+    fuel_refining2 = 1
+}
 # army: begin, written by tools/june_army.py
 set_technology = {
 	infantry_weapons = 1

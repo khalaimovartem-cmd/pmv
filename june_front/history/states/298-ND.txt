@@ -3,15 +3,20 @@ state = {
     name = "ND_DISTRICT_298"
     manpower = 251800
     state_category = town
+    resources = {
+        coal = 3
+        steel = 4
+        tungsten = 2
+    }
     provinces = { 9163 9273 9331 9340 9360 9407 9494 9529 9610 9640 9672 9681 9682 9751 9773 9784 9917 9936 }
     history = {
         owner = SLO
         add_core_of = SLO
         victory_points = { 9529 5 }
         buildings = {
-            infrastructure = 2
-            arms_factory = 0
-            industrial_complex = 0
+            infrastructure = 3
+            industrial_complex = 1
+            arms_factory = 1
         }
     }
 }

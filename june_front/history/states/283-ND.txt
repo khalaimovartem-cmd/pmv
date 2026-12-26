@@ -2,9 +2,10 @@ state = {
     id = 283
     name = "ND_DISTRICT_283"
     manpower = 225800
-    state_category = town
+    state_category = large_town
     resources = {
-        coal = 35
+        coal = 30
+        aluminium = 14
     }
     provinces = { 7229 7244 7290 7341 7351 7358 7379 7555 }
     history = {
@@ -12,9 +13,10 @@ state = {
         add_core_of = GER
         victory_points = { 7358 5 }
         buildings = {
-            infrastructure = 2
-            arms_factory = 0
-            industrial_complex = 0
+            infrastructure = 4
+            industrial_complex = 1
+            arms_factory = 1
+            synthetic_refinery = 2
         }
     }
 }

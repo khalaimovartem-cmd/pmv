@@ -1,3 +1,22 @@
 capital = 8
 set_politics = { ruling_party = democratic elections_allowed = no }
 set_popularities = { democratic = 100 }
+add_ideas = { partial_economic_mobilisation export_focus }
+set_technology = {
+    basic_machine_tools = 1
+    concentrated_industry = 1
+    construction1 = 1
+    excavation1 = 1
+    fuel_silos = 1
+    fuel_refining = 1
+    improved_machine_tools = 1
+    concentrated_industry2 = 1
+    construction2 = 1
+    excavation2 = 1
+    fuel_refining2 = 1
+    advanced_machine_tools = 1
+    concentrated_industry3 = 1
+    construction3 = 1
+    excavation3 = 1
+    fuel_refining3 = 1
+}

@@ -2,16 +2,19 @@ state = {
     id = 348
     name = "ND_DISTRICT_348"
     manpower = 257800
-    state_category = town
+    state_category = rural
+    resources = {
+        coal = 9
+        steel = 8
+    }
     provinces = { 12059 12111 12114 12118 12147 12150 12159 12166 }
     history = {
         owner = TUR
         add_core_of = TUR
         victory_points = { 12059 6 }
         buildings = {
-            infrastructure = 2
-            arms_factory = 0
-            industrial_complex = 0
+            infrastructure = 1
+            industrial_complex = 1
             12059 = { naval_base = 1 }
         }
     }
