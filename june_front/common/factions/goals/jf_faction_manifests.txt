@@ -1,0 +1,10 @@
+# Written by tools/june_war.py
+jf_manifest_axis = {
+	name = JF_MANIFEST_AXIS
+	description = JF_MANIFEST_AXIS_DESC
+	is_manifest = yes
+	ratio_progress = {
+		total_amount = 10
+		completed_amount = 5
+	}
+}

@@ -124,6 +124,10 @@ def build():
     index = DATA / 'province_ids.csv'
     if not index.exists():
         index.write_text('\n'.join(centres)+'\n', encoding='utf-8')
+    import june_army
+    june_army.write(MOD)
+    import june_war
+    june_war.write(MOD)
     check(MOD)
 
 

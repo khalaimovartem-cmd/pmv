@@ -1,0 +1,7 @@
+# Written by tools/june_war.py
+spriteTypes = {
+	spriteType = {
+		name = "GFX_faction_logo_jf_axis"
+		texturefile = "gfx/interface/faction_logos/jf_axis.dds"
+	}
+}
