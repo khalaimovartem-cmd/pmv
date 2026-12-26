@@ -96,6 +96,7 @@ if = {
 }
 # END June Front air
 # army: begin, written by tools/june_army.py
+add_ideas = extensive_conscription
 set_technology = {
 	infantry_weapons = 1
 	infantry_weapons1 = 1
@@ -112,5 +113,10 @@ set_technology = {
 	tech_mountaineers = 1
 	popup = no
 }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 60 producer = HUN }
+add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 300 producer = HUN }
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3000 producer = HUN }
+add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 150 producer = HUN }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 150 producer = HUN }
 set_oob = "JF_HUN_1941"
 # army: end

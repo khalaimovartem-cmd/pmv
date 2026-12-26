@@ -10,10 +10,13 @@ jf_army_wave_1 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
-				anti_tank = { x = 0 y = 1 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -78,10 +81,13 @@ jf_army_wave_3 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
-				anti_tank = { x = 0 y = 1 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -105,9 +111,11 @@ jf_army_wave_3 = {
 			regiments = {
 				light_armor = { x = 0 y = 0 }
 				light_armor = { x = 0 y = 1 }
+				light_armor = { x = 0 y = 2 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
 			}
 		}
 	}
@@ -122,6 +130,9 @@ jf_army_wave_3 = {
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -418,9 +429,12 @@ jf_army_wave_4 = {
 				motorized = { x = 0 y = 0 }
 				motorized = { x = 0 y = 1 }
 				motorized = { x = 0 y = 2 }
+				motorized = { x = 1 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				recon = { x = 0 y = 2 }
 			}
 		}
 	}
@@ -436,6 +450,7 @@ jf_army_wave_4 = {
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
 			}
 		}
 	}
@@ -451,6 +466,7 @@ jf_army_wave_4 = {
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
 			}
 		}
 	}
@@ -485,9 +501,12 @@ jf_army_wave_5 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				artillery_brigade = { x = 2 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
 			}
 		}
 	}
@@ -520,10 +539,13 @@ jf_army_wave_6 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
-				anti_tank = { x = 0 y = 1 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -534,9 +556,11 @@ jf_army_wave_6 = {
 			regiments = {
 				light_armor = { x = 0 y = 0 }
 				light_armor = { x = 0 y = 1 }
+				light_armor = { x = 0 y = 2 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
 			}
 		}
 	}
@@ -551,6 +575,9 @@ jf_army_wave_6 = {
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -878,10 +905,13 @@ jf_army_wave_7 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
-				anti_tank = { x = 0 y = 1 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -972,11 +1002,14 @@ jf_army_wave_8 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				artillery_brigade = { x = 2 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
 				engineer = { x = 0 y = 1 }
 				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -988,11 +1021,13 @@ jf_army_wave_8 = {
 				motorized = { x = 0 y = 0 }
 				motorized = { x = 0 y = 1 }
 				motorized = { x = 0 y = 2 }
+				motorized = { x = 1 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
 				engineer = { x = 0 y = 1 }
 				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -1092,9 +1127,11 @@ jf_army_wave_9 = {
 			regiments = {
 				light_armor = { x = 0 y = 0 }
 				light_armor = { x = 0 y = 1 }
+				light_armor = { x = 0 y = 2 }
 			}
 			support = {
 				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
 			}
 		}
 	}
@@ -1109,6 +1146,9 @@ jf_army_wave_9 = {
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -1229,11 +1269,14 @@ jf_army_wave_10 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				artillery_brigade = { x = 2 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
 				engineer = { x = 0 y = 1 }
 				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -1276,10 +1319,13 @@ jf_army_wave_11 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
-				anti_tank = { x = 0 y = 1 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -1370,10 +1416,13 @@ jf_army_wave_12 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
-				anti_tank = { x = 0 y = 1 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -1434,11 +1483,32 @@ jf_army_wave_13 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				artillery_brigade = { x = 2 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
 				engineer = { x = 0 y = 1 }
 				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "SS-Infanterie-Regiment (mot)" } }
+		division_template = {
+			name = "SS-Infanterie-Regiment (mot)"
+			regiments = {
+				motorized = { x = 0 y = 0 }
+				motorized = { x = 0 y = 1 }
+				motorized = { x = 0 y = 2 }
+				motorized = { x = 1 y = 0 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -1505,6 +1575,7 @@ jf_army_wave_13 = {
 			create_unit = { division = "name = \"Infanterie-Regiment 267\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13089 count = 1 }
 			create_unit = { division = "name = \"Infanterie-Regiment 274\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13089 count = 1 }
 			create_unit = { division = "name = \"Infanterie-Regiment 276\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13089 count = 1 }
+			create_unit = { division = "name = \"1. SS-Infanterie-Brigade (mot)\" division_template = \"SS-Infanterie-Regiment (mot)\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13089 count = 1 }
 		}
 	}
 	else = {
@@ -1518,6 +1589,7 @@ jf_army_wave_13 = {
 			create_unit = { division = "name = \"Infanterie-Regiment 267\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
 			create_unit = { division = "name = \"Infanterie-Regiment 274\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
 			create_unit = { division = "name = \"Infanterie-Regiment 276\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"1. SS-Infanterie-Brigade (mot)\" division_template = \"SS-Infanterie-Regiment (mot)\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
 		}
 	}
 	if = {
@@ -1541,6 +1613,17 @@ jf_army_wave_13 = {
 			create_unit = { division = "name = \"Infanterie-Regiment 213\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
 		}
 	}
+	if = {
+		limit = { 118 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		118 = {
+			create_unit = { division = "name = \"2. SS-Infanterie-Brigade (mot)\" division_template = \"SS-Infanterie-Regiment (mot)\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5479 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"2. SS-Infanterie-Brigade (mot)\" division_template = \"SS-Infanterie-Regiment (mot)\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
 }
 
 # SOV, 1941-07-10
@@ -1553,10 +1636,13 @@ jf_army_wave_14 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				artillery_brigade = { x = 1 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
-				anti_tank = { x = 0 y = 1 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -1704,9 +1790,14 @@ jf_army_wave_15 = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
 				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				artillery_brigade = { x = 2 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
 			}
 		}
 	}
@@ -1728,9 +1819,11 @@ jf_army_wave_15 = {
 				motorized = { x = 0 y = 0 }
 				motorized = { x = 0 y = 1 }
 				motorized = { x = 0 y = 2 }
+				motorized = { x = 1 y = 0 }
 			}
 			support = {
 				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
 			}
 		}
 	}
@@ -1755,6 +1848,868 @@ jf_army_wave_15 = {
 			create_unit = { division = "name = \"Savoia Cavalleria\" division_template = \"Reggimento Cavalleria\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = ITA count = 1 }
 			create_unit = { division = "name = \"Lancieri di Novara\" division_template = \"Reggimento Cavalleria\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = ITA count = 1 }
 			create_unit = { division = "name = \"3º Reggimento Bersaglieri\" division_template = \"Reggimento Bersaglieri\" start_experience_factor = 0.15 start_equipment_factor = 1.0 start_manpower_factor = 1.0" owner = ITA count = 1 }
+		}
+	}
+}
+
+# GER, 1941-08-05
+jf_army_wave_16 = {
+	if = {
+		limit = { NOT = { has_template = "Reiter-Brigade" } }
+		division_template = {
+			name = "Reiter-Brigade"
+			regiments = {
+				cavalry = { x = 0 y = 0 }
+				cavalry = { x = 0 y = 1 }
+				cavalry = { x = 0 y = 2 }
+				cavalry = { x = 1 y = 0 }
+				cavalry = { x = 1 y = 1 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				recon = { x = 0 y = 2 }
+			}
+		}
+	}
+	if = {
+		limit = { 10 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		10 = {
+			create_unit = { division = "name = \"SS-Kavallerie-Brigade\" division_template = \"Reiter-Brigade\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"SS-Kavallerie-Brigade\" division_template = \"Reiter-Brigade\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+}
+
+# GER, 1941-09-25
+jf_army_wave_17 = {
+	if = {
+		limit = { NOT = { has_template = "Panzer-Regiment" } }
+		division_template = {
+			name = "Panzer-Regiment"
+			regiments = {
+				light_armor = { x = 0 y = 0 }
+				light_armor = { x = 0 y = 1 }
+				medium_armor = { x = 1 y = 0 }
+				medium_armor = { x = 1 y = 1 }
+				motorized = { x = 2 y = 0 }
+				motorized = { x = 2 y = 1 }
+				motorized = { x = 2 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Schützen-Regiment" } }
+		division_template = {
+			name = "Schützen-Regiment"
+			regiments = {
+				motorized = { x = 0 y = 0 }
+				motorized = { x = 0 y = 1 }
+				motorized = { x = 0 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
+			}
+		}
+	}
+	if = {
+		limit = { 10 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		10 = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"Panzer-Regiment 3\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 force_equipment_variants = { light_tank_chassis_2 = { owner = \"GER\" version_name = \"Panzer 38(t)\" } medium_tank_chassis_1 = { owner = \"GER\" version_name = \"Panzer III\" } }" owner = GER prioritize_location = 7027 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"Panzer-Regiment 3\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			}
+			create_unit = { division = "name = \"Schützen-Regiment 2\" division_template = \"Schützen-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Schützen-Regiment 304\" division_template = \"Schützen-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"Panzer-Regiment 31\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 force_equipment_variants = { light_tank_chassis_2 = { owner = \"GER\" version_name = \"Panzer 38(t)\" } medium_tank_chassis_1 = { owner = \"GER\" version_name = \"Panzer III\" } }" owner = GER prioritize_location = 7027 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"Panzer-Regiment 31\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			}
+			create_unit = { division = "name = \"Schützen-Regiment 13\" division_template = \"Schützen-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Schützen-Regiment 14\" division_template = \"Schützen-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"Panzer-Regiment 3\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 force_equipment_variants = { light_tank_chassis_2 = { owner = \"GER\" version_name = \"Panzer 38(t)\" } medium_tank_chassis_1 = { owner = \"GER\" version_name = \"Panzer III\" } }" owner = GER count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"Panzer-Regiment 3\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			}
+			create_unit = { division = "name = \"Schützen-Regiment 2\" division_template = \"Schützen-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Schützen-Regiment 304\" division_template = \"Schützen-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"Panzer-Regiment 31\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 force_equipment_variants = { light_tank_chassis_2 = { owner = \"GER\" version_name = \"Panzer 38(t)\" } medium_tank_chassis_1 = { owner = \"GER\" version_name = \"Panzer III\" } }" owner = GER count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"Panzer-Regiment 31\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			}
+			create_unit = { division = "name = \"Schützen-Regiment 13\" division_template = \"Schützen-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Schützen-Regiment 14\" division_template = \"Schützen-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+}
+
+# GER, 1941-10-05
+jf_army_wave_18 = {
+	if = {
+		limit = { NOT = { has_template = "Infanterie-Regiment" } }
+		division_template = {
+			name = "Infanterie-Regiment"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				artillery_brigade = { x = 2 y = 0 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
+			}
+		}
+	}
+	if = {
+		limit = { 54 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		54 = {
+			create_unit = { division = "name = \"Infanterie-Regiment 262\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5847 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 263\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5847 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 269\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5847 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment 262\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 263\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 269\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+}
+
+# GER, 1942-01-10
+jf_army_wave_19 = {
+	if = {
+		limit = { NOT = { has_template = "Infanterie-Regiment" } }
+		division_template = {
+			name = "Infanterie-Regiment"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				artillery_brigade = { x = 2 y = 0 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
+			}
+		}
+	}
+	if = {
+		limit = { 118 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		118 = {
+			create_unit = { division = "name = \"Infanterie-Regiment 161\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5479 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 174\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5479 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 189\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5479 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment 161\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 174\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 189\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+	if = {
+		limit = { 10 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		10 = {
+			create_unit = { division = "name = \"Infanterie-Regiment 251\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 257\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 277\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 335\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 353\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 358\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 309\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13048 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 337\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13048 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 338\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13048 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 306\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13048 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 317\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13048 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 365\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13048 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 348\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13044 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 396\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13044 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 398\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13044 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 352\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13044 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 404\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13044 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 689\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13044 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment 251\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 257\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 277\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 335\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 353\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 358\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 309\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 337\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 338\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 306\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 317\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 365\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 348\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 396\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 398\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 352\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 404\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 689\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+	if = {
+		limit = { 151 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		151 = {
+			create_unit = { division = "name = \"Infanterie-Regiment 245\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 246\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 248\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment 245\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 246\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 248\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+}
+
+# GER, 1942-02-10
+jf_army_wave_20 = {
+	if = {
+		limit = { NOT = { has_template = "Infanterie-Regiment" } }
+		division_template = {
+			name = "Infanterie-Regiment"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				artillery_brigade = { x = 2 y = 0 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
+			}
+		}
+	}
+	if = {
+		limit = { 118 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		118 = {
+			create_unit = { division = "name = \"Infanterie-Regiment 316\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5479 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 320\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5479 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 423\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5479 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 380\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5479 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 390\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5479 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 435\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 5479 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 323\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 12999 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 386\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 12999 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 397\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 12999 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 333\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 12999 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 376\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 12999 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 377\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 12999 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 551\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13001 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 552\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13001 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 553\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13001 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment 316\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 320\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 423\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 380\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 390\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 435\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 323\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 386\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 397\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 333\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 376\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 377\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 551\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 552\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 553\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+	if = {
+		limit = { 10 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		10 = {
+			create_unit = { division = "name = \"Infanterie-Regiment 554\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 555\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 556\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 557\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 558\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 559\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 691\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13048 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 692\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13048 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 693\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13048 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 697\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13048 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 698\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13048 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 699\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13048 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment 554\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 555\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 556\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 557\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 558\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 559\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 691\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 692\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 693\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 697\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 698\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 699\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+}
+
+# GER, 1942-03-10
+jf_army_wave_21 = {
+	if = {
+		limit = { NOT = { has_template = "Panzer-Regiment" } }
+		division_template = {
+			name = "Panzer-Regiment"
+			regiments = {
+				light_armor = { x = 0 y = 0 }
+				light_armor = { x = 0 y = 1 }
+				medium_armor = { x = 1 y = 0 }
+				medium_armor = { x = 1 y = 1 }
+				motorized = { x = 2 y = 0 }
+				motorized = { x = 2 y = 1 }
+				motorized = { x = 2 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Schützen-Regiment" } }
+		division_template = {
+			name = "Schützen-Regiment"
+			regiments = {
+				motorized = { x = 0 y = 0 }
+				motorized = { x = 0 y = 1 }
+				motorized = { x = 0 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
+			}
+		}
+	}
+	if = {
+		limit = { 151 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		151 = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"Panzer-Regiment 204\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 force_equipment_variants = { light_tank_chassis_2 = { owner = \"GER\" version_name = \"Panzer 38(t)\" } medium_tank_chassis_1 = { owner = \"GER\" version_name = \"Panzer III\" } }" owner = GER prioritize_location = 8572 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"Panzer-Regiment 204\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			}
+			create_unit = { division = "name = \"Schützen-Regiment 129\" division_template = \"Schützen-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"Schützen-Regiment 140\" division_template = \"Schützen-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"Panzer-Regiment 204\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 force_equipment_variants = { light_tank_chassis_2 = { owner = \"GER\" version_name = \"Panzer 38(t)\" } medium_tank_chassis_1 = { owner = \"GER\" version_name = \"Panzer III\" } }" owner = GER count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"Panzer-Regiment 204\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			}
+			create_unit = { division = "name = \"Schützen-Regiment 129\" division_template = \"Schützen-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Schützen-Regiment 140\" division_template = \"Schützen-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+}
+
+# GER, 1942-04-05
+jf_army_wave_22 = {
+	if = {
+		limit = { NOT = { has_template = "Panzer-Regiment" } }
+		division_template = {
+			name = "Panzer-Regiment"
+			regiments = {
+				light_armor = { x = 0 y = 0 }
+				light_armor = { x = 0 y = 1 }
+				medium_armor = { x = 1 y = 0 }
+				medium_armor = { x = 1 y = 1 }
+				motorized = { x = 2 y = 0 }
+				motorized = { x = 2 y = 1 }
+				motorized = { x = 2 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Schützen-Regiment" } }
+		division_template = {
+			name = "Schützen-Regiment"
+			regiments = {
+				motorized = { x = 0 y = 0 }
+				motorized = { x = 0 y = 1 }
+				motorized = { x = 0 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
+			}
+		}
+	}
+	if = {
+		limit = { 151 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		151 = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"Panzer-Regiment 201\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 force_equipment_variants = { light_tank_chassis_2 = { owner = \"GER\" version_name = \"Panzer 38(t)\" } medium_tank_chassis_1 = { owner = \"GER\" version_name = \"Panzer III\" } }" owner = GER prioritize_location = 8572 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"Panzer-Regiment 201\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			}
+			create_unit = { division = "name = \"Schützen-Regiment 126\" division_template = \"Schützen-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"Schützen-Regiment 128\" division_template = \"Schützen-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"Panzer-Regiment 201\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1 force_equipment_variants = { light_tank_chassis_2 = { owner = \"GER\" version_name = \"Panzer 38(t)\" } medium_tank_chassis_1 = { owner = \"GER\" version_name = \"Panzer III\" } }" owner = GER count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"Panzer-Regiment 201\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			}
+			create_unit = { division = "name = \"Schützen-Regiment 126\" division_template = \"Schützen-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Schützen-Regiment 128\" division_template = \"Schützen-Regiment\" start_experience_factor = 0.25 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+}
+
+# GER, 1942-05-10
+jf_army_wave_23 = {
+	if = {
+		limit = { NOT = { has_template = "Infanterie-Regiment" } }
+		division_template = {
+			name = "Infanterie-Regiment"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				artillery_brigade = { x = 2 y = 0 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Panzer-Regiment" } }
+		division_template = {
+			name = "Panzer-Regiment"
+			regiments = {
+				light_armor = { x = 0 y = 0 }
+				light_armor = { x = 0 y = 1 }
+				medium_armor = { x = 1 y = 0 }
+				medium_armor = { x = 1 y = 1 }
+				motorized = { x = 2 y = 0 }
+				motorized = { x = 2 y = 1 }
+				motorized = { x = 2 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Schützen-Regiment" } }
+		division_template = {
+			name = "Schützen-Regiment"
+			regiments = {
+				motorized = { x = 0 y = 0 }
+				motorized = { x = 0 y = 1 }
+				motorized = { x = 0 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "Infanterie-Regiment (mot)" } }
+		division_template = {
+			name = "Infanterie-Regiment (mot)"
+			regiments = {
+				motorized = { x = 0 y = 0 }
+				motorized = { x = 0 y = 1 }
+				motorized = { x = 0 y = 2 }
+				motorized = { x = 1 y = 0 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
+			}
+		}
+	}
+	if = {
+		limit = { 151 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		151 = {
+			create_unit = { division = "name = \"Infanterie-Regiment 666\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 667\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 668\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 669\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 670\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 671\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 672\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13089 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 673\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13089 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 767\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13089 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 768\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13089 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 769\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13089 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 770\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 13089 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 534\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8391 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 535\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8391 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 536\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8391 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 544\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8391 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 545\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8391 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 546\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8391 count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"Panzer-Regiment 24\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 force_equipment_variants = { light_tank_chassis_2 = { owner = \"GER\" version_name = \"Panzer 38(t)\" } medium_tank_chassis_1 = { owner = \"GER\" version_name = \"Panzer III\" } }" owner = GER prioritize_location = 8604 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"Panzer-Regiment 24\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8604 count = 1 }
+			}
+			create_unit = { division = "name = \"Schützen-Regiment 21\" division_template = \"Schützen-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8604 count = 1 }
+			create_unit = { division = "name = \"Schützen-Regiment 26\" division_template = \"Schützen-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8604 count = 1 }
+			create_unit = { division = "name = \"Grenadier-Regiment Großdeutschland 2\" division_template = \"Infanterie-Regiment (mot)\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8604 count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"Panzer-Abteilung Großdeutschland\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 force_equipment_variants = { light_tank_chassis_2 = { owner = \"GER\" version_name = \"Panzer 38(t)\" } medium_tank_chassis_1 = { owner = \"GER\" version_name = \"Panzer III\" } }" owner = GER prioritize_location = 8604 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"Panzer-Abteilung Großdeutschland\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8604 count = 1 }
+			}
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment 666\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 667\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 668\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 669\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 670\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 671\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 672\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 673\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 767\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 768\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 769\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 770\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 534\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 535\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 536\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 544\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 545\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 546\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"Panzer-Regiment 24\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1 force_equipment_variants = { light_tank_chassis_2 = { owner = \"GER\" version_name = \"Panzer 38(t)\" } medium_tank_chassis_1 = { owner = \"GER\" version_name = \"Panzer III\" } }" owner = GER count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"Panzer-Regiment 24\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			}
+			create_unit = { division = "name = \"Schützen-Regiment 21\" division_template = \"Schützen-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Schützen-Regiment 26\" division_template = \"Schützen-Regiment\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Grenadier-Regiment Großdeutschland 2\" division_template = \"Infanterie-Regiment (mot)\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"Panzer-Abteilung Großdeutschland\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 force_equipment_variants = { light_tank_chassis_2 = { owner = \"GER\" version_name = \"Panzer 38(t)\" } medium_tank_chassis_1 = { owner = \"GER\" version_name = \"Panzer III\" } }" owner = GER count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"Panzer-Abteilung Großdeutschland\" division_template = \"Panzer-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { 82 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		82 = {
+			create_unit = { division = "name = \"Infanterie-Regiment 531\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7741 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 532\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7741 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 533\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7741 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 537\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7741 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 538\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7741 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 539\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7741 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 541\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7824 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 542\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7824 count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 543\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7824 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"Infanterie-Regiment 531\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 532\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 533\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 537\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 538\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 539\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 541\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 542\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"Infanterie-Regiment 543\" division_template = \"Infanterie-Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+}
+
+# GER, 1942-06-15
+jf_army_wave_24 = {
+	if = {
+		limit = { NOT = { has_template = "SS-Panzer-Regiment" } }
+		division_template = {
+			name = "SS-Panzer-Regiment"
+			is_locked = yes
+			regiments = {
+				medium_armor = { x = 0 y = 0 }
+				medium_armor = { x = 0 y = 1 }
+				medium_armor = { x = 0 y = 2 }
+				motorized = { x = 1 y = 0 }
+				motorized = { x = 1 y = 1 }
+				motorized = { x = 1 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
+			}
+		}
+	}
+	if = {
+		limit = { 82 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		82 = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"SS-Panzer-Regiment 5 Wiking\" division_template = \"SS-Panzer-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 force_equipment_variants = { medium_tank_chassis_1 = { owner = \"GER\" version_name = \"Panzer III\" } }" owner = GER prioritize_location = 7741 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"SS-Panzer-Regiment 5 Wiking\" division_template = \"SS-Panzer-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7741 count = 1 }
+			}
+		}
+	}
+	else = {
+		capital_scope = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"SS-Panzer-Regiment 5 Wiking\" division_template = \"SS-Panzer-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1 force_equipment_variants = { medium_tank_chassis_1 = { owner = \"GER\" version_name = \"Panzer III\" } }" owner = GER count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"SS-Panzer-Regiment 5 Wiking\" division_template = \"SS-Panzer-Regiment\" start_experience_factor = 0.35 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			}
+		}
+	}
+}
+
+# GER, 1942-09-01
+jf_army_wave_25 = {
+	if = {
+		limit = { NOT = { has_template = "Reiter-Brigade" } }
+		division_template = {
+			name = "Reiter-Brigade"
+			regiments = {
+				cavalry = { x = 0 y = 0 }
+				cavalry = { x = 0 y = 1 }
+				cavalry = { x = 0 y = 2 }
+				cavalry = { x = 1 y = 0 }
+				cavalry = { x = 1 y = 1 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				recon = { x = 0 y = 2 }
+			}
+		}
+	}
+	if = {
+		limit = { 10 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		10 = {
+			create_unit = { division = "name = \"SS-Kavallerie-Regiment 1\" division_template = \"Reiter-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+			create_unit = { division = "name = \"SS-Kavallerie-Regiment 2\" division_template = \"Reiter-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 7027 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = { division = "name = \"SS-Kavallerie-Regiment 1\" division_template = \"Reiter-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"SS-Kavallerie-Regiment 2\" division_template = \"Reiter-Brigade\" start_experience_factor = 0.3 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+		}
+	}
+}
+
+# GER, 1943-02-01
+jf_army_wave_26 = {
+	if = {
+		limit = { NOT = { has_template = "SS-Panzer-Regiment" } }
+		division_template = {
+			name = "SS-Panzer-Regiment"
+			is_locked = yes
+			regiments = {
+				medium_armor = { x = 0 y = 0 }
+				medium_armor = { x = 0 y = 1 }
+				medium_armor = { x = 0 y = 2 }
+				motorized = { x = 1 y = 0 }
+				motorized = { x = 1 y = 1 }
+				motorized = { x = 1 y = 2 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_template = "SS-Panzergrenadier-Regiment" } }
+		division_template = {
+			name = "SS-Panzergrenadier-Regiment"
+			is_locked = yes
+			regiments = {
+				motorized = { x = 0 y = 0 }
+				motorized = { x = 0 y = 1 }
+				motorized = { x = 0 y = 2 }
+				motorized = { x = 1 y = 0 }
+				motorized = { x = 1 y = 1 }
+				artillery_brigade = { x = 2 y = 0 }
+			}
+			support = {
+				artillery = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				anti_tank = { x = 0 y = 2 }
+				recon = { x = 0 y = 3 }
+			}
+		}
+	}
+	if = {
+		limit = { 151 = { CONTROLLER = { OR = { tag = GER is_in_faction_with = GER } } } }
+		151 = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"SS-Panzer-Regiment 1 LSSAH\" division_template = \"SS-Panzer-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1 force_equipment_variants = { medium_tank_chassis_1 = { owner = \"GER\" version_name = \"Panzer III\" } }" owner = GER prioritize_location = 8572 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"SS-Panzer-Regiment 1 LSSAH\" division_template = \"SS-Panzer-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"SS-Panzer-Regiment 2 Das Reich\" division_template = \"SS-Panzer-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1 force_equipment_variants = { medium_tank_chassis_1 = { owner = \"GER\" version_name = \"Panzer III\" } }" owner = GER prioritize_location = 8572 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"SS-Panzer-Regiment 2 Das Reich\" division_template = \"SS-Panzer-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"SS-Panzer-Regiment 3 Totenkopf\" division_template = \"SS-Panzer-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1 force_equipment_variants = { medium_tank_chassis_1 = { owner = \"GER\" version_name = \"Panzer III\" } }" owner = GER prioritize_location = 8572 count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"SS-Panzer-Regiment 3 Totenkopf\" division_template = \"SS-Panzer-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			}
+			create_unit = { division = "name = \"SS-Panzergrenadier-Regiment 1 LSSAH\" division_template = \"SS-Panzergrenadier-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"SS-Panzergrenadier-Regiment 2 LSSAH\" division_template = \"SS-Panzergrenadier-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"SS-Panzergrenadier-Regiment Der Führer II\" division_template = \"SS-Panzergrenadier-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+			create_unit = { division = "name = \"SS-Panzergrenadier-Regiment Langemarck\" division_template = \"SS-Panzergrenadier-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER prioritize_location = 8572 count = 1 }
+		}
+	}
+	else = {
+		capital_scope = {
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"SS-Panzer-Regiment 1 LSSAH\" division_template = \"SS-Panzer-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1 force_equipment_variants = { medium_tank_chassis_1 = { owner = \"GER\" version_name = \"Panzer III\" } }" owner = GER count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"SS-Panzer-Regiment 1 LSSAH\" division_template = \"SS-Panzer-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"SS-Panzer-Regiment 2 Das Reich\" division_template = \"SS-Panzer-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1 force_equipment_variants = { medium_tank_chassis_1 = { owner = \"GER\" version_name = \"Panzer III\" } }" owner = GER count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"SS-Panzer-Regiment 2 Das Reich\" division_template = \"SS-Panzer-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			}
+			if = {
+				limit = { has_dlc = "No Step Back" }
+				create_unit = { division = "name = \"SS-Panzer-Regiment 3 Totenkopf\" division_template = \"SS-Panzer-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1 force_equipment_variants = { medium_tank_chassis_1 = { owner = \"GER\" version_name = \"Panzer III\" } }" owner = GER count = 1 }
+			}
+			else = {
+				create_unit = { division = "name = \"SS-Panzer-Regiment 3 Totenkopf\" division_template = \"SS-Panzer-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			}
+			create_unit = { division = "name = \"SS-Panzergrenadier-Regiment 1 LSSAH\" division_template = \"SS-Panzergrenadier-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"SS-Panzergrenadier-Regiment 2 LSSAH\" division_template = \"SS-Panzergrenadier-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"SS-Panzergrenadier-Regiment Der Führer II\" division_template = \"SS-Panzergrenadier-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
+			create_unit = { division = "name = \"SS-Panzergrenadier-Regiment Langemarck\" division_template = \"SS-Panzergrenadier-Regiment\" start_experience_factor = 0.45 start_equipment_factor = 1.0 start_manpower_factor = 1" owner = GER count = 1 }
 		}
 	}
 }

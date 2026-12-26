@@ -16,11 +16,19 @@ division_template = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
 		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		artillery_brigade = { x = 2 y = 0 }
 	}
 	support = {
 		artillery = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
 	}
 }
 
 units = {
+	# Армия в метрополии
+	division = { name = "Posádka Bratislava" location = 9879 division_template = "Pesi Pluk" start_experience_factor = 0.1 start_equipment_factor = 0.5 start_manpower_factor = 0.5 }
+	division = { name = "Posádka Trenčín" location = 9367 division_template = "Pesi Pluk" start_experience_factor = 0.1 start_equipment_factor = 0.5 start_manpower_factor = 0.5 }
+	division = { name = "Posádka Banská Bystrica" location = 9529 division_template = "Pesi Pluk" start_experience_factor = 0.1 start_equipment_factor = 0.5 start_manpower_factor = 0.5 }
+	division = { name = "Posádka Prešov" location = 9302 division_template = "Pesi Pluk" start_experience_factor = 0.1 start_equipment_factor = 0.5 start_manpower_factor = 0.5 }
 }

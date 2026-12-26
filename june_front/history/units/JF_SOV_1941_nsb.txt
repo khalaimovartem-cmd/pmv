@@ -5,10 +5,13 @@ division_template = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
 		infantry = { x = 0 y = 2 }
+		artillery_brigade = { x = 1 y = 0 }
 	}
 	support = {
 		artillery = { x = 0 y = 0 }
-		anti_tank = { x = 0 y = 1 }
+		engineer = { x = 0 y = 1 }
+		anti_tank = { x = 0 y = 2 }
+		recon = { x = 0 y = 3 }
 	}
 }
 
@@ -32,6 +35,9 @@ division_template = {
 	}
 	support = {
 		artillery = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+		anti_tank = { x = 0 y = 2 }
+		recon = { x = 0 y = 3 }
 	}
 }
 
@@ -40,9 +46,11 @@ division_template = {
 	regiments = {
 		light_armor = { x = 0 y = 0 }
 		light_armor = { x = 0 y = 1 }
+		light_armor = { x = 0 y = 2 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
 	}
 }
 
@@ -65,7 +73,53 @@ division_template = {
 		paratrooper = { x = 0 y = 0 }
 		paratrooper = { x = 0 y = 1 }
 		paratrooper = { x = 0 y = 2 }
-		paratrooper = { x = 1 y = 0 }
+	}
+}
+
+division_template = {
+	name = "Korpusnye Chasti"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		artillery_brigade = { x = 1 y = 0 }
+		artillery_brigade = { x = 1 y = 1 }
+		artillery_brigade = { x = 1 y = 2 }
+		artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Protivotankovaya Brigada"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		anti_tank_brigade = { x = 1 y = 0 }
+		anti_tank_brigade = { x = 1 y = 1 }
+		anti_tank_brigade = { x = 1 y = 2 }
+		artillery_brigade = { x = 2 y = 0 }
+		artillery_brigade = { x = 2 y = 1 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+	}
+}
+
+division_template = {
+	name = "Garnizon Ukrepraiona"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		artillery_brigade = { x = 1 y = 0 }
+	}
+}
+
+division_template = {
+	name = "Pogranichnyi Otryad"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
 	}
 }
 
@@ -74,9 +128,11 @@ division_template = {
 	regiments = {
 		light_armor = { x = 0 y = 0 }
 		medium_armor = { x = 1 y = 0 }
+		medium_armor = { x = 1 y = 1 }
 	}
 	support = {
 		engineer = { x = 0 y = 0 }
+		recon = { x = 0 y = 1 }
 	}
 }
 
@@ -620,4 +676,141 @@ units = {
 	division = { name = "5-я воздушно-десантная бригада" location = 10003 division_template = "Vozdushno-desantnaya Brigada" start_experience_factor = 0.25 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
 	division = { name = "6-я воздушно-десантная бригада" location = 10003 division_template = "Vozdushno-desantnaya Brigada" start_experience_factor = 0.25 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
 	division = { name = "212-я воздушно-десантная бригада" location = 10003 division_template = "Vozdushno-desantnaya Brigada" start_experience_factor = 0.25 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	# Пограничные войска НКВД
+	division = { name = "82-й пограничный отряд" location = 462 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.53 start_manpower_factor = 0.53 }
+	division = { name = "100-й пограничный отряд" location = 383 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.31 start_manpower_factor = 0.31 }
+	division = { name = "101-й пограничный отряд" location = 936 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.69 start_manpower_factor = 0.69 }
+	division = { name = "1-й пограничный отряд" location = 1361 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.61 start_manpower_factor = 0.61 }
+	division = { name = "3-й пограничный отряд" location = 2326 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.68 start_manpower_factor = 0.68 }
+	division = { name = "72-й пограничный отряд" location = 1165 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.69 start_manpower_factor = 0.69 }
+	division = { name = "73-й пограничный отряд" location = 1579 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.55 start_manpower_factor = 0.55 }
+	division = { name = "80-й пограничный отряд" location = 2188 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.55 start_manpower_factor = 0.55 }
+	division = { name = "5-й пограничный отряд" location = 2506 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.81 start_manpower_factor = 0.81 }
+	division = { name = "7-й пограничный отряд" location = 3123 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.32 start_manpower_factor = 0.32 }
+	division = { name = "9-й пограничный отряд" location = 3867 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.56 start_manpower_factor = 0.56 }
+	division = { name = "11-й пограничный отряд" location = 4291 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.46 start_manpower_factor = 0.46 }
+	division = { name = "33-й пограничный отряд" location = 2656 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.59 start_manpower_factor = 0.59 }
+	division = { name = "102-й пограничный отряд" location = 2419 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.73 start_manpower_factor = 0.73 }
+	division = { name = "103-й пограничный отряд" location = 2745 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.22 start_manpower_factor = 0.22 }
+	division = { name = "6-й пограничный отряд" location = 3070 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.58 start_manpower_factor = 0.58 }
+	division = { name = "8-й пограничный отряд" location = 3402 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.58 start_manpower_factor = 0.58 }
+	division = { name = "10-й пограничный отряд" location = 3601 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.59 start_manpower_factor = 0.59 }
+	division = { name = "12-й пограничный отряд" location = 4398 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.59 start_manpower_factor = 0.59 }
+	division = { name = "13-й пограничный отряд" location = 6030 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.42 start_manpower_factor = 0.42 }
+	division = { name = "16-й пограничный отряд" location = 6134 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.59 start_manpower_factor = 0.59 }
+	division = { name = "18-й пограничный отряд" location = 7110 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.27 start_manpower_factor = 0.27 }
+	division = { name = "83-й пограничный отряд" location = 4925 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.35 start_manpower_factor = 0.35 }
+	division = { name = "105-й пограничный отряд" location = 4761 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "106-й пограничный отряд" location = 5119 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "107-й пограничный отряд" location = 5528 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.97 start_manpower_factor = 0.97 }
+	division = { name = "86-й пограничный отряд" location = 6075 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "87-й пограничный отряд" location = 6483 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "88-й пограничный отряд" location = 6668 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "17-й пограничный отряд" location = 7046 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "20-й пограничный отряд" location = 8439 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.78 start_manpower_factor = 0.78 }
+	division = { name = "22-й пограничный отряд" location = 8855 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.53 start_manpower_factor = 0.53 }
+	division = { name = "98-й пограничный отряд" location = 7730 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.78 start_manpower_factor = 0.78 }
+	division = { name = "90-й пограничный отряд" location = 7959 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.93 start_manpower_factor = 0.93 }
+	division = { name = "91-й пограничный отряд" location = 8425 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "92-й пограничный отряд" location = 8790 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "93-й пограничный отряд" location = 8927 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "94-й пограничный отряд" location = 9289 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "95-й пограничный отряд" location = 9531 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "97-й пограничный отряд" location = 9845 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "2-й пограничный отряд" location = 10439 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.82 start_manpower_factor = 0.82 }
+	division = { name = "23-й пограничный отряд" location = 9803 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.71 start_manpower_factor = 0.71 }
+	division = { name = "24-й пограничный отряд" location = 10144 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.75 start_manpower_factor = 0.75 }
+	division = { name = "25-й пограничный отряд" location = 11062 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.78 start_manpower_factor = 0.78 }
+	division = { name = "79-й пограничный отряд" location = 11267 division_template = "Pogranichnyi Otryad" start_experience_factor = 0.2 start_equipment_factor = 0.78 start_manpower_factor = 0.78 }
+	# Укреплённые районы
+	division = { name = "Гарнизон 1-го укрепрайона" location = 8269 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Гарнизон 2-го укрепрайона" location = 7959 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Гарнизон 3-го укрепрайона" location = 9076 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.96 start_manpower_factor = 0.96 }
+	division = { name = "Гарнизон 4-го укрепрайона" location = 8259 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Гарнизон 5-го укрепрайона" location = 7939 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Гарнизон 6-го укрепрайона" location = 8425 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.96 start_manpower_factor = 0.96 }
+	division = { name = "Гарнизон 7-го укрепрайона" location = 8218 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.64 start_manpower_factor = 0.64 }
+	division = { name = "Гарнизон 8-го укрепрайона" location = 8790 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.64 start_manpower_factor = 0.64 }
+	division = { name = "Гарнизон 9-го укрепрайона" location = 7743 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.64 start_manpower_factor = 0.64 }
+	division = { name = "Гарнизон 10-го укрепрайона" location = 9498 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.96 start_manpower_factor = 0.96 }
+	division = { name = "Гарнизон 12-го укрепрайона" location = 9735 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.64 start_manpower_factor = 0.64 }
+	division = { name = "Гарнизон 13-го укрепрайона" location = 8565 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.32 start_manpower_factor = 0.32 }
+	division = { name = "Гарнизон 14-го укрепрайона" location = 8814 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.64 start_manpower_factor = 0.64 }
+	division = { name = "Гарнизон 15-го укрепрайона" location = 8565 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.32 start_manpower_factor = 0.32 }
+	division = { name = "Гарнизон 17-го укрепрайона" location = 8781 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.32 start_manpower_factor = 0.32 }
+	division = { name = "Гарнизон 22-го укрепрайона" location = 2832 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.96 start_manpower_factor = 0.96 }
+	division = { name = "Гарнизон 23-го укрепрайона" location = 463 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.64 start_manpower_factor = 0.64 }
+	division = { name = "Гарнизон 25-го укрепрайона" location = 3867 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.96 start_manpower_factor = 0.96 }
+	division = { name = "Гарнизон 28-го укрепрайона" location = 2626 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.32 start_manpower_factor = 0.32 }
+	division = { name = "Гарнизон 29-го укрепрайона" location = 3123 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.32 start_manpower_factor = 0.32 }
+	division = { name = "Гарнизон 48-го укрепрайона" location = 5651 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.32 start_manpower_factor = 0.32 }
+	division = { name = "Гарнизон 58-го укрепрайона" location = 4556 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.64 start_manpower_factor = 0.64 }
+	division = { name = "Гарнизон 61-го укрепрайона" location = 5027 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.64 start_manpower_factor = 0.64 }
+	division = { name = "Гарнизон 62-го укрепрайона" location = 7046 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Гарнизон 63-го укрепрайона" location = 13015 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.64 start_manpower_factor = 0.64 }
+	division = { name = "Гарнизон 64-го укрепрайона" location = 6598 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.64 start_manpower_factor = 0.64 }
+	division = { name = "Гарнизон 65-го укрепрайона" location = 7201 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.64 start_manpower_factor = 0.64 }
+	division = { name = "Гарнизон 66-го укрепрайона" location = 6246 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.32 start_manpower_factor = 0.32 }
+	division = { name = "Гарнизон 68-го укрепрайона" location = 6105 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 0.64 start_manpower_factor = 0.64 }
+	division = { name = "Гарнизон 80-го укрепрайона" location = 10220 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	division = { name = "Гарнизон 82-го укрепрайона" location = 10694 division_template = "Garnizon Ukrepraiona" start_experience_factor = 0.1 start_equipment_factor = 1.0 start_manpower_factor = 1 }
+	# Резерв Главного Командования
+	division = { name = "1-я противотанковая бригада" location = 8041 division_template = "Protivotankovaya Brigada" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "2-я противотанковая бригада" location = 8745 division_template = "Protivotankovaya Brigada" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "3-я противотанковая бригада" location = 13087 division_template = "Protivotankovaya Brigada" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "4-я противотанковая бригада" location = 8563 division_template = "Protivotankovaya Brigada" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "5-я противотанковая бригада" location = 8185 division_template = "Protivotankovaya Brigada" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "6-я противотанковая бригада" location = 6492 division_template = "Protivotankovaya Brigada" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "7-я противотанковая бригада" location = 6497 division_template = "Protivotankovaya Brigada" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "8-я противотанковая бригада" location = 5989 division_template = "Protivotankovaya Brigada" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "9-я противотанковая бригада" location = 4799 division_template = "Protivotankovaya Brigada" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	division = { name = "10-я противотанковая бригада" location = 12998 division_template = "Protivotankovaya Brigada" start_experience_factor = 0.1 start_equipment_factor = 0.7 start_manpower_factor = 0.7 }
+	# 14-я армия
+	division = { name = "Корпусные части 42-го стрелкового корпуса" location = 1184 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	# 23-я армия
+	division = { name = "Корпусные части 19-го стрелкового корпуса" location = 2419 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	division = { name = "Корпусные части 50-го стрелкового корпуса" location = 2626 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	# 8-я армия
+	division = { name = "Корпусные части 10-го стрелкового корпуса" location = 4909 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	division = { name = "Корпусные части 11-го стрелкового корпуса" location = 5145 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	# 11-я армия
+	division = { name = "Корпусные части 16-го стрелкового корпуса" location = 5456 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	division = { name = "Корпусные части 29-го стрелкового корпуса" location = 5235 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	# 27-я армия
+	division = { name = "Корпусные части 22-го стрелкового корпуса" location = 3852 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	division = { name = "Корпусные части 24-го стрелкового корпуса" location = 4019 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	# 3-я армия
+	division = { name = "Корпусные части 4-го стрелкового корпуса" location = 6122 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	# 10-я армия
+	division = { name = "Корпусные части 1-го стрелкового корпуса" location = 6246 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	division = { name = "Корпусные части 5-го стрелкового корпуса" location = 6598 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	# 4-я армия
+	division = { name = "Корпусные части 28-го стрелкового корпуса" location = 7046 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	# Западный фронт
+	division = { name = "Корпусные части 21-го стрелкового корпуса" location = 5989 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	division = { name = "Корпусные части 47-го стрелкового корпуса" location = 6537 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	division = { name = "Корпусные части 2-го стрелкового корпуса" location = 13015 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	# 5-я армия
+	division = { name = "Корпусные части 15-го стрелкового корпуса" location = 7730 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	division = { name = "Корпусные части 27-го стрелкового корпуса" location = 7959 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	# 6-я армия
+	division = { name = "Корпусные части 6-го стрелкового корпуса" location = 8425 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	division = { name = "Корпусные части 37-го стрелкового корпуса" location = 8912 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	# 26-я армия
+	division = { name = "Корпусные части 8-го стрелкового корпуса" location = 8790 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	# 12-я армия
+	division = { name = "Корпусные части 13-го стрелкового корпуса" location = 9399 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	division = { name = "Корпусные части 17-го стрелкового корпуса" location = 9845 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	# Юго-Западный фронт
+	division = { name = "Корпусные части 31-го стрелкового корпуса" location = 8108 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	division = { name = "Корпусные части 36-го стрелкового корпуса" location = 8565 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	division = { name = "Корпусные части 49-го стрелкового корпуса" location = 9166 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	division = { name = "Корпусные части 55-го стрелкового корпуса" location = 9953 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	# 9-я армия
+	division = { name = "Корпусные части 14-го стрелкового корпуса" location = 11162 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	division = { name = "Корпусные части 35-го стрелкового корпуса" location = 10486 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	division = { name = "Корпусные части 48-го стрелкового корпуса" location = 10144 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	# Одесский округ
+	division = { name = "Корпусные части 7-го стрелкового корпуса" location = 10580 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
+	division = { name = "Корпусные части 9-го стрелкового корпуса" location = 11347 division_template = "Korpusnye Chasti" start_experience_factor = 0.1 start_equipment_factor = 0.8 start_manpower_factor = 0.8 }
 }

@@ -220,6 +220,7 @@ if = {
 }
 # END June Front air
 # army: begin, written by tools/june_army.py
+add_ideas = service_by_requirement
 set_technology = {
 	infantry_weapons = 1
 	infantry_weapons1 = 1
@@ -238,6 +239,11 @@ set_technology = {
 }
 give_military_access = GER
 give_military_access = ITA
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 80 producer = ROM }
+add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 300 producer = ROM }
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 5000 producer = ROM }
+add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 200 producer = ROM }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 200 producer = ROM }
 if = {
 	limit = { has_dlc = "No Step Back" }
 	set_technology = {

@@ -174,6 +174,7 @@ if = {
 }
 # END June Front air
 # army: begin, written by tools/june_army.py
+add_ideas = service_by_requirement
 set_technology = {
 	infantry_weapons = 1
 	infantry_weapons1 = 1
@@ -190,5 +191,10 @@ set_technology = {
 	popup = no
 }
 give_military_access = GER
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 50 producer = FIN }
+add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 200 producer = FIN }
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 5000 producer = FIN }
+add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 150 producer = FIN }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 200 producer = FIN }
 set_oob = "JF_FIN_1941"
 # army: end

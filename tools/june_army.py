@@ -32,6 +32,13 @@ MOD = geo.ROOT / 'june_front'
 TAGS = list(ww2_oob.TEMPLATES)
 NSB = 'No Step Back'
 CROWD = 6  # units in one province while the district has room
+# German divisions stand on the provinces next to the Soviet Union, only the guards of the rear stay behind.
+CROWD_KM = 5  # a province is this much less attractive for every unit already there
+GUARDS = ('Sicherungs-Regiment',)
+# Later arrivals come only on the historical focus setting: a test without it was balanced as it stood.
+HISTORICAL = '1941-08-01'
+# The AI rebuilds every other unit after its general templates
+LOCKED = ('SS-Panzer-Regiment', 'SS-Panzergrenadier-Regiment')
 BEGIN, END = '# army: begin, written by tools/june_army.py\n', '# army: end\n'
 # Mechanised corps that had enough T-34 for a battalion in each regiment, Annex 5.2.3 of the statistical digest
 T34 = {4, 6, 8, 15}
@@ -39,6 +46,27 @@ MIXED = 'Tankovyi Polk T-34'
 FULL_CORPS = 1031  # tanks of a mechanised corps at full strength
 # Countries that let foreign troops stand on their soil
 ACCESS = {'FIN': ['GER'], 'ROM': ['GER', 'ITA']}
+
+# Reserves behind the regiments, round estimates: trains carry supply, the rest replaces losses.
+STOCK = {
+    'GER': (400, 6000, 30000, 1500, 2000), 'SOV': (600, 3000, 40000, 2000, 1500), 'ROM': (80, 300, 5000, 200, 200),
+    'FIN': (50, 200, 5000, 150, 200), 'HUN': (60, 300, 3000, 150, 150), 'SLO': (20, 100, 1500, 50, 50), 'ITA': (100, 800, 5000, 300, 300),
+}
+STOCK_TYPES = 'train_equipment_1 motorized_equipment_1 infantry_equipment_1 artillery_equipment_1 support_equipment_1'.split()
+
+# Conscription law and the share of the population it calls up. The game mans the units from this
+# reserve: under the default law it ran dry and German regiments started at less than half strength.
+LAW = {
+    'GER': ('service_by_requirement', .1), 'SOV': ('extensive_conscription', .05), 'FIN': ('service_by_requirement', .1),
+    'ROM': ('service_by_requirement', .1), 'HUN': ('extensive_conscription', .05), 'SLO': ('extensive_conscription', .05),
+    'ITA': ('extensive_conscription', .05),
+}
+
+# Grand doctrine and subdoctrines with their mastery. A reward costs 60 to 100 points.
+DOCTRINE = {
+    'GER': ('new_mobile_warfare', {'mobile_infantry': 300, 'armored_spearhead': 300, 'fire_concentration': 200, 'mission_type_tactics': 300}),
+    'SOV': ('mass_assault', {'large_unit_tactics': 100, 'fire_concentration': 100}),
+}
 
 BASE = 'infantry_weapons infantry_weapons1 tech_support tech_engineers tech_recon gw_artillery interwar_artillery interwar_antitank tech_trucks motorised_infantry basic_train'
 MOUNTAIN = ' tech_special_forces tech_mountaineers'
@@ -74,7 +102,7 @@ DESIGNS = {
 def templates(tag):
     kinds = dict(ww2_oob.TEMPLATES[tag])
     if tag == 'SOV':
-        kinds[MIXED] = ({'light_armor': 1, 'medium_armor': 1}, kinds['Tankovyi Polk'][1])
+        kinds[MIXED] = ({'light_armor': 1, 'medium_armor': 2}, kinds['Tankovyi Polk'][1])
     return kinds
 
 
@@ -103,6 +131,23 @@ def districts():
 
 
 @cache
+def borders(tag, enemy):
+    """Provinces of a country that touch the enemy, with their states."""
+    _, grid = check_map.read_grid(MOD / 'map')
+    owner, state = np.zeros(grid.max() + 1, 'U3'), {}
+    for path in (MOD / 'history/states').glob('*.txt'):
+        body = path.read_text(encoding='utf-8')
+        provinces = [int(p) for p in re.search(r'provinces\s*=\s*\{([^}]+)', body)[1].split()]
+        owner[provinces] = re.search(r'owner\s*=\s*(\w+)', body)[1]
+        state |= dict.fromkeys(provinces, int(re.search(r'\bid\s*=\s*(\d+)', body)[1]))
+    found = set()
+    for a, b in ((grid[:, :-1], grid[:, 1:]), (grid[:-1], grid[1:])):
+        for ours, theirs in ((a, b), (b, a)):
+            found |= set(np.unique(ours[(owner[ours] == tag) & (owner[theirs] == enemy)]).tolist())
+    return {province: state[province] for province in sorted(found)}
+
+
+@cache
 def places():
     """town -> (its coordinates, state, owner of the state)"""
     towns = list(map_grid.table('cities.csv'))
@@ -115,6 +160,34 @@ def places():
     return result
 
 
+def assault(divisions):
+    """German divisions -> a province that touches the Soviet Union, spread along all of the border."""
+    crowd, result = Counter(), {}
+    lines = {}
+    for owner in ('GER', 'ROM', 'FIN'):
+        border = borders(owner, 'SOV')
+        lines[owner] = {p: (spot, state) for state in set(border.values()) for p, spot in districts()[state] if p in border}
+    reach = []
+    for key, group in divisions.items():
+        spot, _, owner = places()[group[0]['place']]
+        if key[0] == 'GER' and date.fromisoformat(group[0]['arrival']) == ww2_oob.START and group[0]['template'] not in GUARDS:
+            reach.append((min(km(spot, point) for point, _ in lines[owner].values()), key, spot, owner, len(group)))
+    for _, key, spot, owner, size in sorted(reach):
+        points = lines[owner]
+        province = min(points, key=lambda p: km(spot, points[p][0]) + CROWD_KM * crowd[p])
+        crowd[province] += size
+        result[key] = province, points[province][1]
+    # Nobody chose the empty provinces: the nearest division of a crowded neighbour takes each of them.
+    for province, (point, state) in lines['GER'].items():
+        if not crowd[province]:
+            spare = [key for key, (where, _) in result.items() if where in lines['GER'] and crowd[where] > len(divisions[key])]
+            key = min(spare, key=lambda k: km(point, lines['GER'][result[k][0]][0]))
+            crowd[result[key][0]] -= len(divisions[key])
+            crowd[province] += len(divisions[key])
+            result[key] = province, state
+    return result
+
+
 @cache
 def units():
     """Every regiment with its state, province and share of equipment. A division is never split."""
@@ -124,12 +197,14 @@ def units():
         divisions.setdefault((unit['tag'], unit['division']), []).append(unit)
     crowd = Counter()
     result = []
+    line = assault(divisions)
     for key, group in divisions.items():
         spot, state, owner = places()[group[0]['place']]
         near = sorted(districts()[state], key=lambda item: km(spot, item[1]))
         when = group[0]['arrival']
         province = next((p for p, _ in near if crowd[when, p] + len(group) <= CROWD), None)
         province = province or min(near, key=lambda item: crowd[when, item[0]])[0]
+        province, state = line.get(key, (province, state))
         crowd[when, province] += len(group)
         for unit in group:
             template, equipment, corps = unit['template'], float(unit['strength']), tanks[key]
@@ -159,7 +234,7 @@ def template(name, spec):
         for start in range(0, count, 3):
             cells += [(kind, x, y) for y in range(min(3, count-start))]
             x += 1
-    text = f'division_template = {{\n\tname = "{name}"\n\tregiments = {{\n'
+    text = f'division_template = {{\n\tname = "{name}"\n' + ('\tis_locked = yes\n' if name in LOCKED else '') + '\tregiments = {\n'
     text += ''.join(f'\t\t{kind} = {{ x = {x} y = {y} }}\n' for kind, x, y in cells) + '\t}\n'
     if support:
         text += '\tsupport = {\n' + ''.join(f'\t\t{kind} = {{ x = 0 y = {y} }}\n' for y, kind in enumerate(support)) + '\t}\n'
@@ -233,9 +308,13 @@ def arrivals():
 
 def events():
     text = '# Written by tools/june_army.py\nadd_namespace = jf_army\n'
-    for number in range(1, len(waves()) + 1):
+    for number, (tag, when) in enumerate(waves(), 1):
+        order = f'jf_army_wave_{number} = yes\n'
+        if when >= HISTORICAL:
+            enemy = 'GER' if tag == 'SOV' else 'SOV'
+            order = f'if = {{\nlimit = {{\nis_historical_focus_on = yes\nhas_war_with = {enemy}\n}}\n{order}}}\n'
         text += (f'\ncountry_event = {{\nid = jf_army.{number}\nhidden = yes\nis_triggered_only = yes\nimmediate = {{\n'
-                 f'jf_army_wave_{number} = yes\n}}\n}}\n')
+                 f'{order}}}\n}}\n')
     return indent(text)
 
 
@@ -248,7 +327,13 @@ def on_actions():
 
 def country(tag):
     learn = lambda names: 'set_technology = {\n' + ''.join(f'{name} = 1\n' for name in names.split()) + 'popup = no\n}\n'
-    text = learn(TECH[tag]) + ''.join(f'give_military_access = {guest}\n' for guest in ACCESS.get(tag, []))
+    text = f'add_ideas = {LAW[tag][0]}\n' + learn(TECH[tag]) + ''.join(f'give_military_access = {guest}\n' for guest in ACCESS.get(tag, []))
+    text += ''.join(f'add_equipment_to_stockpile = {{ type = {kind} amount = {amount} producer = {tag} }}\n' for kind, amount in zip(STOCK_TYPES, STOCK[tag]))
+    if tag in DOCTRINE:
+        grand, branches = DOCTRINE[tag]
+        text += f'set_grand_doctrine = {grand}\n'
+        for name, mastery in branches.items():
+            text += f'set_sub_doctrine = {name}\nadd_mastery = {{\namount = {mastery}\nsub_doctrine = {name}\n}}\n'
     if tag not in TANK_TECH:
         return BEGIN + indent(text + f'set_oob = "JF_{tag}_1941"\n') + END
     modern, plain = TANK_TECH[tag]
@@ -297,11 +382,12 @@ def check(mod=MOD):
     known = set((geo.ROOT / 'data/game/technology_ids.txt').read_text(encoding='utf-8').split())
     for names in (*TECH.values(), *(' '.join(pair) for pair in TANK_TECH.values())):
         assert not set(names.split()) - known, set(names.split()) - known
-    owner, state = {}, {}
+    owner, state, people = {}, {}, Counter()
     for path in (mod / 'history/states').glob('*.txt'):
         body = path.read_text(encoding='utf-8')
         sid = int(re.search(r'\bid\s*=\s*(\d+)', body)[1])
         owner[sid] = re.search(r'owner\s*=\s*(\w+)', body)[1]
+        people[owner[sid]] += int(re.search(r'manpower\s*=\s*(\d+)', body)[1])
         state |= {int(p): sid for p in re.search(r'provinces\s*=\s*\{([^}]+)', body)[1].split()}
     placed = Counter()
     for tag in TAGS:
@@ -316,12 +402,25 @@ def check(mod=MOD):
                 holder = owner[state[int(province)]]
                 assert holder == tag or tag in ACCESS.get(holder, []), (tag, province, holder)
                 placed[tag, int(province)] += not suffix
+    line = borders('GER', 'SOV')
+    front = [u for u in at_start('GER') if u['template'] not in GUARDS]
+    near = set(line) | set(borders('ROM', 'SOV')) | set(borders('FIN', 'SOV'))
+    assert all(u['province'] in near for u in front) and set(line) <= {u['province'] for u in front}
+    print(f'German units on the border: {len(front)} of {len(at_start("GER"))}, no empty province of {len(line)}')
     for unit in units():
         assert owner[unit['state']] == unit['owner'] and state[unit['province']] == unit['state'], unit
     far = defaultdict(float)
     points = {p: spot for group in districts().values() for p, spot in group}
     for unit in units():
         far[unit['place']] = max(far[unit['place']], km(places()[unit['place']][0], points[unit['province']]))
+    for tag in TAGS:
+        sizes = {name: ww2_oob.men(*spec) for name, spec in templates(tag).items()}
+        start, total = (sum(sizes[u['template']] * float(u['strength']) for u in group)
+                        for group in (at_start(tag), [u for u in units() if u['tag'] == tag]))
+        reserve = people[tag] * LAW[tag][1]
+        # The rest is left to the air force, the fleet and replacements.
+        assert reserve > total * 1.3, (tag, reserve, total)
+        print(f'{tag}: {start/1000:.0f} thousand men on the first day, {total/1000:.0f} with reinforcements, {reserve/1000:.0f} called up')
     print('units:', {tag: len(at_start(tag)) for tag in TAGS}, 'later:', {f'{t} {w}': len(g) for (t, w), g in waves().items()})
     print('most units in a province:', max(placed.values()), 'on', len(placed), 'provinces')
     print('far from the town, km:', {name: round(d) for name, d in sorted(far.items(), key=lambda i: -i[1]) if d > 40})

@@ -1,0 +1,1601 @@
+# Written by tools/june_ai.py
+# Offensives by date. Outside these dates the AI decides by itself.
+
+# Battles of the frontier, 1941-06-22 - 1941-07-09
+jf_GER_campaign_1 = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_war_with = SOV
+		date < 1941.7.10
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 52
+		state = 50
+		state = 11
+		state = 42
+		state = 12
+		state = 55
+		state = 53
+		state = 496
+		state = 56
+		state = 69
+		state = 68
+		state = 486
+		state = 485
+		state = 484
+		state = 66
+		state = 235
+		state = 59
+		state = 58
+		state = 85
+		state = 86
+		state = 88
+		state = 87
+		state = 157
+		state = 158
+		state = 159
+		state = 160
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 52
+		state = 50
+		state = 11
+		state = 42
+		state = 12
+		state = 55
+		state = 53
+		state = 496
+		state = 56
+		state = 69
+		state = 68
+		state = 486
+		state = 485
+		state = 484
+		state = 66
+		state = 235
+		state = 59
+		state = 58
+		state = 85
+		state = 86
+		state = 88
+		state = 87
+		state = 157
+		state = 158
+		state = 159
+		state = 160
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Luga, Smolensk and Uman, 1941-07-10 - 1941-08-24
+jf_GER_campaign_2 = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_war_with = SOV
+		date > 1941.7.9
+		date < 1941.8.25
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 31
+		state = 439
+		state = 33
+		state = 32
+		state = 234
+		state = 26
+		state = 27
+		state = 40
+		state = 41
+		state = 61
+		state = 62
+		state = 20
+		state = 449
+		state = 455
+		state = 450
+		state = 90
+		state = 92
+		state = 509
+		state = 95
+		state = 96
+		state = 91
+		state = 105
+		state = 67
+		state = 487
+		state = 89
+		state = 505
+		state = 65
+		state = 63
+		state = 64
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 31
+		state = 439
+		state = 33
+		state = 32
+		state = 234
+		state = 26
+		state = 27
+		state = 40
+		state = 41
+		state = 61
+		state = 62
+		state = 20
+		state = 449
+		state = 455
+		state = 450
+		state = 90
+		state = 92
+		state = 509
+		state = 95
+		state = 96
+		state = 91
+		state = 105
+		state = 67
+		state = 487
+		state = 89
+		state = 505
+		state = 65
+		state = 63
+		state = 64
+		value = 100
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 52
+		state = 50
+		state = 11
+		state = 42
+		state = 12
+		state = 55
+		state = 53
+		state = 496
+		state = 56
+		state = 69
+		state = 68
+		state = 486
+		state = 485
+		state = 484
+		state = 66
+		state = 235
+		state = 59
+		state = 58
+		state = 85
+		state = 86
+		state = 88
+		state = 87
+		state = 157
+		state = 158
+		state = 159
+		state = 160
+		value = 25
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 52
+		state = 50
+		state = 11
+		state = 42
+		state = 12
+		state = 55
+		state = 53
+		state = 496
+		state = 56
+		state = 69
+		state = 68
+		state = 486
+		state = 485
+		state = 484
+		state = 66
+		state = 235
+		state = 59
+		state = 58
+		state = 85
+		state = 86
+		state = 88
+		state = 87
+		state = 157
+		state = 158
+		state = 159
+		state = 160
+		value = 40
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Encirclement at Kiev, 1941-08-25 - 1941-09-29
+jf_GER_campaign_3 = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_war_with = SOV
+		date > 1941.8.24
+		date < 1941.9.30
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 99
+		state = 503
+		state = 502
+		state = 102
+		state = 500
+		state = 98
+		state = 64
+		state = 101
+		state = 430
+		state = 433
+		state = 432
+		state = 18
+		state = 36
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 99
+		state = 503
+		state = 502
+		state = 102
+		state = 500
+		state = 98
+		state = 64
+		state = 101
+		state = 430
+		state = 433
+		state = 432
+		state = 18
+		state = 36
+		value = 100
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 52
+		state = 50
+		state = 11
+		state = 42
+		state = 12
+		state = 55
+		state = 53
+		state = 496
+		state = 56
+		state = 69
+		state = 68
+		state = 486
+		state = 485
+		state = 484
+		state = 66
+		state = 235
+		state = 59
+		state = 58
+		state = 85
+		state = 86
+		state = 88
+		state = 87
+		state = 157
+		state = 158
+		state = 159
+		state = 160
+		state = 31
+		state = 439
+		state = 33
+		state = 32
+		state = 234
+		state = 26
+		state = 27
+		state = 40
+		state = 41
+		state = 61
+		state = 62
+		state = 20
+		state = 449
+		state = 455
+		state = 450
+		state = 90
+		state = 92
+		state = 509
+		state = 95
+		state = 96
+		state = 91
+		state = 105
+		state = 67
+		state = 487
+		state = 89
+		state = 505
+		state = 65
+		state = 63
+		value = 25
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 52
+		state = 50
+		state = 11
+		state = 42
+		state = 12
+		state = 55
+		state = 53
+		state = 496
+		state = 56
+		state = 69
+		state = 68
+		state = 486
+		state = 485
+		state = 484
+		state = 66
+		state = 235
+		state = 59
+		state = 58
+		state = 85
+		state = 86
+		state = 88
+		state = 87
+		state = 157
+		state = 158
+		state = 159
+		state = 160
+		state = 31
+		state = 439
+		state = 33
+		state = 32
+		state = 234
+		state = 26
+		state = 27
+		state = 40
+		state = 41
+		state = 61
+		state = 62
+		state = 20
+		state = 449
+		state = 455
+		state = 450
+		state = 90
+		state = 92
+		state = 509
+		state = 95
+		state = 96
+		state = 91
+		state = 105
+		state = 67
+		state = 487
+		state = 89
+		state = 505
+		state = 65
+		state = 63
+		value = 40
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Typhoon, 1941-09-30 - 1941-12-05
+jf_GER_campaign_4 = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_war_with = SOV
+		date > 1941.9.29
+		date < 1941.12.6
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 39
+		state = 38
+		state = 244
+		state = 19
+		state = 21
+		state = 243
+		state = 242
+		state = 256
+		state = 456
+		state = 457
+		state = 241
+		state = 245
+		state = 103
+		state = 517
+		state = 111
+		state = 261
+		state = 260
+		state = 535
+		state = 534
+		state = 524
+		state = 110
+		state = 263
+		state = 109
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 39
+		state = 38
+		state = 244
+		state = 19
+		state = 21
+		state = 243
+		state = 242
+		state = 256
+		state = 456
+		state = 457
+		state = 241
+		state = 245
+		state = 103
+		state = 517
+		state = 111
+		state = 261
+		state = 260
+		state = 535
+		state = 534
+		state = 524
+		state = 110
+		state = 263
+		state = 109
+		value = 100
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 52
+		state = 50
+		state = 11
+		state = 42
+		state = 12
+		state = 55
+		state = 53
+		state = 496
+		state = 56
+		state = 69
+		state = 68
+		state = 486
+		state = 485
+		state = 484
+		state = 66
+		state = 235
+		state = 59
+		state = 58
+		state = 85
+		state = 86
+		state = 88
+		state = 87
+		state = 157
+		state = 158
+		state = 159
+		state = 160
+		state = 31
+		state = 439
+		state = 33
+		state = 32
+		state = 234
+		state = 26
+		state = 27
+		state = 40
+		state = 41
+		state = 61
+		state = 62
+		state = 20
+		state = 449
+		state = 455
+		state = 450
+		state = 90
+		state = 92
+		state = 509
+		state = 95
+		state = 96
+		state = 91
+		state = 105
+		state = 67
+		state = 487
+		state = 89
+		state = 505
+		state = 65
+		state = 63
+		state = 64
+		state = 99
+		state = 503
+		state = 502
+		state = 102
+		state = 500
+		state = 98
+		state = 101
+		state = 430
+		state = 433
+		state = 432
+		state = 18
+		state = 36
+		value = 25
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 52
+		state = 50
+		state = 11
+		state = 42
+		state = 12
+		state = 55
+		state = 53
+		state = 496
+		state = 56
+		state = 69
+		state = 68
+		state = 486
+		state = 485
+		state = 484
+		state = 66
+		state = 235
+		state = 59
+		state = 58
+		state = 85
+		state = 86
+		state = 88
+		state = 87
+		state = 157
+		state = 158
+		state = 159
+		state = 160
+		state = 31
+		state = 439
+		state = 33
+		state = 32
+		state = 234
+		state = 26
+		state = 27
+		state = 40
+		state = 41
+		state = 61
+		state = 62
+		state = 20
+		state = 449
+		state = 455
+		state = 450
+		state = 90
+		state = 92
+		state = 509
+		state = 95
+		state = 96
+		state = 91
+		state = 105
+		state = 67
+		state = 487
+		state = 89
+		state = 505
+		state = 65
+		state = 63
+		state = 64
+		state = 99
+		state = 503
+		state = 502
+		state = 102
+		state = 500
+		state = 98
+		state = 101
+		state = 430
+		state = 433
+		state = 432
+		state = 18
+		state = 36
+		value = 40
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Winter on the defensive, 1941-12-06 - 1942-05-07
+jf_GER_campaign_5 = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_war_with = SOV
+		date > 1941.12.5
+		date < 1942.5.8
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Case Blue, 1942-05-08 - 1942-11-18
+jf_GER_campaign_6 = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_war_with = SOV
+		date > 1942.5.7
+		date < 1942.11.19
+		NOT = { has_country_flag = jf_plan_taken }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 524
+		state = 110
+		state = 263
+		state = 109
+		state = 258
+		state = 542
+		state = 544
+		state = 538
+		state = 525
+		state = 534
+		state = 540
+		state = 553
+		state = 560
+		state = 537
+		state = 576
+		state = 569
+		state = 264
+		state = 571
+		state = 577
+		state = 578
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 524
+		state = 110
+		state = 263
+		state = 109
+		state = 258
+		state = 542
+		state = 544
+		state = 538
+		state = 525
+		state = 534
+		state = 540
+		state = 553
+		state = 560
+		state = 537
+		state = 576
+		state = 569
+		state = 264
+		state = 571
+		state = 577
+		state = 578
+		value = 100
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 52
+		state = 50
+		state = 11
+		state = 42
+		state = 12
+		state = 55
+		state = 53
+		state = 496
+		state = 56
+		state = 69
+		state = 68
+		state = 486
+		state = 485
+		state = 484
+		state = 66
+		state = 235
+		state = 59
+		state = 58
+		state = 85
+		state = 86
+		state = 88
+		state = 87
+		state = 157
+		state = 158
+		state = 159
+		state = 160
+		state = 31
+		state = 439
+		state = 33
+		state = 32
+		state = 234
+		state = 26
+		state = 27
+		state = 40
+		state = 41
+		state = 61
+		state = 62
+		state = 20
+		state = 449
+		state = 455
+		state = 450
+		state = 90
+		state = 92
+		state = 509
+		state = 95
+		state = 96
+		state = 91
+		state = 105
+		state = 67
+		state = 487
+		state = 89
+		state = 505
+		state = 65
+		state = 63
+		state = 64
+		state = 99
+		state = 503
+		state = 502
+		state = 102
+		state = 500
+		state = 98
+		state = 101
+		state = 430
+		state = 433
+		state = 432
+		state = 18
+		state = 36
+		state = 39
+		state = 38
+		state = 244
+		state = 19
+		state = 21
+		state = 243
+		state = 242
+		state = 256
+		state = 456
+		state = 457
+		state = 241
+		state = 245
+		state = 103
+		state = 517
+		state = 111
+		state = 261
+		state = 260
+		state = 535
+		value = 25
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 52
+		state = 50
+		state = 11
+		state = 42
+		state = 12
+		state = 55
+		state = 53
+		state = 496
+		state = 56
+		state = 69
+		state = 68
+		state = 486
+		state = 485
+		state = 484
+		state = 66
+		state = 235
+		state = 59
+		state = 58
+		state = 85
+		state = 86
+		state = 88
+		state = 87
+		state = 157
+		state = 158
+		state = 159
+		state = 160
+		state = 31
+		state = 439
+		state = 33
+		state = 32
+		state = 234
+		state = 26
+		state = 27
+		state = 40
+		state = 41
+		state = 61
+		state = 62
+		state = 20
+		state = 449
+		state = 455
+		state = 450
+		state = 90
+		state = 92
+		state = 509
+		state = 95
+		state = 96
+		state = 91
+		state = 105
+		state = 67
+		state = 487
+		state = 89
+		state = 505
+		state = 65
+		state = 63
+		state = 64
+		state = 99
+		state = 503
+		state = 502
+		state = 102
+		state = 500
+		state = 98
+		state = 101
+		state = 430
+		state = 433
+		state = 432
+		state = 18
+		state = 36
+		state = 39
+		state = 38
+		state = 244
+		state = 19
+		state = 21
+		state = 243
+		state = 242
+		state = 256
+		state = 456
+		state = 457
+		state = 241
+		state = 245
+		state = 103
+		state = 517
+		state = 111
+		state = 261
+		state = 260
+		state = 535
+		value = 40
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 20
+	}
+}
+
+# Strategic defence, 1941-06-22 - 1941-12-04
+jf_SOV_campaign_7 = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_war_with = GER
+		date < 1941.12.5
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = GER
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = ROM
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = FIN
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = HUN
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Counteroffensive at Moscow, 1941-12-05 - 1942-04-20
+jf_SOV_campaign_8 = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_war_with = GER
+		date > 1941.12.4
+		date < 1942.4.21
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = GER
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = ROM
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = FIN
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_control
+		tag = HUN
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 39
+		state = 38
+		state = 244
+		state = 19
+		state = 21
+		state = 243
+		state = 242
+		state = 256
+		state = 456
+		state = 457
+		state = 241
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 39
+		state = 38
+		state = 244
+		state = 19
+		state = 21
+		state = 243
+		state = 242
+		state = 256
+		state = 456
+		state = 457
+		state = 241
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = GER
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Operation Munich, 1941-06-22 - 1941-07-25
+jf_ROM_campaign_9 = {
+	allowed = { original_tag = ROM }
+	enable = {
+		has_war_with = SOV
+		date < 1941.7.26
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 112
+		state = 113
+		state = 164
+		state = 516
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 112
+		state = 113
+		state = 164
+		state = 516
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Odessa, 1941-07-26 - 1941-12-05
+jf_ROM_campaign_10 = {
+	allowed = { original_tag = ROM }
+	enable = {
+		has_war_with = SOV
+		date > 1941.7.25
+		date < 1941.12.6
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 513
+		state = 515
+		state = 108
+		state = 106
+		state = 107
+		state = 524
+		state = 110
+		state = 263
+		state = 109
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 513
+		state = 515
+		state = 108
+		state = 106
+		state = 107
+		state = 524
+		state = 110
+		state = 263
+		state = 109
+		value = 100
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 112
+		state = 113
+		state = 164
+		state = 516
+		value = 25
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 112
+		state = 113
+		state = 164
+		state = 516
+		value = 40
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Mobilisation, 1941-06-25 - 1941-07-09
+jf_FIN_campaign_11 = {
+	allowed = { original_tag = FIN }
+	enable = {
+		has_war_with = SOV
+		date > 1941.6.24
+		date < 1941.7.10
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Karelia, 1941-07-10 - 1941-12-06
+jf_FIN_campaign_12 = {
+	allowed = { original_tag = FIN }
+	enable = {
+		has_war_with = SOV
+		date > 1941.7.9
+		date < 1941.12.7
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 24
+		state = 414
+		state = 411
+		state = 412
+		state = 413
+		state = 407
+		state = 35
+		state = 410
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 24
+		state = 414
+		state = 411
+		state = 412
+		state = 413
+		state = 407
+		state = 35
+		state = 410
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# War of position, 1941-12-07 - 1944-06-08
+jf_FIN_campaign_13 = {
+	allowed = { original_tag = FIN }
+	enable = {
+		has_war_with = SOV
+		date > 1941.12.6
+		date < 1944.6.9
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = yes
+	}
+}
+
+# Rapid Corps, 1941-06-27 - 1941-12-05
+jf_HUN_campaign_14 = {
+	allowed = { original_tag = HUN }
+	enable = {
+		has_war_with = SOV
+		date > 1941.6.26
+		date < 1941.12.6
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 85
+		state = 86
+		state = 88
+		state = 87
+		state = 157
+		state = 158
+		state = 159
+		state = 160
+		state = 90
+		state = 92
+		state = 509
+		state = 95
+		state = 96
+		state = 91
+		state = 105
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 85
+		state = 86
+		state = 88
+		state = 87
+		state = 157
+		state = 158
+		state = 159
+		state = 160
+		state = 90
+		state = 92
+		state = 509
+		state = 95
+		state = 96
+		state = 91
+		state = 105
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Rapid Group, 1941-06-23 - 1941-12-05
+jf_SLO_campaign_15 = {
+	allowed = { original_tag = SLO }
+	enable = {
+		has_war_with = SOV
+		date > 1941.6.22
+		date < 1941.12.6
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 85
+		state = 86
+		state = 88
+		state = 87
+		state = 157
+		state = 158
+		state = 159
+		state = 160
+		state = 90
+		state = 92
+		state = 509
+		state = 95
+		state = 96
+		state = 91
+		state = 105
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 85
+		state = 86
+		state = 88
+		state = 87
+		state = 157
+		state = 158
+		state = 159
+		state = 160
+		state = 90
+		state = 92
+		state = 509
+		state = 95
+		state = 96
+		state = 91
+		state = 105
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+# Expeditionary Corps, 1941-07-20 - 1941-12-05
+jf_ITA_campaign_16 = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_war_with = SOV
+		date > 1941.7.19
+		date < 1941.12.6
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.25
+		priority = 100
+		ordertype = front
+		execution_type = balanced
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 90
+		state = 92
+		state = 509
+		state = 95
+		state = 96
+		state = 91
+		state = 105
+		state = 245
+		state = 103
+		state = 517
+		state = 111
+		state = 261
+		state = 260
+		state = 535
+		state = 534
+		value = 60
+	}
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 90
+		state = 92
+		state = 509
+		state = 95
+		state = 96
+		state = 91
+		state = 105
+		state = 245
+		state = 103
+		state = 517
+		state = 111
+		state = 261
+		state = 260
+		state = 535
+		state = 534
+		value = 100
+	}
+	ai_strategy = {
+		type = force_concentration_front_factor
+		tag = SOV
+		value = 50
+	}
+	ai_strategy = {
+		type = force_concentration_factor
+		value = 10
+	}
+}
+
+jf_ROM_helps_GER = {
+	allowed = { original_tag = ROM }
+	enable = {
+		has_war_with = SOV
+		is_in_faction_with = GER
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_defend_ally_borders
+		id = GER
+		value = 100
+	}
+}
+
+jf_HUN_helps_GER = {
+	allowed = { original_tag = HUN }
+	enable = {
+		has_war_with = SOV
+		is_in_faction_with = GER
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_defend_ally_borders
+		id = GER
+		value = 100
+	}
+}
+
+jf_SLO_helps_GER = {
+	allowed = { original_tag = SLO }
+	enable = {
+		has_war_with = SOV
+		is_in_faction_with = GER
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_defend_ally_borders
+		id = GER
+		value = 100
+	}
+}
+
+jf_ITA_helps_GER = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_war_with = SOV
+		is_in_faction_with = GER
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_defend_ally_borders
+		id = GER
+		value = 100
+	}
+}
+
+# The home army
+jf_HUN_home = {
+	allowed = { original_tag = HUN }
+	enable = {
+		always = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = put_unit_buffers
+		order_id = 1
+		ratio = 0.8
+		states = { 165 166 167 170 171 172 173 175 177 178 181 299 300 301 }
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = no
+	}
+}
+
+# The home army
+jf_SLO_home = {
+	allowed = { original_tag = SLO }
+	enable = {
+		always = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = put_unit_buffers
+		order_id = 1
+		ratio = 0.4
+		states = { 168 169 297 298 }
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = no
+	}
+}
+

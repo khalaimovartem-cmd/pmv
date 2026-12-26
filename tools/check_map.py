@@ -25,6 +25,8 @@ from scipy import ndimage as ndi
 import civil_war
 from map_grid import DATA, WIDTH, HEIGHT, borders, cities, crosses
 
+OCCUPIED = {}  # country -> the one that holds its land, set by june_front.py
+
 
 def read_grid(directory):
     definitions = [line.split(';') for line in (directory / 'definition.csv').read_text().splitlines()]
@@ -82,7 +84,7 @@ def check(mod):
     assert towns.keys() == histories.keys()
     for sid, body in histories.items():
         owner = re.search(r'owner\s*=\s*(\w+)', body)[1]
-        assert owner == towns[sid].tag
+        assert owner == OCCUPIED.get(towns[sid].tag, towns[sid].tag)
         vp = int(re.search(r'victory_points\s*=\s*\{\s*(\d+)', body)[1])
         assert state[vp] == sid
         assert len({region[p] for p in state if state[p] == sid}) == 1
