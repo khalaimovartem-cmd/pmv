@@ -1,0 +1,29 @@
+jf_kiev_hold = {
+    enable = { always = yes }
+    icon = GFX_modifiers_generic_military_plans
+    army_defence_factor = 0.08
+}
+
+jf_kiev_stand = {
+    enable = { always = yes }
+    icon = GFX_modifiers_generic_military_plans
+    army_defence_factor = 0.07
+}
+
+jf_kiev_drive = {
+    enable = { always = yes }
+    icon = GFX_modifiers_generic_military_plans
+    army_attack_factor = 0.10
+}
+
+jf_kiev_broad = {
+    enable = { always = yes }
+    icon = GFX_modifiers_generic_military_plans
+    army_attack_factor = 0.04
+}
+
+jf_kiev_flank = {
+    enable = { always = yes }
+    icon = GFX_modifiers_generic_military_plans
+    army_attack_factor = 0.08
+}

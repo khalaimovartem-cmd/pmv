@@ -1,0 +1,57 @@
+on_actions = {
+    on_daily_SOV = {
+        effect = {
+            jf_kiev_check_cities = yes
+            if = {
+                limit = {
+                    NOT = { date < 1941.7.29 }
+                    date < 1941.8.19
+                    NOT = { has_global_flag = jf_kiev_zhukov_sent }
+                    controls_state = 91
+                }
+                set_global_flag = jf_kiev_zhukov_sent
+                country_event = { id = jf_kiev.1 }
+            }
+            if = {
+                limit = {
+                    NOT = { date < 1941.9.11 }
+                    date < 1941.10.2
+                    NOT = { has_global_flag = jf_kiev_last_sent }
+                    has_global_flag = jf_kiev_chose_south
+                    has_global_flag = jf_kiev_chose_hold
+                    controls_state = 91
+                    NOT = { AND = { controls_state = 99 controls_state = 102 } }
+                }
+                set_global_flag = jf_kiev_last_sent
+                country_event = { id = jf_kiev.3 }
+            }
+        }
+    }
+
+    on_daily_GER = {
+        effect = {
+            if = {
+                limit = {
+                    NOT = { date < 1941.8.21 }
+                    date < 1941.9.11
+                    NOT = { has_global_flag = jf_kiev_directive_sent }
+                    controls_state = 20
+                    NOT = { controls_state = 91 }
+                    NOT = { controls_state = 241 }
+                }
+                set_global_flag = jf_kiev_directive_sent
+                country_event = { id = jf_kiev.2 }
+            }
+        }
+    }
+
+    # Record even a brief occupation between daily checks.
+    on_state_control_changed = {
+        effect = {
+            if = {
+                limit = { FROM.FROM = { OR = { state = 91 state = 241 } } }
+                SOV = { jf_kiev_check_cities = yes }
+            }
+        }
+    }
+}
