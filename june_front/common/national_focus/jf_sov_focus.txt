@@ -22,7 +22,7 @@ focus_tree = {
 		cost = 2
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			add_political_power = 100
@@ -78,7 +78,7 @@ focus_tree = {
 		prerequisite = { focus = JF_SOV_gko }
 		search_filters = { FOCUS_FILTER_MANPOWER }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			add_manpower = 100000
@@ -180,7 +180,7 @@ focus_tree = {
 		prerequisite = { focus = JF_SOV_fourteen_ages }
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			hidden_effect = {
@@ -296,7 +296,7 @@ focus_tree = {
 		prerequisite = { focus = JF_SOV_partisans }
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			hidden_effect = {
@@ -718,7 +718,7 @@ focus_tree = {
 		cost = 2
 		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			add_command_power = 30
@@ -746,7 +746,7 @@ focus_tree = {
 		prerequisite = { focus = JF_SOV_stavka }
 		search_filters = { FOCUS_FILTER_MANPOWER }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			add_manpower = 100000
@@ -774,7 +774,7 @@ focus_tree = {
 		prerequisite = { focus = JF_SOV_stavka }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			add_equipment_to_stockpile = {
@@ -891,7 +891,7 @@ focus_tree = {
 		prerequisite = { focus = JF_SOV_reserves }
 		search_filters = { FOCUS_FILTER_MANPOWER }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			if = {
@@ -950,7 +950,7 @@ focus_tree = {
 		prerequisite = { focus = JF_SOV_tank_hunters }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			hidden_effect = {
@@ -987,7 +987,7 @@ focus_tree = {
 		prerequisite = { focus = JF_SOV_tank_hunters }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			add_equipment_to_stockpile = {
@@ -1145,7 +1145,7 @@ focus_tree = {
 		prerequisite = { focus = JF_SOV_siberians }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			army_experience = 20
@@ -1177,7 +1177,7 @@ focus_tree = {
 		prerequisite = { focus = JF_SOV_katyusha }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			add_tech_bonus = {
@@ -1267,7 +1267,7 @@ focus_tree = {
 		prerequisite = { focus = JF_SOV_guards }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			add_doctrine_cost_reduction = {
@@ -1335,7 +1335,7 @@ focus_tree = {
 		prerequisite = { focus = JF_SOV_artillery_offensive }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			add_equipment_to_stockpile = {
@@ -1355,34 +1355,6 @@ focus_tree = {
 				tooltip = army_artillery_attack_factor_tt
 			}
 			hidden_effect = { force_update_dynamic_modifier = yes }
-		}
-	}
-
-	focus = {
-		id = JF_SOV_uranus
-		icon = GFX_goal_generic_occupy_start_war
-		x = 19
-		y = 5
-		cost = 4
-		prerequisite = { focus = JF_SOV_tank_corps }
-		available = {
-			has_war_with = GER
-		}
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		ai_will_do = {
-			base = 10
-		}
-		completion_reward = {
-			add_doctrine_cost_reduction = {
-				name = JF_SOV_uranus
-				cost_reduction = 0.25
-				uses = 1
-				category = land_doctrine
-			}
-			add_timed_idea = {
-				idea = JF_SOV_uranus_spirit
-				days = 90
-			}
 		}
 	}
 
@@ -1467,10 +1439,9 @@ focus_tree = {
 		y = 6
 		cost = 4
 		prerequisite = { focus = JF_SOV_tank_corps }
-		prerequisite = { focus = JF_SOV_uranus }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			hidden_effect = {
@@ -1577,18 +1548,28 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = JF_SOV_deep_operation }
 		prerequisite = { focus = JF_SOV_kuban }
-		available = {
-			has_war_with = GER
-		}
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		ai_will_do = {
 			base = 10
 		}
 		completion_reward = {
-			add_timed_idea = {
-				idea = JF_SOV_ten_blows_spirit
-				days = 180
+			add_command_power = 50
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = jf_sov_army } } }
+					add_dynamic_modifier = { modifier = jf_sov_army }
+				}
 			}
+			custom_effect_tooltip = jf_sov_army_tt
+			add_to_variable = {
+				jf_sov_army_max_planning_factor = 0.05
+				tooltip = max_planning_factor_tt
+			}
+			add_to_variable = {
+				jf_sov_army_supply_consumption_factor = -0.05
+				tooltip = supply_consumption_factor_tt
+			}
+			hidden_effect = { force_update_dynamic_modifier = yes }
 		}
 	}
 
@@ -2419,6 +2400,1120 @@ focus_tree = {
 				tooltip = production_speed_buildings_factor_tt
 			}
 			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_SOV_genshtab
+		icon = GFX_focus_generic_commission
+		x = 52
+		y = 0
+		cost = 2
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 30
+		}
+		completion_reward = {
+			army_experience = 10
+			add_command_power = 20
+		}
+	}
+
+	focus = {
+		id = JF_SOV_active_defence
+		icon = GFX_goal_generic_defence
+		x = 51
+		y = 1
+		cost = 4
+		prerequisite = { focus = JF_SOV_genshtab }
+		mutually_exclusive = { focus = JF_SOV_kharkov }
+		available = {
+			has_war_with = GER
+			date > 1942.3.15
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 60
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { has_idea = JF_SOV_kharkov_spirit }
+					remove_ideas = JF_SOV_kharkov_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_uranus_spirit }
+					remove_ideas = JF_SOV_uranus_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_mars_spirit }
+					remove_ideas = JF_SOV_mars_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_rumyantsev_spirit }
+					remove_ideas = JF_SOV_rumyantsev_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_suvorov_spirit }
+					remove_ideas = JF_SOV_suvorov_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_bagration_spirit }
+					remove_ideas = JF_SOV_bagration_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_balkans_spirit }
+					remove_ideas = JF_SOV_balkans_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_vistula_oder_spirit }
+					remove_ideas = JF_SOV_vistula_oder_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_berlin_spirit }
+					remove_ideas = JF_SOV_berlin_spirit
+				}
+			}
+			add_timed_idea = {
+				idea = JF_SOV_active_defence_spirit
+				days = 150
+			}
+			custom_effect_tooltip = JF_SOV_active_defence_tt
+			hidden_effect = {
+				set_country_flag = jf_plan_taken
+				19 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				20 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				38 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				39 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				241 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				242 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				244 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				252 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				253 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				254 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				255 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				256 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				443 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				444 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				445 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				449 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				450 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				451 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				452 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				453 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				454 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				455 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				456 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				457 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				458 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				459 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				460 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				461 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				462 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				463 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				464 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				465 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				466 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				467 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				473 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				474 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				476 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+				477 = { add_dynamic_modifier = { modifier = JF_SOV_active_defence_region scope = SOV days = 150 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_kharkov
+		icon = GFX_goal_generic_attack_allies
+		x = 53
+		y = 1
+		cost = 4
+		prerequisite = { focus = JF_SOV_genshtab }
+		mutually_exclusive = { focus = JF_SOV_active_defence }
+		available = {
+			has_war_with = GER
+			date > 1942.3.15
+			OR = {
+				NOT = { controls_state = 245 }
+				NOT = { controls_state = 101 }
+				NOT = { controls_state = 103 }
+				NOT = { controls_state = 260 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { has_idea = JF_SOV_active_defence_spirit }
+					remove_ideas = JF_SOV_active_defence_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_uranus_spirit }
+					remove_ideas = JF_SOV_uranus_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_mars_spirit }
+					remove_ideas = JF_SOV_mars_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_rumyantsev_spirit }
+					remove_ideas = JF_SOV_rumyantsev_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_suvorov_spirit }
+					remove_ideas = JF_SOV_suvorov_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_bagration_spirit }
+					remove_ideas = JF_SOV_bagration_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_balkans_spirit }
+					remove_ideas = JF_SOV_balkans_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_vistula_oder_spirit }
+					remove_ideas = JF_SOV_vistula_oder_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_berlin_spirit }
+					remove_ideas = JF_SOV_berlin_spirit
+				}
+			}
+			add_timed_idea = {
+				idea = JF_SOV_kharkov_spirit
+				days = 75
+			}
+			custom_effect_tooltip = JF_SOV_kharkov_tt
+			hidden_effect = {
+				set_country_flag = jf_plan_taken
+				101 = { add_dynamic_modifier = { modifier = JF_SOV_kharkov_region scope = SOV days = 75 } }
+				103 = { add_dynamic_modifier = { modifier = JF_SOV_kharkov_region scope = SOV days = 75 } }
+				245 = { add_dynamic_modifier = { modifier = JF_SOV_kharkov_region scope = SOV days = 75 } }
+				246 = { add_dynamic_modifier = { modifier = JF_SOV_kharkov_region scope = SOV days = 75 } }
+				258 = { add_dynamic_modifier = { modifier = JF_SOV_kharkov_region scope = SOV days = 75 } }
+				259 = { add_dynamic_modifier = { modifier = JF_SOV_kharkov_region scope = SOV days = 75 } }
+				260 = { add_dynamic_modifier = { modifier = JF_SOV_kharkov_region scope = SOV days = 75 } }
+				517 = { add_dynamic_modifier = { modifier = JF_SOV_kharkov_region scope = SOV days = 75 } }
+				519 = { add_dynamic_modifier = { modifier = JF_SOV_kharkov_region scope = SOV days = 75 } }
+				526 = { add_dynamic_modifier = { modifier = JF_SOV_kharkov_region scope = SOV days = 75 } }
+				527 = { add_dynamic_modifier = { modifier = JF_SOV_kharkov_region scope = SOV days = 75 } }
+				528 = { add_dynamic_modifier = { modifier = JF_SOV_kharkov_region scope = SOV days = 75 } }
+				529 = { add_dynamic_modifier = { modifier = JF_SOV_kharkov_region scope = SOV days = 75 } }
+				530 = { add_dynamic_modifier = { modifier = JF_SOV_kharkov_region scope = SOV days = 75 } }
+				531 = { add_dynamic_modifier = { modifier = JF_SOV_kharkov_region scope = SOV days = 75 } }
+				532 = { add_dynamic_modifier = { modifier = JF_SOV_kharkov_region scope = SOV days = 75 } }
+				547 = { add_dynamic_modifier = { modifier = JF_SOV_kharkov_region scope = SOV days = 75 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_uranus
+		icon = GFX_goal_generic_occupy_start_war
+		x = 51
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_SOV_active_defence focus = JF_SOV_kharkov }
+		mutually_exclusive = { focus = JF_SOV_mars }
+		available = {
+			has_war_with = GER
+			date > 1942.10.10
+			OR = {
+				NOT = { controls_state = 91 }
+				NOT = { controls_state = 101 }
+				NOT = { controls_state = 103 }
+				NOT = { controls_state = 517 }
+				NOT = { controls_state = 245 }
+				NOT = { controls_state = 260 }
+				NOT = { controls_state = 534 }
+				NOT = { controls_state = 542 }
+				NOT = { controls_state = 560 }
+			}
+			has_completed_focus = JF_SOV_tank_corps
+			has_completed_focus = JF_SOV_artillery_offensive
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 60
+		}
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = JF_SOV_uranus
+				cost_reduction = 0.25
+				uses = 1
+				category = land_doctrine
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_idea = JF_SOV_active_defence_spirit }
+					remove_ideas = JF_SOV_active_defence_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_kharkov_spirit }
+					remove_ideas = JF_SOV_kharkov_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_mars_spirit }
+					remove_ideas = JF_SOV_mars_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_rumyantsev_spirit }
+					remove_ideas = JF_SOV_rumyantsev_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_suvorov_spirit }
+					remove_ideas = JF_SOV_suvorov_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_bagration_spirit }
+					remove_ideas = JF_SOV_bagration_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_balkans_spirit }
+					remove_ideas = JF_SOV_balkans_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_vistula_oder_spirit }
+					remove_ideas = JF_SOV_vistula_oder_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_berlin_spirit }
+					remove_ideas = JF_SOV_berlin_spirit
+				}
+			}
+			add_timed_idea = {
+				idea = JF_SOV_uranus_spirit
+				days = 120
+			}
+			custom_effect_tooltip = JF_SOV_uranus_tt
+			hidden_effect = {
+				set_country_flag = jf_plan_taken
+				101 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				103 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				111 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				245 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				246 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				258 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				259 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				260 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				261 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				262 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				498 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				517 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				519 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				525 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				526 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				527 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				528 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				529 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				530 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				531 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				532 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				533 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				534 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				535 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				536 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				538 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				539 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				540 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				541 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				544 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				545 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				547 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				549 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				550 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				553 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				554 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				555 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				556 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				557 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				558 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				559 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				560 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+				561 = { add_dynamic_modifier = { modifier = JF_SOV_uranus_region scope = SOV days = 120 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_mars
+		icon = GFX_goal_generic_position_armies
+		x = 53
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_SOV_active_defence focus = JF_SOV_kharkov }
+		mutually_exclusive = { focus = JF_SOV_uranus }
+		available = {
+			has_war_with = GER
+			date > 1942.10.10
+			OR = {
+				NOT = { controls_state = 59 }
+				NOT = { controls_state = 40 }
+				NOT = { controls_state = 61 }
+				NOT = { controls_state = 62 }
+				NOT = { controls_state = 20 }
+				NOT = { controls_state = 39 }
+				NOT = { controls_state = 38 }
+			}
+			has_completed_focus = JF_SOV_tank_corps
+			has_completed_focus = JF_SOV_artillery_offensive
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = JF_SOV_mars
+				cost_reduction = 0.25
+				uses = 1
+				category = land_doctrine
+			}
+			hidden_effect = {
+				if = {
+					limit = { has_idea = JF_SOV_active_defence_spirit }
+					remove_ideas = JF_SOV_active_defence_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_kharkov_spirit }
+					remove_ideas = JF_SOV_kharkov_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_uranus_spirit }
+					remove_ideas = JF_SOV_uranus_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_rumyantsev_spirit }
+					remove_ideas = JF_SOV_rumyantsev_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_suvorov_spirit }
+					remove_ideas = JF_SOV_suvorov_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_bagration_spirit }
+					remove_ideas = JF_SOV_bagration_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_balkans_spirit }
+					remove_ideas = JF_SOV_balkans_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_vistula_oder_spirit }
+					remove_ideas = JF_SOV_vistula_oder_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_berlin_spirit }
+					remove_ideas = JF_SOV_berlin_spirit
+				}
+			}
+			add_timed_idea = {
+				idea = JF_SOV_mars_spirit
+				days = 120
+			}
+			custom_effect_tooltip = JF_SOV_mars_tt
+			hidden_effect = {
+				set_country_flag = jf_plan_taken
+				20 = { add_dynamic_modifier = { modifier = JF_SOV_mars_region scope = SOV days = 120 } }
+				34 = { add_dynamic_modifier = { modifier = JF_SOV_mars_region scope = SOV days = 120 } }
+				38 = { add_dynamic_modifier = { modifier = JF_SOV_mars_region scope = SOV days = 120 } }
+				39 = { add_dynamic_modifier = { modifier = JF_SOV_mars_region scope = SOV days = 120 } }
+				40 = { add_dynamic_modifier = { modifier = JF_SOV_mars_region scope = SOV days = 120 } }
+				61 = { add_dynamic_modifier = { modifier = JF_SOV_mars_region scope = SOV days = 120 } }
+				62 = { add_dynamic_modifier = { modifier = JF_SOV_mars_region scope = SOV days = 120 } }
+				443 = { add_dynamic_modifier = { modifier = JF_SOV_mars_region scope = SOV days = 120 } }
+				449 = { add_dynamic_modifier = { modifier = JF_SOV_mars_region scope = SOV days = 120 } }
+				450 = { add_dynamic_modifier = { modifier = JF_SOV_mars_region scope = SOV days = 120 } }
+				451 = { add_dynamic_modifier = { modifier = JF_SOV_mars_region scope = SOV days = 120 } }
+				452 = { add_dynamic_modifier = { modifier = JF_SOV_mars_region scope = SOV days = 120 } }
+				453 = { add_dynamic_modifier = { modifier = JF_SOV_mars_region scope = SOV days = 120 } }
+				454 = { add_dynamic_modifier = { modifier = JF_SOV_mars_region scope = SOV days = 120 } }
+				455 = { add_dynamic_modifier = { modifier = JF_SOV_mars_region scope = SOV days = 120 } }
+				476 = { add_dynamic_modifier = { modifier = JF_SOV_mars_region scope = SOV days = 120 } }
+				477 = { add_dynamic_modifier = { modifier = JF_SOV_mars_region scope = SOV days = 120 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_rumyantsev
+		icon = GFX_focus_generic_army_tanks2
+		x = 51
+		y = 3
+		cost = 4
+		prerequisite = { focus = JF_SOV_uranus focus = JF_SOV_mars }
+		mutually_exclusive = { focus = JF_SOV_suvorov }
+		available = {
+			has_war_with = GER
+			date > 1943.6.1
+			OR = {
+				NOT = { controls_state = 101 }
+				NOT = { controls_state = 102 }
+				NOT = { controls_state = 99 }
+				NOT = { controls_state = 498 }
+				NOT = { controls_state = 245 }
+				NOT = { controls_state = 246 }
+				NOT = { controls_state = 100 }
+				NOT = { controls_state = 243 }
+				NOT = { controls_state = 21 }
+			}
+			has_completed_focus = JF_SOV_breakthrough_artillery
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 60
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { has_idea = JF_SOV_active_defence_spirit }
+					remove_ideas = JF_SOV_active_defence_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_kharkov_spirit }
+					remove_ideas = JF_SOV_kharkov_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_uranus_spirit }
+					remove_ideas = JF_SOV_uranus_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_mars_spirit }
+					remove_ideas = JF_SOV_mars_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_suvorov_spirit }
+					remove_ideas = JF_SOV_suvorov_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_bagration_spirit }
+					remove_ideas = JF_SOV_bagration_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_balkans_spirit }
+					remove_ideas = JF_SOV_balkans_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_vistula_oder_spirit }
+					remove_ideas = JF_SOV_vistula_oder_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_berlin_spirit }
+					remove_ideas = JF_SOV_berlin_spirit
+				}
+			}
+			add_timed_idea = {
+				idea = JF_SOV_rumyantsev_spirit
+				days = 120
+			}
+			custom_effect_tooltip = JF_SOV_rumyantsev_tt
+			hidden_effect = {
+				set_country_flag = jf_plan_taken
+				21 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				99 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				100 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				101 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				102 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				243 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				245 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				246 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				257 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				258 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				475 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				478 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				480 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				481 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				482 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				483 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				498 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				499 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				502 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				503 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				504 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				528 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				529 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+				532 = { add_dynamic_modifier = { modifier = JF_SOV_rumyantsev_region scope = SOV days = 120 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_suvorov
+		icon = GFX_focus_generic_army_attack
+		x = 53
+		y = 3
+		cost = 4
+		prerequisite = { focus = JF_SOV_uranus focus = JF_SOV_mars }
+		mutually_exclusive = { focus = JF_SOV_rumyantsev }
+		available = {
+			has_war_with = GER
+			date > 1943.6.1
+			OR = {
+				NOT = { controls_state = 40 }
+				NOT = { controls_state = 61 }
+				NOT = { controls_state = 62 }
+				NOT = { controls_state = 20 }
+				NOT = { controls_state = 449 }
+				NOT = { controls_state = 450 }
+				NOT = { controls_state = 21 }
+			}
+			has_completed_focus = JF_SOV_breakthrough_artillery
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { has_idea = JF_SOV_active_defence_spirit }
+					remove_ideas = JF_SOV_active_defence_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_kharkov_spirit }
+					remove_ideas = JF_SOV_kharkov_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_uranus_spirit }
+					remove_ideas = JF_SOV_uranus_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_mars_spirit }
+					remove_ideas = JF_SOV_mars_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_rumyantsev_spirit }
+					remove_ideas = JF_SOV_rumyantsev_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_bagration_spirit }
+					remove_ideas = JF_SOV_bagration_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_balkans_spirit }
+					remove_ideas = JF_SOV_balkans_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_vistula_oder_spirit }
+					remove_ideas = JF_SOV_vistula_oder_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_berlin_spirit }
+					remove_ideas = JF_SOV_berlin_spirit
+				}
+			}
+			add_timed_idea = {
+				idea = JF_SOV_suvorov_spirit
+				days = 120
+			}
+			custom_effect_tooltip = JF_SOV_suvorov_tt
+			hidden_effect = {
+				set_country_flag = jf_plan_taken
+				20 = { add_dynamic_modifier = { modifier = JF_SOV_suvorov_region scope = SOV days = 120 } }
+				21 = { add_dynamic_modifier = { modifier = JF_SOV_suvorov_region scope = SOV days = 120 } }
+				39 = { add_dynamic_modifier = { modifier = JF_SOV_suvorov_region scope = SOV days = 120 } }
+				40 = { add_dynamic_modifier = { modifier = JF_SOV_suvorov_region scope = SOV days = 120 } }
+				61 = { add_dynamic_modifier = { modifier = JF_SOV_suvorov_region scope = SOV days = 120 } }
+				62 = { add_dynamic_modifier = { modifier = JF_SOV_suvorov_region scope = SOV days = 120 } }
+				449 = { add_dynamic_modifier = { modifier = JF_SOV_suvorov_region scope = SOV days = 120 } }
+				450 = { add_dynamic_modifier = { modifier = JF_SOV_suvorov_region scope = SOV days = 120 } }
+				451 = { add_dynamic_modifier = { modifier = JF_SOV_suvorov_region scope = SOV days = 120 } }
+				452 = { add_dynamic_modifier = { modifier = JF_SOV_suvorov_region scope = SOV days = 120 } }
+				453 = { add_dynamic_modifier = { modifier = JF_SOV_suvorov_region scope = SOV days = 120 } }
+				454 = { add_dynamic_modifier = { modifier = JF_SOV_suvorov_region scope = SOV days = 120 } }
+				455 = { add_dynamic_modifier = { modifier = JF_SOV_suvorov_region scope = SOV days = 120 } }
+				477 = { add_dynamic_modifier = { modifier = JF_SOV_suvorov_region scope = SOV days = 120 } }
+				479 = { add_dynamic_modifier = { modifier = JF_SOV_suvorov_region scope = SOV days = 120 } }
+				480 = { add_dynamic_modifier = { modifier = JF_SOV_suvorov_region scope = SOV days = 120 } }
+				490 = { add_dynamic_modifier = { modifier = JF_SOV_suvorov_region scope = SOV days = 120 } }
+				491 = { add_dynamic_modifier = { modifier = JF_SOV_suvorov_region scope = SOV days = 120 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_bagration
+		icon = GFX_focus_generic_tank_assault
+		x = 51
+		y = 4
+		cost = 4
+		prerequisite = { focus = JF_SOV_rumyantsev focus = JF_SOV_suvorov }
+		mutually_exclusive = { focus = JF_SOV_balkans }
+		available = {
+			has_war_with = GER
+			date > 1944.4.20
+			OR = {
+				controls_state = 20
+				controls_state = 64
+				controls_state = 450
+				controls_state = 34
+				controls_state = 91
+			}
+			OR = {
+				NOT = { controls_state = 40 }
+				NOT = { controls_state = 61 }
+				NOT = { controls_state = 62 }
+				NOT = { controls_state = 63 }
+				NOT = { controls_state = 59 }
+				NOT = { controls_state = 66 }
+				NOT = { controls_state = 53 }
+				NOT = { controls_state = 68 }
+			}
+			has_completed_focus = JF_SOV_tank_armies
+			has_completed_focus = JF_SOV_central_staff
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 60
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { has_idea = JF_SOV_active_defence_spirit }
+					remove_ideas = JF_SOV_active_defence_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_kharkov_spirit }
+					remove_ideas = JF_SOV_kharkov_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_uranus_spirit }
+					remove_ideas = JF_SOV_uranus_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_mars_spirit }
+					remove_ideas = JF_SOV_mars_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_rumyantsev_spirit }
+					remove_ideas = JF_SOV_rumyantsev_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_suvorov_spirit }
+					remove_ideas = JF_SOV_suvorov_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_balkans_spirit }
+					remove_ideas = JF_SOV_balkans_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_vistula_oder_spirit }
+					remove_ideas = JF_SOV_vistula_oder_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_berlin_spirit }
+					remove_ideas = JF_SOV_berlin_spirit
+				}
+			}
+			add_timed_idea = {
+				idea = JF_SOV_bagration_spirit
+				days = 120
+			}
+			custom_effect_tooltip = JF_SOV_bagration_tt
+			hidden_effect = {
+				set_country_flag = jf_plan_taken
+				11 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				40 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				41 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				42 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				50 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				51 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				53 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				55 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				56 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				57 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				58 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				59 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				60 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				61 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				62 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				63 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				64 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				65 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				66 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				67 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				68 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				235 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				240 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				293 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				484 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				485 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				486 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				487 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				488 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				489 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				491 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				492 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				493 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				494 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				495 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				496 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+				497 = { add_dynamic_modifier = { modifier = JF_SOV_bagration_region scope = SOV days = 120 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_balkans
+		icon = GFX_focus_generic_combined_arms
+		x = 53
+		y = 4
+		cost = 4
+		prerequisite = { focus = JF_SOV_rumyantsev focus = JF_SOV_suvorov }
+		mutually_exclusive = { focus = JF_SOV_bagration }
+		available = {
+			has_war_with = GER
+			date > 1944.4.20
+			OR = {
+				controls_state = 91
+				controls_state = 105
+				controls_state = 106
+				controls_state = 108
+				controls_state = 96
+				controls_state = 95
+			}
+			OR = {
+				NOT = { controls_state = 108 }
+				NOT = { controls_state = 112 }
+				NOT = { controls_state = 113 }
+				NOT = { controls_state = 114 }
+				NOT = { controls_state = 210 }
+				NOT = { controls_state = 3 }
+			}
+			has_completed_focus = JF_SOV_tank_armies
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { has_idea = JF_SOV_active_defence_spirit }
+					remove_ideas = JF_SOV_active_defence_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_kharkov_spirit }
+					remove_ideas = JF_SOV_kharkov_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_uranus_spirit }
+					remove_ideas = JF_SOV_uranus_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_mars_spirit }
+					remove_ideas = JF_SOV_mars_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_rumyantsev_spirit }
+					remove_ideas = JF_SOV_rumyantsev_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_suvorov_spirit }
+					remove_ideas = JF_SOV_suvorov_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_bagration_spirit }
+					remove_ideas = JF_SOV_bagration_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_vistula_oder_spirit }
+					remove_ideas = JF_SOV_vistula_oder_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_berlin_spirit }
+					remove_ideas = JF_SOV_berlin_spirit
+				}
+			}
+			add_timed_idea = {
+				idea = JF_SOV_balkans_spirit
+				days = 120
+			}
+			custom_effect_tooltip = JF_SOV_balkans_tt
+			hidden_effect = {
+				set_country_flag = jf_plan_taken
+				3 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				94 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				96 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				108 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				112 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				113 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				114 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				163 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				164 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				180 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				204 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				206 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				207 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				208 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				209 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				210 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				211 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				212 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				213 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				302 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				512 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				513 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				514 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				515 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+				516 = { add_dynamic_modifier = { modifier = JF_SOV_balkans_region scope = SOV days = 120 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_vistula_oder
+		icon = GFX_goal_generic_army_tanks
+		x = 52
+		y = 5
+		cost = 4
+		prerequisite = { focus = JF_SOV_bagration focus = JF_SOV_balkans }
+		available = {
+			has_war_with = GER
+			OR = {
+				controls_state = 68
+				controls_state = 69
+				controls_state = 85
+				controls_state = 158
+				controls_state = 56
+			}
+			OR = {
+				NOT = { controls_state = 10 }
+				NOT = { controls_state = 118 }
+				NOT = { controls_state = 151 }
+				NOT = { controls_state = 130 }
+				NOT = { controls_state = 125 }
+				NOT = { controls_state = 138 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 60
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { has_idea = JF_SOV_active_defence_spirit }
+					remove_ideas = JF_SOV_active_defence_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_kharkov_spirit }
+					remove_ideas = JF_SOV_kharkov_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_uranus_spirit }
+					remove_ideas = JF_SOV_uranus_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_mars_spirit }
+					remove_ideas = JF_SOV_mars_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_rumyantsev_spirit }
+					remove_ideas = JF_SOV_rumyantsev_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_suvorov_spirit }
+					remove_ideas = JF_SOV_suvorov_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_bagration_spirit }
+					remove_ideas = JF_SOV_bagration_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_balkans_spirit }
+					remove_ideas = JF_SOV_balkans_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_berlin_spirit }
+					remove_ideas = JF_SOV_berlin_spirit
+				}
+			}
+			add_timed_idea = {
+				idea = JF_SOV_vistula_oder_spirit
+				days = 120
+			}
+			custom_effect_tooltip = JF_SOV_vistula_oder_tt
+			hidden_effect = {
+				set_country_flag = jf_plan_taken
+				5 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				10 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				54 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				55 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				69 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				70 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				71 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				72 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				73 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				74 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				75 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				76 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				77 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				78 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				79 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				80 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				81 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				82 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				83 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				84 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				117 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				118 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				119 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				120 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				121 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				122 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				123 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				124 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				125 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				126 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				127 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				128 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				129 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				130 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				131 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				132 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				138 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				139 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				140 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				149 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				150 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				151 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				152 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				153 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				154 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				155 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				156 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				238 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				239 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				286 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				287 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				288 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				290 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				294 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				295 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+				296 = { add_dynamic_modifier = { modifier = JF_SOV_vistula_oder_region scope = SOV days = 120 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_SOV_berlin
+		icon = GFX_focus_attack_germany
+		x = 52
+		y = 6
+		cost = 4
+		prerequisite = { focus = JF_SOV_vistula_oder }
+		available = {
+			has_war_with = GER
+			OR = {
+				controls_state = 130
+				controls_state = 138
+				controls_state = 133
+				controls_state = 282
+				controls_state = 131
+				controls_state = 286
+			}
+			OR = {
+				NOT = { controls_state = 1 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 60
+		}
+		completion_reward = {
+			add_war_support = 0.05
+			hidden_effect = {
+				if = {
+					limit = { has_idea = JF_SOV_active_defence_spirit }
+					remove_ideas = JF_SOV_active_defence_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_kharkov_spirit }
+					remove_ideas = JF_SOV_kharkov_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_uranus_spirit }
+					remove_ideas = JF_SOV_uranus_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_mars_spirit }
+					remove_ideas = JF_SOV_mars_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_rumyantsev_spirit }
+					remove_ideas = JF_SOV_rumyantsev_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_suvorov_spirit }
+					remove_ideas = JF_SOV_suvorov_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_bagration_spirit }
+					remove_ideas = JF_SOV_bagration_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_balkans_spirit }
+					remove_ideas = JF_SOV_balkans_spirit
+				}
+				if = {
+					limit = { has_idea = JF_SOV_vistula_oder_spirit }
+					remove_ideas = JF_SOV_vistula_oder_spirit
+				}
+			}
+			add_timed_idea = {
+				idea = JF_SOV_berlin_spirit
+				days = 90
+			}
+			custom_effect_tooltip = JF_SOV_berlin_tt
+			hidden_effect = {
+				set_country_flag = jf_plan_taken
+				1 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				132 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				133 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				134 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				135 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				136 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				137 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				141 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				147 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				274 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				275 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				276 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				277 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				278 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				279 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				280 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				281 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				282 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				283 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				284 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				285 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				286 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				287 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+				289 = { add_dynamic_modifier = { modifier = JF_SOV_berlin_region scope = SOV days = 90 } }
+			}
 		}
 	}
 }

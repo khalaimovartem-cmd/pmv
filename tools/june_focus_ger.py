@@ -113,9 +113,6 @@ F('siege_guns', 24, 4, 3, 'mountain_jaeger', C + 'railway_gun', 'RESEARCH', 'О�
 F('reich_defence', 27, 4, 3, 'fw_190', C + 'air_defense', 'AIR_XP', 'ПВО рейха', 'Defence of the Reich',
   'Истребители и зенитки отзывают с Востока домой. Пехоте всё чаще приходится смотреть на чужие самолёты.',
   lambda: [guns_against_planes('Берлин', 'Гамбург', 'Лейпциг', 'Мюнхен'), economy(industry_air_damage_factor=-0.10), air(air_cas_efficiency=-0.03)])
-F('blau', 20, 5, 4, 'panther|tiger;grenadiers', G + 'occupy_states_ongoing_war', 'WAR_SUPPORT', 'План «Блау»', 'Case Blue',
-  'Сил на весь фронт больше нет. Летом 1942 года ударят только на юге: Дон, Волга, кавказская нефть.',
-  lambda: [fuel(50000), timed(120, army_attack_factor=0.10, army_speed_factor=0.05, supply_consumption_factor=-0.05)], needs=holds('Харьков'))
 F('panther_wotan', 23, 5, 4, 'grenadiers', 'GFX_goal_fortify_the_westwall', 'MANPOWER', 'Линия «Пантера — Вотан»', 'Panther-Wotan Line',
   'Восточный вал тянут от Нарвы по Днепру к морю. Бетона хватает на отдельные участки.',
   lambda: forts('Нарва', 'Псков', 'Витебск', 'Орша', 'Могилёв', 'Гомель', 'Киев', 'Днепропетровск', 'Запорожье'),
@@ -123,9 +120,6 @@ F('panther_wotan', 23, 5, 4, 'grenadiers', 'GFX_goal_fortify_the_westwall', 'MAN
 F('jets', 27, 5, 5, 'reich_defence', C + 'jet_planes', 'RESEARCH', 'Реактивный истребитель', 'Jet Fighter',
   'Ме-262 быстрее всего, что летает. Не хватает двигателей, лётчиков и керосина.',
   lambda: tech('jet_technology', bonus=1.0))
-F('citadel', 18, 6, 4, 'blau', G + 'army_doctrines', 'WAR_SUPPORT', 'Операция «Цитадель»', 'Operation Citadel',
-  'Два удара под основание выступа. Удар откладывают ради новых танков, а оборону перед ним тем временем строят в восемь рядов.',
-  lambda: [timed(45, army_armor_attack_factor=0.15, breakthrough_factor=0.10, air_mission_efficiency=0.10)], needs=holds('Орёл', 'Харьков'))
 F('mobile_defence', 22, 6, 4, 'panther_wotan', C + 'defensive_reorganization', 'ARMY_XP', 'Подвижная оборона', 'Mobile Defence',
   'Передний край держат посты, за ним ждут танковые резервы. Манштейн называет это ударом с тыльной стороны ладони.',
   lambda: [T.doctrine(), army(army_defence_factor=0.05, army_org_regain=0.05)])

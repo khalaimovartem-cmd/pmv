@@ -319,3 +319,131 @@ jf_slo_economy = {
 	production_factory_efficiency_gain_factor = jf_slo_economy_production_factory_efficiency_gain_factor
 	consumer_goods_factor = jf_slo_economy_consumer_goods_factor
 }
+
+JF_SOV_active_defence_region = {
+	enable = { always = yes }
+	remove_trigger = { SOV = { NOT = { has_idea = JF_SOV_active_defence_spirit } } }
+	icon = GFX_modifiers_generic_military_plans
+	army_defence_factor = 0.1
+}
+
+JF_SOV_kharkov_region = {
+	enable = { always = yes }
+	remove_trigger = { SOV = { NOT = { has_idea = JF_SOV_kharkov_spirit } } }
+	icon = GFX_modifiers_generic_military_plans
+	army_attack_factor = 0.12
+	breakthrough_factor = 0.05
+}
+
+JF_SOV_uranus_region = {
+	enable = { always = yes }
+	remove_trigger = { SOV = { NOT = { has_idea = JF_SOV_uranus_spirit } } }
+	icon = GFX_modifiers_generic_military_plans
+	army_attack_factor = 0.12
+	breakthrough_factor = 0.15
+}
+
+JF_SOV_mars_region = {
+	enable = { always = yes }
+	remove_trigger = { SOV = { NOT = { has_idea = JF_SOV_mars_spirit } } }
+	icon = GFX_modifiers_generic_military_plans
+	army_attack_factor = 0.17
+	breakthrough_factor = 0.1
+}
+
+JF_SOV_rumyantsev_region = {
+	enable = { always = yes }
+	remove_trigger = { SOV = { NOT = { has_idea = JF_SOV_rumyantsev_spirit } } }
+	icon = GFX_modifiers_generic_military_plans
+	army_attack_factor = 0.12
+	breakthrough_factor = 0.12
+}
+
+JF_SOV_suvorov_region = {
+	enable = { always = yes }
+	remove_trigger = { SOV = { NOT = { has_idea = JF_SOV_suvorov_spirit } } }
+	icon = GFX_modifiers_generic_military_plans
+	army_attack_factor = 0.15
+	breakthrough_factor = 0.12
+}
+
+JF_SOV_bagration_region = {
+	enable = { always = yes }
+	remove_trigger = { SOV = { NOT = { has_idea = JF_SOV_bagration_spirit } } }
+	icon = GFX_modifiers_generic_military_plans
+	army_attack_factor = 0.15
+	breakthrough_factor = 0.15
+}
+
+JF_SOV_balkans_region = {
+	enable = { always = yes }
+	remove_trigger = { SOV = { NOT = { has_idea = JF_SOV_balkans_spirit } } }
+	icon = GFX_modifiers_generic_military_plans
+	army_attack_factor = 0.15
+	breakthrough_factor = 0.15
+}
+
+JF_SOV_vistula_oder_region = {
+	enable = { always = yes }
+	remove_trigger = { SOV = { NOT = { has_idea = JF_SOV_vistula_oder_spirit } } }
+	icon = GFX_modifiers_generic_military_plans
+	army_attack_factor = 0.12
+	breakthrough_factor = 0.15
+}
+
+JF_SOV_berlin_region = {
+	enable = { always = yes }
+	remove_trigger = { SOV = { NOT = { has_idea = JF_SOV_berlin_spirit } } }
+	icon = GFX_modifiers_generic_military_plans
+	army_attack_factor = 0.15
+	breakthrough_factor = 0.15
+}
+
+JF_GER_blau_region = {
+	enable = { always = yes }
+	remove_trigger = { GER = { NOT = { has_idea = JF_GER_blau_spirit } } }
+	icon = GFX_modifiers_generic_military_plans
+	army_attack_factor = 0.12
+	breakthrough_factor = 0.1
+}
+
+JF_GER_zarenkrone_region = {
+	enable = { always = yes }
+	remove_trigger = { GER = { NOT = { has_idea = JF_GER_zarenkrone_spirit } } }
+	icon = GFX_modifiers_generic_military_plans
+	army_attack_factor = 0.15
+	breakthrough_factor = 0.1
+}
+
+JF_GER_nordlicht_region = {
+	enable = { always = yes }
+	remove_trigger = { GER = { NOT = { has_idea = JF_GER_nordlicht_spirit } } }
+	icon = GFX_modifiers_generic_military_plans
+	army_attack_factor = 0.15
+	breakthrough_factor = 0.1
+}
+
+JF_GER_citadel_region = {
+	enable = { always = yes }
+	remove_trigger = { GER = { NOT = { has_idea = JF_GER_citadel_spirit } } }
+	icon = GFX_modifiers_generic_military_plans
+	army_attack_factor = 0.15
+	breakthrough_factor = 0.15
+}
+
+JF_GER_backhand_region = {
+	enable = { always = yes }
+	remove_trigger = { GER = { NOT = { has_idea = JF_GER_backhand_spirit } } }
+	icon = GFX_modifiers_generic_military_plans
+	army_attack_factor = 0.1
+	breakthrough_factor = 0.05
+	army_defence_factor = 0.1
+}
+
+JF_GER_spring_awakening_region = {
+	enable = { always = yes }
+	remove_trigger = { GER = { NOT = { has_idea = JF_GER_spring_awakening_spirit } } }
+	icon = GFX_modifiers_generic_military_plans
+	army_attack_factor = 0.15
+	breakthrough_factor = 0.1
+}

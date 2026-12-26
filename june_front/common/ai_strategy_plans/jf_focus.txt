@@ -7,38 +7,48 @@ jf_sov_history = {
 		is_historical_focus_on = yes
 	}
 	ai_national_focuses = {
+		JF_SOV_active_defence
+		JF_SOV_uranus
+		JF_SOV_rumyantsev
+		JF_SOV_bagration
+		JF_SOV_vistula_oder
+		JF_SOV_berlin
 		JF_SOV_gko
 		JF_SOV_stavka
 		JF_SOV_all_for_front
+		JF_SOV_genshtab
 		JF_SOV_sacred_war
-		JF_SOV_fourteen_ages
 		JF_SOV_reserves
+		JF_SOV_militia
+		JF_SOV_siberians
+		JF_SOV_mozhaisk
+		JF_SOV_guards
+		JF_SOV_counterblow
+		JF_SOV_fourteen_ages
 		JF_SOV_tank_hunters
 		JF_SOV_fighters
 		JF_SOV_overtime
 		JF_SOV_ural
 		JF_SOV_war_timetable
+		JF_SOV_tank_brigades
+		JF_SOV_katyusha
+		JF_SOV_artillery_offensive
+		JF_SOV_tank_corps
 		JF_SOV_commissars
 		JF_SOV_partisans
 		JF_SOV_london
-		JF_SOV_militia
-		JF_SOV_siberians
-		JF_SOV_tank_brigades
-		JF_SOV_katyusha
 		JF_SOV_shturmovik
 		JF_SOV_women
 		JF_SOV_ration_cards
 		JF_SOV_tankograd
 		JF_SOV_evacuees
+		JF_SOV_breakthrough_artillery
 		JF_SOV_pechora
 		JF_SOV_order_270
 		JF_SOV_parade
 		JF_SOV_central_staff
 		JF_SOV_moscow_conference
-		JF_SOV_mozhaisk
 		JF_SOV_road_of_life
-		JF_SOV_guards
-		JF_SOV_artillery_offensive
 		JF_SOV_air_armies
 		JF_SOV_defence_fund
 		JF_SOV_conveyor
@@ -46,12 +56,10 @@ jf_sov_history = {
 		JF_SOV_second_baku
 		JF_SOV_order_227
 		JF_SOV_rail_war
+		JF_SOV_tank_armies
 		JF_SOV_arctic
 		JF_SOV_persian
-		JF_SOV_counterblow
-		JF_SOV_tank_corps
 		JF_SOV_order_306
-		JF_SOV_breakthrough_artillery
 		JF_SOV_ppsh
 		JF_SOV_ammunition
 		JF_SOV_volga_aircraft
@@ -60,7 +68,6 @@ jf_sov_history = {
 		JF_SOV_orders
 		JF_SOV_comintern
 		JF_SOV_aluminium
-		JF_SOV_uranus
 		JF_SOV_assault_groups
 		JF_SOV_kuban
 		JF_SOV_front_brigades
@@ -68,7 +75,6 @@ jf_sov_history = {
 		JF_SOV_science
 		JF_SOV_epaulettes
 		JF_SOV_church
-		JF_SOV_tank_armies
 		JF_SOV_zveroboy
 		JF_SOV_rebuild
 		JF_SOV_liberation
@@ -87,35 +93,41 @@ jf_ger_history = {
 		is_historical_focus_on = yes
 	}
 	ai_national_focuses = {
+		JF_GER_blau
+		JF_GER_citadel
+		JF_GER_spring_awakening
 		JF_GER_wolfsschanze
 		JF_GER_directive_21
 		JF_GER_blitz_economy
+		JF_GER_okh
 		JF_GER_east_ministry
 		JF_GER_allies
 		JF_GER_panzer_groups
+		JF_GER_exploitation
+		JF_GER_rear_security
+		JF_GER_halt_order
 		JF_GER_infantry_march
+		JF_GER_cauldrons
+		JF_GER_field_repair
+		JF_GER_panzer_armies
 		JF_GER_air_fleets
 		JF_GER_armaments_ministry
 		JF_GER_gauge
 		JF_GER_synthetic_fuel
-		JF_GER_exploitation
 		JF_GER_arms_for_oil
 		JF_GER_allied_corps
-		JF_GER_cauldrons
-		JF_GER_field_repair
 		JF_GER_pak
 		JF_GER_winter_clothing
 		JF_GER_stukas
 		JF_GER_air_bridge
 		JF_GER_central_planning
 		JF_GER_forced_labour
+		JF_GER_panther
 		JF_GER_ukraine
 		JF_GER_ploesti
 		JF_GER_petsamo
-		JF_GER_rear_security
 		JF_GER_newsreel
 		JF_GER_eastern_battalions
-		JF_GER_panzer_armies
 		JF_GER_assault_guns
 		JF_GER_mountain_jaeger
 		JF_GER_fw_190
@@ -123,8 +135,6 @@ jf_ger_history = {
 		JF_GER_silesia
 		JF_GER_br_52
 		JF_GER_hydrogenation
-		JF_GER_halt_order
-		JF_GER_panther
 		JF_GER_grenadiers
 		JF_GER_siege_guns
 		JF_GER_reich_defence
@@ -132,7 +142,6 @@ jf_ger_history = {
 		JF_GER_simplify
 		JF_GER_save_fuel
 		JF_GER_total_war
-		JF_GER_blau
 		JF_GER_panther_wotan
 		JF_GER_jets
 		JF_GER_underground
@@ -140,7 +149,6 @@ jf_ger_history = {
 		JF_GER_wonder_weapons
 		JF_GER_volkssturm
 		JF_GER_fortresses
-		JF_GER_citadel
 		JF_GER_mobile_defence
 		JF_GER_panzerfaust
 		JF_GER_peak

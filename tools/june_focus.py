@@ -1,8 +1,8 @@
 """National focus trees of the separate mod june_front.
 
 The trees are in june_focus_sov.py, june_focus_ger.py and june_focus_allies.py. This file turns
-them into game files. States are named by city (data/map_ww2/cities.csv). No focus waits for a
-calendar date: the course of the war opens it.
+them into game files. States are named by city (data/map_ww2/cities.csv). The course of the war
+opens the focuses. Only the war plans of june_focus_plans.py also wait for their season.
 
 Lasting effects of a branch add up in one national spirit (a dynamic modifier with variables),
 the way the trees of the base game do it, so that a country does not collect dozens of spirits.
@@ -12,6 +12,7 @@ Run `python tools/june_focus.py` to write the files, with `check` to check them.
 import csv
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -20,10 +21,11 @@ MOD = ROOT / 'june_front'
 HEAD = '# Written by tools/june_focus.py\n'
 # Names of the base game that the trees use: icons, pictures of spirits, modifiers with a ready tooltip.
 NAMES = ROOT / 'data/game/focus_names.txt'
-CITIES = {}
+CITIES, PLACES = {}, {}
 with open(ROOT / 'data/map_ww2/cities.csv', encoding='utf-8-sig', newline='') as source:
     for row in csv.DictReader(source, delimiter=';'):
         CITIES[row['city']] = (int(row['id']), row['owner'])
+        PLACES[row['city']] = (float(row['lon']), float(row['lat']))
 
 SPIRITS = {
     'state': ('Тыл и государство', 'Home Front and State'),
@@ -31,6 +33,8 @@ SPIRITS = {
     'air': ('Военная авиация', 'Air Force at War'),
     'economy': ('Военная промышленность', 'War Industry'),
 }
+PLAN_TAKEN = 'jf_plan_taken'  # country flag, read by the dated campaigns of june_ai.py
+START = date(1941, 6, 22)
 TRUCE = 'NOT = { has_global_flag = jf_aa_truce_done }'  # set by the truce of tools/june_truce.py
 
 
@@ -64,6 +68,21 @@ def holds_any(*names):
 
 def lost_any(*names):
     return 'OR = {\n' + '\n'.join(f'NOT = {{ controls_state = {city(name)} }}' for name in names) + '\n}'
+
+
+def region(*boxes):
+    """States whose city lies in one of the boxes (west, east, south, north)."""
+    return [name for name, (lon, lat) in PLACES.items() if any(w <= lon <= e and s <= lat <= n for w, e, s, n in boxes)]
+
+
+def after(year, month, day):
+    return f'date > {year}.{month}.{day}'
+
+
+def done(*ids):
+    """Other focuses of the tree. In 'a|b' one is enough. The class puts in the full names."""
+    return [('OR = {\n' + '\n'.join(f'has_completed_focus = @{id}' for id in group.split('|')) + '\n}') if '|' in group
+            else f'has_completed_focus = @{group}' for group in ids]
 
 
 def soviets_in(*names):
@@ -133,7 +152,8 @@ class Tree:
     def __init__(self, tag, enemy, show_x, pictures, historical_out=()):
         self.tag, self.enemy, self.show_x, self.pictures = tag, enemy, show_x, pictures
         self.low, self.prefix = f'jf_{tag.lower()}', f'JF_{tag}_'
-        self.focuses, self.ideas, self.sums = {}, {}, {}
+        self.focuses, self.ideas, self.sums, self.plans = {}, {}, {}, {}
+        self.deadlines = {}  # focus -> date by which the historical AI has to finish it
         self.now = None
 
     # ---- effects of the focus that is being defined
@@ -156,6 +176,22 @@ class Tree:
         name = f'{self.prefix}{self.now}_spirit'
         self.ideas[name] = (picture, mods)
         return f'add_timed_idea = {{\nidea = {name}\ndays = {days}\n}}'
+
+    def plan(self, days, where, places, attack=0.0, breakthrough=0.0, defence=0.0, orders='balanced', **mods):
+        """A war plan: a spirit, a stronger bonus in the states of the plan and orders for the AI.
+
+        where: the states for the tooltip. orders: how the AI attacks there, or 'hold' for a defence along the whole front.
+        A new plan ends the one before it, and the bonus of the states goes away together with the spirit."""
+        name, states = f'{self.prefix}{self.now}', [city(place) for place in places]
+        local = {'army_attack_factor': attack, 'breakthrough_factor': breakthrough, 'army_defence_factor': defence}
+        self.plans[self.now] = dict(days=days, where=where, states=states, local={k: v for k, v in local.items() if v}, orders=orders)
+        return ['@END_PLANS', self.timed(days, 'generic_morale_bonus', **mods), f'custom_effect_tooltip = {name}_tt',
+                f'hidden_effect = {{\nset_country_flag = {PLAN_TAKEN}\n' + '\n'.join(
+                    f'{state} = {{ add_dynamic_modifier = {{ modifier = {name}_region scope = {self.tag} days = {days} }} }}' for state in states) + '\n}']
+
+    def end_plans(self, id):
+        others = [f'{self.prefix}{other}_spirit' for other in self.plans if other != id]
+        return 'hidden_effect = {\n' + '\n'.join(f'if = {{\nlimit = {{ has_idea = {idea} }}\nremove_ideas = {idea}\n}}' for idea in others) + '\n}'
 
     def tech(self, *categories, bonus=0.5, uses=1):
         names = '\n'.join(f'category = {name}' for name in categories)
@@ -214,28 +250,63 @@ reset_on_civilwar = no
 continuous_focus_position = {{ x = 50 y = 1500 }}
 initial_show_position = {{ x = {self.show_x} y = 0 }}
 '''
+        needed = set().union(*map(self.way, self.plans)) - set(self.plans)  # so that an AI without history has a plan to choose
         for id, a in self.focuses.items():
             text += f"\nfocus = {{\nid = {self.prefix}{id}\nicon = {a['icon']}\nx = {a['x']}\ny = {a['y']}\ncost = {a['weeks']}\n"
             text += ''.join(f'prerequisite = {{ {name(group)} }}\n' for group in a['pre'])
             if a['against']:
                 text += f"mutually_exclusive = {{ {name(sorted(a['against']))} }}\n"
             if a['needs']:
-                text += 'available = {\n' + '\n'.join(a['needs']) + '\n}\n'
-            text += f"search_filters = {{ {' '.join('FOCUS_FILTER_' + kind for kind in a['kind'].split())} }}\nai_will_do = {{\nbase = {a['ai']}\n"
+                text += 'available = {\n' + '\n'.join(a['needs']).replace('@', self.prefix) + '\n}\n'
+            text += f"search_filters = {{ {' '.join('FOCUS_FILTER_' + kind for kind in a['kind'].split())} }}\nai_will_do = {{\nbase = {30 if id in needed else a['ai']}\n"
             if a['side']:
                 text += 'modifier = {\nfactor = 0\nis_historical_focus_on = yes\n}\n'
-            text += '}\ncompletion_reward = {\n' + '\n'.join(a['body']) + '\n}\n}\n'
+            text += '}\ncompletion_reward = {\n' + '\n'.join(a['body']).replace('@END_PLANS', self.end_plans(id)) + '\n}\n}\n'
         return HEAD + '\nfocus_tree'.join(re.sub(r'\n(\tfocus = \{)', r'\n\n\1', pretty(text + '}')).split('\nfocus_tree'))
 
+    def way(self, id):
+        """Everything the historical AI must finish to have this focus, itself included."""
+        found, queue = set(), [id]
+        while queue:
+            id = queue.pop()
+            if id not in found:
+                found.add(id)
+                queue += [next(p for p in group if not self.focuses[p]['side']) for group in self.focuses[id]['pre']]
+                needs = re.findall(r'has_completed_focus = @(\w+)', '\n'.join(self.focuses[id]['needs']))
+                queue += [p for p in needs if not self.focuses[p]['side']]
+        return found
+
     def order(self):
-        """Row by row, the order that the historical AI follows."""
-        return [id for id, a in sorted(self.focuses.items(), key=lambda pair: (pair[1]['y'], -pair[1]['ai'], pair[1]['x'])) if not a['side']]
+        """The order that the historical AI follows: row by row, but what has a deadline goes ahead when time runs short.
+
+        The AI takes the first focus that is available, so the war plans, which wait for their season, stand at the top."""
+        rank = lambda id: (self.focuses[id]['y'], -self.focuses[id]['ai'], self.focuses[id]['x'])
+        weeks = lambda ids: sum(self.focuses[id]['weeks'] for id in ids)
+        left = sorted((id for id, a in self.focuses.items() if not a['side'] and id not in self.plans), key=rank)
+        limits = [((date(*day) - START).days / 7 * 0.93, self.way(id)) for id, day in self.deadlines.items()]
+        plans, order, now = [id for id in sorted(self.plans, key=rank) if not self.focuses[id]['side']], [], 0
+        while left:
+            turn = left[0]
+            for limit, _ in sorted(limits, key=lambda pair: pair[0]):
+                must = set().union(*(way for end, way in limits if end <= limit)) & set(left)
+                if must and now + weeks(must | {turn}) > limit:
+                    turn = min(must, key=rank)
+                    break
+            left.remove(turn)
+            order.append(turn)
+            now += self.focuses[turn]['weeks']
+        done = {id: weeks(order[:number]) for number, id in enumerate(order, 1)}
+        for (limit, way), id in zip(limits, self.deadlines):
+            assert max(done[p] for p in way if p in done) <= limit, f'{self.tag}: the historical AI is late with {id}'
+        return plans + order
 
 
 def trees():
     import june_focus_allies
     import june_focus_ger
+    import june_focus_plans  # adds the war plans to the two trees
     import june_focus_sov
+    assert june_focus_plans
     return [june_focus_sov.T, june_focus_ger.T, *june_focus_allies.TREES]
 
 
@@ -312,6 +383,35 @@ EVENT_TEXT = {
 }
 
 
+LOCAL = {'army_attack_factor': ('атака', 'attack'), 'breakthrough_factor': ('прорыв', 'breakthrough'), 'army_defence_factor': ('оборона', 'defence')}
+
+
+def percent(value):
+    return f'{value * 100:+.0f}%'
+
+
+def plan_orders(every):
+    """The AI attacks where its plan is, as long as the spirit of the plan lasts."""
+    text = HEAD + '# Above the dated campaigns of tools/june_ai.py, which have priority 100.\n\n'
+    strategy = lambda kind, lines: f'ai_strategy = {{\ntype = {kind}\n' + '\n'.join(lines) + '\n}\n'
+    for t in every:
+        for id, plan in t.plans.items():
+            states = [f'state = {state}' for state in plan['states']]
+            attack = plan['orders'] != 'hold'
+            front = states + ['ratio = 0.1'] if attack else [f'tag = {t.enemy}', 'ratio = 0.25']
+            execution = plan['orders'] if attack else 'careful'
+            body = strategy('front_control', front + ['priority = 110', 'ordertype = front', f'execution_type = {execution}',
+                                                      f'execute_order = {"yes" if attack else "no"}', f'manual_attack = {"yes" if attack else "no"}'])
+            body += strategy('front_unit_request', states + ['value = 60'])
+            if attack:
+                body += strategy('force_concentration_target_weight', states + ['value = 100'])
+                body += strategy('force_concentration_front_factor', states + ['value = 50'])
+                body += strategy('force_concentration_factor', ['value = 20'])
+            text += pretty(f'jf_plan_{t.tag}_{id} = {{\nallowed = {{ original_tag = {t.tag} }}\nenable = {{\nhas_war_with = {t.enemy}\n'
+                           f'has_idea = {t.prefix}{id}_spirit\n}}\nabort_when_not_enabled = yes\n\n{body}}}') + '\n'
+    return text
+
+
 def outputs():
     every = trees()
     files = {f'common/national_focus/{t.low}_focus.txt': t.tree() for t in every}
@@ -333,6 +433,19 @@ def outputs():
                 out[key] = SPIRITS[spirit][number]
                 out[key + '_desc'] = ('Складывается из завершённых фокусов.', 'The sum of completed focuses.')[number]
                 out[key + '_tt'] = ('Национальный дух', 'National spirit')[number] + f' «§Y{SPIRITS[spirit][number]}§!»:'
+    for t in every:
+        for id, plan in t.plans.items():
+            key = f'{t.prefix}{id}'
+            text += (f'{key}_region = {{\nenable = {{ always = yes }}\nremove_trigger = {{ {t.tag} = {{ NOT = {{ has_idea = {key}_spirit }} }} }}\n'
+                     'icon = GFX_modifiers_generic_military_plans\n' + ''.join(f'{k} = {v}\n' for k, v in plan['local'].items()) + '}\n\n')
+            a = t.focuses[id]
+            for out, number in ((russian, 0), (english, 1)):
+                bonus = ', '.join(f'{LOCAL[k][number]} §G{percent(v)}§!' for k, v in plan['local'].items())
+                out[key + '_region'] = (a['title'], a['english'])[number]
+                out[key + '_region_desc'] = ('Область военного плана.', 'A region of the war plan.')[number]
+                out[key + '_tt'] = (f"§YОбласти плана§!: {plan['where'][0]}. Там на {plan['days']} дней {bonus}. Прежний военный план прекращается.",
+                                    f"§YRegions of the plan§!: {plan['where'][1]}. For {plan['days']} days there: {bonus}. The previous war plan ends.")[number]
+    files['common/ai_strategy/jf_plans.txt'] = plan_orders(every)
     files['common/dynamic_modifiers/jf_focus.txt'] = HEAD + re.sub(r'\n(\w+ = \{\n)', r'\n\n\1', pretty(text))
 
     files['common/opinion_modifiers/jf_focus.txt'] = HEAD + pretty('opinion_modifiers = {\njf_focus_good = {\nvalue = 20\n}\njf_focus_bad = {\nvalue = -20\n}\n}')
@@ -400,11 +513,15 @@ def check_trees():
                 assert re.search(rf'\b{name}\b', technologies), (id, name)
             for name in re.findall(r'type = (\w+_equipment\w*)', body) + re.findall(r'equipment = (\w+)', body):
                 assert name in known['equipment'], (id, name)
+            for name in re.findall(r'has_completed_focus = @(\w+)', '\n'.join(a['needs'])):
+                assert name in ids, (id, name)
             for word in ('ERROR', 'None'):
                 assert word not in body, id
         cells = sorted((a['y'], a['x'], id) for id, a in focuses.items())
         for (y, x, id), (y2, x2, id2) in zip(cells, cells[1:]):
             assert y != y2 or x2 - x >= 2, f'{t.tag}: {id} and {id2} overlap'
+        for id, plan in t.plans.items():
+            assert 8 <= len(plan['states']) <= 120 and set(plan['local']) <= known['modifier'], id
         for spirit, mods in t.sums.items():
             assert t.pictures[spirit] in known['picture'], t.pictures[spirit]
             for mod in mods:
@@ -436,7 +553,7 @@ def check():
                 assert f'name = "{template}"' in templates, f'{t.tag} {id}: no template {template}'
         choices = sum(bool(a['against']) for a in t.focuses.values()) // 2
         weeks = sum(a['weeks'] for a in t.focuses.values())
-        print(f'{t.tag}: {len(t.focuses)} focuses, {choices} choices, {weeks} weeks in all, {len(t.ideas)} timed spirits')
+        print(f'{t.tag}: {len(t.focuses)} focuses, {choices} choices, {weeks} weeks in all, {len(t.ideas)} timed spirits, {len(t.plans)} war plans')
     print('OK: focus trees')
 
 

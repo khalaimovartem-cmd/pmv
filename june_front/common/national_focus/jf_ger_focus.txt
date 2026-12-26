@@ -645,7 +645,7 @@ focus_tree = {
 		cost = 2
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			army_experience = 20
@@ -673,7 +673,7 @@ focus_tree = {
 		prerequisite = { focus = JF_GER_directive_21 }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			hidden_effect = {
@@ -704,7 +704,7 @@ focus_tree = {
 		prerequisite = { focus = JF_GER_directive_21 }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			hidden_effect = {
@@ -763,7 +763,7 @@ focus_tree = {
 		prerequisite = { focus = JF_GER_panzer_groups }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			army_experience = 20
@@ -791,7 +791,7 @@ focus_tree = {
 		prerequisite = { focus = JF_GER_panzer_groups }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			add_tech_bonus = {
@@ -854,7 +854,7 @@ focus_tree = {
 		prerequisite = { focus = JF_GER_infantry_march }
 		search_filters = { FOCUS_FILTER_STABILITY }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			hidden_effect = {
@@ -948,7 +948,7 @@ focus_tree = {
 		prerequisite = { focus = JF_GER_field_repair }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			add_doctrine_cost_reduction = {
@@ -1091,7 +1091,7 @@ focus_tree = {
 		mutually_exclusive = { focus = JF_GER_tiger }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		ai_will_do = {
-			base = 10
+			base = 30
 		}
 		completion_reward = {
 			add_tech_bonus = {
@@ -1315,31 +1315,6 @@ focus_tree = {
 	}
 
 	focus = {
-		id = JF_GER_blau
-		icon = GFX_goal_generic_occupy_states_ongoing_war
-		x = 20
-		y = 5
-		cost = 4
-		prerequisite = { focus = JF_GER_panther focus = JF_GER_tiger }
-		prerequisite = { focus = JF_GER_grenadiers }
-		available = {
-			has_war_with = SOV
-			controls_state = 245
-		}
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		ai_will_do = {
-			base = 10
-		}
-		completion_reward = {
-			add_fuel = 50000
-			add_timed_idea = {
-				idea = JF_GER_blau_spirit
-				days = 120
-			}
-		}
-	}
-
-	focus = {
 		id = JF_GER_panther_wotan
 		icon = GFX_goal_fortify_the_westwall
 		x = 23
@@ -1483,30 +1458,6 @@ focus_tree = {
 				bonus = 1.0
 				uses = 1
 				category = jet_technology
-			}
-		}
-	}
-
-	focus = {
-		id = JF_GER_citadel
-		icon = GFX_goal_generic_army_doctrines
-		x = 18
-		y = 6
-		cost = 4
-		prerequisite = { focus = JF_GER_blau }
-		available = {
-			has_war_with = SOV
-			controls_state = 243
-			controls_state = 245
-		}
-		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
-		ai_will_do = {
-			base = 10
-		}
-		completion_reward = {
-			add_timed_idea = {
-				idea = JF_GER_citadel_spirit
-				days = 45
 			}
 		}
 	}
@@ -2418,6 +2369,606 @@ focus_tree = {
 				tooltip = production_factory_max_efficiency_factor_tt
 			}
 			hidden_effect = { force_update_dynamic_modifier = yes }
+		}
+	}
+
+	focus = {
+		id = JF_GER_okh
+		icon = GFX_focus_generic_commission_uap
+		x = 52
+		y = 0
+		cost = 2
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 30
+		}
+		completion_reward = {
+			army_experience = 10
+			add_command_power = 20
+		}
+	}
+
+	focus = {
+		id = JF_GER_blau
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 52
+		y = 1
+		cost = 4
+		prerequisite = { focus = JF_GER_okh }
+		mutually_exclusive = { focus = JF_GER_nordlicht focus = JF_GER_zarenkrone }
+		available = {
+			has_war_with = SOV
+			date > 1942.4.1
+			OR = {
+				controls_state = 91
+				controls_state = 108
+				controls_state = 104
+				controls_state = 102
+				controls_state = 103
+				controls_state = 517
+				controls_state = 245
+			}
+			has_completed_focus = JF_GER_panzer_armies
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 60
+		}
+		completion_reward = {
+			add_fuel = 50000
+			hidden_effect = {
+				if = {
+					limit = { has_idea = JF_GER_zarenkrone_spirit }
+					remove_ideas = JF_GER_zarenkrone_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_nordlicht_spirit }
+					remove_ideas = JF_GER_nordlicht_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_citadel_spirit }
+					remove_ideas = JF_GER_citadel_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_backhand_spirit }
+					remove_ideas = JF_GER_backhand_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_spring_awakening_spirit }
+					remove_ideas = JF_GER_spring_awakening_spirit
+				}
+			}
+			add_timed_idea = {
+				idea = JF_GER_blau_spirit
+				days = 150
+			}
+			custom_effect_tooltip = JF_GER_blau_tt
+			hidden_effect = {
+				set_country_flag = jf_plan_taken
+				99 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				100 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				101 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				102 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				103 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				104 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				107 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				109 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				110 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				111 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				245 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				246 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				257 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				258 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				259 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				260 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				261 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				262 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				263 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				264 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				483 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				498 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				499 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				502 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				503 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				504 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				517 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				518 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				519 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				520 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				521 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				522 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				523 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				524 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				525 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				526 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				527 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				528 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				529 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				530 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				531 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				532 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				533 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				534 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				535 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				536 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				537 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				538 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				539 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				540 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				541 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				542 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				544 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				545 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				546 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				547 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				548 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				549 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				550 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				553 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				554 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				555 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				556 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				557 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				558 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				559 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				560 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				561 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				562 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				563 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				564 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				565 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				566 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				567 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				569 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				570 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				571 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				572 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				573 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				574 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				575 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				576 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				577 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				578 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				579 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				580 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				581 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				582 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				590 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+				610 = { add_dynamic_modifier = { modifier = JF_GER_blau_region scope = GER days = 150 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_GER_zarenkrone
+		icon = GFX_focus_attack_soviet
+		x = 50
+		y = 1
+		cost = 4
+		prerequisite = { focus = JF_GER_okh }
+		mutually_exclusive = { focus = JF_GER_blau focus = JF_GER_nordlicht }
+		available = {
+			has_war_with = SOV
+			date > 1942.4.1
+			OR = {
+				controls_state = 40
+				controls_state = 61
+				controls_state = 62
+				controls_state = 20
+				controls_state = 39
+				controls_state = 38
+				controls_state = 21
+			}
+			has_completed_focus = JF_GER_winter_clothing
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			add_fuel = 30000
+			hidden_effect = {
+				if = {
+					limit = { has_idea = JF_GER_blau_spirit }
+					remove_ideas = JF_GER_blau_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_nordlicht_spirit }
+					remove_ideas = JF_GER_nordlicht_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_citadel_spirit }
+					remove_ideas = JF_GER_citadel_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_backhand_spirit }
+					remove_ideas = JF_GER_backhand_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_spring_awakening_spirit }
+					remove_ideas = JF_GER_spring_awakening_spirit
+				}
+			}
+			add_timed_idea = {
+				idea = JF_GER_zarenkrone_spirit
+				days = 150
+			}
+			custom_effect_tooltip = JF_GER_zarenkrone_tt
+			hidden_effect = {
+				set_country_flag = jf_plan_taken
+				19 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				20 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				38 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				39 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				241 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				242 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				244 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				252 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				253 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				254 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				255 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				256 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				443 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				444 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				445 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				449 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				450 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				451 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				452 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				453 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				454 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				455 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				456 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				457 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				458 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				459 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				460 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				461 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				462 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				463 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				464 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				465 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				466 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				467 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				473 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				474 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				476 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+				477 = { add_dynamic_modifier = { modifier = JF_GER_zarenkrone_region scope = GER days = 150 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_GER_nordlicht
+		icon = GFX_focus_generic_railway_gun
+		x = 54
+		y = 1
+		cost = 4
+		prerequisite = { focus = JF_GER_okh }
+		mutually_exclusive = { focus = JF_GER_blau focus = JF_GER_zarenkrone }
+		available = {
+			has_war_with = SOV
+			date > 1942.4.1
+			OR = {
+				controls_state = 12
+				controls_state = 26
+				controls_state = 27
+				controls_state = 31
+				controls_state = 439
+				controls_state = 33
+				controls_state = 32
+			}
+			has_completed_focus = JF_GER_winter_clothing
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { has_idea = JF_GER_blau_spirit }
+					remove_ideas = JF_GER_blau_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_zarenkrone_spirit }
+					remove_ideas = JF_GER_zarenkrone_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_citadel_spirit }
+					remove_ideas = JF_GER_citadel_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_backhand_spirit }
+					remove_ideas = JF_GER_backhand_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_spring_awakening_spirit }
+					remove_ideas = JF_GER_spring_awakening_spirit
+				}
+			}
+			add_timed_idea = {
+				idea = JF_GER_nordlicht_spirit
+				days = 150
+			}
+			custom_effect_tooltip = JF_GER_nordlicht_tt
+			hidden_effect = {
+				set_country_flag = jf_plan_taken
+				18 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				24 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				27 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				31 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				32 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				33 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				35 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				36 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				37 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				234 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				413 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				414 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				430 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				431 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				432 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				433 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				434 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				435 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				436 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				437 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				439 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				441 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+				446 = { add_dynamic_modifier = { modifier = JF_GER_nordlicht_region scope = GER days = 150 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_GER_citadel
+		icon = GFX_goal_generic_army_doctrines
+		x = 51
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_GER_blau focus = JF_GER_zarenkrone focus = JF_GER_nordlicht }
+		mutually_exclusive = { focus = JF_GER_backhand }
+		available = {
+			has_war_with = SOV
+			date > 1943.3.15
+			OR = {
+				controls_state = 243
+				controls_state = 21
+				controls_state = 99
+				controls_state = 498
+				controls_state = 246
+				controls_state = 245
+				controls_state = 101
+			}
+			OR = {
+				has_completed_focus = JF_GER_panther
+				has_completed_focus = JF_GER_tiger
+			}
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 60
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { has_idea = JF_GER_blau_spirit }
+					remove_ideas = JF_GER_blau_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_zarenkrone_spirit }
+					remove_ideas = JF_GER_zarenkrone_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_nordlicht_spirit }
+					remove_ideas = JF_GER_nordlicht_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_backhand_spirit }
+					remove_ideas = JF_GER_backhand_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_spring_awakening_spirit }
+					remove_ideas = JF_GER_spring_awakening_spirit
+				}
+			}
+			add_timed_idea = {
+				idea = JF_GER_citadel_spirit
+				days = 75
+			}
+			custom_effect_tooltip = JF_GER_citadel_tt
+			hidden_effect = {
+				set_country_flag = jf_plan_taken
+				100 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+				243 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+				246 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+				247 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+				257 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+				478 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+				480 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+				482 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+				483 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+				498 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+				546 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+				547 = { add_dynamic_modifier = { modifier = JF_GER_citadel_region scope = GER days = 75 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_GER_backhand
+		icon = GFX_focus_generic_defensive_reorganization
+		x = 53
+		y = 2
+		cost = 4
+		prerequisite = { focus = JF_GER_blau focus = JF_GER_zarenkrone focus = JF_GER_nordlicht }
+		mutually_exclusive = { focus = JF_GER_citadel }
+		available = {
+			has_war_with = SOV
+			date > 1943.3.15
+			OR = {
+				controls_state = 91
+				controls_state = 101
+				controls_state = 103
+				controls_state = 517
+				controls_state = 245
+				controls_state = 260
+			}
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = { has_idea = JF_GER_blau_spirit }
+					remove_ideas = JF_GER_blau_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_zarenkrone_spirit }
+					remove_ideas = JF_GER_zarenkrone_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_nordlicht_spirit }
+					remove_ideas = JF_GER_nordlicht_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_citadel_spirit }
+					remove_ideas = JF_GER_citadel_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_spring_awakening_spirit }
+					remove_ideas = JF_GER_spring_awakening_spirit
+				}
+			}
+			add_timed_idea = {
+				idea = JF_GER_backhand_spirit
+				days = 120
+			}
+			custom_effect_tooltip = JF_GER_backhand_tt
+			hidden_effect = {
+				set_country_flag = jf_plan_taken
+				97 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				101 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				102 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				103 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				104 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				105 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				106 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				107 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				111 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				245 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				246 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				258 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				259 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				260 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				261 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				262 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				498 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				501 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				502 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				503 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				517 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				518 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				519 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				520 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				525 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				526 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				527 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				528 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				529 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				530 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				531 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				532 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				533 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				535 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				545 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+				547 = { add_dynamic_modifier = { modifier = JF_GER_backhand_region scope = GER days = 120 } }
+			}
+		}
+	}
+
+	focus = {
+		id = JF_GER_spring_awakening
+		icon = GFX_focus_generic_phoenix
+		x = 52
+		y = 3
+		cost = 4
+		prerequisite = { focus = JF_GER_citadel focus = JF_GER_backhand }
+		available = {
+			has_war_with = SOV
+			OR = {
+				surrender_progress > 0.2
+				SOV = { controls_state = 172 }
+				SOV = { controls_state = 173 }
+				SOV = { controls_state = 171 }
+				SOV = { controls_state = 170 }
+				SOV = { controls_state = 300 }
+				SOV = { controls_state = 301 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = {
+			base = 60
+		}
+		completion_reward = {
+			add_war_support = 0.03
+			hidden_effect = {
+				if = {
+					limit = { has_idea = JF_GER_blau_spirit }
+					remove_ideas = JF_GER_blau_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_zarenkrone_spirit }
+					remove_ideas = JF_GER_zarenkrone_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_nordlicht_spirit }
+					remove_ideas = JF_GER_nordlicht_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_citadel_spirit }
+					remove_ideas = JF_GER_citadel_spirit
+				}
+				if = {
+					limit = { has_idea = JF_GER_backhand_spirit }
+					remove_ideas = JF_GER_backhand_spirit
+				}
+			}
+			add_timed_idea = {
+				idea = JF_GER_spring_awakening_spirit
+				days = 75
+			}
+			custom_effect_tooltip = JF_GER_spring_awakening_tt
+			hidden_effect = {
+				set_country_flag = jf_plan_taken
+				169 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+				170 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+				171 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+				172 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+				173 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+				174 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+				177 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+				191 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+				299 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+				300 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+				301 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+				304 = { add_dynamic_modifier = { modifier = JF_GER_spring_awakening_region scope = GER days = 75 } }
+			}
 		}
 	}
 }

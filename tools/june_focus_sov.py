@@ -132,16 +132,13 @@ F('order_306', 24, 4, 3, 'artillery_offensive', C + 'army_attack', 'ARMY_XP', '�
 F('breakthrough_artillery', 26, 4, 3, 'artillery_offensive', C + 'battleship_guns', 'RESEARCH', 'Артиллерия прорыва', 'Breakthrough Artillery',
   'Резерв Главного командования получает целые артиллерийские дивизии. На направлении удара стоит по двести стволов на километр.',
   lambda: [stock(artillery_equipment_1=500), army(army_artillery_attack_factor=0.07)])
-F('uranus', 19, 5, 4, 'tank_corps', G + 'occupy_start_war', 'WAR_SUPPORT', 'Операция на окружение', 'Operation of Encirclement',
-  'Два фронта бьют по слабым флангам навстречу друг другу. Главное держать внутреннее и внешнее кольцо.',
-  lambda: [T.doctrine(), timed(90, army_attack_factor=0.10, breakthrough_factor=0.10, army_speed_factor=0.10)])
 F('assault_groups', 24, 5, 3, 'order_306', C + 'urban_training', 'ARMY_XP', 'Штурмовые группы', 'Assault Groups',
   'В Сталинграде дом берут не ротой, а десятком людей с гранатами, огнемётом и одной пушкой.',
   lambda: [stock(infantry_equipment_1=5000), tech('engineers_tech'), army(army_infantry_attack_factor=0.05)])
 F('kuban', 28, 5, 4, 'air_armies', C + 'air_defense', 'AIR_XP', 'Небо Кубани', 'Skies over Kuban',
   'Весной 1943 года Покрышкин и его товарищи воюют «этажеркой»: высота, скорость, манёвр, огонь.',
   lambda: [air_xp(25), air(air_attack_factor=0.05, air_agility_factor=0.05, air_superiority_efficiency=0.10)])
-F('tank_armies', 21, 6, 4, 'tank_corps;uranus', C + 'tank_assault', 'ARMY_XP', 'Гвардейские танковые армии', 'Guards Tank Armies',
+F('tank_armies', 21, 6, 4, 'tank_corps', C + 'tank_assault', 'ARMY_XP', 'Гвардейские танковые армии', 'Guards Tank Armies',
   'Танковая армия входит в готовый прорыв и за несколько дней уходит на сотню километров.',
   lambda: army(army_armor_attack_factor=0.10, army_armor_defence_factor=0.05, supply_consumption_factor=-0.05))
 F('zveroboy', 24, 6, 3, 'assault_groups;breakthrough_artillery', C + 'self_propelled_gun', 'RESEARCH', '«Зверобои»', 'Beast Hunters',
@@ -152,7 +149,7 @@ F('deep_operation', 22, 7, 5, 'tank_armies;zveroboy', G + 'army_doctrines', 'ARM
   lambda: [T.doctrine(), army(breakthrough_factor=0.05, max_planning_factor=0.10)])
 F('ten_blows', 22, 8, 5, 'deep_operation;kuban', C + 'combined_arms', 'WAR_SUPPORT', 'Десять ударов', 'Ten Blows',
   'Фронты бьют по очереди, от Ленинграда до Крыма. Немецкие резервы не успевают переезжать.',
-  lambda: timed(180, army_attack_factor=0.10, army_speed_factor=0.05, planning_speed=0.25, supply_consumption_factor=-0.05))
+  lambda: [command(50), army(max_planning_factor=0.05, supply_consumption_factor=-0.05)])
 
 # ======== Industry
 F('all_for_front', 38, 0, 2, '', C + 'stalinist_industry', 'INDUSTRY', '«Всё для фронта, всё для победы!»', 'Everything for the Front',
